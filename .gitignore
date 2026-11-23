@@ -49,7 +49,7 @@ vite.config.ts.timestamp-*
 .claude/
 gitignore/
 .private/
-.read_for_AI/
+# .read_for_AI/
 
 # Звіти Lighthouse CI — артефакт прогону, а не джерело.
 .lighthouseci/
