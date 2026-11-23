@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onDestroy } from 'svelte';
 	import { T, useThrelte } from '@threlte/core';
 	import { OrthographicCamera, Vector3 } from 'three';
 	import { DEFAULT_ZOOM, isoControls } from './isoCamera';
@@ -12,6 +13,7 @@
 	import SceneWorld from './SceneWorld.svelte';
 	import type { ReserveBiome } from '$lib/reserve/species';
 	import type { Animal, Enclosure } from '$lib/reserve/types';
+	import { disposeSceneGraph } from '$lib/reserve/graphicsOptimizer';
 
 	/**
 	 * Те, з чим гравець ПРАЦЮЄ: камера, тапи, вольєри, привид майбутньої будівлі.
@@ -157,6 +159,10 @@
 	});
 
 	const { invalidate, renderer, scene } = useThrelte();
+
+	onDestroy(() => {
+		disposeSceneGraph(scene, renderer);
+	});
 
 	/**
 	 * Ізометрія — це поворот на 45° по горизонталі й ~35° над обрієм. Вектор

@@ -24,13 +24,14 @@
 | **Хмарна синхронізація** | Firebase RTDB (кімнати, лобі, пошук `seek`, присутність) + Auth | [database.rules.json](database.rules.json) (117 КБ, 461 кейс) |
 | **Тестування та QA** | 213 Vitest сьютів + 23 Playwright E2E + мутаційне тестування правил | `npm test`, `npm run test:e2e`, `check:rules` |
 | **Архітектура ігор** | Мультиігровий хаб («Знайди пару», «Вікторина», 3D «Заповідник», біоми) | [src/routes/[[lang=lang]]/](src/routes/[[lang=lang]]/), [src/lib/net/](src/lib/net/) |
+| **3D Оптимізація та GPU** | Threlte/Three.js `renderMode="on-demand"`, адаптивний DPR `[1, 1.5]`, утилізація WebGL ресурсів | [src/lib/reserve/graphicsOptimizer.ts](src/lib/reserve/graphicsOptimizer.ts) |
 
 ### Швидкий покажчик ключових підсистем:
 - **Мережевий шар та лобі**: `src/lib/net/rtdbRoom.ts`, `src/lib/net/localRoom.ts`, `src/lib/net/lobby.ts`, `src/lib/net/seek.ts` — єдиний контракт кімнати для офлайну та онлайну.
 - **Ігрові режими**:
   - `src/routes/[[lang=lang]]/pairs/` — «Знайди пару» (локально та онлайн зі спільним зерном `seed`).
   - `src/routes/[[lang=lang]]/quiz/` — «Вікторина» (локально та онлайн, стіл питань).
-  - `src/routes/[[lang=lang]]/reserve/` — 3D-заповідник на Three.js / Threlte (ліс, савана, тундра, тропіки).
+  - `src/routes/[[lang=lang]]/reserve/` — 3D-заповідник на Three.js / Threlte (ліс, савана, тундра, тропіки) з оптимізатором `src/lib/reserve/graphicsOptimizer.ts` (адаптивний DPR, рендеринг за запитом `on-demand` та повна утилізація WebGL контексту й матеріалів).
   - `src/routes/[[lang=lang]]/game-*/` — спеціалізовані освітні ігри (годування, ареали, пам'ять).
 - **Служби та стан**: `src/lib/services/settings.svelte.ts` (Svelte 5 Runes синглтон), `src/lib/services/storage.ts` (ізольований фасад сховища), `src/lib/services/logService.svelte.ts` (логер із захистом PII).
 - **Правила безпеки бази**: `database.rules.json`, `scripts/check-rules.mjs`, `scripts/rules-mutants.mjs` — гейт на 461 перевірку в емуляторі.

@@ -128,7 +128,8 @@ const BACKED_BY_PARENT: Record<string, string> = {
 	'src/lib/components/online/SearchWindow.svelte': 'вміст вікна пошуку, фон дає OnlineWindow',
 	'src/lib/components/online/CreateWindow.svelte': 'вміст вікна створення, фон дає OnlineWindow',
 	'src/lib/components/online/JoinWindow.svelte': 'вміст вікна підключення, фон дає OnlineWindow',
-	'src/lib/components/reserve/EnclosureCard.svelte': 'вміст картки на карті, фон дає MapCard'
+	'src/lib/components/reserve/EnclosureCard.svelte': 'вміст картки на карті, фон дає MapCard',
+	'src/lib/components/ui/A11yAnnouncer.svelte': 'невидимий для очей екранний диктор, sr-only'
 };
 
 /** Глобальний клас підкладки з `lib/styles/global.css`. */

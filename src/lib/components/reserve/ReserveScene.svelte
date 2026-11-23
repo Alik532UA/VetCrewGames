@@ -4,6 +4,7 @@
 	import type { ReserveBiome } from '$lib/reserve/species';
 	import type { Animal, Enclosure } from '$lib/reserve/types';
 	import type { MapView } from './mapView.svelte';
+	import { getGraphicsConfig } from '$lib/reserve/graphicsOptimizer';
 
 	/**
 	 * Обгортка сцени: полотно й розмір, більше нічого.
@@ -57,10 +58,15 @@
 		onGround,
 		onProgress
 	}: Props = $props();
+
+	const graphics = getGraphicsConfig();
 </script>
 
 <div class="scene" data-testid="reserve-scene-panel">
-	<Canvas>
+	<Canvas
+		renderMode={graphics.renderMode}
+		dpr={graphics.dpr}
+	>
 		<SceneBody
 			{biome}
 			{view}
