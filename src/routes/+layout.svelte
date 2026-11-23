@@ -7,6 +7,7 @@
 	import { scrollbar } from '$lib/controllers/scrollbar.svelte';
 	import PageScrollbar from '$lib/components/PageScrollbar.svelte';
 	import Toast from '$lib/components/Toast.svelte';
+	import A11yAnnouncer from '$lib/components/ui/A11yAnnouncer.svelte';
 	import ScrollbarContextMenu from '$lib/components/ScrollbarContextMenu.svelte';
 	import ServiceBadge from '$lib/components/ServiceBadge.svelte';
 	import GameHeader from '$lib/components/GameHeader.svelte';
@@ -451,6 +452,7 @@
 <ServiceBadge />
 
 <Toast />
+<A11yAnnouncer />
 
 <!--
 	«Вас чекають у грі» — поза сторінкою навмисно: сповіщення потрібне саме тоді,
