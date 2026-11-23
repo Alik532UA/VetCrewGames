@@ -1,4 +1,39 @@
+---
+Назва: Контекст проєкту VetCrewGames
+Канон: selection_criteria/v10 та product_criteria/v10 (перехід з v9)
+Дата оновлення: 2026-11-23
+---
+
 # Контекст проєкту: VetCrewGames
+
+## 0. AI Executive Summary & Navigation Index (Швидкий довідник для агентів)
+
+> [!NOTE]
+> Цей розділ є головним орієнтиром для автономних AI-агентів (LLM). Використовуйте його як Single Source of Truth для миттєвої навігації без потреби парсити весь інженерний контекст і журнал рішень.
+
+| Параметр / Інваріант | Значення | Локація у коді / Примітка |
+| :--- | :--- | :--- |
+| **Стек** | SvelteKit + Svelte 5 (Runes) + TypeScript (`strict: true`) + Three.js / Threlte | [package.json](package.json), [svelte.config.js](svelte.config.js) |
+| **Хостинг та домен** | `https://alik532ua.github.io/VetCrewGames/` | GitHub Pages (`@sveltejs/adapter-static`) |
+| **Базовий шлях (base)** | `/VetCrewGames` у production, `''` у локальній розробці | [svelte.config.js](svelte.config.js) |
+| **Префікс сховища** | `vetcrewgames_` | [src/lib/services/storage.ts](src/lib/services/storage.ts) |
+| **Порти емулятора** | database **9010**, auth **9109**, UI **4010**, хаб **4410**, журнали **4510** | [firebase.json](firebase.json), [firebase.dev.json](firebase.dev.json) |
+| **Порти dev-сервера** | **5173** (dev) | [package.json](package.json) |
+| **Мови та i18n** | 4 мови (`uk` типова, `en`, `de`, `nl`), сувора заборона `ru` | [src/lib/i18n/](src/lib/i18n/), [src/routes/[[lang=lang]]/](src/routes/[[lang=lang]]/) |
+| **Захист CSP** | SHA-256 hash mode, заборона `unsafe-eval` та сирого `{@html}` | [vite.config.ts](vite.config.ts), [src/security.test.ts](src/security.test.ts) |
+| **Хмарна синхронізація** | Firebase RTDB (кімнати, лобі, пошук `seek`, присутність) + Auth | [database.rules.json](database.rules.json) (117 КБ, 461 кейс) |
+| **Тестування та QA** | 213 Vitest сьютів + 23 Playwright E2E + мутаційне тестування правил | `npm test`, `npm run test:e2e`, `check:rules` |
+| **Архітектура ігор** | Мультиігровий хаб («Знайди пару», «Вікторина», 3D «Заповідник», біоми) | [src/routes/[[lang=lang]]/](src/routes/[[lang=lang]]/), [src/lib/net/](src/lib/net/) |
+
+### Швидкий покажчик ключових підсистем:
+- **Мережевий шар та лобі**: `src/lib/net/rtdbRoom.ts`, `src/lib/net/localRoom.ts`, `src/lib/net/lobby.ts`, `src/lib/net/seek.ts` — єдиний контракт кімнати для офлайну та онлайну.
+- **Ігрові режими**:
+  - `src/routes/[[lang=lang]]/pairs/` — «Знайди пару» (локально та онлайн зі спільним зерном `seed`).
+  - `src/routes/[[lang=lang]]/quiz/` — «Вікторина» (локально та онлайн, стіл питань).
+  - `src/routes/[[lang=lang]]/reserve/` — 3D-заповідник на Three.js / Threlte (ліс, савана, тундра, тропіки).
+  - `src/routes/[[lang=lang]]/game-*/` — спеціалізовані освітні ігри (годування, ареали, пам'ять).
+- **Служби та стан**: `src/lib/services/settings.svelte.ts` (Svelte 5 Runes синглтон), `src/lib/services/storage.ts` (ізольований фасад сховища), `src/lib/services/logService.svelte.ts` (логер із захистом PII).
+- **Правила безпеки бази**: `database.rules.json`, `scripts/check-rules.mjs`, `scripts/rules-mutants.mjs` — гейт на 461 перевірку в емуляторі.
 
 Персональний шар над пакетом **v9** (`sveltekit-canon/selection_criteria/v9`,
 редакція 9.2 станом на 2026-09-10). Доти тут стояло `v8`, і рядок був не
