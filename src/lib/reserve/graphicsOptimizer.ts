@@ -19,9 +19,7 @@ export interface GraphicsConfig {
  * and sets stencil/alpha off to eliminate compositor blending overhead.
  */
 export function getGraphicsConfig(options?: { reducedMotion?: boolean; lowPower?: boolean }): GraphicsConfig {
-	const isReducedMotion =
-		options?.reducedMotion ??
-		(typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+	const isReducedMotion = options?.reducedMotion ?? false;
 
 	const isLowPower = options?.lowPower ?? false;
 

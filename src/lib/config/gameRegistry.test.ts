@@ -13,6 +13,7 @@ import {
 describe('GameRegistry (модульне масштабування ігор)', () => {
 	it('реєстр містить усі базові та розширені ігри платформи', () => {
 		const games = getAllRegisteredGames();
+		expect(GAME_REGISTRY.size).toBe(games.length);
 		expect(games.length).toBeGreaterThanOrEqual(9);
 
 		const ids = games.map((g) => g.id);

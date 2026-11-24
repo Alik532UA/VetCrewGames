@@ -8,7 +8,7 @@
 	role="status"
 	aria-live={announcer.mode}
 	aria-atomic="true"
-	data-testid="a11y-announcer"
+	data-testid="a11y-announcer-status"
 >
 	{announcer.message}
 </div>

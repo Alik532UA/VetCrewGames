@@ -1,4 +1,4 @@
-import { GAME_ID, type GameId as BaseGameId } from './menu-games';
+import { GAME_ID } from './menu-games';
 import type { RouteRest } from '$lib/i18n/routing';
 import type { TranslationKey } from '$lib/i18n/translations/uk';
 

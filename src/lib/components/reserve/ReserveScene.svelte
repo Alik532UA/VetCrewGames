@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Canvas } from '@threlte/core';
+	import { WebGLRenderer } from 'three';
 	import SceneBody from './SceneBody.svelte';
 	import type { ReserveBiome } from '$lib/reserve/species';
 	import type { Animal, Enclosure } from '$lib/reserve/types';
@@ -59,13 +60,17 @@
 		onProgress
 	}: Props = $props();
 
-	const graphics = getGraphicsConfig();
+	const reducedMotion =
+		typeof window !== 'undefined' &&
+		Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+	const graphics = getGraphicsConfig({ reducedMotion });
 </script>
 
 <div class="scene" data-testid="reserve-scene-panel">
 	<Canvas
 		renderMode={graphics.renderMode}
 		dpr={graphics.dpr}
+		createRenderer={(canvas) => new WebGLRenderer({ canvas, ...graphics.rendererParameters })}
 	>
 		<SceneBody
 			{biome}
