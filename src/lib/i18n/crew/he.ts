@@ -16,7 +16,7 @@ export const crew = {
 	'pairs.crew.parrot': 'תוכי קולני',
 	'pairs.crew.alligator': 'אליגטור רגוע',
 	'pairs.crew.chameleon': 'זיקית ססגונית',
-	'pairs.crew.giraffe': 'ג\'ירפה תמירה',
+	'pairs.crew.giraffe': "ג'ירפה תמירה",
 	'pairs.crew.jellyfish': 'מדוזה שקופה',
 	'pairs.crew.kangaroo': 'קנגורו קופצני',
 	'pairs.crew.lemur': 'למור פלומתי',
@@ -84,5 +84,5 @@ export const crew = {
 	'pairs.crew.weasel': 'סמור פיקח',
 	'pairs.crew.yak': 'יאק שעיר',
 	'pairs.crew.zebra': 'זברה מפוספסת',
-	'pairs.crew.wombat': 'וומבט נעים',
+	'pairs.crew.wombat': 'וומבט נעים'
 } as const;

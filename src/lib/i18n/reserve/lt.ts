@@ -13,8 +13,10 @@ export const reserve = {
 	'reserve.origin.official': 'Pirkti teisėtai',
 	'reserve.origin.black-market': 'Juodoji rinka',
 	'reserve.origin.rescue': 'Išgelbėtas',
-	'reserve.origin.official.hint': 'Brangu ir teisėta. Šis gyvūnas niekada nebegalės grįžti į laukinę gamtą.',
-	'reserve.origin.black-market.hint': 'Pigu, nes kažkas jį pagrobė iš laukinės gamtos specialiai jums.',
+	'reserve.origin.official.hint':
+		'Brangu ir teisėta. Šis gyvūnas niekada nebegalės grįžti į laukinę gamtą.',
+	'reserve.origin.black-market.hint':
+		'Pigu, nes kažkas jį pagrobė iš laukinės gamtos specialiai jums.',
 	'reserve.origin.rescue.hint': 'Pats gyvūnas nieko nekainuoja; mokate tik už jo pervežimą.',
 	'reserve.staff': 'Personalas',
 	'reserve.staff.vet': 'Veterinarai',
@@ -59,11 +61,13 @@ export const reserve = {
 	'reserve.news.contractVoid': 'Rėmėjas atšaukė užduotį: jos sąlygų nebeįmanoma įvykdyti.',
 	'reserve.news.contractMissed': 'Baigėsi užduoties laikas – reputacija krito.',
 	'reserve.news.offerExpired': 'Rėmėjai nesulaukė atsakymo ir pasitraukė.',
-	'reserve.news.collapse': 'Fondizacija žlugo: teigiamas poveikis planetai per ilgai išliko neigiamas.',
+	'reserve.news.collapse':
+		'Fondizacija žlugo: teigiamas poveikis planetai per ilgai išliko neigiamas.',
 	'reserve.milestone': 'Pasiektas etapas! Draustinis atnešė planetai dar daugiau naudos.',
 	'reserve.newGame': 'Pradėti iš naujo',
 	'reserve.saveBroken': 'Nepavyko nuskaityti išsaugotų duomenų – pradėtas naujas žaidimas.',
-	'reserve.saveFuture': 'Šis išsaugojimas sukurtas naujesnėje žaidimo versijoje. Iš naujo įkelkite puslapį.',
+	'reserve.saveFuture':
+		'Šis išsaugojimas sukurtas naujesnėje žaidimo versijoje. Iš naujo įkelkite puslapį.',
 	'reserve.saveFailed': 'Žaidimo išsaugoti nepavyksta: naršyklė blokuoja duomenų saugyklą.',
 	'reserve.reject.no-money': 'Nepakanka pinigų.',
 	'reserve.reject.subsidy-mode': 'Plėtra negalima, kol biudžetas yra deficitinis.',
@@ -96,7 +100,8 @@ export const reserve = {
 	'reserve.inReserve': 'Draustinyje',
 	'reserve.inReserves': 'Draustiniuose',
 	'reserve.inWild': 'Laisvėje',
-	'reserve.noVetWarning': 'Nėra veterinaro: gyvūnas bus priimtas, tačiau fondas bus už tai kritikuojamas.',
+	'reserve.noVetWarning':
+		'Nėra veterinaro: gyvūnas bus priimtas, tačiau fondas bus už tai kritikuojamas.',
 	'reserve.reject.no-such-species': 'Draustinis šios rūšies nepriima.',
 	'reserve.reject.no-such-enclosure': 'Pirmiausia pastatykite aptvarą.',
 	'reserve.reject.enclosure-taken': 'Šis aptvaras jau užimtas.',
@@ -134,7 +139,8 @@ export const reserve = {
 	'reserve.goal.release': 'Grąžinti gyvūną į laisvę',
 	'reserve.reject.campaign-done': 'Šiandien kampanija jau buvo vykdoma.',
 	'reserve.campaign': 'Socialinių tinklų kampanija',
-	'reserve.campaignHint': 'Papasakokite žmonėms apie draustinį. Jokios naudos gamtai, bet pliusas reputacijai.',
+	'reserve.campaignHint':
+		'Papasakokite žmonėms apie draustinį. Jokios naudos gamtai, bet pliusas reputacijai.',
 	'reserve.toWin': 'Iki pergalės',
 	'reserve.contract.release': 'Grąžinti du gyvūnus į laisvę',
 	'reserve.contract.heal': 'Išgydyti tris gyvūnus',
@@ -203,5 +209,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'Tai jau įrengta aptvare.',
 	'reserve.reject.water-nearby': 'Gamtinis vandens telkinys visai šalia – kasti nereikia.',
 	'reserve.reject.bad-amount': 'Tai netinkamas pašaro kiekis.',
-	'reserve.noHistory': 'Pakeitimų dar nėra.',
+	'reserve.noHistory': 'Pakeitimų dar nėra.'
 } as const;

@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Logi sisse või registreeru',
-	'account.infoFriends': 'Sõbrad tähendab teineteise jälgimist, seega vajavad mõlemad pooled kontot. Kasutajanimi ja avatar määratakse pärast sisselogimist profiilis.',
-	'account.infoSignIn': 'Olemasolevale kontole sisselogimine avab selle konto — selle nime, kasutajanime, sõbrad. Sellest brauserist pärit punktisumma ja rekordid lisatakse kontole; enne sisselogimist alustatud lõpetamata toad kontole üle ei tule.',
-	'account.infoRegister': 'Registreerumine ei alusta otsast peale. Jääd samaks mängijaks ja kogutud punktid jäävad sinuga — ning edaspidi hoitakse neid kontol, nii et see avaneb ka teistes seadmetes.',
-	'account.infoWhy': 'Kõik toimib ilma kontota: mängimine, tubade loomine, punktide kogumine. Kuid sel juhul asuvad punktid ja rekordid ainult selles brauseris — ning kaovad koos selle andmetega.',
+	'account.infoFriends':
+		'Sõbrad tähendab teineteise jälgimist, seega vajavad mõlemad pooled kontot. Kasutajanimi ja avatar määratakse pärast sisselogimist profiilis.',
+	'account.infoSignIn':
+		'Olemasolevale kontole sisselogimine avab selle konto — selle nime, kasutajanime, sõbrad. Sellest brauserist pärit punktisumma ja rekordid lisatakse kontole; enne sisselogimist alustatud lõpetamata toad kontole üle ei tule.',
+	'account.infoRegister':
+		'Registreerumine ei alusta otsast peale. Jääd samaks mängijaks ja kogutud punktid jäävad sinuga — ning edaspidi hoitakse neid kontol, nii et see avaneb ka teistes seadmetes.',
+	'account.infoWhy':
+		'Kõik toimib ilma kontota: mängimine, tubade loomine, punktide kogumine. Kuid sel juhul asuvad punktid ja rekordid ainult selles brauseris — ning kaovad koos selle andmetega.',
 	'account.infoOpen': 'Kuidas konto toimib',
 	'account.signIn': 'Logi sisse',
 	'account.register': 'Registreeru',
@@ -21,9 +25,11 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Mängusisene nimi',
 	'account.gameNameHint': 'Nii näevad sind teised toas ja edetabelis.',
 	'account.handle': '@kasutajanimi otsinguks',
-	'account.handleHint': 'Ladina väiketähed, numbrid ja alakriipsud; 3 kuni 20 tähemärki. Selle järgi leiavad sind sõbrad — mängusisene nimi ei sobi, kuna see pole unikaalne.',
+	'account.handleHint':
+		'Ladina väiketähed, numbrid ja alakriipsud; 3 kuni 20 tähemärki. Selle järgi leiavad sind sõbrad — mängusisene nimi ei sobi, kuna see pole unikaalne.',
 	'account.handleTaken': 'See kasutajanimi on juba võetud.',
-	'account.errorNameEmpty': 'Nimi on tühi — see on nähtav teistele, seega ei saa seda tühjaks jätta.',
+	'account.errorNameEmpty':
+		'Nimi on tühi — see on nähtav teistele, seega ei saa seda tühjaks jätta.',
 	'account.errorHandleShape': 'Kasutajanimi on liiga lühike — vähemalt kolm tähemärki.',
 	'account.avatarColors': 'Värv',
 	'account.avatarIcons': 'Ikoon',
@@ -78,9 +84,10 @@ export const account: Record<string, string> = {
 	'account.resetSend': 'Saada e-kiri',
 	'account.resetBack': 'Tagasi sisselogimise juurde',
 	'account.resetSent': 'Kui selline e-posti aadress eksisteerib, on kiri juba teel.',
-	'account.google': 'Jätka Google\'iga',
+	'account.google': "Jätka Google'iga",
 	'account.or': 'või',
-	'account.errorGoogleOff': 'Google\'iga sisselogimine pole veel lubatud. Kasuta selle asemel e-posti.',
+	'account.errorGoogleOff':
+		"Google'iga sisselogimine pole veel lubatud. Kasuta selle asemel e-posti.",
 	'account.regionEurope': 'Euroopa',
 	'account.regionAsia': 'Aasia',
 	'account.regionAfrica': 'Aafrika',
@@ -91,7 +98,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Otsi riiki',
 	'account.countryNotFound': 'Midagi ei leitud',
 	'account.privacyTitle': 'Privaatsus',
-	'account.privacyHint': 'Neid lüliteid haldab andmebaas ise: mis on siin välja lülitatud, on kõigi eest peidetud, mitte ainult sellel ekraanil.',
+	'account.privacyHint':
+		'Neid lüliteid haldab andmebaas ise: mis on siin välja lülitatud, on kõigi eest peidetud, mitte ainult sellel ekraanil.',
 	'account.privacy.search': 'Kuva mind otsingus',
 	'account.privacy.follow': 'Luba teistel mind jälgida',
 	'account.privacy.board': 'Kuva mind edetabelis',
@@ -101,18 +109,20 @@ export const account: Record<string, string> = {
 	'account.boardAll': 'Kõik',
 	'account.boardFriends': 'Sõbrad',
 	'account.boardEmpty': 'Tühi: edetabel algab {score} punktist.',
-	'account.boardNoFriends': 'Sõbrad ilmuvad siia — vastastikused jälgijad, kellel on juba punkte kogutud.',
+	'account.boardNoFriends':
+		'Sõbrad ilmuvad siia — vastastikused jälgijad, kellel on juba punkte kogutud.',
 	'account.errorNotAllowed': 'Pole lubatud — see kasutaja võib olla jälgimise sulgenud.',
 	'account.securityTitle': 'Parool ja kustutamine',
 	'account.passwordCurrent': 'Praegune parool',
 	'account.passwordNew': 'Uus parool',
 	'account.passwordChange': 'Muuda parooli',
 	'account.passwordChanged': 'Parool muudetud.',
-	'account.passwordGoogle': 'Logid sisse Google\'iga — eraldi parooli siin ei ole.',
+	'account.passwordGoogle': "Logid sisse Google'iga — eraldi parooli siin ei ole.",
 	'account.deleteTitle': 'Kustuta konto',
-	'account.deleteHint': 'Kustutamist ei saa tagasi võtta: profiil, kasutajanimi, jälgimised, punktisumma ja rekordid kustutatakse.',
+	'account.deleteHint':
+		'Kustutamist ei saa tagasi võtta: profiil, kasutajanimi, jälgimised, punktisumma ja rekordid kustutatakse.',
 	'account.deletePassword': 'Kinnitamiseks vajalik parool',
 	'account.deleteConfirm': 'Jah, kustuta',
 	'account.deleteCancel': 'Loobu',
-	'account.errorPasswordNeeded': 'Kinnitamiseks on vaja parooli.',
+	'account.errorPasswordNeeded': 'Kinnitamiseks on vaja parooli.'
 };

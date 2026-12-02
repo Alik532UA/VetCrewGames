@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { fade, fly, slide } from 'svelte/transition';
 	import { CheckCircle2, XCircle } from 'lucide-svelte';
-	import { t, td, formatFont } from '$lib/i18n';
-	import type { FamilyView } from '$lib/controllers/familyGame.svelte';
-	import { revealScroll } from '$lib/utils/revealScroll';
-	import { fitCaption } from '$lib/utils/fitCaption';
-	import { motionMs } from '$lib/utils/transitions';
+	import { t, td, formatFont } from '#lib/i18n/index.ts';
+	import type { FamilyView } from '#lib/controllers/familyGame.svelte.ts';
+	import { revealScroll } from '#lib/utils/revealScroll.ts';
+	import { fitCaption } from '#lib/utils/fitCaption.ts';
+	import { motionMs } from '#lib/utils/transitions.ts';
 
 	/**
 	 * ДОШКА «Хто зайвий?»: підказка, картки тварин, розбір відповіді.

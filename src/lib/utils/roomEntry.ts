@@ -1,5 +1,5 @@
-import type { LobbyRoom } from '$lib/net/lobby';
-import type { Role, RoomInfo } from '$lib/net/roomTypes';
+import type { LobbyRoom } from '#lib/net/lobby.ts';
+import type { Role, RoomInfo } from '#lib/net/roomTypes.ts';
 
 /**
  * ВХІД У КІМНАТУ — чисті рішення, спільні для обох спільних ігор.

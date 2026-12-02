@@ -1,8 +1,8 @@
 <script lang="ts">
-	import type { Member } from '$lib/net/roomTypes';
-	import Flag from '$lib/components/ui/Flag.svelte';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import YouTag from '$lib/components/ui/YouTag.svelte';
+	import type { Member } from '#lib/net/roomTypes.ts';
+	import Flag from '#lib/components/ui/Flag.svelte';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import YouTag from '#lib/components/ui/YouTag.svelte';
 
 	/**
 	 * Смуга гравців над дошкою вікторини: хто в партії, хто вже відповів, кого немає.

@@ -1,6 +1,6 @@
 import { isDenied } from './denied';
 import { connect, serverNow, serverTime } from './firebase';
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 import { forgetOwnRoom, pruneOwnRooms, rememberOwnRoom } from './ownRooms';
 import type { Member, MemberPatch, Move, RoomEntry, RoomInfo, RoomTransport } from './roomTypes';
 import { infoFromDb, membersFromDb, moveKey, rosterToRecord, snapshotFromDb } from './roomShape';

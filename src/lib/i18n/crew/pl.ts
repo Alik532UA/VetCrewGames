@@ -84,5 +84,5 @@ export const crew: Record<string, string> = {
 	'pairs.crew.weasel': 'Mądra Łasica',
 	'pairs.crew.yak': 'Spokojny Yak',
 	'pairs.crew.zebra': 'Pasiasta Zebra',
-	'pairs.crew.wombat': 'Okrągły Wombat',
+	'pairs.crew.wombat': 'Okrągły Wombat'
 };

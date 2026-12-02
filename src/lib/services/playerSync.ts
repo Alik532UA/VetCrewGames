@@ -1,6 +1,6 @@
-import { mergePlay, readPlay, watchPlay, writePlay, type PlayData } from '$lib/net/play';
-import { readMyProfile, type Profile } from '$lib/net/account';
-import { publishLeader } from '$lib/net/leaders';
+import { mergePlay, readPlay, watchPlay, writePlay, type PlayData } from '#lib/net/play.ts';
+import { readMyProfile, type Profile } from '#lib/net/account.ts';
+import { publishLeader } from '#lib/net/leaders.ts';
 import { playerData } from './playerData.svelte';
 import { forgetName } from './nameSync';
 import { forgetPulledAvatar } from './avatarSync';

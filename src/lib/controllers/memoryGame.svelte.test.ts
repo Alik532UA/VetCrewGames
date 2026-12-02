@@ -1,11 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { animals } from '$lib/config/population-game';
+import { animals } from '#lib/config/population-game.ts';
 import {
 	buildDeck,
 	MEMORY_PAIRS,
 	MEMORY_PAIRS_COMPACT,
 	layoutForViewport
-} from '$lib/config/memory-game';
+} from '#lib/config/memory-game.ts';
 
 /** Запит, яким питали «чи це телефон», — щоб перевірити, що й за висотою. */
 let compactQuery = '';
@@ -26,7 +26,7 @@ function screen({ compact, landscape }: { compact: boolean; landscape: boolean }
  * тоді, коли треба.
  */
 const playerMock = { addScore: vi.fn(), finishGame: vi.fn() };
-vi.mock('$lib/services/playerData.svelte', () => ({ playerData: playerMock }));
+vi.mock('#lib/services/playerData.svelte.ts', () => ({ playerData: playerMock }));
 
 const { MemoryGameController } = await import('./memoryGame.svelte');
 
@@ -403,7 +403,7 @@ describe('MemoryGameController', () => {
  */
 describe('розкладка з налаштувань кімнати', () => {
 	it('в межах — як є; поза межами, дробове чи відсутнє — стандартна', async () => {
-		const { roomLayoutOf, WIDE_LAYOUT } = await import('$lib/config/memory-game');
+		const { roomLayoutOf, WIDE_LAYOUT } = await import('#lib/config/memory-game.ts');
 		expect(roomLayoutOf({ pairs: 10, cols: 4 })).toEqual({ pairs: 10, cols: 4 });
 		// Кожне поле — окремо: законне лишається, незаконне стає стандартним.
 		expect(roomLayoutOf({ pairs: 1e9, cols: 4 })).toEqual({ pairs: WIDE_LAYOUT.pairs, cols: 4 });

@@ -1,16 +1,21 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Hyni ose regjistrohuni',
-	'account.infoFriends': 'Miq do të thotë ndjekje e ndërsjellë, prandaj të dyja palët duhet të kenë një llogari. Nofka dhe avatari caktohen pas hyrjes, te profili.',
-	'account.infoSignIn': 'Hyrja në një llogari ekzistuese hap atë llogari — emrin, nofkën dhe miqtë e saj. Pikët dhe rekordet nga ky shfletues i shtohen asaj; dhomat e papërfunduara të nisura para hyrjes nuk transferohen në llogari.',
-	'account.infoRegister': 'Regjistrimi nuk e nis lojën nga e para. Mbeteni i njëjti lojtar, rezultatet e arritura mbeten me ju — dhe prej atij çasti ruhen në llogari, duke u hapur edhe në pajisjet tuaja të tjera.',
-	'account.infoWhy': 'Gjithçka funksionon edhe pa llogari: loja, krijimi i dhomave, grumbullimi i pikëve. Por atëherë pikët dhe rekordet ruhen vetëm në këtë shfletues — dhe fshihen bashkë me të dhënat e tij.',
+	'account.infoFriends':
+		'Miq do të thotë ndjekje e ndërsjellë, prandaj të dyja palët duhet të kenë një llogari. Nofka dhe avatari caktohen pas hyrjes, te profili.',
+	'account.infoSignIn':
+		'Hyrja në një llogari ekzistuese hap atë llogari — emrin, nofkën dhe miqtë e saj. Pikët dhe rekordet nga ky shfletues i shtohen asaj; dhomat e papërfunduara të nisura para hyrjes nuk transferohen në llogari.',
+	'account.infoRegister':
+		'Regjistrimi nuk e nis lojën nga e para. Mbeteni i njëjti lojtar, rezultatet e arritura mbeten me ju — dhe prej atij çasti ruhen në llogari, duke u hapur edhe në pajisjet tuaja të tjera.',
+	'account.infoWhy':
+		'Gjithçka funksionon edhe pa llogari: loja, krijimi i dhomave, grumbullimi i pikëve. Por atëherë pikët dhe rekordet ruhen vetëm në këtë shfletues — dhe fshihen bashkë me të dhënat e tij.',
 	'account.infoOpen': 'Si funksionon llogaria',
 	'account.signIn': 'Hyni',
 	'account.register': 'Regjistrohuni',
 	'account.email': 'Email',
 	'account.password': 'Fjalëkalimi',
 	'account.errorTaken': 'Ky email është tashmë i zënë. Provoni «Hyni».',
-	'account.errorWeak': 'Fjalëkalimi është shumë i thjeshtë — duhet të ketë të paktën gjashtë karaktere.',
+	'account.errorWeak':
+		'Fjalëkalimi është shumë i thjeshtë — duhet të ketë të paktën gjashtë karaktere.',
 	'account.errorEmail': 'Ky email nuk është shkruar saktë.',
 	'account.errorWrong': 'Emaili ose fjalëkalimi nuk përputhen.',
 	'account.errorOther': 'Nuk funksionoi. Provoni përsëri.',
@@ -21,9 +26,11 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Emri në lojë',
 	'account.gameNameHint': 'Kështu ju shohin të tjerët — në dhomë dhe në tabelën e renditjes.',
 	'account.handle': '@nofka për kërkim',
-	'account.handleHint': 'Shkronja latine të vogla, shifra dhe nënviza; 3 deri në 20 karaktere. Kështu ju gjejnë miqtë — emri në lojë nuk mjafton, pasi nuk është unik.',
+	'account.handleHint':
+		'Shkronja latine të vogla, shifra dhe nënviza; 3 deri në 20 karaktere. Kështu ju gjejnë miqtë — emri në lojë nuk mjafton, pasi nuk është unik.',
 	'account.handleTaken': 'Kjo nofkë është tashmë e zënë.',
-	'account.errorNameEmpty': 'Emri është bosh — këtë shohin të tjerët, prandaj nuk mund të lihet pa plotësuar.',
+	'account.errorNameEmpty':
+		'Emri është bosh — këtë shohin të tjerët, prandaj nuk mund të lihet pa plotësuar.',
 	'account.errorHandleShape': 'Nofka është shumë e shkurtër — të paktën tre karaktere.',
 	'account.avatarColors': 'Ngjyra',
 	'account.avatarIcons': 'Ikona',
@@ -80,7 +87,8 @@ export const account: Record<string, string> = {
 	'account.resetSent': 'Nëse ai email ekziston, mesazhi tashmë është nisur.',
 	'account.google': 'Vazhdoni me Google',
 	'account.or': 'ose',
-	'account.errorGoogleOff': 'Hyrja me Google nuk është ende aktive. Përdorni emailin në vend të saj.',
+	'account.errorGoogleOff':
+		'Hyrja me Google nuk është ende aktive. Përdorni emailin në vend të saj.',
 	'account.regionEurope': 'Evropë',
 	'account.regionAsia': 'Azi',
 	'account.regionAfrica': 'Afrikë',
@@ -91,7 +99,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Kërko shtetin',
 	'account.countryNotFound': 'Nuk u gjet asgjë',
 	'account.privacyTitle': 'Privatësia',
-	'account.privacyHint': 'Këto zgjedhje menaxhohen drejtpërdrejt nga baza e të dhënave: çka çaktivizohet këtu fshihet nga të gjithë, jo vetëm në këtë ekran.',
+	'account.privacyHint':
+		'Këto zgjedhje menaxhohen drejtpërdrejt nga baza e të dhënave: çka çaktivizohet këtu fshihet nga të gjithë, jo vetëm në këtë ekran.',
 	'account.privacy.search': 'Më shfaq në kërkim',
 	'account.privacy.follow': 'Lejo të tjerët të më ndjekin',
 	'account.privacy.board': 'Më shfaq në tabelën e renditjes',
@@ -101,7 +110,8 @@ export const account: Record<string, string> = {
 	'account.boardAll': 'Të gjithë',
 	'account.boardFriends': 'Miqtë',
 	'account.boardEmpty': 'Bosh: tabela fillon në {score} pikë.',
-	'account.boardNoFriends': 'Miqtë do të shfaqen këtu — ndjekjet e ndërsjella që tashmë kanë grumbulluar pikë.',
+	'account.boardNoFriends':
+		'Miqtë do të shfaqen këtu — ndjekjet e ndërsjella që tashmë kanë grumbulluar pikë.',
 	'account.errorNotAllowed': 'Nuk lejohet — ky person mund të ketë bllokuar ndjekjet.',
 	'account.securityTitle': 'Fjalëkalimi dhe fshirja',
 	'account.passwordCurrent': 'Fjalëkalimi aktual',
@@ -110,9 +120,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Fjalëkalimi u ndryshua.',
 	'account.passwordGoogle': 'Ju hyni me Google — këtu nuk ka fjalëkalim të veçantë.',
 	'account.deleteTitle': 'Fshirja e llogarisë',
-	'account.deleteHint': 'Fshirja është e pakthyeshme: profili, nofka, ndjekjet, pikët dhe rekordet fshihen të gjitha.',
+	'account.deleteHint':
+		'Fshirja është e pakthyeshme: profili, nofka, ndjekjet, pikët dhe rekordet fshihen të gjitha.',
 	'account.deletePassword': 'Fjalëkalimi për konfirmim',
 	'account.deleteConfirm': 'Po, fshije',
 	'account.deleteCancel': 'Anulo',
-	'account.errorPasswordNeeded': 'Kërkohet fjalëkalimi për të konfirmuar.',
+	'account.errorPasswordNeeded': 'Kërkohet fjalëkalimi për të konfirmuar.'
 };

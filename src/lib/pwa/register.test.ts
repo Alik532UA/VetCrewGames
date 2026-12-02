@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/utils/staleBuild', () => ({ freshLoad: vi.fn(async () => undefined) }));
+vi.mock('#lib/utils/staleBuild.ts', () => ({ freshLoad: vi.fn(async () => undefined) }));
 
-import { freshLoad } from '$lib/utils/staleBuild';
-import { LANGUAGE_ROUTES } from '$lib/i18n/routing';
+import { freshLoad } from '#lib/utils/staleBuild.ts';
+import { LANGUAGE_ROUTES } from '#lib/i18n/routing.ts';
 import { RELOAD_ON_RESUME, resume, startPwa, type PwaHooks } from './register';
 
 /**

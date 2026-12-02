@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import { ONLINE_GAMES } from '$lib/config/quizOnline';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { ONLINE_GAMES } from '#lib/config/quizOnline.ts';
 
 	/**
 	 * Які ігри попадатимуться в цій кімнаті.

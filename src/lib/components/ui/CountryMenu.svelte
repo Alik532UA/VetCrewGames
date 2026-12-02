@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import { loadAccountText } from '$lib/i18n/account';
-	import { countriesByRegion, filterRegions, type RegionGroup } from '$lib/config/regions';
-	import { settings } from '$lib/services/settings.svelte';
-	import { columnNeighbourIn, rowNeighbourIn } from '$lib/utils/menuColumns';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { loadAccountText } from '#lib/i18n/account/index.ts';
+	import { countriesByRegion, filterRegions, type RegionGroup } from '#lib/config/regions.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { columnNeighbourIn, rowNeighbourIn } from '#lib/utils/menuColumns.ts';
 	import CountryOption from './CountryOption.svelte';
 
 	/**

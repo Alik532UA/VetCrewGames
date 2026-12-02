@@ -92,8 +92,8 @@ vi.mock('firebase/database', () => ({
 }));
 
 const rememberSession = vi.fn();
-vi.mock('$lib/services/accountFlag', () => ({ rememberSession }));
-vi.mock('$lib/services/logService.svelte', () => ({
+vi.mock('#lib/services/accountFlag.ts', () => ({ rememberSession }));
+vi.mock('#lib/services/logService.svelte.ts', () => ({
 	logService: { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
 }));
 
@@ -230,7 +230,7 @@ describe('під’єднання до Firebase', () => {
 	 * зі значка сервісу його несе; після скидання під’єднання — вже ні.
 	 */
 	it('після входу логер знає uid, після скидання — ні', async () => {
-		const { logService } = await import('$lib/services/logService.svelte');
+		const { logService } = await import('#lib/services/logService.svelte.ts');
 		await connect();
 		expect(logService.sessionUid).toBe('uid-anon');
 		forget();

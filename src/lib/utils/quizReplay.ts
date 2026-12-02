@@ -1,5 +1,5 @@
-import type { Move, RoomSnapshot } from '$lib/net/roomTypes';
-import { PAUSE_COOLDOWN_MS, RESUME_BONUS_MS } from '$lib/config/quizOnline';
+import type { Move, RoomSnapshot } from '#lib/net/roomTypes.ts';
+import { PAUSE_COOLDOWN_MS, RESUME_BONUS_MS } from '#lib/config/quizOnline.ts';
 
 /** Відповідь одного гравця на один раунд. */
 export interface QuizAnswer {

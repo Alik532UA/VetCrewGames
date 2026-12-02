@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { T } from '@threlte/core';
-	import type { DecorItem } from '$lib/reserve/terrain';
-	import { waterRadius } from '$lib/reserve/terrain';
-	import type { ReserveBiome } from '$lib/reserve/species';
+	import type { DecorItem } from '#lib/reserve/terrain.ts';
+	import { waterRadius } from '#lib/reserve/terrain.ts';
+	import type { ReserveBiome } from '#lib/reserve/species.ts';
 
 	/**
 	 * Одна фігура рельєфу: дерево, куст, камінь, скеля або пляма води.

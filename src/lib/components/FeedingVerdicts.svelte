@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { AlertTriangle, Check, X } from 'lucide-svelte';
-	import { td, formatFont, t } from '$lib/i18n';
-	import { BIN, type Target } from '$lib/config/feeding-game';
-	import type { FeedingVerdict } from '$lib/controllers/feedingGame.svelte';
-	import type { Animal } from '$lib/config/population-game';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
-	import { revealScroll } from '$lib/utils/revealScroll';
+	import { td, formatFont, t } from '#lib/i18n/index.ts';
+	import { BIN, type Target } from '#lib/config/feeding-game.ts';
+	import type { FeedingVerdict } from '#lib/controllers/feedingGame.svelte.ts';
+	import type { Animal } from '#lib/config/population-game.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
+	import { revealScroll } from '#lib/utils/revealScroll.ts';
 
 	/**
 	 * Розбір кожної страви після «Погодувати» (концепція, гра 1: «детальний
@@ -48,7 +48,13 @@
 	}
 </script>
 
-<div class="verdicts" use:revealScroll={reveal} role="group" aria-label={label} data-testid={testId}>
+<div
+	class="verdicts"
+	use:revealScroll={reveal}
+	role="group"
+	aria-label={label}
+	data-testid={testId}
+>
 	{#each verdicts as verdict (verdict.food.id)}
 		<!--
 			Небезпечна страва — та, чиє місце в смітнику й у якої є пояснення шкоди.
@@ -106,7 +112,6 @@
 		gap: var(--space-sm);
 		width: 100%;
 	}
-
 
 	.verdict {
 		display: flex;

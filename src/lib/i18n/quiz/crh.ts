@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Standart',
 	'quiz.pace.slow': 'Yavaş',
 	'quiz.pace.unlimited': 'Sıñırsız',
-	'quiz.paceUnlimitedHint': 'Raund er kes cevap bergenge qadar devam ete, lâkin tez berilgen cevap daa çoq bal ketire.',
+	'quiz.paceUnlimitedHint':
+		'Raund er kes cevap bergenge qadar devam ete, lâkin tez berilgen cevap daa çoq bal ketire.',
 	'quiz.roundUnlimited': 'Vaqıt sıñırı yoq, lâkin tez berilgen cevap daa çoq bal ketire',
 	'quiz.pause': 'Tanaffus',
 	'quiz.pauseResume': 'Devam etmek',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Reyiñiz esapqa alındı',
 	'quiz.awayKick': 'Çetleştirmek',
 	'quiz.nextRound': 'Nevbetteki raund',
-	'quiz.waitingLeader': 'Teşkilâtçınıñ yañı oyun başlatması beklenile.',
+	'quiz.waitingLeader': 'Teşkilâtçınıñ yañı oyun başlatması beklenile.'
 } as const;

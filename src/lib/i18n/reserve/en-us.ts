@@ -59,7 +59,8 @@ export const reserve: Record<string, string> = {
 	'reserve.news.contractVoid': 'The sponsor withdrew the task: its condition can no longer be met.',
 	'reserve.news.contractMissed': 'A task ran out of time — reputation dropped.',
 	'reserve.news.offerExpired': 'The donors did not wait for an answer and left.',
-	'reserve.news.collapse': 'The fund has shut down: planetary benefit stayed negative for too long.',
+	'reserve.news.collapse':
+		'The fund has shut down: planetary benefit stayed negative for too long.',
 	'reserve.milestone': 'Milestone reached! The reserve has done the planet even more good.',
 	'reserve.newGame': 'Start over',
 	'reserve.saveBroken': 'The save could not be read — a new game has started.',
@@ -96,7 +97,8 @@ export const reserve: Record<string, string> = {
 	'reserve.inReserve': 'In the reserve',
 	'reserve.inReserves': 'In the reserves',
 	'reserve.inWild': 'In the wild',
-	'reserve.noVetWarning': 'There is no vet: the animal will be taken in, but the fund will be criticised for it.',
+	'reserve.noVetWarning':
+		'There is no vet: the animal will be taken in, but the fund will be criticised for it.',
 	'reserve.reject.no-such-species': 'The reserve does not take this species.',
 	'reserve.reject.no-such-enclosure': 'Build an enclosure first.',
 	'reserve.reject.enclosure-taken': 'This enclosure is already occupied.',
@@ -134,7 +136,8 @@ export const reserve: Record<string, string> = {
 	'reserve.goal.release': 'Return an animal to the wild',
 	'reserve.reject.campaign-done': 'There has already been a campaign today.',
 	'reserve.campaign': 'Social media campaign',
-	'reserve.campaignHint': 'Tell people about the reserve. Nothing for nature, a plus for reputation.',
+	'reserve.campaignHint':
+		'Tell people about the reserve. Nothing for nature, a plus for reputation.',
 	'reserve.toWin': 'To victory',
 	'reserve.contract.release': 'Return two animals to the wild',
 	'reserve.contract.heal': 'Nurse three animals back to health',
@@ -203,5 +206,5 @@ export const reserve: Record<string, string> = {
 	'reserve.reject.already-equipped': 'This is already in the enclosure.',
 	'reserve.reject.water-nearby': 'Natural water is right there — no need to dig.',
 	'reserve.reject.bad-amount': 'That is not a valid amount of feed.',
-	'reserve.noHistory': 'No changes yet.',
+	'reserve.noHistory': 'No changes yet.'
 };

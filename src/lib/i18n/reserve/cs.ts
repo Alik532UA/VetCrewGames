@@ -13,7 +13,8 @@ export const reserve = {
 	'reserve.origin.official': 'Koupit legálně',
 	'reserve.origin.black-market': 'Černý trh',
 	'reserve.origin.rescue': 'Záchrana',
-	'reserve.origin.official.hint': 'Drahé a legální. Toto zvíře se už nikdy nemůže vrátit do volné přírody.',
+	'reserve.origin.official.hint':
+		'Drahé a legální. Toto zvíře se už nikdy nemůže vrátit do volné přírody.',
 	'reserve.origin.black-market.hint': 'Levné – protože ho pro vás někdo odchytil z volné přírody.',
 	'reserve.origin.rescue.hint': 'Zvíře nic nestojí; platíte pouze za přepravu.',
 	'reserve.staff': 'Personál',
@@ -59,7 +60,8 @@ export const reserve = {
 	'reserve.news.contractVoid': 'Sponzor úkol stáhl: podmínky již nelze splnit.',
 	'reserve.news.contractMissed': 'Vypršel časový limit pro splnění úkolu – reputace klesla.',
 	'reserve.news.offerExpired': 'Dárci se nedočkali odpovědi a odešli.',
-	'reserve.news.collapse': 'Fond ukončil činnost: přínos pro planetu zůstal příliš dlouho v záporných hodnotách.',
+	'reserve.news.collapse':
+		'Fond ukončil činnost: přínos pro planetu zůstal příliš dlouho v záporných hodnotách.',
 	'reserve.milestone': 'Dosažen milník! Rezervace přinesla planetě ještě větší užitek.',
 	'reserve.newGame': 'Začít znovu',
 	'reserve.saveBroken': 'Uloženou pozici se nepodařilo načíst – byla spuštěna nová hra.',
@@ -203,5 +205,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'Toto se již ve výběhu nachází.',
 	'reserve.reject.water-nearby': 'Přirozený zdroj vody je přímo zde — není třeba kopat.',
 	'reserve.reject.bad-amount': 'Toto není platné množství krmiva.',
-	'reserve.noHistory': 'Zatím žádné změny.',
+	'reserve.noHistory': 'Zatím žádné změny.'
 } as const;

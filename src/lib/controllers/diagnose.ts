@@ -1,14 +1,14 @@
-import { SITE_ORIGIN } from '$lib/i18n/routing';
-import { EMULATOR } from '$lib/net/emulator';
-import { checkLiveRules } from '$lib/net/rulesLive';
-import { logService, type LogContext } from '$lib/services/logService.svelte';
+import { SITE_ORIGIN } from '#lib/i18n/routing.ts';
+import { EMULATOR } from '#lib/net/emulator.ts';
+import { checkLiveRules } from '#lib/net/rulesLive.ts';
+import { logService, type LogContext } from '#lib/services/logService.svelte.ts';
 import {
 	deniedDeep,
 	netProblem,
 	shortStack,
 	type NetProblem,
 	type ProblemFacts
-} from '$lib/utils/netProblem';
+} from '#lib/utils/netProblem.ts';
 
 /**
  * ФАКТИ ДЛЯ `utils/netProblem.ts` — звідки вони беруться (прохання автора 2026-09-27).

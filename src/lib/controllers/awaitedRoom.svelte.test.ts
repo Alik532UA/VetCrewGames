@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { OwnRoom } from '$lib/net/ownRooms';
-import type { RoomInfo } from '$lib/net/roomTypes';
+import type { OwnRoom } from '#lib/net/ownRooms.ts';
+import type { RoomInfo } from '#lib/net/roomTypes.ts';
 
 /**
  * «Вас чекають у грі»: контролер смуги, яка живе поза сторінкою партії.
@@ -61,16 +61,16 @@ const watchOthers = vi.fn(async (code: string, onCount: (others: number) => void
 	return () => stopOthers(code);
 });
 
-vi.mock('$lib/net/ownRooms', () => ({ listOwnRooms, forgetOwnRoom }));
-vi.mock('$lib/net/presence', () => ({ othersPresent, watchOthers }));
-vi.mock('$lib/net/rtdbRoom', () => ({ watchRoomInfo }));
-vi.mock('$lib/net/leave', () => ({ leaveRoom }));
+vi.mock('#lib/net/ownRooms.ts', () => ({ listOwnRooms, forgetOwnRoom }));
+vi.mock('#lib/net/presence.ts', () => ({ othersPresent, watchOthers }));
+vi.mock('#lib/net/rtdbRoom.ts', () => ({ watchRoomInfo }));
+vi.mock('#lib/net/leave.ts', () => ({ leaveRoom }));
 /**
  * Годинник пристрою на годину попереду сервера: живу кімнату він бачить мертвою. Смуга
  * мусить звірятися з СЕРВЕРНИМ часом, прочитаним після під’єднання (`serverTime`).
  */
 const DEVICE_AHEAD_MS = 60 * 60_000;
-vi.mock('$lib/net/firebase', () => ({
+vi.mock('#lib/net/firebase.ts', () => ({
 	serverNow: () => NOW + DEVICE_AHEAD_MS,
 	serverTime: async () => NOW
 }));
@@ -81,7 +81,7 @@ vi.mock('$lib/net/firebase', () => ({
  */
 let session = true;
 const rememberSession = vi.fn();
-vi.mock('$lib/services/accountFlag', () => ({ hasSession: () => session, rememberSession }));
+vi.mock('#lib/services/accountFlag.ts', () => ({ hasSession: () => session, rememberSession }));
 
 const { AwaitedRoom } = await import('./awaitedRoom.svelte');
 

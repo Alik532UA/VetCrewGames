@@ -1,6 +1,6 @@
 import { isDenied } from './denied';
 import { connect } from './firebase';
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 import { forgetOwnRoom } from './ownRooms';
 import { moveKey } from './roomShape';
 

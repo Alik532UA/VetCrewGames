@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { PawPrint } from 'lucide-svelte';
-	import { t, td, formatPlain } from '$lib/i18n';
-	import type { MemorySlot } from '$lib/controllers/memoryGame.svelte';
+	import { t, td, formatPlain } from '#lib/i18n/index.ts';
+	import type { MemorySlot } from '#lib/controllers/memoryGame.svelte.ts';
 
 	/**
 	 * Одна картка на дошці: сорочкою догори або лицем.
@@ -90,7 +90,14 @@
 			<PawPrint size={28} />
 		</span>
 		<span class="card__face card__face--front">
-			<img src={slot.card.image} alt="" class="card__image" loading="lazy" width="499" height="665" />
+			<img
+				src={slot.card.image}
+				alt=""
+				class="card__image"
+				loading="lazy"
+				width="499"
+				height="665"
+			/>
 		</span>
 	</span>
 </button>

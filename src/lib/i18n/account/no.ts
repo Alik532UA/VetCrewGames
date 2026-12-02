@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Logg inn eller registrer deg',
-	'account.infoFriends': 'Venner betyr at dere følger hverandre, så begge parter må ha en konto. Brukernavn (@handle) og avatar velges i profilen etter innlogging.',
-	'account.infoSignIn': 'Når du logger inn på en eksisterende konto, åpnes den kontoen – med navn, brukernavn og venner. Poengsum og rekorder fra denne nettleseren legges til kontoen; uavsluttede rom som ble påbegynt før innloggingen, overføres ikke.',
-	'account.infoRegister': 'Å registrere seg starter ikke spillet på nytt. Du forblir samme spiller, og poengene dine blir med deg – fra da av lagres alt på kontoen, slik at du kan åpne den på andre enheter.',
-	'account.infoWhy': 'Alt fungerer uten konto: å spille, opprette rom og samle poeng. Men da finnes poengsummen og rekordene kun i denne nettleseren – og forsvinner dersom nettleserdataene slettes.',
+	'account.infoFriends':
+		'Venner betyr at dere følger hverandre, så begge parter må ha en konto. Brukernavn (@handle) og avatar velges i profilen etter innlogging.',
+	'account.infoSignIn':
+		'Når du logger inn på en eksisterende konto, åpnes den kontoen – med navn, brukernavn og venner. Poengsum og rekorder fra denne nettleseren legges til kontoen; uavsluttede rom som ble påbegynt før innloggingen, overføres ikke.',
+	'account.infoRegister':
+		'Å registrere seg starter ikke spillet på nytt. Du forblir samme spiller, og poengene dine blir med deg – fra da av lagres alt på kontoen, slik at du kan åpne den på andre enheter.',
+	'account.infoWhy':
+		'Alt fungerer uten konto: å spille, opprette rom og samle poeng. Men da finnes poengsummen og rekordene kun i denne nettleseren – og forsvinner dersom nettleserdataene slettes.',
 	'account.infoOpen': 'Slik fungerer kontoen',
 	'account.signIn': 'Logg inn',
 	'account.register': 'Registrer deg',
@@ -21,7 +25,8 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Navn i spillet',
 	'account.gameNameHint': 'Slik ser andre deg – i rommet og på ledertavlen.',
 	'account.handle': '@brukernavn for søk',
-	'account.handleHint': 'Små latinske bokstaver, sifre og understrek; 3 til 20 tegn. Det er dette venner finner deg med – spillnavnet holder ikke, da det ikke er unikt.',
+	'account.handleHint':
+		'Små latinske bokstaver, sifre og understrek; 3 til 20 tegn. Det er dette venner finner deg med – spillnavnet holder ikke, da det ikke er unikt.',
 	'account.handleTaken': 'Det brukernavnet er allerede opptatt.',
 	'account.errorNameEmpty': 'Navnet er tomt – det er dette andre ser, så det kan ikke utelates.',
 	'account.errorHandleShape': 'Brukernavnet er for kort – minst tre tegn.',
@@ -91,7 +96,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Søk etter land',
 	'account.countryNotFound': 'Ingen treff',
 	'account.privacyTitle': 'Personvern',
-	'account.privacyHint': 'Disse innstillingene styres direkte i databasen: det som er slått av her, er skjult for alle, ikke bare på denne skjermen.',
+	'account.privacyHint':
+		'Disse innstillingene styres direkte i databasen: det som er slått av her, er skjult for alle, ikke bare på denne skjermen.',
 	'account.privacy.search': 'Vis meg i søk',
 	'account.privacy.follow': 'La andre følge meg',
 	'account.privacy.board': 'Vis meg på ledertavlen',
@@ -110,9 +116,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Passordet er endret.',
 	'account.passwordGoogle': 'Du logger inn med Google – det finnes ikke noe eget passord her.',
 	'account.deleteTitle': 'Slett konto',
-	'account.deleteHint': 'Sletting kan ikke angres: profilen, brukernavnet, følgere, poengsum og rekorder forsvinner.',
+	'account.deleteHint':
+		'Sletting kan ikke angres: profilen, brukernavnet, følgere, poengsum og rekorder forsvinner.',
 	'account.deletePassword': 'Passord for å bekrefte',
 	'account.deleteConfirm': 'Ja, slett',
 	'account.deleteCancel': 'Avbryt',
-	'account.errorPasswordNeeded': 'Passord kreves for å bekrefte.',
+	'account.errorPasswordNeeded': 'Passord kreves for å bekrefte.'
 };

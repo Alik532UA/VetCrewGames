@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { sessionStore } from '$lib/services/storage';
+import { sessionStore } from '#lib/services/storage.ts';
 import { chunkMissing, freshLoad, reloadOnce } from './staleBuild';
 
 /**

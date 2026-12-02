@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { roomQuery, roomRoute, roomsAwaitingMe } from './awaitedRoom';
-import { ROOM_IDLE_MS } from '$lib/config/roomLife';
-import type { OwnRoom } from '$lib/net/ownRooms';
+import { ROOM_IDLE_MS } from '#lib/config/roomLife.ts';
+import type { OwnRoom } from '#lib/net/ownRooms.ts';
 
 /**
  * «ВАС ЧЕКАЮТЬ У ГРІ»: яка кімната справді чекає, а яка лише існує.

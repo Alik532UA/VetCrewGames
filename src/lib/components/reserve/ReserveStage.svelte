@@ -3,8 +3,8 @@
 	import ReserveMinimap from './ReserveMinimap.svelte';
 	import SceneLoading from './SceneLoading.svelte';
 	import { MapView } from './mapView.svelte';
-	import type { ReserveBiome } from '$lib/reserve/species';
-	import type { Animal, Enclosure } from '$lib/reserve/types';
+	import type { ReserveBiome } from '#lib/reserve/species.ts';
+	import type { Animal, Enclosure } from '#lib/reserve/types.ts';
 
 	/**
 	 * Карта і все, чим по ній рухаються: сцена, мінікарта, масштаб.

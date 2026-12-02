@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { Expand, Shrink } from 'lucide-svelte';
-	import { settings } from '$lib/services/settings.svelte';
+	import { settings } from '#lib/services/settings.svelte.ts';
 	import {
 		buttonAction,
 		canFullscreen,
 		fullscreen,
 		isStandalone
-	} from '$lib/services/fullscreen.svelte';
-	import { logService } from '$lib/services/logService.svelte';
+	} from '#lib/services/fullscreen.svelte.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
 	import HeaderControls from './HeaderControls.svelte';
 	import HeaderNav from './HeaderNav.svelte';
 	// Без `formatPlain`: підписи нижче — `aria-label`, а не текст на екрані.
@@ -15,8 +15,8 @@
 	// шрифті inglobal, — це правильно для того, що МАЛЮЄТЬСЯ, і неправильно
 	// для того, що ЧИТАЄ скрінрідер: «Змiнити» з латинською i вимовляється як
 	// покруч. Той самий висновок уже записаний у +layout.svelte для <title>.
-	import { t, formatFont } from '$lib/i18n';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 	import { onMount, untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
 
@@ -83,7 +83,7 @@
 			return;
 		}
 		const trigger = event.currentTarget as HTMLElement;
-		import('$lib/features/fullscreenOffer')
+		import('#lib/features/fullscreenOffer.ts')
 			.then(({ openFullscreenOffer }) =>
 				openFullscreenOffer({
 					mode: action === 'offer' ? 'choice' : 'blocked',

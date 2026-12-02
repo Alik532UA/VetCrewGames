@@ -1,4 +1,4 @@
-import { RESUME_BONUS_MS } from '$lib/config/quizOnline';
+import { RESUME_BONUS_MS } from '#lib/config/quizOnline.ts';
 
 /** Чекання на цьому такті: у якому раунді, від якої основи, кого немає. */
 export interface HoldTick {

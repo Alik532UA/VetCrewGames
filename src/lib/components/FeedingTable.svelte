@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import type { FeedingView } from '$lib/controllers/feedingGame.svelte';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import type { FeedingView } from '#lib/controllers/feedingGame.svelte.ts';
 	import FeedingDish, { type QuickTarget } from './FeedingDish.svelte';
 
 	/**
@@ -35,65 +35,65 @@
 	}
 </script>
 
-	<!--
+<!--
 		Стіл поводиться як зона: та сама пара «клік або перетягування», той
 		самий `role="button"` поверх дітей-кнопок — див. FeedingZone.
 	-->
-	<div
-		class="table"
-		class:table--active={game.picked !== null && !game.fed}
-		role="button"
-		tabindex="0"
-		aria-label={t('feeding.table')}
-		data-drop-zone="feeding-table-container"
-		data-testid="feeding-table-container"
-		onclick={returnToTable}
-		onkeydown={(e) => {
-			if (e.key === 'Enter' || e.key === ' ') {
-				e.preventDefault();
-				returnToTable();
-			}
-		}}
-		ondragover={(e) => {
-			if (game.fed) return;
-			e.preventDefault();
-			if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
-		}}
-		ondrop={(e) => {
+<div
+	class="table"
+	class:table--active={game.picked !== null && !game.fed}
+	role="button"
+	tabindex="0"
+	aria-label={t('feeding.table')}
+	data-drop-zone="feeding-table-container"
+	data-testid="feeding-table-container"
+	onclick={returnToTable}
+	onkeydown={(e) => {
+		if (e.key === 'Enter' || e.key === ' ') {
 			e.preventDefault();
 			returnToTable();
-		}}
-	>
-		{#each game.unplaced as food (food.id)}
-			<FeedingDish
-				{food}
-				picked={game.picked?.id === food.id}
-				dimmed={game.picked !== null && game.picked.id !== food.id}
-				disabled={game.fed}
-				{targets}
-				onpick={() => game.pick(food)}
-				onsend={(target) => game.moveTo(food, target)}
-			/>
-		{/each}
-		{#if game.fed && !hideNext}
-			<!--
+		}
+	}}
+	ondragover={(e) => {
+		if (game.fed) return;
+		e.preventDefault();
+		if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+	}}
+	ondrop={(e) => {
+		e.preventDefault();
+		returnToTable();
+	}}
+>
+	{#each game.unplaced as food (food.id)}
+		<FeedingDish
+			{food}
+			picked={game.picked?.id === food.id}
+			dimmed={game.picked !== null && game.picked.id !== food.id}
+			disabled={game.fed}
+			{targets}
+			onpick={() => game.pick(food)}
+			onsend={(target) => game.moveTo(food, target)}
+		/>
+	{/each}
+	{#if game.fed && !hideNext}
+		<!--
 				Стіл після годування порожній завжди — залишки їдуть у смітник.
 				Кнопка стає сюди, щоб по неї не тягнутися вниз повз увесь розбір.
 			-->
-			<button
-				type="button"
-				class="btn-primary btn-primary--next"
-				onclick={() => game.nextRound()}
-				data-testid="feeding-next-btn"
-			>
-				{@html formatFont(t('common.next'))}
-			</button>
-		{:else if game.unplaced.length === 0}
-			<p class="table__empty">
-				{@html formatFont(t(game.picked ? 'feeding.hintReturn' : 'feeding.hintTap'))}
-			</p>
-		{/if}
-	</div>
+		<button
+			type="button"
+			class="btn-primary btn-primary--next"
+			onclick={() => game.nextRound()}
+			data-testid="feeding-next-btn"
+		>
+			{@html formatFont(t('common.next'))}
+		</button>
+	{:else if game.unplaced.length === 0}
+		<p class="table__empty">
+			{@html formatFont(t(game.picked ? 'feeding.hintReturn' : 'feeding.hintTap'))}
+		</p>
+	{/if}
+</div>
 
 <style>
 	/* Кнопка в порожньому столі: він вужчий за неї, тож стелю знімаємо. */
@@ -102,7 +102,6 @@
 		font-size: var(--font-size-md);
 		padding: var(--space-sm);
 	}
-
 
 	.table {
 		display: flex;

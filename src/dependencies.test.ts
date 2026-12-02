@@ -84,7 +84,7 @@ function bareImports(text: string): string[] {
 	const found: string[] = [];
 	for (const m of text.matchAll(/\bfrom\s*['"]([^'"]+)['"]|\bimport\s*\(\s*['"]([^'"]+)['"]/g)) {
 		const spec = m[1] ?? m[2];
-		// Відносні шляхи, аліаси SvelteKit (`$lib`, `$app`, `$env`) і вбудовані
+		// Відносні шляхи, аліаси SvelteKit (`#lib`, `$app`, `$env`) і вбудовані
 		// модулі Node пакетами не є.
 		if (/^[./$]/.test(spec) || spec.startsWith('node:')) continue;
 		const name = packageOf(spec);
@@ -135,9 +135,10 @@ describe('залежності (DEPENDENCIES-v8 § 6)', () => {
 				if (!declared.has(name)) undeclared.add(`${name} (${file})`);
 			}
 		}
-		expect([...undeclared], `імпортується, але не оголошено:\n${[...undeclared].join('\n')}`).toEqual(
-			[]
-		);
+		expect(
+			[...undeclared],
+			`імпортується, але не оголошено:\n${[...undeclared].join('\n')}`
+		).toEqual([]);
 	});
 
 	/**

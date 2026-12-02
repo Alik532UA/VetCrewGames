@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import type { Quality } from '$lib/reserve/constants';
-	import { effectiveQuality } from '$lib/reserve/simulation';
-	import type { Animal, Enclosure, ReserveCommand, ReserveState } from '$lib/reserve/types';
-	import type { ReserveBiome } from '$lib/reserve/species';
+	import { t } from '#lib/i18n/index.ts';
+	import type { Quality } from '#lib/reserve/constants.ts';
+	import { effectiveQuality } from '#lib/reserve/simulation.ts';
+	import type { Animal, Enclosure, ReserveCommand, ReserveState } from '#lib/reserve/types.ts';
+	import type { ReserveBiome } from '#lib/reserve/species.ts';
 	import BottomSheet from './BottomSheet.svelte';
 	import AnimalsPanel from './AnimalsPanel.svelte';
 	import EnclosurePanel from './EnclosurePanel.svelte';

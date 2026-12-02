@@ -59,7 +59,8 @@ export const reserve = {
 	'reserve.news.contractVoid': 'Sponzor je preklical nalogo: pogoja ni več mogoče izpolniti.',
 	'reserve.news.contractMissed': 'Nalogi se je iztekel čas — ugled je padel.',
 	'reserve.news.offerExpired': 'Donatorji niso dočakali odgovora in so odšli.',
-	'reserve.news.collapse': 'Sklad je prenehal delovati: vpliv na planet je predolgo ostal negativen.',
+	'reserve.news.collapse':
+		'Sklad je prenehal delovati: vpliv na planet je predolgo ostal negativen.',
 	'reserve.milestone': 'Dosežen mejnik! Rezervat je planetu prinesel še več koristi.',
 	'reserve.newGame': 'Začni znova',
 	'reserve.saveBroken': 'Shranjene igre ni bilo mogoče prebrati — začela se je nova igra.',
@@ -203,5 +204,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'To je že v ogradi.',
 	'reserve.reject.water-nearby': 'Naravni vodni vir je tik ob ogradi — kopanje ni potrebno.',
 	'reserve.reject.bad-amount': 'To ni veljavna količina krme.',
-	'reserve.noHistory': 'Zaenkrat še ni sprememb.',
+	'reserve.noHistory': 'Zaenkrat še ni sprememb.'
 } as const;

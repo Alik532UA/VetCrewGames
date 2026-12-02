@@ -30,5 +30,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Vaš glas je zabilježen',
 	'quiz.awayKick': 'Ukloni',
 	'quiz.nextRound': 'Sljedeća runda',
-	'quiz.waitingLeader': 'Čeka se da domaćin pokrene novu igru.',
+	'quiz.waitingLeader': 'Čeka se da domaćin pokrene novu igru.'
 } as const;

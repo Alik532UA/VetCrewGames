@@ -1,10 +1,15 @@
-import { randomFor } from '$lib/utils/seededRandom';
-import { buildRound, getNextPuzzle, puzzleById, type FamilyRound } from '$lib/config/family-game';
-import type { Animal } from '$lib/config/population-game';
-import { playerData } from '$lib/services/playerData.svelte';
-import { GAME_ID } from '$lib/config/menu-games';
-import { maxSessionPoints, roundPoints } from '$lib/config/scoring';
-import type { RoundOutcome } from '$lib/types/game';
+import { randomFor } from '#lib/utils/seededRandom.ts';
+import {
+	buildRound,
+	getNextPuzzle,
+	puzzleById,
+	type FamilyRound
+} from '#lib/config/family-game.ts';
+import type { Animal } from '#lib/config/population-game.ts';
+import { playerData } from '#lib/services/playerData.svelte.ts';
+import { GAME_ID } from '#lib/config/menu-games.ts';
+import { maxSessionPoints, roundPoints } from '#lib/config/scoring.ts';
+import type { RoundOutcome } from '#lib/types/game.ts';
 
 /**
  * Стан гри «Хто з іншої родини?» (концепція, гра 5).
@@ -123,7 +128,6 @@ export class FamilyGameController {
 		this.#used = [];
 		this.#next();
 	}
-
 
 	/**
 	 * Кінець партії — і рекорд гри пишеться РІВНО ТУТ, один раз.

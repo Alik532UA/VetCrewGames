@@ -38,7 +38,7 @@ describe('адреса кімнати', () => {
 		const [[entered, options], [left]] = navigate.mock.calls as unknown as [URL, object][];
 		expect(entered.searchParams.get('room')).toBe('42');
 		expect(entered.searchParams.get('x'), 'решта адреси лишається').toBe('1');
-		expect(options).toEqual({ noScroll: true, keepFocus: true });
+		expect(options).toEqual({ reset: false });
 		expect(left.searchParams.has('room')).toBe(false);
 	});
 
@@ -54,17 +54,17 @@ describe('адреса кімнати', () => {
 		await room.exit('/menu/');
 		await room.exit();
 
-		const calls = navigate.mock.calls as unknown as [URL, { replaceState?: boolean }][];
+		const calls = navigate.mock.calls as unknown as [URL, { replace?: boolean }][];
 		expect(calls.map(([to]) => to.pathname)).toEqual(['/menu/', '/menu/']);
-		expect(calls.map(([, options]) => options.replaceState)).toEqual([true, true]);
+		expect(calls.map(([, options]) => options.replace)).toEqual([true, true]);
 	});
 
 	it('вхід з адреси з наміром — ЗАМІНОЮ: «назад» не створює ще однієї кімнати', async () => {
 		const navigate = vi.fn(async () => {});
 		await place('https://x.test/pairs/online/?create=everyone', navigate).remember('42');
 		await place('https://x.test/pairs/online/?from=7', navigate).remember('43');
-		const calls = navigate.mock.calls as unknown as [URL, { replaceState?: boolean }][];
-		expect(calls.map(([, options]) => options.replaceState)).toEqual([true, true]);
+		const calls = navigate.mock.calls as unknown as [URL, { replace?: boolean }][];
+		expect(calls.map(([, options]) => options.replace)).toEqual([true, true]);
 		expect(calls[0][0].searchParams.has('create'), 'намір відслужив').toBe(false);
 	});
 
@@ -95,15 +95,15 @@ describe('адреса кімнати', () => {
 		await door.recreate(true);
 		const [[hub, hubOptions], [fresh, freshOptions]] = navigate.mock.calls as unknown as [
 			URL,
-			{ replaceState?: boolean }
+			{ replace?: boolean }
 		][];
 		expect(hub.pathname).toBe('/online/');
-		expect(hubOptions.replaceState).toBe(true);
+		expect(hubOptions.replace).toBe(true);
 		expect(fresh.searchParams.get('create')).toBe('friends');
 		expect(fresh.searchParams.has('room'), 'кімната, яку нікому вести, лишається позаду').toBe(
 			false
 		);
-		expect(freshOptions.replaceState).toBe(true);
+		expect(freshOptions.replace).toBe(true);
 	});
 
 	it('кімната іншої гри — на її сторінку з тим самим кодом; невідомої — ні', () => {

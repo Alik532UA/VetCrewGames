@@ -1,9 +1,19 @@
-import { randomFor } from '$lib/utils/seededRandom';
-import { BIN, buildFeedingRound, correctTarget, FOODS_PER_ROUND, feedingSetById, getNextFeedingSet, type FeedingRound, type Food, type Target } from '$lib/config/feeding-game';
-import { playerData } from '$lib/services/playerData.svelte';
-import { GAME_ID } from '$lib/config/menu-games';
-import { maxSessionPoints, roundPoints } from '$lib/config/scoring';
-import type { RoundOutcome } from '$lib/types/game';
+import { randomFor } from '#lib/utils/seededRandom.ts';
+import {
+	BIN,
+	buildFeedingRound,
+	correctTarget,
+	FOODS_PER_ROUND,
+	feedingSetById,
+	getNextFeedingSet,
+	type FeedingRound,
+	type Food,
+	type Target
+} from '#lib/config/feeding-game.ts';
+import { playerData } from '#lib/services/playerData.svelte.ts';
+import { GAME_ID } from '#lib/config/menu-games.ts';
+import { maxSessionPoints, roundPoints } from '#lib/config/scoring.ts';
+import type { RoundOutcome } from '#lib/types/game.ts';
 
 /**
  * Стан гри «Що їмо?» (концепція, гра 1).
@@ -262,7 +272,6 @@ export class FeedingGameController {
 		this.#used = [];
 		this.#next();
 	}
-
 
 	/**
 	 * Кінець партії — і рекорд гри пишеться РІВНО ТУТ, один раз.

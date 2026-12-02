@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Standart',
 	'quiz.pace.slow': 'Yavaş',
 	'quiz.pace.unlimited': 'Süre sınırı yok',
-	'quiz.paceUnlimitedHint': 'Tur herkes yanıtlayana kadar sürer, ancak daha hızlı yanıt daha fazla puan kazandırır.',
+	'quiz.paceUnlimitedHint':
+		'Tur herkes yanıtlayana kadar sürer, ancak daha hızlı yanıt daha fazla puan kazandırır.',
 	'quiz.roundUnlimited': 'Süre sınırı yok, ancak daha hızlı yanıt daha fazla puan kazandırır',
 	'quiz.pause': 'Duraklat',
 	'quiz.pauseResume': 'Devam et',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Oyunuz sayıldı',
 	'quiz.awayKick': 'Çıkar',
 	'quiz.nextRound': 'Sonraki tur',
-	'quiz.waitingLeader': 'Oda sahibinin yeni bir oyun başlatması bekleniyor.',
+	'quiz.waitingLeader': 'Oda sahibinin yeni bir oyun başlatması bekleniyor.'
 } as const;

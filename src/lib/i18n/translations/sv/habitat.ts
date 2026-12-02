@@ -30,10 +30,16 @@ export const habitat = {
 	'habitat.biome.tundra': 'Tundra',
 	'habitat.biome.ocean': 'Hav',
 	'habitat.biome.freshwater': 'Sötvatten',
-	'habitat.lion.note': 'Asien är inget misstag här: några hundra asiatiska lejon lever fortfarande i Girskogen i västra Indien. Det är allt som återstår av en population som en gång sträckte sig från Grekland till Indien.',
-	'habitat.camel.note': 'Australien har också kameler — hundratusentals förvildade dromedarer. De importerades under 1800-talet som transportdjur och släpptes senare fria; de är inte inhemska där.',
-	'habitat.bison.note': 'Detta rör sig om två olika arter: den amerikanska bisonoxen och den europeiska visenten. Visenten räddades från de tolv djur som fanns kvar i djurparker och återinplanterades i skogarna i Polen och Belarus.',
-	'habitat.lemur.note': 'Lemurer lever uteslutande på Madagaskar, en ö utanför Afrikas kust, och ingen annanstans i det vilda. Sådana arter kallas för endemiska.',
-	'habitat.penguin.note': 'Alla pingviner lever inte bland is: galapagospingvinen lever vid ekvatorn och sydafrikansk pingvin längs Sydafrikas varma kuster. Det de har gemensamt är södra halvklotet, inte kylan.',
-	'habitat.raccoon.note': 'Tvättbjörnar förekommer i Europa, men de är introducerade: ett fåtal rymde från pälsfarmer i Tyskland under 1930-talet, och i dag finns det hundratusentals. För den europeiska naturen är de en invasiv främmande art.',
+	'habitat.lion.note':
+		'Asien är inget misstag här: några hundra asiatiska lejon lever fortfarande i Girskogen i västra Indien. Det är allt som återstår av en population som en gång sträckte sig från Grekland till Indien.',
+	'habitat.camel.note':
+		'Australien har också kameler — hundratusentals förvildade dromedarer. De importerades under 1800-talet som transportdjur och släpptes senare fria; de är inte inhemska där.',
+	'habitat.bison.note':
+		'Detta rör sig om två olika arter: den amerikanska bisonoxen och den europeiska visenten. Visenten räddades från de tolv djur som fanns kvar i djurparker och återinplanterades i skogarna i Polen och Belarus.',
+	'habitat.lemur.note':
+		'Lemurer lever uteslutande på Madagaskar, en ö utanför Afrikas kust, och ingen annanstans i det vilda. Sådana arter kallas för endemiska.',
+	'habitat.penguin.note':
+		'Alla pingviner lever inte bland is: galapagospingvinen lever vid ekvatorn och sydafrikansk pingvin längs Sydafrikas varma kuster. Det de har gemensamt är södra halvklotet, inte kylan.',
+	'habitat.raccoon.note':
+		'Tvättbjörnar förekommer i Europa, men de är introducerade: ett fåtal rymde från pälsfarmer i Tyskland under 1930-talet, och i dag finns det hundratusentals. För den europeiska naturen är de en invasiv främmande art.'
 } as const;

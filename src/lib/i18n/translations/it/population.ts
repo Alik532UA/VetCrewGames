@@ -14,5 +14,5 @@ export const population = {
 	'unit.billion': 'miliardi',
 	'unit.million': 'milioni',
 	'unit.trillion': 'bilioni',
-	'unit.thousand': 'mila',
+	'unit.thousand': 'mila'
 } as const;

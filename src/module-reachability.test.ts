@@ -81,7 +81,7 @@ const isCheck = (f: string) => /\.(test|spec|setup)\.(ts|js)$/.test(f);
  */
 const ALIASES: Record<string, string> = {
 	'$app/paths': 'src/lib/mocks/app-paths.ts',
-	'$app/environment': 'src/lib/mocks/app-environment.ts'
+	'$app/env': 'src/lib/mocks/app-environment.ts'
 };
 
 const posix = (p: string) => p.split('\\').join('/');
@@ -122,8 +122,8 @@ function resolveImport(fromFile: string, spec: string): string | null {
 	if (ALIASES[spec]) return posix(join(ROOT, ALIASES[spec]));
 
 	let base: string | null = null;
-	if (spec === '$lib') base = join(SRC, 'lib');
-	else if (spec.startsWith('$lib/')) base = join(SRC, 'lib', spec.slice(5));
+	if (spec === '#lib') base = join(SRC, 'lib');
+	else if (spec.startsWith('#lib/')) base = join(SRC, 'lib', spec.slice(5));
 	else if (spec.startsWith('./') || spec.startsWith('../')) base = resolve(dirname(fromFile), spec);
 	if (!base) return null;
 
@@ -169,7 +169,7 @@ function importsOf(file: string): { edges: string[]; unresolved: string[] } {
 		if (spec.endsWith('$types') || spec.includes('${')) continue;
 		const resolved = resolveImport(file, spec);
 		if (resolved) edges.push(resolved);
-		else if (spec.startsWith('.') || spec.startsWith('$lib'))
+		else if (spec.startsWith('.') || spec.startsWith('#lib'))
 			unresolved.push(`${rel(file)} → ${spec}`);
 	}
 
@@ -281,7 +281,7 @@ const REFERENCE_SOURCES = [
 	...walk(join(ROOT, 'src'), [], REFERENCE_KEEP),
 	...walk(join(ROOT, 'scripts'), [], REFERENCE_KEEP),
 	...walk(join(ROOT, 'tests'), [], REFERENCE_KEEP),
-	posix(join(ROOT, 'svelte.config.js')),
+	posix(join(ROOT, 'vite.config.ts')),
 	posix(join(ROOT, STATIC_DIR, 'llms.txt')),
 	posix(join(ROOT, STATIC_DIR, 'robots.txt'))
 ].filter((f) => existsSync(f));

@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 
-vi.mock('$app/environment', () => ({
+vi.mock('$app/env', () => ({
 	browser: true,
 	dev: false
 }));
@@ -10,7 +10,7 @@ const sessionStoreMock = {
 	set: vi.fn<(key: string, value: string) => void>()
 };
 
-vi.mock('$lib/services/storage', () => ({
+vi.mock('#lib/services/storage.ts', () => ({
 	sessionStore: sessionStoreMock
 }));
 

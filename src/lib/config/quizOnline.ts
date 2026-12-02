@@ -1,6 +1,6 @@
-import { randomFor } from '$lib/utils/seededRandom';
-import { planGames } from '$lib/utils/quizDeck';
-import type { TranslationKey } from '$lib/i18n/translations/uk';
+import { randomFor } from '#lib/utils/seededRandom.ts';
+import { planGames } from '#lib/utils/quizDeck.ts';
+import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 /**
  * СПІЛЬНА ВІКТОРИНА: які ігри в кімнаті, скільки триває раунд і як рахуються очки.

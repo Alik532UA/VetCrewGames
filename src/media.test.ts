@@ -78,9 +78,7 @@ describe('зображення (§ 3.2, § 10.2)', () => {
 
 	it('lazy і fetchpriority="high" не стоять на одному тезі (§ 3.1)', () => {
 		const bad = images
-			.filter(
-				({ tag }) => /loading="lazy"/.test(tag) && /fetchpriority="high"/.test(tag)
-			)
+			.filter(({ tag }) => /loading="lazy"/.test(tag) && /fetchpriority="high"/.test(tag))
 			.map(({ file, tag }) => `${file}: ${tag.replace(/\s+/g, ' ').slice(0, 80)}`);
 		expect(
 			bad,

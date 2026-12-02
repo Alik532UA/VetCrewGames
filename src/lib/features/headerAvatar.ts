@@ -39,7 +39,7 @@ export async function paintAvatar(target: HTMLElement, avatar: string): Promise<
 	try {
 		const [{ mount, unmount }, panel] = await Promise.all([
 			import('svelte'),
-			import('$lib/components/ui/Avatar.svelte')
+			import('#lib/components/ui/Avatar.svelte')
 		]);
 		const app = mount(panel.default, { target, props: { avatar, size: 24 } });
 		return () => void unmount(app, { outro: false });

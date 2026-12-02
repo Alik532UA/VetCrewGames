@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { HIDDEN_ROUTES, LANGUAGE_ROUTES } from '$lib/i18n/routing';
+import { HIDDEN_ROUTES, LANGUAGE_ROUTES } from '#lib/i18n/routing.ts';
 
 /**
  * `llms.txt` — те, що моделі читають про цей сайт, і єдиний файл проєкту, чиї

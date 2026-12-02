@@ -96,7 +96,8 @@ export const reserve = {
 	'reserve.inReserve': 'Koruma alanında',
 	'reserve.inReserves': 'Koruma alanlarında',
 	'reserve.inWild': 'Doğada',
-	'reserve.noVetWarning': 'Veteriner hekim yok: Hayvan kabul edilecek ancak vakıf bu yüzden eleştirilecek.',
+	'reserve.noVetWarning':
+		'Veteriner hekim yok: Hayvan kabul edilecek ancak vakıf bu yüzden eleştirilecek.',
 	'reserve.reject.no-such-species': 'Koruma alanı bu türü kabul etmiyor.',
 	'reserve.reject.no-such-enclosure': 'Önce bir çit/yaşam alanı inşa edin.',
 	'reserve.reject.enclosure-taken': 'Bu yaşam alanı zaten dolu.',
@@ -134,7 +135,8 @@ export const reserve = {
 	'reserve.goal.release': 'Bir hayvanı doğaya sal',
 	'reserve.reject.campaign-done': 'Bugün zaten bir kampanya yapıldı.',
 	'reserve.campaign': 'Sosyal medya kampanyası',
-	'reserve.campaignHint': 'İnsanlara koruma alanından bahset. Doğaya doğrudan katkısı yok ama itibar kazandırır.',
+	'reserve.campaignHint':
+		'İnsanlara koruma alanından bahset. Doğaya doğrudan katkısı yok ama itibar kazandırır.',
 	'reserve.toWin': 'Zafere doğru',
 	'reserve.contract.release': 'İki hayvanı doğaya sal',
 	'reserve.contract.heal': 'Üç hayvanı tedavi edip sağlığına kavuştur',
@@ -203,5 +205,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'Bu zaten yaşam alanında bulunuyor.',
 	'reserve.reject.water-nearby': 'Doğal su kaynağı hemen yanı başında — kazmaya gerek yok.',
 	'reserve.reject.bad-amount': 'Geçerli bir yem miktarı değil.',
-	'reserve.noHistory': 'Henüz bir değişiklik yok.',
+	'reserve.noHistory': 'Henüz bir değişiklik yok.'
 } as const;

@@ -203,7 +203,7 @@ describe('позначки бета-тестування', () => {
 	 */
 	it('поступ вкладки рахує лише її пункти й лише цю версію', async () => {
 		const { betaProgress } = await load();
-		const { BETA_TABS } = await import('$lib/config/betaChecks');
+		const { BETA_TABS } = await import('#lib/config/betaChecks.ts');
 		const tab = BETA_TABS.find((t) => t.id === 'reserve')!;
 
 		expect(betaProgress.progressOf(tab).total).toBe(tab.checks.length);
@@ -257,10 +257,7 @@ describe('звіт бета-тестування', () => {
 	 * кодом.
 	 */
 	it('звіт кричить про дефект тесту', () => {
-		const covered = buildBetaReport(
-			{ reserve_11: { vote: 'fail', version: 'v1.2.3' } },
-			context
-		);
+		const covered = buildBetaReport({ reserve_11: { vote: 'fail', version: 'v1.2.3' } }, context);
 		expect(covered).toContain('ПОКРИТО АВТОТЕСТОМ');
 		expect(covered, 'не названо, який саме тест бреше').toContain('save.test.ts');
 

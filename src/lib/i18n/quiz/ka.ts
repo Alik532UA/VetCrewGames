@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'სტანდარტული',
 	'quiz.pace.slow': 'ნელი',
 	'quiz.pace.unlimited': 'შეუზღუდავი',
-	'quiz.paceUnlimitedHint': 'რაუნდი გრძელდება მანამ, სანამ ყველა არ უპასუხებს, თუმცა სწრაფი პასუხი მეტ ქულას იძლევა.',
+	'quiz.paceUnlimitedHint':
+		'რაუნდი გრძელდება მანამ, სანამ ყველა არ უპასუხებს, თუმცა სწრაფი პასუხი მეტ ქულას იძლევა.',
 	'quiz.roundUnlimited': 'დრო შეუზღუდავია, თუმცა სწრაფი პასუხი მეტ ქულას იძლევა',
 	'quiz.pause': 'პაუზა',
 	'quiz.pauseResume': 'განახლება',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'თქვენი ხმა მიღებულია',
 	'quiz.awayKick': 'გარიცხვა',
 	'quiz.nextRound': 'შემდეგი რაუნდი',
-	'quiz.waitingLeader': 'ველოდებით წამყვანს ახალი თამაშის დასაწყებად.',
+	'quiz.waitingLeader': 'ველოდებით წამყვანს ახალი თამაშის დასაწყებად.'
 } as const;

@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { t, td, formatFont } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import type { Quality } from '$lib/reserve/constants';
-	import { effectiveQuality } from '$lib/reserve/simulation';
-	import { repairPrice, upgradePrice } from '$lib/reserve/prices';
-	import { equipped, modulePrice, MODULES } from '$lib/reserve/modules';
-	import { speciesById } from '$lib/reserve/species';
-	import type { Animal, Enclosure, ReserveCommand } from '$lib/reserve/types';
+	import { t, td, formatFont } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import type { Quality } from '#lib/reserve/constants.ts';
+	import { effectiveQuality } from '#lib/reserve/simulation.ts';
+	import { repairPrice, upgradePrice } from '#lib/reserve/prices.ts';
+	import { equipped, modulePrice, MODULES } from '#lib/reserve/modules.ts';
+	import { speciesById } from '#lib/reserve/species.ts';
+	import type { Animal, Enclosure, ReserveCommand } from '#lib/reserve/types.ts';
 	import MapCard from './MapCard.svelte';
 
 	/**

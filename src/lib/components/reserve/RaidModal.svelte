@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import { DRONE_PRICE } from '$lib/reserve/raids';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { DRONE_PRICE } from '#lib/reserve/raids.ts';
 	import { dragWindow } from './dragWindow.svelte';
-	import { speciesById } from '$lib/reserve/species';
-	import type { Animal, RaidTactic } from '$lib/reserve/types';
+	import { speciesById } from '#lib/reserve/species.ts';
+	import type { Animal, RaidTactic } from '#lib/reserve/types.ts';
 
 	/**
 	 * Наліт браконьєрів: три рішення й жодного способу відкласти.

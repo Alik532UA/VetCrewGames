@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Standard',
 	'quiz.pace.slow': 'Långsam',
 	'quiz.pace.unlimited': 'Ingen tidsgräns',
-	'quiz.paceUnlimitedHint': 'Rundan pågår tills alla har svarat, men ett snabbare svar ger fler poäng.',
+	'quiz.paceUnlimitedHint':
+		'Rundan pågår tills alla har svarat, men ett snabbare svar ger fler poäng.',
 	'quiz.roundUnlimited': 'Ingen tidsgräns, men ett snabbare svar ger fler poäng',
 	'quiz.pause': 'Pausa',
 	'quiz.pauseResume': 'Återuppta',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Din röst har räknats',
 	'quiz.awayKick': 'Ta bort',
 	'quiz.nextRound': 'Nästa runda',
-	'quiz.waitingLeader': 'Väntar på att värden ska starta ett nytt spel.',
+	'quiz.waitingLeader': 'Väntar på att värden ska starta ett nytt spel.'
 } as const;

@@ -1,9 +1,9 @@
 <script lang="ts">
-	// Тип переїхав у `$lib/types/game`: контролери мусили імпортувати його
+	// Тип переїхав у `#lib/types/game.ts`: контролери мусили імпортувати його
 	// звідси, тобто з компонента, і залежність текла в зворотний бік
 	// (SVELTE-CORE-v8 § 3.5).
-	import type { RoundStatus } from '$lib/types/game';
-	import { t } from '$lib/i18n';
+	import type { RoundStatus } from '#lib/types/game.ts';
+	import { t } from '#lib/i18n/index.ts';
 
 	let {
 		current,

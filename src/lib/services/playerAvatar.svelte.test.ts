@@ -26,7 +26,7 @@ vi.mock('./storage', () => ({
 	}
 }));
 
-const { AVATAR_KEY, isAvatar, normaliseAvatar } = await import('$lib/config/avatars');
+const { AVATAR_KEY, isAvatar, normaliseAvatar } = await import('#lib/config/avatars.ts');
 
 /** Свіжий екземпляр на кожен випадок: значення читається при створенні. */
 async function fresh() {

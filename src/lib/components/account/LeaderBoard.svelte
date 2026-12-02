@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { formatFont, formatUserText } from '$lib/i18n';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import Flag from '$lib/components/ui/Flag.svelte';
-	import { BOARD_MIN_SCORE, type Leader } from '$lib/net/leaders';
+	import { formatFont, formatUserText } from '#lib/i18n/index.ts';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import Flag from '#lib/components/ui/Flag.svelte';
+	import { BOARD_MIN_SCORE, type Leader } from '#lib/net/leaders.ts';
 
 	/**
 	 * ТАБЛИЦЯ ЛІДЕРІВ: усі й друзі, двома вкладками.

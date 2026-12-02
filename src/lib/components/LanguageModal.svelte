@@ -1,14 +1,14 @@
 <script lang="ts">
 	import { fly } from 'svelte/transition';
-	import { t, formatFont } from '$lib/i18n';
+	import { t, formatFont } from '#lib/i18n/index.ts';
 	import {
 		LANGUAGE_META,
 		LANGUAGE_GROUP_ORDER,
 		LANGUAGE_GROUP_LABELS,
 		flagSrc
-	} from '$lib/i18n/languages';
-	import { langPath, type Language, type RouteRest } from '$lib/i18n/routing';
-	import { settings } from '$lib/services/settings.svelte';
+	} from '#lib/i18n/languages.ts';
+	import { langPath, type Language, type RouteRest } from '#lib/i18n/routing.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
 
 	interface Props {
 		current: Language;

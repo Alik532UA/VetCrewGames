@@ -2,21 +2,21 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { t, formatFont } from '$lib/i18n';
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
-	import { settings } from '$lib/services/settings.svelte';
-	import { FeedingGameController, feedingReview } from '$lib/controllers/feedingGame.svelte';
-	import { BIN, type FeedingRound } from '$lib/config/feeding-game';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
-	import { fitToViewport } from '$lib/utils/fitToViewport';
-	import { pinToBottom } from '$lib/utils/pinToBottom';
-	import RoundIndicator from '$lib/components/RoundIndicator.svelte';
-	import GameOverCard from '$lib/components/GameOverCard.svelte';
-	import FeedingBoard from '$lib/components/FeedingBoard.svelte';
-	import type { QuickTarget } from '$lib/components/FeedingDish.svelte';
-	import ReviewPanel from '$lib/components/ReviewPanel.svelte';
-	import ReviewList from '$lib/components/ReviewList.svelte';
-	import { td } from '$lib/i18n';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { FeedingGameController, feedingReview } from '#lib/controllers/feedingGame.svelte.ts';
+	import { BIN, type FeedingRound } from '#lib/config/feeding-game.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
+	import { fitToViewport } from '#lib/utils/fitToViewport.ts';
+	import { pinToBottom } from '#lib/utils/pinToBottom.ts';
+	import RoundIndicator from '#lib/components/RoundIndicator.svelte';
+	import GameOverCard from '#lib/components/GameOverCard.svelte';
+	import FeedingBoard from '#lib/components/FeedingBoard.svelte';
+	import type { QuickTarget } from '#lib/components/FeedingDish.svelte';
+	import ReviewPanel from '#lib/components/ReviewPanel.svelte';
+	import ReviewList from '#lib/components/ReviewList.svelte';
+	import { td } from '#lib/i18n/index.ts';
 
 	// Правила — у контролері; тут показ і введення (SVELTE-CORE-v8 § 3.1).
 	const game = new FeedingGameController();

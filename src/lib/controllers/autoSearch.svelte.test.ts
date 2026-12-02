@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PAIRS_RULES_VERSION, QUIZ_RULES_VERSION } from '$lib/config/roomRules';
-import { LocalSeekBoard, type SeekRoom } from '$lib/net/localSeek';
-import { logService } from '$lib/services/logService.svelte';
+import { PAIRS_RULES_VERSION, QUIZ_RULES_VERSION } from '#lib/config/roomRules.ts';
+import { LocalSeekBoard, type SeekRoom } from '#lib/net/localSeek.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
 import { toast } from './toast.svelte';
 import {
 	AutoSearch,
@@ -10,8 +10,8 @@ import {
 	SEEK_POLL_MS,
 	type SearchDeps
 } from './autoSearch.svelte';
-import type { LobbyRoom } from '$lib/net/lobby';
-import type { OnlineGame } from '$lib/utils/crossGame';
+import type { LobbyRoom } from '#lib/net/lobby.ts';
+import type { OnlineGame } from '#lib/utils/crossGame.ts';
 
 /**
  * «АВТОМАТИЧНИЙ ПОШУК» — ДВОЄ ШУКАЧІВ В ОДНОМУ ПРОЦЕСІ (рішення автора 2026-09-26).

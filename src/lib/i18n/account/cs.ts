@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Přihlásit se nebo registrovat',
-	'account.infoFriends': 'Přátelé znamenají vzájemné sledování, takže obě strany potřebují účet. Uživatelské jméno (@handle) a avatar se nastavují po přihlášení v profilu.',
-	'account.infoSignIn': 'Přihlášením k existujícímu účtu se tento účet otevře – jeho jméno, uživatelské jméno i přátelé. Skóre a záznamy z tohoto prohlížeče se k němu přidají; nedokončené místnosti vytvořené před přihlášením se do účtu nepřenesou.',
-	'account.infoRegister': 'Registrací nezačínáte od nuly. Zůstáváte stejným hráčem, dosažené skóre vám zůstane – a od té chvíle se ukládá na účtu, takže se otevře i na vašich dalších zařízeních.',
-	'account.infoWhy': 'Všechno funguje i bez účtu: hraní, zakládání místností i sbírání bodů. Skóre a záznamy však zůstávají pouze v tomto prohlížeči – a zmizí spolu s jeho daty.',
+	'account.infoFriends':
+		'Přátelé znamenají vzájemné sledování, takže obě strany potřebují účet. Uživatelské jméno (@handle) a avatar se nastavují po přihlášení v profilu.',
+	'account.infoSignIn':
+		'Přihlášením k existujícímu účtu se tento účet otevře – jeho jméno, uživatelské jméno i přátelé. Skóre a záznamy z tohoto prohlížeče se k němu přidají; nedokončené místnosti vytvořené před přihlášením se do účtu nepřenesou.',
+	'account.infoRegister':
+		'Registrací nezačínáte od nuly. Zůstáváte stejným hráčem, dosažené skóre vám zůstane – a od té chvíle se ukládá na účtu, takže se otevře i na vašich dalších zařízeních.',
+	'account.infoWhy':
+		'Všechno funguje i bez účtu: hraní, zakládání místností i sbírání bodů. Skóre a záznamy však zůstávají pouze v tomto prohlížeči – a zmizí spolu s jeho daty.',
 	'account.infoOpen': 'Jak účet funguje',
 	'account.signIn': 'Přihlásit se',
 	'account.register': 'Registrovat se',
@@ -21,7 +25,8 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Herní jméno',
 	'account.gameNameHint': 'Takhle vás uvidí ostatní – v místnosti i v žebříčku.',
 	'account.handle': '@handle pro vyhledávání',
-	'account.handleHint': 'Malá písmena latinky, číslice a podtržítka; 3 až 20 znaků. Podle toho vás najdou přátelé – herní jméno nestačí, protože není jedinečné.',
+	'account.handleHint':
+		'Malá písmena latinky, číslice a podtržítka; 3 až 20 znaků. Podle toho vás najdou přátelé – herní jméno nestačí, protože není jedinečné.',
 	'account.handleTaken': 'Tento @handle je již obsazený.',
 	'account.errorNameEmpty': 'Jméno je prázdné – vidí ho ostatní, takže ho nelze vynechat.',
 	'account.errorHandleShape': 'Tento @handle je příliš krátký – musí mít alespoň tři znaky.',
@@ -91,7 +96,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Hledat zemi',
 	'account.countryNotFound': 'Nic nenalezeno',
 	'account.privacyTitle': 'Soukromí',
-	'account.privacyHint': 'Tyto přepínače spravuje přímo databáze: co je zde vypnuté, je skryté před všemi, nejen na této obrazovce.',
+	'account.privacyHint':
+		'Tyto přepínače spravuje přímo databáze: co je zde vypnuté, je skryté před všemi, nejen na této obrazovce.',
 	'account.privacy.search': 'Zobrazovat mě ve vyhledávání',
 	'account.privacy.follow': 'Dovolit ostatním mě sledovat',
 	'account.privacy.board': 'Zobrazovat mě v žebříčku',
@@ -110,9 +116,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Heslo bylo změněno.',
 	'account.passwordGoogle': 'Přihlašujete se přes Google – samostatné heslo zde není.',
 	'account.deleteTitle': 'Smazat účet',
-	'account.deleteHint': 'Smazání nelze vrátit zpět: profil, @handle, sledování, skóre i záznamy budou smazány.',
+	'account.deleteHint':
+		'Smazání nelze vrátit zpět: profil, @handle, sledování, skóre i záznamy budou smazány.',
 	'account.deletePassword': 'Heslo pro potvrzení',
 	'account.deleteConfirm': 'Ano, smazat',
 	'account.deleteCancel': 'Zrušit',
-	'account.errorPasswordNeeded': 'Pro potvrzení je vyžadováno heslo.',
+	'account.errorPasswordNeeded': 'Pro potvrzení je vyžadováno heslo.'
 };

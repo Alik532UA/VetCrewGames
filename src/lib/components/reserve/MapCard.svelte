@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { t, formatFont } from '$lib/i18n';
+	import { t, formatFont } from '#lib/i18n/index.ts';
 	import { dragWindow } from './dragWindow.svelte';
 
 	/**

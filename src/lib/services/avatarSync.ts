@@ -1,4 +1,4 @@
-import { normaliseAvatar } from '$lib/config/avatars';
+import { normaliseAvatar } from '#lib/config/avatars.ts';
 import { hasAccount } from './accountFlag';
 import { logService } from './logService.svelte';
 import { profileAvatar, profileName } from './nameSync';
@@ -27,7 +27,7 @@ export async function pushAvatar(avatar: string): Promise<void> {
 	try {
 		if ((await profileName()) === '') return;
 
-		const account = await import('$lib/net/account');
+		const account = await import('#lib/net/account.ts');
 		await account.saveAvatar(avatar);
 
 		// Рядок у таблиці лідерів несе аватар — той самий крок робить `Account.saveAvatar`.

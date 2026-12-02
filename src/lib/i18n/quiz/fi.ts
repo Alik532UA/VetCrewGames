@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Normaali',
 	'quiz.pace.slow': 'Hidas',
 	'quiz.pace.unlimited': 'Ei aikarajaa',
-	'quiz.paceUnlimitedHint': 'Kierros kestää, kunnes kaikki ovat vastanneet, mutta nopeammasta vastauksesta saa enemmän pisteitä.',
+	'quiz.paceUnlimitedHint':
+		'Kierros kestää, kunnes kaikki ovat vastanneet, mutta nopeammasta vastauksesta saa enemmän pisteitä.',
 	'quiz.roundUnlimited': 'Ei aikarajaa, mutta nopeammasta vastauksesta saa enemmän pisteitä',
 	'quiz.pause': 'Tauko',
 	'quiz.pauseResume': 'Jatka',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Äänesi on rekisteröity',
 	'quiz.awayKick': 'Poista',
 	'quiz.nextRound': 'Seuraava kierros',
-	'quiz.waitingLeader': 'Odotetaan pelinjohtajan aloittavan uuden pelin.',
+	'quiz.waitingLeader': 'Odotetaan pelinjohtajan aloittavan uuden pelin.'
 } as const;

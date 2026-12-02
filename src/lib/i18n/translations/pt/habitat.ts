@@ -30,10 +30,16 @@ export const habitat = {
 	'habitat.biome.tundra': 'Tundra',
 	'habitat.biome.ocean': 'Oceano',
 	'habitat.biome.freshwater': 'Água doce',
-	'habitat.lion.note': 'A Ásia não é um engano aqui: algumas centenas de leões-asiáticos ainda vivem na floresta de Gir, no oeste da Índia. Isso é tudo o que resta de uma população que antigamente se estendia da Grécia até a Índia.',
-	'habitat.camel.note': 'A Austrália também tem camelos — centenas de milhares de dromedários ferais. Eles foram introduzidos durante o século XIX para transporte e depois soltos; não são nativos de lá.',
-	'habitat.bison.note': 'Trata-se de duas espécies distintas: o bisão-americano e o bisão-europeu (wisent). O bisão-europeu foi salvo a partir dos doze indivíduos restantes em zoológicos e reintroduzido nas florestas da Polônia e de Belarus.',
-	'habitat.lemur.note': 'Os lêmures vivem apenas em Madagascar, uma ilha na costa da África, e em nenhum outro lugar na natureza. Espécies como esta são chamadas de endêmicas.',
-	'habitat.penguin.note': 'Nem todos os pinguins vivem no gelo: o pinguim-das-galápagos vive na linha do equador, e o pinguim-africano nas costas quentes da África do Sul. O que eles têm em comum é o Hemisfério Sul, não o frio.',
-	'habitat.raccoon.note': 'Os guaxinins de fato vivem na Europa, mas foram introduzidos: alguns escaparam de fazendas de peles na Alemanha na década de 1930, e hoje existem centenas de milhares. Para a fauna europeia, eles são uma espécie exótica invasora.',
+	'habitat.lion.note':
+		'A Ásia não é um engano aqui: algumas centenas de leões-asiáticos ainda vivem na floresta de Gir, no oeste da Índia. Isso é tudo o que resta de uma população que antigamente se estendia da Grécia até a Índia.',
+	'habitat.camel.note':
+		'A Austrália também tem camelos — centenas de milhares de dromedários ferais. Eles foram introduzidos durante o século XIX para transporte e depois soltos; não são nativos de lá.',
+	'habitat.bison.note':
+		'Trata-se de duas espécies distintas: o bisão-americano e o bisão-europeu (wisent). O bisão-europeu foi salvo a partir dos doze indivíduos restantes em zoológicos e reintroduzido nas florestas da Polônia e de Belarus.',
+	'habitat.lemur.note':
+		'Os lêmures vivem apenas em Madagascar, uma ilha na costa da África, e em nenhum outro lugar na natureza. Espécies como esta são chamadas de endêmicas.',
+	'habitat.penguin.note':
+		'Nem todos os pinguins vivem no gelo: o pinguim-das-galápagos vive na linha do equador, e o pinguim-africano nas costas quentes da África do Sul. O que eles têm em comum é o Hemisfério Sul, não o frio.',
+	'habitat.raccoon.note':
+		'Os guaxinins de fato vivem na Europa, mas foram introduzidos: alguns escaparam de fazendas de peles na Alemanha na década de 1930, e hoje existem centenas de milhares. Para a fauna europeia, eles são uma espécie exótica invasora.'
 } as const;

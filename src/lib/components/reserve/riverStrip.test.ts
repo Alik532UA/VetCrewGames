@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { riverStrip } from './riverStrip';
-import { river } from '$lib/reserve/water';
-import { WORLD_RADIUS } from '$lib/reserve/terrain';
-import { seededRandom } from '$lib/utils/seededRandom';
+import { river } from '#lib/reserve/water.ts';
+import { WORLD_RADIUS } from '#lib/reserve/terrain.ts';
+import { seededRandom } from '#lib/utils/seededRandom.ts';
 
 /**
  * Річка мусить бути ВИДНОЮ, і це перевіряється нормалями.

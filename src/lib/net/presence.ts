@@ -1,6 +1,6 @@
-import { ROOM_BEAT_MS } from '$lib/config/roomLife';
+import { ROOM_BEAT_MS } from '#lib/config/roomLife.ts';
 import { connect } from './firebase';
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * Усе, що тримається на `onDisconnect` — тобто на обіцянці, яку виконує СЕРВЕР,

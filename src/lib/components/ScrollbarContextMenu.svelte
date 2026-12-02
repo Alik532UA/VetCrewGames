@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import { settings, type ScrollbarMode } from '$lib/services/settings.svelte';
-	import { scrollbar } from '$lib/controllers/scrollbar.svelte';
-	import { SCROLLBAR_MODES } from '$lib/config/scrollbar-modes';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { settings, type ScrollbarMode } from '#lib/services/settings.svelte.ts';
+	import { scrollbar } from '#lib/controllers/scrollbar.svelte.ts';
+	import { SCROLLBAR_MODES } from '#lib/config/scrollbar-modes.ts';
 
 	/**
 	 * Вибір режиму смуги на праву кнопку (SCROLLBAR-v8 § 7).

@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { RoomTransport } from './roomTypes';
 
-vi.mock('$lib/services/logService.svelte', () => ({
+vi.mock('#lib/services/logService.svelte.ts', () => ({
 	logService: { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
 }));
 
 const { startRoomBeat } = await import('./roomBeat');
-const { ROOM_BEAT_MS } = await import('$lib/config/roomLife');
-const { logService } = await import('$lib/services/logService.svelte');
+const { ROOM_BEAT_MS } = await import('#lib/config/roomLife.ts');
+const { logService } = await import('#lib/services/logService.svelte.ts');
 
 /**
  * СЕРЦЕБИТТЯ КІМНАТИ — ТИМ САМИМ ТРАНСПОРТОМ, ЩО Й ПАРТІЯ (аудит 2026-09-26).

@@ -1,4 +1,4 @@
-import type { Quality } from '$lib/reserve/constants';
+import type { Quality } from '#lib/reserve/constants.ts';
 
 /**
  * ПАРКАН ПОКАЗУЄ ЯКІСТЬ ВОЛЬЄРА — і доти не показував нічого.

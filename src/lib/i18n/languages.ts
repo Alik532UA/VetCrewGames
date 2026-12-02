@@ -134,7 +134,8 @@ export const LANGUAGE_META: readonly LanguageMeta[] = LANGUAGES.map((code) => ({
 	...META[code]
 }));
 
-export const flagSrc = (code: Language): string => asset(`/images/flags/${META[code].flag}.svg`);
+export const flagSrc = (code: Language): string =>
+	asset(`/images/flags/${META[code].flag}.svg` as Parameters<typeof asset>[0]);
 
 export const languageLabel = (code: Language): string => META[code].label;
 

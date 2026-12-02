@@ -11,9 +11,9 @@ export default defineConfig({
 	resolve: {
 		conditions: ['browser'],
 		alias: {
-			$lib: fileURLToPath(new URL('./src/lib', import.meta.url)),
+			'#lib': fileURLToPath(new URL('./src/lib', import.meta.url)),
 			'$app/paths': fileURLToPath(new URL('./src/lib/mocks/app-paths.ts', import.meta.url)),
-			'$app/environment': fileURLToPath(
+			'$app/env': fileURLToPath(
 				new URL('./src/lib/mocks/app-environment.ts', import.meta.url)
 			)
 		}
@@ -36,7 +36,7 @@ export default defineConfig({
 		 * Знайдено прогоном, а не міркуванням. `npm test` падав приблизно через
 		 * раз, і завжди на тих самих чотирьох перевірках у трьох файлах:
 		 * `log-context`, `i18n-completeness`, `playerSync` (двічі). Спільне в них
-		 * одне — кожна першою у своєму воркері робить `await import('$lib/i18n')`,
+		 * одне — кожна першою у своєму воркері робить `await import('#lib/i18n')`,
 		 * а це чотири повні словники.
 		 *
 		 * Заміряно з піднятою межею, і числа не лишають місця для тлумачень:

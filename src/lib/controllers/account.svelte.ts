@@ -12,15 +12,15 @@ import {
 	signOut,
 	type AccountState,
 	type Profile
-} from '$lib/net/account';
-import { follow, friendUids, listFollowing, unfollow, type Friend } from '$lib/net/follows';
-import { OPEN_PRIVACY, readPrivacy, savePrivacy, type Privacy } from '$lib/net/privacy';
-import { changePassword, deleteAccount } from '$lib/net/erase';
-import { leadersOf, topLeaders, withdrawLeader, type Leader } from '$lib/net/leaders';
-import { connect } from '$lib/net/firebase';
-import { hasAccount } from '$lib/services/accountFlag';
-import { logService } from '$lib/services/logService.svelte';
-import { mergeOnSignIn, refreshProfile, signedOut } from '$lib/services/playerSync';
+} from '#lib/net/account.ts';
+import { follow, friendUids, listFollowing, unfollow, type Friend } from '#lib/net/follows.ts';
+import { OPEN_PRIVACY, readPrivacy, savePrivacy, type Privacy } from '#lib/net/privacy.ts';
+import { changePassword, deleteAccount } from '#lib/net/erase.ts';
+import { leadersOf, topLeaders, withdrawLeader, type Leader } from '#lib/net/leaders.ts';
+import { connect } from '#lib/net/firebase.ts';
+import { hasAccount } from '#lib/services/accountFlag.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
+import { mergeOnSignIn, refreshProfile, signedOut } from '#lib/services/playerSync.ts';
 
 /**
  * Стан акаунта на екрані: хто я, мій профіль, мої підписки, знахідки пошуку.
@@ -244,7 +244,7 @@ export class Account {
 			 * приїжджає лише в мить виходу з акаунта, тобто рівно тоді, коли
 			 * потрібен.
 			 */
-			const { reserve } = await import('$lib/controllers/reserve.svelte');
+			const { reserve } = await import('#lib/controllers/reserve.svelte.ts');
 			reserve.reset();
 
 			// Після виходу все читається заново: `uid` уже інший, тобто попередній
@@ -278,7 +278,7 @@ export class Account {
 		if (!done) return false;
 
 		signedOut();
-		const { reserve } = await import('$lib/controllers/reserve.svelte');
+		const { reserve } = await import('#lib/controllers/reserve.svelte.ts');
 		reserve.reset();
 
 		/*

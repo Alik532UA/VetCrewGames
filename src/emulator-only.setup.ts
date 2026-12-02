@@ -13,7 +13,7 @@ import { afterAll } from 'vitest';
  * Контракт, що «пройшов», не діставшись бази, довів би лише `LocalRoom` сам із
  * собою.
  *
- * Зворотний експеримент: прибрати `vi.mock('$lib/net/firebase', …)` з
+ * Зворотний експеримент: прибрати `vi.mock('#lib/net/firebase', …)` з
  * `transport.emulator.test.ts` — падає першим же запитом до `identitytoolkit`.
  */
 const LOCAL = /^(?:https?|wss?):\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?\//;

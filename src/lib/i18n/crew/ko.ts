@@ -84,5 +84,5 @@ export const crew = {
 	'pairs.crew.weasel': '약삭빠른 족제비',
 	'pairs.crew.yak': '털북숭이 야크',
 	'pairs.crew.zebra': '얼룩말',
-	'pairs.crew.wombat': '포근한 웜뱃',
+	'pairs.crew.wombat': '포근한 웜뱃'
 } as const;

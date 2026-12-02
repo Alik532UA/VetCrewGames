@@ -1,5 +1,5 @@
-import { CELL_WORLD, footprintOf, worldOf } from '$lib/reserve/grid';
-import type { Animal, Enclosure } from '$lib/reserve/types';
+import { CELL_WORLD, footprintOf, worldOf } from '#lib/reserve/grid.ts';
+import type { Animal, Enclosure } from '#lib/reserve/types.ts';
 
 /**
  * Де на сцені стоїть кожен вольєр і хто в ньому живе.

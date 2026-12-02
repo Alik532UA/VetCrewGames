@@ -75,7 +75,7 @@ export interface Animal {
 export interface Contract {
 	id: number;
 	goal: ContractGoal;
-	titleKey: import('$lib/i18n/translations/uk').TranslationKey;
+	titleKey: import('#lib/i18n/translations/uk.ts').TranslationKey;
 	/** Скільки треба зробити ПОНАД зроблене на момент видачі. */
 	amount: number;
 	/**

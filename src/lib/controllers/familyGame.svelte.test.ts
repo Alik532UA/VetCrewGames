@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { BINARY_POINTS } from '$lib/config/scoring';
-import { animals } from '$lib/config/population-game';
-import { buildRound, familyPuzzles } from '$lib/config/family-game';
-import { uk } from '$lib/i18n/translations/uk';
+import { BINARY_POINTS } from '#lib/config/scoring.ts';
+import { animals } from '#lib/config/population-game.ts';
+import { buildRound, familyPuzzles } from '#lib/config/family-game.ts';
+import { uk } from '#lib/i18n/translations/uk.ts';
 
 /*
  * Рахунок і рекорди живуть у `playerData`, і мокається саме він: доти тут
@@ -11,7 +11,7 @@ import { uk } from '$lib/i18n/translations/uk';
  * тоді, коли треба.
  */
 const playerMock = { addScore: vi.fn(), finishGame: vi.fn() };
-vi.mock('$lib/services/playerData.svelte', () => ({ playerData: playerMock }));
+vi.mock('#lib/services/playerData.svelte.ts', () => ({ playerData: playerMock }));
 
 const { FamilyGameController, familyReview } = await import('./familyGame.svelte');
 

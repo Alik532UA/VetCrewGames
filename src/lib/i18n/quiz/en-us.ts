@@ -22,7 +22,8 @@ export const quiz: Record<string, string> = {
 	'quiz.pace.normal': 'Standard',
 	'quiz.pace.slow': 'Slow',
 	'quiz.pace.unlimited': 'No limit',
-	'quiz.paceUnlimitedHint': 'The round lasts until everyone answers, but a faster answer earns more points.',
+	'quiz.paceUnlimitedHint':
+		'The round lasts until everyone answers, but a faster answer earns more points.',
 	'quiz.roundUnlimited': 'No time limit, but a faster answer earns more points',
 	'quiz.pause': 'Pause',
 	'quiz.pauseResume': 'Resume',
@@ -30,5 +31,5 @@ export const quiz: Record<string, string> = {
 	'quiz.awayVoted': 'Your vote is counted',
 	'quiz.awayKick': 'Remove',
 	'quiz.nextRound': 'Next round',
-	'quiz.waitingLeader': 'Waiting for the host to start a new game.',
+	'quiz.waitingLeader': 'Waiting for the host to start a new game.'
 };

@@ -1,6 +1,7 @@
 export const ui = {
 	'app.title': 'Vet Crew Games',
-	'app.description': 'Kukkunen sritacl ássingaw usun mannkémén: sounong me túmúnú meinisin usun met ra móngo, fitow mán chék ra kúnnó, me ekkewe kapas chofona aramas ra lúkú. Féérú ren an epwe túmúnú mannkémén.',
+	'app.description':
+		'Kukkunen sritacl ássingaw usun mannkémén: sounong me túmúnú meinisin usun met ra móngo, fitow mán chék ra kúnnó, me ekkewe kapas chofona aramas ra lúkú. Féérú ren an epwe túmúnú mannkémén.',
 	'menu.title': 'Vet Crew Games',
 	'menu.game.feeding': 'Meac elos kang?',
 	'menu.game.memory': 'Suk eew pwichinnikkin',
@@ -12,29 +13,39 @@ export const ui = {
 	'quiz.otherGame': 'Ina e eew lohm ren eew sritacl sokkolo.',
 	'menu.play': 'Sritacl',
 	'menu.playOnline': 'Sritacl wóón internet',
-	'problem.offline': 'Ese chúen wor chónnóókun ngeni ewe server inen sritacl. Nengeni omw internet me sounong sefál.',
-	'problem.reload': 'E feino minen sritacl sefál, nge ei ror e nom minen me nóm. Ásopósopusefáni ei pekin taropwe pwe epwe angang meinisin.',
-	'problem.mismatch': 'Ekkewe allúkún ewe server ra fen miina sefál seni ei pekin taropwe: a fen kkatóónó sefál ewe sritacl iei. Ásopósopusefáni pekin taropwe mwirin fitu minich, nge ika ese chúen angang, tótóri ewe chón féérú.',
-	'problem.rules': 'Ekkewe allúkún minen amwóchu pwóróus esamwo katowu ngeni Firebase: ei minen sritacl e mochen allúk mi sokko seni minen e angang iei wóón ewe server. Kosapw chúen fen sounong pwe ese tíchik — mi fokkun lamot epwe emmwenitiw ekkewe allúk akenap.',
-	'problem.code': 'Eew osukosuk seni makkeeyan ewe sritacl — ese tongeni túmúnú ika ka féri sefál. Kose mochen fós ngeni ewe chón féérú: kópikótó ewe repoot me tinano non omw puk.',
-	'problem.emulator': 'Ewe Firebase emulator ese chúen pwonúweni: minen eféérú sritacl a fós ngeni i, nge ese fós ngeni minen wesewesen amwóchu pwóróus. Féérú npm run emulators non terminal — ika a fen mwékútúkút, asopósopusefáni.',
+	'problem.offline':
+		'Ese chúen wor chónnóókun ngeni ewe server inen sritacl. Nengeni omw internet me sounong sefál.',
+	'problem.reload':
+		'E feino minen sritacl sefál, nge ei ror e nom minen me nóm. Ásopósopusefáni ei pekin taropwe pwe epwe angang meinisin.',
+	'problem.mismatch':
+		'Ekkewe allúkún ewe server ra fen miina sefál seni ei pekin taropwe: a fen kkatóónó sefál ewe sritacl iei. Ásopósopusefáni pekin taropwe mwirin fitu minich, nge ika ese chúen angang, tótóri ewe chón féérú.',
+	'problem.rules':
+		'Ekkewe allúkún minen amwóchu pwóróus esamwo katowu ngeni Firebase: ei minen sritacl e mochen allúk mi sokko seni minen e angang iei wóón ewe server. Kosapw chúen fen sounong pwe ese tíchik — mi fokkun lamot epwe emmwenitiw ekkewe allúk akenap.',
+	'problem.code':
+		'Eew osukosuk seni makkeeyan ewe sritacl — ese tongeni túmúnú ika ka féri sefál. Kose mochen fós ngeni ewe chón féérú: kópikótó ewe repoot me tinano non omw puk.',
+	'problem.emulator':
+		'Ewe Firebase emulator ese chúen pwonúweni: minen eféérú sritacl a fós ngeni i, nge ese fós ngeni minen wesewesen amwóchu pwóróus. Féérú npm run emulators non terminal — ika a fen mwékútúkút, asopósopusefáni.',
 	'problem.copyReport': 'Kopiyac report se',
 	'problem.copied': 'Report se kopiyucklac',
 	'problem.contact': 'Sramsram nuhsin mwet oraclah',
 	'problem.contactHint': 'Sihmihs ke messenger kom lungse ac fihliyac report sac we.',
 	'problem.writeVia': 'Supwaclah message nuhsin mwet oraclah ke',
-	'online.searchBusy': 'Nupwen a chék mwékút suk aramas, ese wor met kopwe fénú — amwóchu ewe suk mwan.',
+	'online.searchBusy':
+		'Nupwen a chék mwékút suk aramas, ese wor met kopwe fénú — amwóchu ewe suk mwan.',
 	'online.search': 'Sukfesen pwisin i',
 	'online.searchGames': 'Met sia sritacl',
 	'online.searchLast': 'Epwe wor epwe nom non mwékútúkút eew chék sritacl',
-	'online.searchHint': 'Aipwe suk ngonuk eman chón kukkun sritacl non ekkewe sritacl ka fili — ika ese wor aramas, aipwe witiwit tori epwe feito eman.',
+	'online.searchHint':
+		'Aipwe suk ngonuk eman chón kukkun sritacl non ekkewe sritacl ka fili — ika ese wor aramas, aipwe witiwit tori epwe feito eman.',
 	'online.searching': 'A chék suk eman chón sritacl…',
-	'online.waiting': 'A witiwit eman chón sritacl. Nupwen eman e suk ekkewe sritacl ka fili, oupwe chék nom non ewe chék lohm.',
+	'online.waiting':
+		'A witiwit eman chón sritacl. Nupwen eman e suk ekkewe sritacl ka fili, oupwe chék nom non ewe chék lohm.',
 	'online.found': 'A kúna eman chón sritacl — a chónnóókwú…',
 	'online.searchCancel': 'Tuleslah',
 	'online.createTitle': 'Room srusra:',
 	'online.everyoneHint': 'Room se inge sikyang fin list, ac mwet nuhkwewa kuh in utucklac.',
-	'online.friendsHint': 'Room se inge tiac sikyang fin list: mwet utucklac mukena ke code se kom supwaclah nuhselos.',
+	'online.friendsHint':
+		'Room se inge tiac sikyang fin list: mwet utucklac mukena ke code se kom supwaclah nuhselos.',
 	'online.back': 'Fohlohk',
 	'online.join': 'Utucklac',
 	'online.opening': 'Ikaslah room...',
@@ -74,13 +85,16 @@ export const ui = {
 	'pairs.yourTurn': 'Pacl lom inge!',
 	'pairs.waitingFor': 'Tuhngyang {name}...',
 	'pairs.noRoom': 'Wangin room sokack',
-	'pairs.oldVersion': 'A ffééru sefál ei sritacl. Ásopósopusefáni ewe pekin taropwe — ámi me ruoman.',
+	'pairs.oldVersion':
+		'A ffééru sefál ei sritacl. Ásopósopusefáni ewe pekin taropwe — ámi me ruoman.',
 	'pairs.roomClosed': 'A kouno ewe lohm — a wes ewe sritacl.',
 	'pairs.roomLost': 'Room sac lacfahlac',
 	'pairs.removed': 'Kom lihsiyucklac liki room sac',
 	'pairs.offline': 'Wangin internet',
-	'pairs.rulesChanged': 'Ekkewe allúkún ewe server ra fen miina sefál nge ei pekin taropwe a nom me nóm, ina popun ese chúen mwékút ewe mwékútúkút. Ásopósopusefáni ewe pekin taropwe — ewe sritacl epwe chék sópósópónó me ia a kouno me ie.',
-	'pairs.newBuild': 'A katowu minen sritacl miina — ásopósopusefáni ei pekin taropwe. Ewe lohm ka nom non epwe suk sefál tiwenó ika e siwil allúkún ewe sritacl.',
+	'pairs.rulesChanged':
+		'Ekkewe allúkún ewe server ra fen miina sefál nge ei pekin taropwe a nom me nóm, ina popun ese chúen mwékút ewe mwékútúkút. Ásopósopusefáni ewe pekin taropwe — ewe sritacl epwe chék sópósópónó me ia a kouno me ie.',
+	'pairs.newBuild':
+		'A katowu minen sritacl miina — ásopósopusefáni ei pekin taropwe. Ewe lohm ka nom non epwe suk sefál tiwenó ika e siwil allúkún ewe sritacl.',
 	'pairs.reload': 'Sifil ikaslah page',
 	'pairs.noLead': 'Wangin mwet kol',
 	'pairs.leaveRoom': 'Fahsrlac liki room',
@@ -195,7 +209,8 @@ export const ui = {
 	'beta.coverage.covered': 'Sritaclihk tari',
 	'beta.coverage.manualHint': 'Sritacl ke insiacm sifacna',
 	'beta.coverage.testableHint': 'Sritacl kuh in orek ke script',
-	'beta.coverage.coveredHint': 'Ewor sossotun mmasin a fen nengeni eei. Ika ka künö eew sesahla ikei, ewe sossot a sesahla — iwe ewe a mmen auchea ngenikem.',
+	'beta.coverage.coveredHint':
+		'Ewor sossotun mmasin a fen nengeni eei. Ika ka künö eew sesahla ikei, ewe sossot a sesahla — iwe ewe a mmen auchea ngenikem.',
 	'beta.stale': 'Mwe sihmihs matu',
 	'beta.copy': 'Kopiyac checklist',
 	'beta.copied': 'Checklist kopiyucklac',

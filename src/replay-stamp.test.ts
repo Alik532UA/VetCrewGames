@@ -45,7 +45,7 @@ function run(args: string[], cwd = process.cwd()): { code: number; out: string }
 	}
 }
 
-/** Локальні не-типові імпорти файлу: `$lib/…` і відносні, до файлу на диску. */
+/** Локальні не-типові імпорти файлу: `#lib/…` і відносні, до файлу на диску. */
 function localImports(file: string): string[] {
 	const found: string[] = [];
 	for (const m of readFileSync(file, 'utf8').matchAll(
@@ -59,11 +59,12 @@ function localImports(file: string): string[] {
 			.filter(Boolean);
 		if (names.length > 0 && names.every((name) => name.startsWith('type '))) continue;
 		const spec = m[3];
-		const base = spec.startsWith('$lib/')
-			? `src/lib/${spec.slice(5)}`
-			: spec.startsWith('.')
-				? join(dirname(file), spec).replace(/\\/g, '/')
-				: null;
+		const base =
+			spec.startsWith('#lib/') || spec.startsWith('$lib/')
+				? `src/lib/${spec.slice(5)}`
+				: spec.startsWith('.')
+					? join(dirname(file), spec).replace(/\\/g, '/')
+					: null;
 		if (base === null) continue;
 		const target = [base, `${base}.ts`, `${base}.svelte.ts`].find(
 			(candidate) => existsSync(candidate) && statSync(candidate).isFile()

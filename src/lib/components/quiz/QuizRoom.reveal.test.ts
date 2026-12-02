@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { flushSync } from 'svelte';
-import { LocalRoom } from '$lib/net/localRoom';
-import { rosterOf } from '$lib/utils/roster';
-import { crossGameLinks } from '$lib/utils/crossGame';
-import { ONLINE_GAMES, gamesToConfig } from '$lib/config/quizOnline';
-import type { Member, RoomInfo } from '$lib/net/roomTypes';
-import type { WaitView } from '$lib/utils/awayWait';
+import { LocalRoom } from '#lib/net/localRoom.ts';
+import { rosterOf } from '#lib/utils/roster.ts';
+import { crossGameLinks } from '#lib/utils/crossGame.ts';
+import { ONLINE_GAMES, gamesToConfig } from '#lib/config/quizOnline.ts';
+import type { Member, RoomInfo } from '#lib/net/roomTypes.ts';
+import type { WaitView } from '#lib/utils/awayWait.ts';
 
 /**
  * ТАБЛО МІЖ РАУНДАМИ — РАХУНОК, А ПІД НИМ РОЗБІР МИНУЛОГО РАУНДУ (прохання автора
@@ -21,7 +21,7 @@ import type { WaitView } from '$lib/utils/awayWait';
  * розбір кожної гри; розбір без відповіді з оцінкою — червоніє «без відповіді».
  */
 
-vi.mock('$lib/services/settings.svelte', () => ({
+vi.mock('#lib/services/settings.svelte.ts', () => ({
 	settings: { addScore: vi.fn(), locale: 'uk', font: 'default' }
 }));
 
@@ -36,7 +36,7 @@ vi.stubGlobal('requestAnimationFrame', () => 0);
 vi.stubGlobal('cancelAnimationFrame', () => {});
 // Web Animations для переходів — спільна підставка `src/web-animations.setup.ts`.
 
-const { QuizMatch } = await import('$lib/controllers/quizMatch.svelte');
+const { QuizMatch } = await import('#lib/controllers/quizMatch.svelte.ts');
 const { default: QuizRoom } = await import('./QuizRoom.svelte');
 
 const HOST = 'uid-host';

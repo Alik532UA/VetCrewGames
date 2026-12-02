@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { LogEntry } from '$lib/services/logService.svelte';
+	import type { LogEntry } from '#lib/services/logService.svelte.ts';
 	import { AlertCircle, AlertTriangle, Info } from 'lucide-svelte';
 
 	interface Props {

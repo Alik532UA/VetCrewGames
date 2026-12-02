@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': '보통',
 	'quiz.pace.slow': '느리게',
 	'quiz.pace.unlimited': '제한 없음',
-	'quiz.paceUnlimitedHint': '모두가 답변할 때까지 라운드가 진행되지만, 더 빨리 맞힐수록 더 많은 점수를 얻습니다.',
+	'quiz.paceUnlimitedHint':
+		'모두가 답변할 때까지 라운드가 진행되지만, 더 빨리 맞힐수록 더 많은 점수를 얻습니다.',
 	'quiz.roundUnlimited': '시간제한은 없지만, 더 빨리 맞힐수록 더 높은 점수를 획득합니다',
 	'quiz.pause': '일시 정지',
 	'quiz.pauseResume': '다시 시작',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': '투표가 반영되었습니다',
 	'quiz.awayKick': '내보내기',
 	'quiz.nextRound': '다음 라운드',
-	'quiz.waitingLeader': '방장이 새 게임을 시작하기를 기다리는 중입니다.',
+	'quiz.waitingLeader': '방장이 새 게임을 시작하기를 기다리는 중입니다.'
 } as const;

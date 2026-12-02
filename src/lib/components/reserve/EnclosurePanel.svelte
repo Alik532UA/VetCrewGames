@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import { QUALITIES, type Quality } from '$lib/reserve/constants';
-	import { enclosurePrice, repairPrice, upgradePrice } from '$lib/reserve/prices';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { QUALITIES, type Quality } from '#lib/reserve/constants.ts';
+	import { enclosurePrice, repairPrice, upgradePrice } from '#lib/reserve/prices.ts';
 	import SizePicker from './SizePicker.svelte';
-	import type { Enclosure, ReserveCommand } from '$lib/reserve/types';
+	import type { Enclosure, ReserveCommand } from '#lib/reserve/types.ts';
 
 	/**
 	 * Вольєри: вибрати розмір і якість, потім поставити на карту.

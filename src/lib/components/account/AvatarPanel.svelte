@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { formatFont } from '$lib/i18n';
-	import AvatarPicker from '$lib/components/ui/AvatarPicker.svelte';
+	import { formatFont } from '#lib/i18n/index.ts';
+	import AvatarPicker from '#lib/components/ui/AvatarPicker.svelte';
 
 	/**
 	 * АВАТАР — ОКРЕМА ПАНЕЛЬ, і зберігається сам.

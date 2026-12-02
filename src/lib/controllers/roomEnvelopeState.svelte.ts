@@ -1,5 +1,5 @@
-import type { GoneReason, Member, RoomStatus, RosterEntry } from '$lib/net/roomTypes';
-import type { RoomEnvelope } from '$lib/utils/roomEnvelope';
+import type { GoneReason, Member, RoomStatus, RosterEntry } from '#lib/net/roomTypes.ts';
+import type { RoomEnvelope } from '#lib/utils/roomEnvelope.ts';
 
 /**
  * СПІЛЬНИЙ СТАН КІМНАТИ ОБОХ МАТЧІВ — один клас, а не дві копії полів.

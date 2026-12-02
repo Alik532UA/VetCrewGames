@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import { copyLogReport } from '$lib/services/reportCopy';
-	import ContactLinks from '$lib/components/ui/ContactLinks.svelte';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { copyLogReport } from '#lib/services/reportCopy.ts';
+	import ContactLinks from '#lib/components/ui/ContactLinks.svelte';
 
 	/**
 	 * «СКОПІЮВАТИ ЗВІТ» І «ЗВʼЯЗАТИСЯ З РОЗРОБНИКОМ» у тості про збій (прохання автора

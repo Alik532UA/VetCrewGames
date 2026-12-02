@@ -2,7 +2,13 @@
 import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import config from '../svelte.config.js';
+import { loadConfig } from '@sveltejs/load-config';
+
+const loaded = await loadConfig('./', { traverse: false });
+const loadedConfig =
+	loaded && 'config' in loaded
+		? (loaded.config as { serviceWorker?: { register?: boolean } })
+		: undefined;
 
 /**
  * PWA: рішення, від яких залежить «оновлюється без перевстановлення».
@@ -97,10 +103,10 @@ describe('воркер і його реєстрація', () => {
 	});
 
 	it('реєстрація — вручну, лише в зібраному сайті, файл воркера щоразу з сервера', () => {
-		expect(config.kit?.serviceWorker?.register).toBe(false);
+		expect(loadedConfig?.serviceWorker?.register).toBe(false);
 		expect(read('src/lib/pwa/register.ts')).toMatch(/updateViaCache: 'none'/);
 		expect(read('src/hooks.client.ts')).toMatch(
-			/if \(!dev\) \{\s*void import\('\$lib\/pwa\/register'\)/
+			/if \(!dev\) \{\s*void import\('#lib\/pwa\/register(?:\.ts)?'\)/
 		);
 	});
 

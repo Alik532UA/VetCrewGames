@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Prijava ili registracija',
-	'account.infoFriends': 'Prijateljstvo znači međusobno praćenje, pa objema stranama treba račun. Korisničko ime (@handle) i avatar postavljaju se na profilu nakon prijave.',
-	'account.infoSignIn': 'Prijava na postojeći račun otvara taj račun — njegovo ime, korisničko ime (@handle) i prijatelje. Rezultati i rekordi iz ovog preglednika dodaju se na njega; nedovršene sobe započete prije prijave ne prenose se na račun.',
-	'account.infoRegister': 'Registracija ne znači kretanje ispočetka. Ostajete isti igrač, osvojeni bodovi ostaju s vama — a od tada se čuvaju na računu, pa se možete prijaviti i na drugim uređajima.',
-	'account.infoWhy': 'Sve funkcionira i bez računa: igranje, stvaranje soba, osvajanje bodova. No u tom slučaju rezultat i rekordi ostaju samo u ovom pregledniku — i nestaju s brisanjem njegovih podataka.',
+	'account.infoFriends':
+		'Prijateljstvo znači međusobno praćenje, pa objema stranama treba račun. Korisničko ime (@handle) i avatar postavljaju se na profilu nakon prijave.',
+	'account.infoSignIn':
+		'Prijava na postojeći račun otvara taj račun — njegovo ime, korisničko ime (@handle) i prijatelje. Rezultati i rekordi iz ovog preglednika dodaju se na njega; nedovršene sobe započete prije prijave ne prenose se na račun.',
+	'account.infoRegister':
+		'Registracija ne znači kretanje ispočetka. Ostajete isti igrač, osvojeni bodovi ostaju s vama — a od tada se čuvaju na računu, pa se možete prijaviti i na drugim uređajima.',
+	'account.infoWhy':
+		'Sve funkcionira i bez računa: igranje, stvaranje soba, osvajanje bodova. No u tom slučaju rezultat i rekordi ostaju samo u ovom pregledniku — i nestaju s brisanjem njegovih podataka.',
 	'account.infoOpen': 'Kako račun funkcionira',
 	'account.signIn': 'Prijava',
 	'account.register': 'Registracija',
@@ -21,7 +25,8 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Ime u igri',
 	'account.gameNameHint': 'Ovako vas drugi vide — u sobi i na ljestvici poretka.',
 	'account.handle': '@handle za pretragu',
-	'account.handleHint': 'Mala latinična slova, brojke i podvlake; 3 do 20 znakova. Po tome vas prijatelji pronalaze — ime u igri nije dovoljno jer nije jedinstveno.',
+	'account.handleHint':
+		'Mala latinična slova, brojke i podvlake; 3 do 20 znakova. Po tome vas prijatelji pronalaze — ime u igri nije dovoljno jer nije jedinstveno.',
 	'account.handleTaken': 'To je korisničko ime već zauzeto.',
 	'account.errorNameEmpty': 'Ime je prazno — drugi ga vide, stoga ne smije ostati prazno.',
 	'account.errorHandleShape': 'Korisničko ime je prekratko — mora imati barem tri znaka.',
@@ -80,7 +85,8 @@ export const account: Record<string, string> = {
 	'account.resetSent': 'Ako ta e-pošta postoji, poruka je već na putu.',
 	'account.google': 'Nastavi putem Googlea',
 	'account.or': 'ili',
-	'account.errorGoogleOff': 'Prijava putem Googlea još nije omogućena. Umjesto toga upotrijebite e-poštu.',
+	'account.errorGoogleOff':
+		'Prijava putem Googlea još nije omogućena. Umjesto toga upotrijebite e-poštu.',
 	'account.regionEurope': 'Europa',
 	'account.regionAsia': 'Azija',
 	'account.regionAfrica': 'Afrika',
@@ -91,7 +97,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Pretraži državu',
 	'account.countryNotFound': 'Ništa nije pronađeno',
 	'account.privacyTitle': 'Privatnost',
-	'account.privacyHint': 'Ove prekidače kontrolira sama baza podataka: ono što je ovdje isključeno skriveno je od svih, ne samo na ovom zaslonu.',
+	'account.privacyHint':
+		'Ove prekidače kontrolira sama baza podataka: ono što je ovdje isključeno skriveno je od svih, ne samo na ovom zaslonu.',
 	'account.privacy.search': 'Prikaži me u pretrazi',
 	'account.privacy.follow': 'Dopusti drugima da me prate',
 	'account.privacy.board': 'Prikaži me na ljestvici poretka',
@@ -101,7 +108,8 @@ export const account: Record<string, string> = {
 	'account.boardAll': 'Svi',
 	'account.boardFriends': 'Prijatelji',
 	'account.boardEmpty': 'Prazno: ljestvica počinje od {score} bodova.',
-	'account.boardNoFriends': 'Ovdje će se pojaviti prijatelji — međusobna praćenja koja već imaju rezultat.',
+	'account.boardNoFriends':
+		'Ovdje će se pojaviti prijatelji — međusobna praćenja koja već imaju rezultat.',
 	'account.errorNotAllowed': 'Nije dopušteno — ova je osoba možda onemogućila praćenje.',
 	'account.securityTitle': 'Lozinka i brisanje',
 	'account.passwordCurrent': 'Trenutna lozinka',
@@ -110,9 +118,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Lozinka je promijenjena.',
 	'account.passwordGoogle': 'Prijavljujete se putem Googlea — ovdje nema zasebne lozinke.',
 	'account.deleteTitle': 'Obriši račun',
-	'account.deleteHint': 'Brisanje se ne može poništiti: profil, korisničko ime (@handle), praćenja, bodovi i rekordi bit će trajno obrisani.',
+	'account.deleteHint':
+		'Brisanje se ne može poništiti: profil, korisničko ime (@handle), praćenja, bodovi i rekordi bit će trajno obrisani.',
 	'account.deletePassword': 'Lozinka za potvrdu',
 	'account.deleteConfirm': 'Da, obriši',
 	'account.deleteCancel': 'Odustani',
-	'account.errorPasswordNeeded': 'Potrebna je lozinka za potvrdu.',
+	'account.errorPasswordNeeded': 'Potrebna je lozinka za potvrdu.'
 };

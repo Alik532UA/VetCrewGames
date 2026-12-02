@@ -1,6 +1,6 @@
 import { resolve } from '$app/paths';
-import { logService } from '$lib/services/logService.svelte';
-import { freshLoad } from '$lib/utils/staleBuild';
+import { logService } from '#lib/services/logService.svelte.ts';
+import { freshLoad } from '#lib/utils/staleBuild.ts';
 
 /**
  * РЕЄСТРАЦІЯ SERVICE WORKER І ОНОВЛЕННЯ ПРИ ПОВЕРНЕННІ В ЗАСТОСУНОК.
@@ -58,7 +58,7 @@ export async function resume(registration: ServiceWorkerRegistration, hooks: Pwa
 async function register(hooks: PwaHooks) {
 	let registration: ServiceWorkerRegistration;
 	// Корінь застосунку — з `resolve()`: у браузері це абсолютний `/VetCrewGames/`.
-	const scope = resolve('/');
+	const scope = resolve('');
 	try {
 		registration = await navigator.serviceWorker.register(`${scope}service-worker.js`, {
 			scope,

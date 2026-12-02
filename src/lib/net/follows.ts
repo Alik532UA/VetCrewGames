@@ -1,6 +1,6 @@
 import { connect } from './firebase';
 import { readProfile, type Profile } from './account';
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * ПІДПИСКИ, і друзі як їхня взаємність.

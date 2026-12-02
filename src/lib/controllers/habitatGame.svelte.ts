@@ -1,15 +1,15 @@
-import { randomFor } from '$lib/utils/seededRandom';
+import { randomFor } from '#lib/utils/seededRandom.ts';
 import {
 	buildHabitatRound,
 	getNextHabitatEntry,
 	habitatEntryById,
 	type HabitatMode,
 	type HabitatRound
-} from '$lib/config/habitat-game';
-import { playerData } from '$lib/services/playerData.svelte';
-import { GAME_ID } from '$lib/config/menu-games';
-import { maxRoundPoints, roundPoints } from '$lib/config/scoring';
-import type { RoundOutcome } from '$lib/types/game';
+} from '#lib/config/habitat-game.ts';
+import { playerData } from '#lib/services/playerData.svelte.ts';
+import { GAME_ID } from '#lib/config/menu-games.ts';
+import { maxRoundPoints, roundPoints } from '#lib/config/scoring.ts';
+import type { RoundOutcome } from '#lib/types/game.ts';
 
 /** Як скінчився раунд: усе влучно, частково (без зайвих), чи з помилкою. */
 export function outcomeOf(round: HabitatRound, selected: readonly string[]): RoundOutcome {

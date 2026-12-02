@@ -30,10 +30,16 @@ export const habitat = {
 	'habitat.biome.tundra': 'Tundra',
 	'habitat.biome.ocean': 'Oceano',
 	'habitat.biome.freshwater': 'Acque dolci',
-	'habitat.lion.note': 'L\'Asia non è un errore: qualche centinaio di leoni asiatici vive ancora nella foresta di Gir, nell\'India occidentale. È tutto ciò che rimane di una popolazione che un tempo si estendeva dalla Grecia all\'India.',
-	'habitat.camel.note': 'Anche l\'Australia ospita cammelli: centinaia di migliaia di dromedari inselvatichiti. Furono introdotti nel XIX secolo per il trasporto e successivamente liberati; non sono originari del continente.',
-	'habitat.bison.note': 'Si tratta di due specie diverse: il bisonte americano e il bisonte europeo (o bonaso). Il bisonte europeo è stato salvato a partire dai dodici esemplari rimasti negli zoo e reintrodotto nelle foreste di Polonia e Bielorussia.',
-	'habitat.lemur.note': 'I lemuri vivono solo in Madagascar, un\'isola al largo dell\'Africa, e in nessun altro luogo in natura. Le specie come questa sono definite endemiche.',
-	'habitat.penguin.note': 'Non tutti i pinguini vivono tra i ghiacci: il pinguino delle Galápagos vive all\'equatore, e il pinguino del Capo sulle calde coste del Sudafrica. Ciò che condividono è l\'emisfero australe, non il freddo.',
-	'habitat.raccoon.note': 'I procioni vivono anche in Europa, ma sono stati introdotti: alcuni fuggirono da allevamenti di animali da pelliccia in Germania negli anni \'30, e oggi se ne contano centinaia di migliaia. Per gli ecosistemi europei costituiscono una specie alloctona.',
+	'habitat.lion.note':
+		"L'Asia non è un errore: qualche centinaio di leoni asiatici vive ancora nella foresta di Gir, nell'India occidentale. È tutto ciò che rimane di una popolazione che un tempo si estendeva dalla Grecia all'India.",
+	'habitat.camel.note':
+		"Anche l'Australia ospita cammelli: centinaia di migliaia di dromedari inselvatichiti. Furono introdotti nel XIX secolo per il trasporto e successivamente liberati; non sono originari del continente.",
+	'habitat.bison.note':
+		'Si tratta di due specie diverse: il bisonte americano e il bisonte europeo (o bonaso). Il bisonte europeo è stato salvato a partire dai dodici esemplari rimasti negli zoo e reintrodotto nelle foreste di Polonia e Bielorussia.',
+	'habitat.lemur.note':
+		"I lemuri vivono solo in Madagascar, un'isola al largo dell'Africa, e in nessun altro luogo in natura. Le specie come questa sono definite endemiche.",
+	'habitat.penguin.note':
+		"Non tutti i pinguini vivono tra i ghiacci: il pinguino delle Galápagos vive all'equatore, e il pinguino del Capo sulle calde coste del Sudafrica. Ciò che condividono è l'emisfero australe, non il freddo.",
+	'habitat.raccoon.note':
+		"I procioni vivono anche in Europa, ma sono stati introdotti: alcuni fuggirono da allevamenti di animali da pelliccia in Germania negli anni '30, e oggi se ne contano centinaia di migliaia. Per gli ecosistemi europei costituiscono una specie alloctona."
 } as const;

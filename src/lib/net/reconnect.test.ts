@@ -52,7 +52,7 @@ vi.mock('./firebase', () => ({
 	connect: async () => ({ uid: 'uid-host', db: {} }),
 	serverNow: () => Date.now()
 }));
-vi.mock('$lib/services/logService.svelte', () => ({
+vi.mock('#lib/services/logService.svelte.ts', () => ({
 	logService: { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
 }));
 vi.mock('firebase/database', () => ({
@@ -93,10 +93,10 @@ vi.mock('firebase/database', () => ({
 	serverTimestamp: () => SERVER_TIME
 }));
 
-const { logService } = await import('$lib/services/logService.svelte');
+const { logService } = await import('#lib/services/logService.svelte.ts');
 const { trackPresence, watchConnected } = await import('./presence');
 const { publishRoom, updatePlayers } = await import('./lobby');
-const { ROOM_BEAT_MS } = await import('$lib/config/roomLife');
+const { ROOM_BEAT_MS } = await import('#lib/config/roomLife.ts');
 
 const MINE = 'presence/42/uid-host';
 

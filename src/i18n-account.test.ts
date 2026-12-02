@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { LANGUAGES as ALL_LANGUAGES } from '$lib/i18n/routing';
-import { loadAccountText } from '$lib/i18n/account';
-import { account as uk } from '$lib/i18n/account/uk';
+import { LANGUAGES as ALL_LANGUAGES } from '#lib/i18n/routing.ts';
+import { loadAccountText } from '#lib/i18n/account/index.ts';
+import { account as uk } from '#lib/i18n/account/uk.ts';
 
 /**
  * СЛОВНИК АКАУНТА: 42 мови, один набір ключів.
@@ -25,7 +25,8 @@ describe('словник акаунта', () => {
 			const dict = await loadAccountText(lang);
 			for (const key of keys) {
 				const value = dict[key];
-				if (typeof value !== 'string' || value.trim() === '') problems.push(`${lang}: бракує ${key}`);
+				if (typeof value !== 'string' || value.trim() === '')
+					problems.push(`${lang}: бракує ${key}`);
 			}
 			for (const key of Object.keys(dict)) {
 				if (!keys.includes(key)) problems.push(`${lang}: зайвий ${key}`);

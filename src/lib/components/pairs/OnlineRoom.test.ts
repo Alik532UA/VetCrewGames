@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render } from '@testing-library/svelte';
 import { flushSync } from 'svelte';
-import { LocalRoom } from '$lib/net/localRoom';
-import { rosterOf } from '$lib/utils/roster';
-import type { Member, RoomInfo } from '$lib/net/roomTypes';
-import { crossGameLinks } from '$lib/utils/crossGame';
+import { LocalRoom } from '#lib/net/localRoom.ts';
+import { rosterOf } from '#lib/utils/roster.ts';
+import type { Member, RoomInfo } from '#lib/net/roomTypes.ts';
+import { crossGameLinks } from '#lib/utils/crossGame.ts';
 
 /**
  * ЕКРАН ПІДСУМКУ «ЗНАЙДИ ПАРУ» — хто що бачить, коли партію дограно (аудит
@@ -18,11 +18,11 @@ import { crossGameLinks } from '$lib/utils/crossGame';
  * червоніє «господар без пари».
  */
 
-vi.mock('$lib/services/settings.svelte', () => ({
+vi.mock('#lib/services/settings.svelte.ts', () => ({
 	settings: { addScore: vi.fn(), locale: 'uk', font: 'default' }
 }));
 
-const { PairsMatch } = await import('$lib/controllers/pairsMatch.svelte');
+const { PairsMatch } = await import('#lib/controllers/pairsMatch.svelte.ts');
 const { default: OnlineRoom } = await import('./OnlineRoom.svelte');
 
 const HOST = 'uid-host';

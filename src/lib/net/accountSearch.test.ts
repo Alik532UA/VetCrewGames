@@ -33,7 +33,7 @@ vi.mock('./firebase', () => ({
 	connect: async () => ({ uid: 'uid-me', db: {} }),
 	forget: () => {}
 }));
-vi.mock('$lib/services/logService.svelte', () => ({
+vi.mock('#lib/services/logService.svelte.ts', () => ({
 	logService: { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
 }));
 vi.mock('firebase/database', () => ({

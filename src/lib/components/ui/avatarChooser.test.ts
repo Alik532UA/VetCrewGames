@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
-import { AVATAR_COLORS, AVATAR_ICONS } from '$lib/config/avatars';
+import { AVATAR_COLORS, AVATAR_ICONS } from '#lib/config/avatars.ts';
 
 /**
  * АВАТАРКА ПОРУЧ З ІМЕНЕМ (прохання автора 2026-09-26): плитка-кнопка у формі входу, а
@@ -49,9 +49,9 @@ const loadAccountText = vi.fn(async () => {
 	return dict;
 });
 
-vi.mock('$lib/i18n', () => ({ t: (key: string) => key, formatFont: (s: string) => s }));
-vi.mock('$lib/i18n/account', () => ({ loadAccountText }));
-vi.mock('$lib/services/settings.svelte', () => ({ settings: { locale: 'uk' } }));
+vi.mock('#lib/i18n/index.ts', () => ({ t: (key: string) => key, formatFont: (s: string) => s }));
+vi.mock('#lib/i18n/account/index.ts', () => ({ loadAccountText }));
+vi.mock('#lib/services/settings.svelte', () => ({ settings: { locale: 'uk' } }));
 
 const { default: AvatarChooser } = await import('./AvatarChooser.svelte');
 

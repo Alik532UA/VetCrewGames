@@ -1,10 +1,10 @@
 <script lang="ts">
-	import type { QuizMatch } from '$lib/controllers/quizMatch.svelte';
-	import type { Role } from '$lib/net/roomTypes';
-	import OnlineLobby from '$lib/components/pairs/OnlineLobby.svelte';
+	import type { QuizMatch } from '#lib/controllers/quizMatch.svelte.ts';
+	import type { Role } from '#lib/net/roomTypes.ts';
+	import OnlineLobby from '#lib/components/pairs/OnlineLobby.svelte';
 	import QuizGamePicker from './QuizGamePicker.svelte';
 	import QuizPacePicker from './QuizPacePicker.svelte';
-	import type { RoomPace } from '$lib/config/quizOnline';
+	import type { RoomPace } from '#lib/config/quizOnline.ts';
 
 	/**
 	 * ЛОБІ ВІКТОРИНИ = спільне лобі плюс НАБІР ІГОР цієї кімнати.

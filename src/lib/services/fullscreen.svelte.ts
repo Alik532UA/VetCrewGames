@@ -1,5 +1,5 @@
-import { browser } from '$app/environment';
-import { logService } from '$lib/services/logService.svelte';
+import { browser } from '$app/env';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * Повноекранний режим — лише там, де браузер його справді ВМІЄ.
@@ -57,7 +57,9 @@ export function canFullscreen(): boolean {
 export function isStandalone(): boolean {
 	if (!browser) return false;
 	const nav = navigator as Navigator & { standalone?: boolean };
-	return nav.standalone === true || window.matchMedia?.('(display-mode: standalone)').matches === true;
+	return (
+		nav.standalone === true || window.matchMedia?.('(display-mode: standalone)').matches === true
+	);
 }
 
 /** Що робить натиск кнопки шапки. `hidden` — кнопки немає зовсім. */

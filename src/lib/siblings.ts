@@ -25,7 +25,7 @@
  *
  * ## Keep this file identical everywhere
  *
- * It imports nothing on purpose — not `$lib/i18n/locales`, not `$app/paths`. A copy
+ * It imports nothing on purpose — not `#lib/i18n/locales`, not `$app/paths`. A copy
  * that reaches for local types stops being a copy, and then syncing eight of them
  * means reading eight diffs instead of one. Repo-specific checking is the test's
  * job, not this module's.

@@ -1,18 +1,18 @@
 import { describe, expect, it, vi } from 'vitest';
-import { LocalRoom } from '$lib/net/localRoom';
-import { rosterOf } from '$lib/utils/roster';
-import type { Member, Move, RoomInfo, RoomSnapshot, RoomTransport } from '$lib/net/roomTypes';
+import { LocalRoom } from '#lib/net/localRoom.ts';
+import { rosterOf } from '#lib/utils/roster.ts';
+import type { Member, Move, RoomInfo, RoomSnapshot, RoomTransport } from '#lib/net/roomTypes.ts';
 
 /*
  * Налаштування підмінені, як і в решті тестів контролерів: справжній синглтон у
  * конструкторі питає `window.matchMedia`, якого в jsdom немає.
  */
 const addScore = vi.fn();
-vi.mock('$lib/services/settings.svelte', () => ({ settings: { addScore } }));
+vi.mock('#lib/services/settings.svelte.ts', () => ({ settings: { addScore } }));
 
 const { PairsMatch, PEEK_MS } = await import('./pairsMatch.svelte');
 const { TURN_LIMIT_MS } = await import('./turnLimit');
-const { logService } = await import('$lib/services/logService.svelte');
+const { logService } = await import('#lib/services/logService.svelte.ts');
 
 /**
  * Спільна партія «Знайди пару» — на двох учасниках в одному процесі.

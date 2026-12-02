@@ -12,8 +12,8 @@ import { as, closeAll, peek, sameUserTwice, signedIn, type Connection } from './
  * Зворотні експерименти: не збільшувати номер зʼєднання в `keepNode` — червоніє
  * перший (вузол після повернення не зʼявляється); не слухати свій вузол — другий.
  */
-vi.mock('$lib/net/firebase', async () => {
-	const { currentConnection } = await import('$lib/net/emulatorSession');
+vi.mock('#lib/net/firebase.ts', async () => {
+	const { currentConnection } = await import('#lib/net/emulatorSession.ts');
 	return {
 		connect: currentConnection,
 		forget: () => {},

@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { Carrot, ChartColumn, Dices, Dna, LayoutGrid, MapPin, Scale } from 'lucide-svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import { langPath, type Language } from '$lib/i18n/routing';
-	import { pickRandomRoute } from '$lib/services/randomGame';
-	import type { GameId, MenuGame } from '$lib/config/menu-games';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { langPath, type Language } from '#lib/i18n/routing.ts';
+	import { pickRandomRoute } from '#lib/services/randomGame.ts';
+	import type { GameId, MenuGame } from '#lib/config/menu-games.ts';
 	import DynamicIcon from './ui/DynamicIcon.svelte';
 
 	/**

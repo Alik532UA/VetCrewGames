@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { formatFont } from '$lib/i18n';
-	import CountryPicker from '$lib/components/ui/CountryPicker.svelte';
+	import { formatFont } from '#lib/i18n/index.ts';
+	import CountryPicker from '#lib/components/ui/CountryPicker.svelte';
 
 	/**
 	 * ПРОФІЛЬ: те, що бачать інші. Два імені й прапор.

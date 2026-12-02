@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { LobbyRoom, LobbyWatcher } from '$lib/net/lobby';
-import type { OwnRoom } from '$lib/net/ownRooms';
+import type { LobbyRoom, LobbyWatcher } from '#lib/net/lobby.ts';
+import type { OwnRoom } from '#lib/net/ownRooms.ts';
 
 /**
  * Перелік кімнат і свої партії — одне джерело для всіх спільних ігор.
@@ -54,19 +54,19 @@ const updateGames = vi.fn<
 	(gameId: string, code: string, games: Record<string, number>) => Promise<void>
 >(async () => {});
 
-vi.mock('$lib/net/lobby', () => ({ watchLobby, publishRoom, updateGames }));
+vi.mock('#lib/net/lobby.ts', () => ({ watchLobby, publishRoom, updateGames }));
 
 /**
  * Гра переліку. Тепер це АДРЕСА гілки (`lobby/{gameId}`), а не фільтр: кімнати
  * чужої гри в підписку просто не приходять, а свої партії відсіюються за полем.
  */
 const GAME = 'quiz';
-vi.mock('$lib/net/ownRooms', () => ({ listOwnRooms }));
-vi.mock('$lib/net/follows', () => ({ friendUids }));
+vi.mock('#lib/net/ownRooms.ts', () => ({ listOwnRooms }));
+vi.mock('#lib/net/follows.ts', () => ({ friendUids }));
 /** Серверний час — на годину попереду годинника пристрою: стан кімнат звіряється ним. */
 const SERVER_AHEAD_MS = 60 * 60_000;
 const serverTime = vi.fn<() => Promise<number>>();
-vi.mock('$lib/net/firebase', () => ({
+vi.mock('#lib/net/firebase.ts', () => ({
 	serverNow: () => Date.now(),
 	serverTime: () => serverTime()
 }));

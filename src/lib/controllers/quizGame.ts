@@ -1,5 +1,5 @@
-import { habitatModeOf, type QuizStep } from '$lib/config/quizOnline';
-import { POPULATION_TRIO } from '$lib/utils/quizDeck';
+import { habitatModeOf, type QuizStep } from '#lib/config/quizOnline.ts';
+import { POPULATION_TRIO } from '#lib/utils/quizDeck.ts';
 import { FamilyGameController, familySettled, type FamilyView } from './familyGame.svelte';
 import {
 	answerKeyOf,

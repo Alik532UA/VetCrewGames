@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { T } from '@threlte/core';
-	import { WORLD_RADIUS, type Terrain } from '$lib/reserve/terrain';
-	import { GROUND_COLOR } from '$lib/reserve/palette';
-	import type { ReserveBiome } from '$lib/reserve/species';
+	import { WORLD_RADIUS, type Terrain } from '#lib/reserve/terrain.ts';
+	import { GROUND_COLOR } from '#lib/reserve/palette.ts';
+	import type { ReserveBiome } from '#lib/reserve/species.ts';
 	import { growInBatches } from './growInBatches.svelte';
 	import DecorPiece from './DecorPiece.svelte';
 	import RiverRibbon from './RiverRibbon.svelte';

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { BINARY_POINTS } from '$lib/config/scoring';
-import { myths } from '$lib/config/myth-game';
+import { BINARY_POINTS } from '#lib/config/scoring.ts';
+import { myths } from '#lib/config/myth-game.ts';
 
 /**
  * Логіка партії тепер тестується без монтування DOM (CODE-QUALITY-v8 § 3.1) —
@@ -42,11 +42,11 @@ const playerMock = { addScore: vi.fn(), finishGame: vi.fn() };
  * `importOriginal` лишає модулю всі інші експорти — тобто наступний імпорт у
  * графі не ламає цей тест.
  */
-vi.mock('$lib/services/storage', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/services/storage')>()),
+vi.mock('#lib/services/storage.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/services/storage.ts')>()),
 	storage: storageMock
 }));
-vi.mock('$lib/services/playerData.svelte', () => ({ playerData: playerMock }));
+vi.mock('#lib/services/playerData.svelte.ts', () => ({ playerData: playerMock }));
 
 const { MythGameController } = await import('./mythGame.svelte');
 
@@ -101,7 +101,11 @@ describe('MythGameController', () => {
 		game.answer(!game.current!.isTrue);
 
 		expect(game.history.map((q) => q.id)).toEqual([first.id, game.current!.id]);
-		expect(game.history[0]).toMatchObject({ answered: true, isCorrect: true, selectedTrue: first.isTrue });
+		expect(game.history[0]).toMatchObject({
+			answered: true,
+			isCorrect: true,
+			selectedTrue: first.isTrue
+		});
 		expect(game.history[1]).toMatchObject({ answered: true, isCorrect: false });
 		expect(game.history[0], 'знімок, а не саме питання').not.toBe(first);
 	});

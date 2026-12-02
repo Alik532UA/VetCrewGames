@@ -203,5 +203,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'זה כבר קיים במכלאה.',
 	'reserve.reject.water-nearby': 'יש מקור מים טבעי ממש כאן — אין צורך לחפור.',
 	'reserve.reject.bad-amount': 'זו אינה כמות מזון תקינה.',
-	'reserve.noHistory': 'אין שינויים עדיין.',
+	'reserve.noHistory': 'אין שינויים עדיין.'
 } as const;

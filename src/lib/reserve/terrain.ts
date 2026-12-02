@@ -1,4 +1,4 @@
-import { seededRandom } from '$lib/utils/seededRandom';
+import { seededRandom } from '#lib/utils/seededRandom.ts';
 import { RESERVE_HALF_MAX } from './plot';
 import { CELL_WORLD, spiralCell } from './grid';
 import { PALETTE, SCATTERED, type Palette } from './palette';

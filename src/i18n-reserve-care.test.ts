@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { LANGUAGES } from '$lib/i18n/routing';
-import { loadReserveCareText } from '$lib/i18n/reserveCare';
-import { reserveCare as uk } from '$lib/i18n/reserveCare/uk';
+import { LANGUAGES } from '#lib/i18n/routing.ts';
+import { loadReserveCareText } from '#lib/i18n/reserveCare/index.ts';
+import { reserveCare as uk } from '#lib/i18n/reserveCare/uk.ts';
 
 /**
  * ПАРИТЕТ СЛОВНИКА ВИБОРУ «НАЙНЯТИ / ЗРОБИТИ САМОМУ» — бо `check:i18n` його

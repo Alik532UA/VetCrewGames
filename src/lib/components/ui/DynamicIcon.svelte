@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { IconProps, Sun } from 'lucide-svelte';
-	import { hydrated } from '$lib/services/hydration.svelte';
+	import { hydrated } from '#lib/services/hydration.svelte.ts';
 
 	/**
 	 * ЗНАЧОК, ВИБРАНИЙ ПІД ЧАС ВИКОНАННЯ, — лише так, і гейт `src/hydration-safe.test.ts`

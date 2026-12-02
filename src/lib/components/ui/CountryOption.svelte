@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatFont } from '$lib/i18n';
+	import { formatFont } from '#lib/i18n/index.ts';
 	import Flag from './Flag.svelte';
 
 	/**
@@ -43,16 +43,7 @@
 		onpick: (code: string) => void;
 	}
 
-	let {
-		code,
-		name,
-		id,
-		testId,
-		chosen,
-		active,
-		flagsOnly = false,
-		onpick
-	}: Props = $props();
+	let { code, name, id, testId, chosen, active, flagsOnly = false, onpick }: Props = $props();
 </script>
 
 <!--

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { envelopeOf } from './roomEnvelope';
-import type { RoomSnapshot } from '$lib/net/roomTypes';
+import type { RoomSnapshot } from '#lib/net/roomTypes.ts';
 
 /**
  * СПІЛЬНІ ПОЛЯ КІМНАТИ — одним розкладом на обидві гри (аудит 2026-09-25).

@@ -1,12 +1,12 @@
-import { randomCrewName } from '$lib/config/crewNames';
-import { isAvatar } from '$lib/config/avatars';
-import { NAME_KEY, initialName, rerollIfTaken } from '$lib/config/playerName';
-import { crewTranslate, loadCrewNames } from '$lib/i18n/crew';
-import { storage } from '$lib/services/storage';
-import { preferredCountry, rememberCountry } from '$lib/services/countryPref';
-import { profileName, pushName } from '$lib/services/nameSync';
-import { playerAvatar } from '$lib/services/playerAvatar.svelte';
-import { pullAvatar, pushAvatar } from '$lib/services/avatarSync';
+import { randomCrewName } from '#lib/config/crewNames.ts';
+import { isAvatar } from '#lib/config/avatars.ts';
+import { NAME_KEY, initialName, rerollIfTaken } from '#lib/config/playerName.ts';
+import { crewTranslate, loadCrewNames } from '#lib/i18n/crew/index.ts';
+import { storage } from '#lib/services/storage.ts';
+import { preferredCountry, rememberCountry } from '#lib/services/countryPref.ts';
+import { profileName, pushName } from '#lib/services/nameSync.ts';
+import { playerAvatar } from '#lib/services/playerAvatar.svelte.ts';
+import { pullAvatar, pushAvatar } from '#lib/services/avatarSync.ts';
 
 /**
  * ХТО Я В КІМНАТІ: підпис, прапор і аватар (останній — лише гетер над спільним

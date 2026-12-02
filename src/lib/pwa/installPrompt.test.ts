@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { canPromptInstall, promptInstall } from './installPrompt';
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * ВСТАНОВЛЕННЯ ОДНИМ НАТИСКОМ (прохання автора 2026-09-29, відповідь 2 — «A»).

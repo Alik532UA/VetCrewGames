@@ -1,5 +1,5 @@
-import { EMULATOR } from '$lib/net/emulator';
-import { RULES_VERSION } from '$lib/net/rulesVersion';
+import { EMULATOR } from '#lib/net/emulator.ts';
+import { RULES_VERSION } from '#lib/net/rulesVersion.ts';
 import { buildLogReport } from './logReport';
 import { logService } from './logService.svelte';
 

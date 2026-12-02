@@ -1,10 +1,10 @@
-import { env } from '$env/dynamic/public';
-import { dev } from '$app/environment';
+import type { HandleClientError } from '@sveltejs/kit/hooks';
+import { PUBLIC_SENTRY_DSN } from '$app/env/public';
+import { dev } from '$app/env';
 import { page, updated } from '$app/state';
-import { logService } from '$lib/services/logService.svelte';
-import { hasAccount } from '$lib/services/accountFlag';
-import { chunkMissing, reloadOnce } from '$lib/utils/staleBuild';
-import type { HandleClientError } from '@sveltejs/kit';
+import { logService } from '#lib/services/logService.svelte.ts';
+import { hasAccount } from '#lib/services/accountFlag.ts';
+import { chunkMissing, reloadOnce } from '#lib/utils/staleBuild.ts';
 
 /**
  * СИНХРОНІЗАЦІЯ РАХУНКУ — і лише для того, у кого є акаунт.
@@ -33,7 +33,7 @@ import type { HandleClientError } from '@sveltejs/kit';
  * стосується — його веде контролер акаунта (`signedOut()`).
  */
 if (hasAccount()) {
-	void import('$lib/services/playerSync')
+	void import('#lib/services/playerSync.ts')
 		.then(({ startPlaySync }) => startPlaySync())
 		.catch((error: unknown) => {
 			logService.warn('network', 'score sync not started', { reason: String(error) });
@@ -49,7 +49,7 @@ if (hasAccount()) {
  * `$app/state` у `src/lib/` ламає тести.
  */
 if (!dev) {
-	void import('$lib/pwa/register')
+	void import('#lib/pwa/register.ts')
 		.then(({ startPwa }) =>
 			startPwa({ checkUpdate: () => updated.check(), routeId: () => page.route.id })
 		)
@@ -95,7 +95,7 @@ if (!dev) {
  * місці. Видалення пакета зробило б цей крок правкою коду, а не змінною
  * середовища.
  */
-const DSN = env.PUBLIC_SENTRY_DSN || '';
+const DSN = PUBLIC_SENTRY_DSN || '';
 
 /**
  * Обіцянка ініціалізації, або `null`, коли трекера немає.
@@ -157,10 +157,26 @@ const tracker =
  * помилки РЕНДЕРУ, а слухач `window.error` — помилки з обробників подій. Помилку
  * `load` не бачив ні той, ні той, і у звіті бета-тестувальника її не було.
  */
-export const handleError: HandleClientError = async ({ error, event, status, message }) => {
-	if (typeof message === 'string' && message.includes('ResizeObserver loop')) return;
+export const handleError: HandleClientError = async ({ kind, error, event }) => {
+	const message =
+		kind === 'framework'
+			? error.message
+			: error instanceof Error
+				? error.message
+				: typeof error === 'object' && error !== null && 'message' in error
+					? String((error as { message: unknown }).message)
+					: String(error);
+
+	const status =
+		kind === 'framework'
+			? error.status
+			: typeof error === 'object' && error !== null && 'status' in error
+				? Number((error as { status: unknown }).status)
+				: 500;
+
+	if (message.includes('ResizeObserver loop')) return;
 	const route = event.route.id ?? 'unknown';
-	logService.error('app', 'Unhandled client error', { message, status, route });
+	logService.error('app', 'Unhandled client error', { message, status, route, kind });
 
 	/*
 	 * ЗАБРАКЛО ЧАСТИНИ ЗАСТОСУНКУ — ВЕЗЕМО ЛЮДИНУ ТУДИ, КУДИ ВОНА ЙШЛА.

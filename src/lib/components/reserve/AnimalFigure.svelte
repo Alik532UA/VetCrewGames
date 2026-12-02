@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { T } from '@threlte/core';
-	import type { Animal } from '$lib/reserve/types';
+	import type { Animal } from '#lib/reserve/types.ts';
 	import type { Doing } from './animalLife';
 	import AnimalMark from './AnimalMark.svelte';
 	import AnimalVitals from './AnimalVitals.svelte';

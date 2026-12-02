@@ -1,5 +1,5 @@
 import { connect, forget } from './firebase';
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * АКАУНТ: привʼязка до анонімного входу, профіль, псевдонім.

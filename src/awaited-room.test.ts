@@ -58,7 +58,7 @@ describe('умови появи смуги', () => {
 	it('смуга монтується сама, а не через layout', () => {
 		expect(GLUE, 'без `mount()` смугу не побачить ніхто').toContain('mount(panel.default');
 		expect(LAYOUT, 'layout мусить лише кликати підключення').toContain(
-			"import('$lib/features/awaitedBanner')"
+			"import('#lib/features/awaitedBanner.ts')"
 		);
 	});
 
@@ -68,8 +68,8 @@ describe('умови появи смуги', () => {
 	 * бути ні компонента, ні контролера.
 	 */
 	it('layout не тягне смугу статично', () => {
-		expect(LAYOUT).not.toContain("from '$lib/components/AwaitedRoom.svelte'");
-		expect(LAYOUT).not.toContain("from '$lib/controllers/awaitedRoom.svelte'");
+		expect(LAYOUT).not.toContain("from '#lib/components/AwaitedRoom.svelte'");
+		expect(LAYOUT).not.toContain("from '#lib/controllers/awaitedRoom.svelte'");
 	});
 });
 

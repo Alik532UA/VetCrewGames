@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
-	import { t } from '$lib/i18n';
+	import { t } from '#lib/i18n/index.ts';
 
 	/**
 	 * ЯК ЗВʼЯЗАТИСЯ З РОЗРОБНИКОМ — чотири месенджери значками (прохання автора 2026-09-27).
@@ -23,10 +23,30 @@
 	let { scope }: { scope: string } = $props();
 
 	const CONTACTS = [
-		{ id: 'telegram', icon: 'message_telegram_512.svg', name: 'Telegram', url: 'https://t.me/alik532' },
-		{ id: 'viber', icon: 'message_viber_512.svg', name: 'Viber', url: 'viber://chat?number=%2B380937251208' },
-		{ id: 'whatsapp', icon: 'message_whatsapp_512.svg', name: 'WhatsApp', url: 'https://wa.me/380937251208' },
-		{ id: 'linkedin', icon: 'message_linkedin_512.svg', name: 'LinkedIn', url: 'https://linkedin.com/in/alik-qa-engineer' }
+		{
+			id: 'telegram',
+			icon: 'message_telegram_512.svg',
+			name: 'Telegram',
+			url: 'https://t.me/alik532'
+		},
+		{
+			id: 'viber',
+			icon: 'message_viber_512.svg',
+			name: 'Viber',
+			url: 'viber://chat?number=%2B380937251208'
+		},
+		{
+			id: 'whatsapp',
+			icon: 'message_whatsapp_512.svg',
+			name: 'WhatsApp',
+			url: 'https://wa.me/380937251208'
+		},
+		{
+			id: 'linkedin',
+			icon: 'message_linkedin_512.svg',
+			name: 'LinkedIn',
+			url: 'https://linkedin.com/in/alik-qa-engineer'
+		}
 	] as const;
 </script>
 
@@ -43,7 +63,7 @@
 				aria-label={`${t('problem.writeVia')} ${contact.name}`}
 				data-testid="{scope}-contact-{contact.id}-link"
 			>
-				<img src={asset(`/svg/social/${contact.icon}`)} alt="" width="28" height="28" />
+				<img src={asset(`svg/social/${contact.icon}`)} alt="" width="28" height="28" />
 			</a>
 		</li>
 	{/each}

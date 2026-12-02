@@ -1,6 +1,6 @@
 import { listedSince } from './roomEntry';
-import type { LobbyRoom } from '$lib/net/lobby';
-import type { Seek } from '$lib/net/seek';
+import type { LobbyRoom } from '#lib/net/lobby.ts';
+import type { Seek } from '#lib/net/seek.ts';
 import type { OnlineGame } from './crossGame';
 
 /**

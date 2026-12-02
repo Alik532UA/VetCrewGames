@@ -1,12 +1,12 @@
-import { envelopeOf } from '$lib/utils/roomEnvelope';
+import { envelopeOf } from '#lib/utils/roomEnvelope.ts';
 import { RoomEnvelopeState } from './roomEnvelopeState.svelte';
 import { MemoryGameController, type MemoryPlayer } from './memoryGame.svelte';
-import type { Member, Move, RoomSnapshot, RoomTransport } from '$lib/net/roomTypes';
-import { partyOf } from '$lib/utils/roster';
-import { roomLayoutOf } from '$lib/config/memory-game';
+import type { Member, Move, RoomSnapshot, RoomTransport } from '#lib/net/roomTypes.ts';
+import { partyOf } from '#lib/utils/roster.ts';
+import { roomLayoutOf } from '#lib/config/memory-game.ts';
 import { isStallActionLegal, TURN_LIMIT_MS, yieldReadyAt, type TurnState } from './turnLimit';
 import { takeLead } from './takeLead';
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * Скільки невдала пара лишається на екрані, перш ніж перегорнутися.

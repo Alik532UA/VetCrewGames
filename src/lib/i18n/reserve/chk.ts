@@ -13,7 +13,8 @@ export const reserve = {
 	'reserve.origin.official': 'Kamo me fán allük',
 	'reserve.origin.black-market': 'Kamo me le rirrik',
 	'reserve.origin.rescue': 'Amanau',
-	'reserve.origin.official.hint': 'Niwinimang me pwúng me fán allük. Ei esap tongeni niwinsefäliti neirän.',
+	'reserve.origin.official.hint':
+		'Niwinimang me pwúng me fán allük. Ei esap tongeni niwinsefäliti neirän.',
 	'reserve.origin.black-market.hint': 'Kúkkún niwinin — pokiten eman a angei me neirän fán itom.',
 	'reserve.origin.rescue.hint': 'Ese wor niwinin ei man; en kopwe möni napanapen an sai.',
 	'reserve.staff': 'Chón angang',
@@ -23,7 +24,8 @@ export const reserve = {
 	'reserve.reject.no-raid': 'Ese wor achéúfénú.',
 	'reserve.reject.no-ranger': 'Ese wor emön epwe pwonú fán op — ese wor chón mmas.',
 	'reserve.raid.title': 'Chón solä man!',
-	'reserve.raid.text': 'Ra feito pwe repwe nieno man. Mi lamalam epwe wor filikich me mwen sopwonóón eei rán.',
+	'reserve.raid.text':
+		'Ra feito pwe repwe nieno man. Mi lamalam epwe wor filikich me mwen sopwonóón eei rán.',
 	'reserve.raid.drone': 'Tinnato eew drone',
 	'reserve.raid.droneHint': 'Epwe aucheani möni, nge arapakan ese amwesa cha.',
 	'reserve.raid.ambush': 'Op fán iten pwonú fán ammas',
@@ -46,7 +48,8 @@ export const reserve = {
 	'reserve.captiveBorn': 'Upunong fán tümwún',
 	'reserve.release': 'Attanó nón neirän',
 	'reserve.subsidy': 'Alillis: mongö me säfe epwe ssoopwosopwono, a úkútiw wattenóón leeni.',
-	'reserve.gameOver': 'Leen eppetin man a afeiengaw lap seni an änisi. A wesukkun eei kukkun ppiyo.',
+	'reserve.gameOver':
+		'Leen eppetin man a afeiengaw lap seni an änisi. A wesukkun eei kukkun ppiyo.',
 	'reserve.news.death': 'Eman man a mäno seni samau.',
 	'reserve.news.healed': 'Eman man a chikkaróóchu.',
 	'reserve.news.raid': 'Chón solä man ra tolong nón eei leen eppet! Mi lamalam epwe wor finata.',
@@ -56,17 +59,22 @@ export const reserve = {
 	'reserve.news.hunger': 'Emon ese angei an mongö. Kamo mongo ngeni leen isois.',
 	'reserve.news.contractOffered': 'A fiffisitä eew angangen chón awora alillis.',
 	'reserve.news.contractDone': 'A wes angang — liwinin a tolong nón mönien angang.',
-	'reserve.news.contractVoid': 'Chón awora alillis a angeisefälii angang: esap chúen tufich an epwe kapúng.',
+	'reserve.news.contractVoid':
+		'Chón awora alillis a angeisefälii angang: esap chúen tufich an epwe kapúng.',
 	'reserve.news.contractMissed': 'A múrútá atun eew angang — a kitipino itöúchú.',
 	'reserve.news.offerExpired': 'Chón asor rese witiw pönúwen me ra mwökútútiw.',
-	'reserve.news.collapse': 'A kúngitiw pisekin mwöchúr: feiengawan fönúfan a nengeni fán minas fán chommong.',
-	'reserve.milestone': 'A tori eew napanap watte! Leen eppetin man a feeri wattenochun feiöch ngeni eei fönúfan.',
+	'reserve.news.collapse':
+		'A kúngitiw pisekin mwöchúr: feiengawan fönúfan a nengeni fán minas fán chommong.',
+	'reserve.milestone':
+		'A tori eew napanap watte! Leen eppetin man a feeri wattenochun feiöch ngeni eei fönúfan.',
 	'reserve.newGame': 'Popusefäliita',
 	'reserve.saveBroken': 'Ese tongeni anneani minne ka isoni — a poputa eew föün kukkun ppiyo.',
-	'reserve.saveFuture': 'Ei minne ka isoni a feito seni eew fófóún minen mwechen ppiyo. Asoupatsefälii eei sepi.',
+	'reserve.saveFuture':
+		'Ei minne ka isoni a feito seni eew fófóún minen mwechen ppiyo. Asoupatsefälii eei sepi.',
 	'reserve.saveFailed': 'Ese tongeni isoni eei ppiyo: browser a aúkútiw isois.',
 	'reserve.reject.no-money': 'Ese naf möni.',
-	'reserve.reject.subsidy-mode': 'Ese múttir wattenó leeni nupwen mönien angang a chúen nóm fán minas.',
+	'reserve.reject.subsidy-mode':
+		'Ese múttir wattenó leeni nupwen mönien angang a chúen nóm fán minas.',
 	'reserve.reject.not-healthy': 'Ei man ese mwo chikkäsefäl.',
 	'reserve.reject.not-releasable': 'Upunong fán tümwún — esap manau nón neirän.',
 	'reserve.reject.too-stressed': 'Ei man a fökun niuokus ren an epwe attano.',
@@ -96,7 +104,8 @@ export const reserve = {
 	'reserve.inReserve': 'Non ewe leen tümwünün man',
 	'reserve.inReserves': 'Non ekkewe leen tümwünün man',
 	'reserve.inWild': 'Lepeten manun won fanü',
-	'reserve.noVetWarning': 'Eseor tokterin man: ewe man epwe chök tongeni tolong, nge epwe wor kapasen ngaw ngeni ewe monien tümwün.',
+	'reserve.noVetWarning':
+		'Eseor tokterin man: ewe man epwe chök tongeni tolong, nge epwe wor kapasen ngaw ngeni ewe monien tümwün.',
 	'reserve.reject.no-such-species': 'Eei leen tümwünün man ese etiwa eei sokkun man.',
 	'reserve.reject.no-such-enclosure': 'Kopwe akkomw föri ewe leen tettenin man.',
 	'reserve.reject.enclosure-taken': 'Eei leen tettenin man a fen wor man non.',
@@ -134,7 +143,8 @@ export const reserve = {
 	'reserve.goal.release': 'Kapwano emön man ngeni nennier lepeten manun won fanü',
 	'reserve.reject.campaign-done': 'A fen wor eü asilefanü non eei rän.',
 	'reserve.campaign': 'Asilefanü won social media',
-	'reserve.campaignHint': 'Asinei ngeni aramas usun eei leen tümwünün man. Eseor aüchean ngeni fötön fetan me fanü, nge a anapano ewe itöéch.',
+	'reserve.campaignHint':
+		'Asinei ngeni aramas usun eei leen tümwünün man. Eseor aüchean ngeni fötön fetan me fanü, nge a anapano ewe itöéch.',
 	'reserve.toWin': 'Ngeni ne win',
 	'reserve.contract.release': 'Kapwano ruuemon man ngeni nennier lepeten manun won fanü',
 	'reserve.contract.heal': 'Apöchökunasefäli ülümon man pwe repwe manawöch',
@@ -203,5 +213,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'Ei pisek a fen nom nön pwereoch.',
 	'reserve.reject.water-nearby': 'Kolukuku chö chónúk — ese chiwen tufich kofur.',
 	'reserve.reject.bad-amount': 'Ika ese mwönün aukukun mongo.',
-	'reserve.noHistory': 'Ese mwo wor siwil.',
+	'reserve.noHistory': 'Ese mwo wor siwil.'
 } as const;

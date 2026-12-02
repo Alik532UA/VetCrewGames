@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Check, ChevronRight, Minus, X } from 'lucide-svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import type { RoundStatus } from '$lib/types/game';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import type { RoundStatus } from '#lib/types/game.ts';
 	import DynamicIcon from './ui/DynamicIcon.svelte';
 
 	/**

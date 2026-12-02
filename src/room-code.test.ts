@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { makeCode } from '$lib/net/rtdbRoom';
+import { makeCode } from '#lib/net/rtdbRoom.ts';
 
 /**
  * КОД КІМНАТИ: одні цифри, і межі поля збігаються з межами генератора.

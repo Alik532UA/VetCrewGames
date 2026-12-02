@@ -1,4 +1,4 @@
-import { pickOne } from '$lib/utils/seededRandom';
+import { pickOne } from '#lib/utils/seededRandom.ts';
 import { asset } from '$app/paths';
 import { animals, type Animal } from './population-game';
 
@@ -24,7 +24,8 @@ import { animals, type Animal } from './population-game';
  * зображення, якого немає, дає порожню картку, і на зібраному сайті це видно
  * лише оком.
  */
-const foodImage = (id: string): string => asset(`/images/food/${id}.webp`);
+const foodImage = (id: string): string =>
+	asset(`images/food/${id}.webp` as Parameters<typeof asset>[0]);
 
 export interface Food {
 	id: string;
@@ -166,10 +167,30 @@ export interface FeedingSet {
  * дві правильні відповіді.
  */
 export const feedingSets: readonly FeedingSet[] = [
-	{ id: 'cow-tiger', animalIds: ['cow', 'tiger'], foodIds: ['hay', 'meat', 'chocolate'] },
-	{ id: 'panda-penguin', animalIds: ['panda', 'penguin'], foodIds: ['bamboo', 'fish', 'bread'] },
-	{ id: 'koala-monkey', animalIds: ['koala', 'monkey'], foodIds: ['eucalyptus', 'fruit', 'onion'] },
-	{ id: 'horse-cat', animalIds: ['horse', 'cat'], foodIds: ['hay', 'fish', 'milk'] },
+	{
+		id: 'cow-tiger',
+		animalIds: ['cow', 'tiger'],
+		foodIds: ['hay', 'meat', 'chocolate']
+	},
+
+	{
+		id: 'panda-penguin',
+		animalIds: ['panda', 'penguin'],
+		foodIds: ['bamboo', 'fish', 'bread']
+	},
+
+	{
+		id: 'koala-monkey',
+		animalIds: ['koala', 'monkey'],
+		foodIds: ['eucalyptus', 'fruit', 'onion']
+	},
+
+	{
+		id: 'horse-cat',
+		animalIds: ['horse', 'cat'],
+		foodIds: ['hay', 'fish', 'milk']
+	},
+
 	{
 		id: 'chicken-squirrel',
 		animalIds: ['chicken', 'squirrel'],
@@ -180,9 +201,25 @@ export const feedingSets: readonly FeedingSet[] = [
 		animalIds: ['hedgehog', 'capybara'],
 		foodIds: ['insects', 'hay', 'avocado']
 	},
-	{ id: 'elephant-wolf', animalIds: ['elephant', 'wolf'], foodIds: ['fruit', 'meat', 'bread'] },
-	{ id: 'parrot-seal', animalIds: ['parrot', 'seal'], foodIds: ['nuts', 'fish', 'avocado'] },
-	{ id: 'whale-sheep', animalIds: ['blue_whale', 'sheep'], foodIds: ['krill', 'hay', 'onion'] },
+
+	{
+		id: 'elephant-wolf',
+		animalIds: ['elephant', 'wolf'],
+		foodIds: ['fruit', 'meat', 'bread']
+	},
+
+	{
+		id: 'parrot-seal',
+		animalIds: ['parrot', 'seal'],
+		foodIds: ['nuts', 'fish', 'avocado']
+	},
+
+	{
+		id: 'whale-sheep',
+		animalIds: ['blue_whale', 'sheep'],
+		foodIds: ['krill', 'hay', 'onion']
+	},
+
 	{
 		id: 'lion-anteater',
 		animalIds: ['lion', 'giant_anteater'],

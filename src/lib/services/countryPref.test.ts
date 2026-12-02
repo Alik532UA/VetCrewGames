@@ -26,9 +26,9 @@ vi.mock('./storage', () => ({
 		remove: (key: string) => void store.delete(key)
 	}
 }));
-vi.mock('$lib/net/country', () => ({ detectCountry }));
+vi.mock('#lib/net/country.ts', () => ({ detectCountry }));
 
-const { COUNTRY_KEY } = await import('$lib/config/playerName');
+const { COUNTRY_KEY } = await import('#lib/config/playerName.ts');
 const { preferredCountry, rememberCountry } = await import('./countryPref');
 
 describe('прапор за замовчуванням', () => {

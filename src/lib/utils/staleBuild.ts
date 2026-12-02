@@ -1,4 +1,4 @@
-import { sessionStore } from '$lib/services/storage';
+import { sessionStore } from '#lib/services/storage.ts';
 
 /**
  * «ЧАСТИНИ ЗАСТОСУНКУ БІЛЬШЕ НЕМАЄ НА СЕРВЕРІ» — одне розпізнавання на весь застосунок.

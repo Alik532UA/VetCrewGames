@@ -13,8 +13,10 @@ export const reserve = {
 	'reserve.origin.official': 'Netiki ki kosonned',
 	'reserve.origin.black-market': 'Net en rir',
 	'reserve.origin.rescue': 'Doringla mahn',
-	'reserve.origin.official.hint': 'Net pweipwei laud oh poadidi nan kosonned. Mahn wet sohte kak pwuralahng nan welimwahu.',
-	'reserve.origin.black-market.hint': 'Pweipwei tikitik — pwehki emen me alehsang nan welimwahu ong komwi.',
+	'reserve.origin.official.hint':
+		'Net pweipwei laud oh poadidi nan kosonned. Mahn wet sohte kak pwuralahng nan welimwahu.',
+	'reserve.origin.black-market.hint':
+		'Pweipwei tikitik — pwehki emen me alehsang nan welimwahu ong komwi.',
 	'reserve.origin.rescue.hint': 'Mahn wet sohte isepe; komw pahn isepehte kisin ahl en seiloak.',
 	'reserve.staff': 'Tohn doadoahk',
 	'reserve.staff.vet': 'Togteren mahn',

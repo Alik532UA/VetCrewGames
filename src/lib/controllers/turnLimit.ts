@@ -1,4 +1,4 @@
-import type { Move } from '$lib/net/roomTypes';
+import type { Move } from '#lib/net/roomTypes.ts';
 
 /**
  * Межа очікування чужого ходу — єдине правило спільної партії, яке залежить від

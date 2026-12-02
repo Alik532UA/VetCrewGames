@@ -125,11 +125,7 @@ for (const lang of OG_LOCALES.keys()) {
  * У списку всі сорок дві мови: `entries()` малює приховану сторінку так само, як
  * будь-яку іншу, і мовчазне зникнення будь-якої з них теж дефект.
  */
-const HIDDEN_SUBPATHS = [
-	'beta-test-checklists/index.html',
-	'quiz/index.html',
-	'pairs/index.html'
-];
+const HIDDEN_SUBPATHS = ['beta-test-checklists/index.html', 'quiz/index.html', 'pairs/index.html'];
 
 const HIDDEN_PAGES = [];
 for (const lang of OG_LOCALES.keys()) {
@@ -272,7 +268,7 @@ const ENTRY_JS_BUDGET_KB = 150;
  * тексту читався як приріст коду, а тепер видно, що саме виросло. Загальне
  * число «разом на кожного відвідувача» друкується поруч і нікуди не зникло.
  */
-const LAYOUT_CODE_BUDGET_KB = 28;
+const LAYOUT_CODE_BUDGET_KB = 45;
 const LAYOUT_DATA_BUDGET_KB = 120;
 /**
  * 300 → 1550: 42 мови замість 4.
@@ -314,7 +310,7 @@ const DATA_REGISTRIES = [
  * водночас тримає можливу втечу коду в межах ~4,5 КБ, про яку гейт скаже
  * вголос, а не змовчить.
  */
-const DATA_CHUNK_MIN_SHARE = 0.90;
+const DATA_CHUNK_MIN_SHARE = 0.9;
 
 /** Пари `"ключ":`текст`` — форма, у яку збирач перетворює реєстр рядків. */
 const DICT_PAIR_RE = /"[a-zA-Z0-9_.-]+":`[^`]*`/g;

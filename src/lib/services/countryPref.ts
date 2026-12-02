@@ -1,6 +1,6 @@
-import { COUNTRY_KEY } from '$lib/config/playerName';
-import { isCountry } from '$lib/config/countries';
-import { detectCountry } from '$lib/net/country';
+import { COUNTRY_KEY } from '#lib/config/playerName.ts';
+import { isCountry } from '#lib/config/countries.ts';
+import { detectCountry } from '#lib/net/country.ts';
 import { storage } from './storage';
 
 /**

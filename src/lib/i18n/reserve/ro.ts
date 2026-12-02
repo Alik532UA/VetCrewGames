@@ -13,8 +13,10 @@ export const reserve = {
 	'reserve.origin.official': 'Cumpără legal',
 	'reserve.origin.black-market': 'Piața neagră',
 	'reserve.origin.rescue': 'Salvare',
-	'reserve.origin.official.hint': 'Scump și legal. Acest exemplar nu se va mai putea întoarce niciodată în sălbăticie.',
-	'reserve.origin.black-market.hint': 'Ieftin — pentru că a fost capturat din sălbăticie special pentru tine.',
+	'reserve.origin.official.hint':
+		'Scump și legal. Acest exemplar nu se va mai putea întoarce niciodată în sălbăticie.',
+	'reserve.origin.black-market.hint':
+		'Ieftin — pentru că a fost capturat din sălbăticie special pentru tine.',
 	'reserve.origin.rescue.hint': 'Animalul nu costă nimic; plătești doar transportul.',
 	'reserve.staff': 'Personal',
 	'reserve.staff.vet': 'Veterinari',
@@ -52,18 +54,21 @@ export const reserve = {
 	'reserve.news.raid': 'Braconieri în rezervație! Trebuie luată o decizie.',
 	'reserve.news.raidHeld': 'Braconierii au fost opriți — animalul a rămas în siguranță.',
 	'reserve.news.raidLost': 'Braconierii au furat un animal.',
-	'reserve.news.raidExpired': 'Nu ai răspuns la timp atacului braconierilor — animalul a fost luat.',
+	'reserve.news.raidExpired':
+		'Nu ai răspuns la timp atacului braconierilor — animalul a fost luat.',
 	'reserve.news.hunger': 'Un exemplar a rămas nehrănit. Cumpără porții de hrană pentru cămară.',
 	'reserve.news.contractOffered': 'A apărut o sarcină de la donatori.',
 	'reserve.news.contractDone': 'Sarcină finalizată — recompensa a fost virată în buget.',
 	'reserve.news.contractVoid': 'Sponsorul a retras sarcina: cerința nu mai poate fi îndeplinită.',
 	'reserve.news.contractMissed': 'Timpul pentru o sarcină a expirat — reputația a scăzut.',
 	'reserve.news.offerExpired': 'Donatorii nu au mai așteptat un răspuns și au plecat.',
-	'reserve.news.collapse': 'Fondul s-a închis: beneficiul pentru planetă a rămas negativ prea mult timp.',
+	'reserve.news.collapse':
+		'Fondul s-a închis: beneficiul pentru planetă a rămas negativ prea mult timp.',
 	'reserve.milestone': 'Obiectiv atins! Rezervația a adus și mai multe beneficii planetei.',
 	'reserve.newGame': 'Reîncepe',
 	'reserve.saveBroken': 'Fișierul de salvare nu a putut fi citit — a început un joc nou.',
-	'reserve.saveFuture': 'Această salvare provine dintr-o versiune mai nouă a jocului. Reîncarcă pagina.',
+	'reserve.saveFuture':
+		'Această salvare provine dintr-o versiune mai nouă a jocului. Reîncarcă pagina.',
 	'reserve.saveFailed': 'Jocul nu se salvează: browserul blochează spațiul de stocare.',
 	'reserve.reject.no-money': 'Fonduri insuficiente.',
 	'reserve.reject.subsidy-mode': 'Nu se pot face extinderi cât timp bugetul este pe minus.',
@@ -96,7 +101,8 @@ export const reserve = {
 	'reserve.inReserve': 'În rezervație',
 	'reserve.inReserves': 'În rezervații',
 	'reserve.inWild': 'În sălbăticie',
-	'reserve.noVetWarning': 'Nu există medic veterinar: animalul va fi primit, dar fundația va fi criticată pentru asta.',
+	'reserve.noVetWarning':
+		'Nu există medic veterinar: animalul va fi primit, dar fundația va fi criticată pentru asta.',
 	'reserve.reject.no-such-species': 'Rezervația nu primește această specie.',
 	'reserve.reject.no-such-enclosure': 'Construiește mai întâi un țarc.',
 	'reserve.reject.enclosure-taken': 'Acest țarc este deja ocupat.',
@@ -134,7 +140,8 @@ export const reserve = {
 	'reserve.goal.release': 'Eliberează un animal în sălbăticie',
 	'reserve.reject.campaign-done': 'A avut loc deja o campanie astăzi.',
 	'reserve.campaign': 'Campanie pe rețelele sociale',
-	'reserve.campaignHint': 'Vorbește-le oamenilor despre rezervație. Nimic direct pentru natură, dar un plus de reputație.',
+	'reserve.campaignHint':
+		'Vorbește-le oamenilor despre rezervație. Nimic direct pentru natură, dar un plus de reputație.',
 	'reserve.toWin': 'Spre victorie',
 	'reserve.contract.release': 'Eliberează două animale în sălbăticie',
 	'reserve.contract.heal': 'Vindecă și reabilitează trei animale',
@@ -201,7 +208,8 @@ export const reserve = {
 	'reserve.why.eaten': 'Consumat de animale',
 	'reserve.why.module': 'Amenajări pentru țarc',
 	'reserve.reject.already-equipped': 'Acest element se află deja în țarc.',
-	'reserve.reject.water-nearby': 'Sursa naturală de apă este chiar acolo — nu este nevoie să săpați.',
+	'reserve.reject.water-nearby':
+		'Sursa naturală de apă este chiar acolo — nu este nevoie să săpați.',
 	'reserve.reject.bad-amount': 'Aceasta nu este o cantitate validă de hrană.',
-	'reserve.noHistory': 'Nicio modificare până acum.',
+	'reserve.noHistory': 'Nicio modificare până acum.'
 } as const;

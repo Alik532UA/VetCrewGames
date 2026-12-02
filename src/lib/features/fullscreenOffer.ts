@@ -1,5 +1,5 @@
 import type { Sun } from 'lucide-svelte';
-import { settings } from '$lib/services/settings.svelte';
+import { settings } from '#lib/services/settings.svelte.ts';
 
 /**
  * ПІДКЛЮЧЕННЯ ВІКНА «НА ВЕСЬ ЕКРАН» — імперативне, і причина та сама, що в
@@ -48,8 +48,8 @@ export async function openFullscreenOffer(options: OfferOptions): Promise<void> 
 		const [{ mount, unmount }, { default: FullscreenOffer }, { loadInstallText }] =
 			await Promise.all([
 				import('svelte'),
-				import('$lib/components/FullscreenOffer.svelte'),
-				import('$lib/i18n/install')
+				import('#lib/components/FullscreenOffer.svelte'),
+				import('#lib/i18n/install/index.ts')
 			]);
 		const dict = await loadInstallText(settings.locale);
 		const instance = mount(FullscreenOffer, {

@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Standarde',
 	'quiz.pace.slow': 'E ngadaltë',
 	'quiz.pace.unlimited': 'Pa limit',
-	'quiz.paceUnlimitedHint': 'Raundi zgjat derisa të përgjigjen të gjithë, por përgjigjja më e shpejtë fiton më shumë pikë.',
+	'quiz.paceUnlimitedHint':
+		'Raundi zgjat derisa të përgjigjen të gjithë, por përgjigjja më e shpejtë fiton më shumë pikë.',
 	'quiz.roundUnlimited': 'Pa limit kohe, por përgjigjja më e shpejtë fiton më shumë pikë',
 	'quiz.pause': 'Pauzë',
 	'quiz.pauseResume': 'Rifillo',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Vota juaj u llogarit',
 	'quiz.awayKick': 'Hiq',
 	'quiz.nextRound': 'Raundi tjetër',
-	'quiz.waitingLeader': 'Duke pritur organizatorin për të nisur një lojë të re.',
+	'quiz.waitingLeader': 'Duke pritur organizatorin për të nisur një lojë të re.'
 } as const;

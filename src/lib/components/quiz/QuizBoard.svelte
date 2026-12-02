@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
-	import { t, formatFont } from '$lib/i18n';
+	import { t, formatFont } from '#lib/i18n/index.ts';
 	import {
 		createQuizGame,
 		settledFamily,
@@ -9,17 +9,17 @@
 		settledPopulation,
 		settledQuestion,
 		startQuizGame
-	} from '$lib/controllers/quizGame';
-	import { BIN } from '$lib/config/feeding-game';
-	import { flyAndSlide, motionMs } from '$lib/utils/transitions';
-	import type { QuizStep } from '$lib/config/quizOnline';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
-	import type { QuickTarget } from '$lib/components/FeedingDish.svelte';
-	import MythCard from '$lib/components/MythCard.svelte';
-	import FeedingBoard from '$lib/components/FeedingBoard.svelte';
-	import HabitatBoard from '$lib/components/HabitatBoard.svelte';
-	import FamilyBoard from '$lib/components/FamilyBoard.svelte';
-	import PopulationBoard from '$lib/components/PopulationBoard.svelte';
+	} from '#lib/controllers/quizGame.ts';
+	import { BIN } from '#lib/config/feeding-game.ts';
+	import { flyAndSlide, motionMs } from '#lib/utils/transitions.ts';
+	import type { QuizStep } from '#lib/config/quizOnline.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
+	import type { QuickTarget } from '#lib/components/FeedingDish.svelte';
+	import MythCard from '#lib/components/MythCard.svelte';
+	import FeedingBoard from '#lib/components/FeedingBoard.svelte';
+	import HabitatBoard from '#lib/components/HabitatBoard.svelte';
+	import FamilyBoard from '#lib/components/FamilyBoard.svelte';
+	import PopulationBoard from '#lib/components/PopulationBoard.svelte';
 
 	/**
 	 * Один КРОК спільної вікторини: своя дошка, чужий рахунок.

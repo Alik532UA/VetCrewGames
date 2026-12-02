@@ -31,8 +31,8 @@ import type { Member, Move, RoomInfo, RoomSnapshot, RoomTransport, RosterEntry }
  * зі своїм ключем він пішов би в ЖИВИЙ проєкт (і запобіжник
  * `emulator-only.setup.ts` це зупинить).
  */
-vi.mock('$lib/net/firebase', async () => {
-	const { currentConnection } = await import('$lib/net/emulatorSession');
+vi.mock('#lib/net/firebase.ts', async () => {
+	const { currentConnection } = await import('#lib/net/emulatorSession.ts');
 	return {
 		connect: currentConnection,
 		forget: () => {},

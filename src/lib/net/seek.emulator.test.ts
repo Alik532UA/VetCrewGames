@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
-import { PAIRS_RULES_VERSION, QUIZ_RULES_VERSION } from '$lib/config/roomRules';
+import { PAIRS_RULES_VERSION, QUIZ_RULES_VERSION } from '#lib/config/roomRules.ts';
 import { as, closeAll, signedIn, type Connection } from './emulatorSession';
 import { LocalSeekBoard, type SeekRoom } from './localSeek';
 import type { SeekMatch, SeekNet } from './seek';
@@ -23,8 +23,8 @@ import type { SeekMatch, SeekNet } from './seek';
  * Запуск — `npm run check:rules`, тим самим запуском емулятора, що й правила.
  */
 
-vi.mock('$lib/net/firebase', async () => {
-	const { currentConnection } = await import('$lib/net/emulatorSession');
+vi.mock('#lib/net/firebase.ts', async () => {
+	const { currentConnection } = await import('#lib/net/emulatorSession.ts');
 	return {
 		connect: currentConnection,
 		forget: () => {},

@@ -116,7 +116,10 @@ describe('текуча розкладка (FLUID-SIZING-v8 § 1.1)', () => {
 				bad.push(`${file}:${line} — repeat(N, 1fr); треба minmax(0, 1fr)`);
 			}
 		}
-		expect(bad, `Голий 1fr — це minmax(auto, 1fr); треба minmax(0, 1fr):\n${bad.join('\n')}`).toEqual([]);
+		expect(
+			bad,
+			`Голий 1fr — це minmax(auto, 1fr); треба minmax(0, 1fr):\n${bad.join('\n')}`
+		).toEqual([]);
 	});
 
 	it('жодного bare vh у розмірах в’юпорта — тільки dvh (§ 2)', () => {

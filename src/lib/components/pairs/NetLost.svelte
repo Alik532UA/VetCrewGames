@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import type { ReloadReason } from '$lib/controllers/reloadAdvice.svelte';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import type { ReloadReason } from '#lib/controllers/reloadAdvice.svelte.ts';
 
 	/**
 	 * СМУГА «НЕМАЄ ЗВʼЯЗКУ» — поки база не відповідає.

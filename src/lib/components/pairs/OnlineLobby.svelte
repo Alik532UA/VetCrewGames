@@ -1,16 +1,16 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { CheckCircle2, Clock, Timer, Users } from 'lucide-svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
-	import type { Member, Role } from '$lib/net/roomTypes';
-	import SegmentedChoice from '$lib/components/ui/SegmentedChoice.svelte';
-	import YouTag from '$lib/components/ui/YouTag.svelte';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
+	import type { Member, Role } from '#lib/net/roomTypes.ts';
+	import SegmentedChoice from '#lib/components/ui/SegmentedChoice.svelte';
+	import YouTag from '#lib/components/ui/YouTag.svelte';
 	import LobbyInvite from './LobbyInvite.svelte';
-	import Flag from '$lib/components/ui/Flag.svelte';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import AvatarChooser from '$lib/components/ui/AvatarChooser.svelte';
-	import { takenAvatars } from '$lib/utils/roomAvatars';
+	import Flag from '#lib/components/ui/Flag.svelte';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import AvatarChooser from '#lib/components/ui/AvatarChooser.svelte';
+	import { takenAvatars } from '#lib/utils/roomAvatars.ts';
 
 	/**
 	 * Лобі кімнати: код, склад, роль і кнопка «почати».
@@ -105,8 +105,9 @@
 	}
 
 	let {
-		code, joinUrl, members, online, me, amHost, myRole,
-		countdownLeft, ready, autoStart, onRole, onAvatar, onStart, onAutoStart, settings
+		code, joinUrl, members, online, me, amHost,
+		myRole, countdownLeft, ready, autoStart,
+		onRole, onAvatar, onStart, onAutoStart, settings
 	}: Props = $props();
 
 	/**
@@ -268,7 +269,10 @@
 				scope="pairs-role"
 				value={myRole}
 				onchange={(id) => onRole(id as Role)}
-				options={[{ id: 'player', label: t('pairs.rolePlayer') }, { id: 'spectator', label: t('pairs.roleSpectator') }]}
+				options={[
+					{ id: 'player', label: t('pairs.rolePlayer') },
+					{ id: 'spectator', label: t('pairs.roleSpectator') }
+				]}
 			/>
 
 			<!-- ── РЕЖИМ ПОЧАТКУ ПАРТІЇ ── -->
@@ -278,7 +282,10 @@
 					scope="pairs-start-mode"
 					value={autoStart ? 'auto' : 'confirm'}
 					onchange={(id) => onAutoStart(id === 'auto')}
-					options={[{ id: 'auto', label: t('pairs.modeAuto') }, { id: 'confirm', label: t('pairs.modeConfirm') }]}
+					options={[
+						{ id: 'auto', label: t('pairs.modeAuto') },
+						{ id: 'confirm', label: t('pairs.modeConfirm') }
+					]}
 				/>
 				<!--
 					Починає лише лідер, і кнопка не ховається, коли гравців бракує: заборона з
@@ -432,10 +439,29 @@
 		margin-bottom: var(--space-md);
 	}
 
-	.lobby__banner-icon { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--color-accent); }
-	.lobby__banner-content { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-xs); }
-	.lobby__banner-lead { font-size: clamp(1.15rem, 3.5cqi, 1.35rem); font-weight: var(--font-weight-bold); line-height: 1.3; }
-	.lobby__col-invite { display: flex; flex-direction: column; }
+	.lobby__banner-icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		color: var(--color-accent);
+	}
+	.lobby__banner-content {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-xs);
+	}
+	.lobby__banner-lead {
+		font-size: clamp(1.15rem, 3.5cqi, 1.35rem);
+		font-weight: var(--font-weight-bold);
+		line-height: 1.3;
+	}
+	.lobby__col-invite {
+		display: flex;
+		flex-direction: column;
+	}
 
 	/*
 	 * Панель — та сама, що в блоків форми входу (`.gate__panel`): тло, радіус і

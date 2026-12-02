@@ -1,7 +1,7 @@
 import { isDenied } from './denied';
 import { connect } from './firebase';
 import { RULES_VERSION } from './rulesVersion';
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * ЧИ ВИКЛАДЕНІ В FIREBASE ТІ САМІ ПРАВИЛА, ЩО ЛЕЖАТЬ У ЦІЙ ЗБІРЦІ.

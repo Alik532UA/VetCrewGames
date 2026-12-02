@@ -1,6 +1,7 @@
 export const ui = {
 	'app.title': 'Vet Crew Games',
-	'app.description': 'Kukkunen mwekid ássingaw usun mannkémén: sounong me túmúnú meinisin usun met ra móngo, fitow mán chék ra kúnnó, me ekkewe kapas chofona aramas ra lúkú. Féérú ren an epwe túmúnú mannkémén.',
+	'app.description':
+		'Kukkunen mwekid ássingaw usun mannkémén: sounong me túmúnú meinisin usun met ra móngo, fitow mán chék ra kúnnó, me ekkewe kapas chofona aramas ra lúkú. Féérú ren an epwe túmúnú mannkémén.',
 	'menu.title': 'Vet Crew Games',
 	'menu.game.feeding': 'Dahkot me re kin kang?',
 	'menu.game.memory': 'Rapahki eew pwichinnikkin',
@@ -12,29 +13,39 @@ export const ui = {
 	'quiz.otherGame': 'Ina e eew rumw ren eew mwekid sokkolo.',
 	'menu.play': 'Mwekid',
 	'menu.playOnline': 'Mwekid wóón internet',
-	'problem.offline': 'Ese chúen wor chónnóókun ngeni ewe server inen mwekid. Nengeni omw internet me sounong sefál.',
-	'problem.reload': 'E feino minen mwekid sefál, nge ei ror e nom minen me nóm. Ásopósopusefáni ei pekin taropwe pwe epwe angang meinisin.',
-	'problem.mismatch': 'Ekkewe allúkún ewe server ra fen miina sefál seni ei pekin taropwe: a fen kkatóónó sefál ewe mwekid iei. Ásopósopusefáni pekin taropwe mwirin fitu minich, nge ika ese chúen angang, tótóri ewe chón féérú.',
-	'problem.rules': 'Ekkewe allúkún minen amwóchu pwóróus esamwo katowu ngeni Firebase: ei minen mwekid e mochen allúk mi sokko seni minen e angang iei wóón ewe server. Kosapw chúen fen sounong pwe ese tíchik — mi fokkun lamot epwe emmwenitiw ekkewe allúk akenap.',
-	'problem.code': 'Eew osukosuk seni makkeeyan ewe mwekid — ese tongeni túmúnú ika ka féri sefál. Kose mochen fós ngeni ewe chón féérú: kópikótó ewe repoot me tinano non omw puk.',
-	'problem.emulator': 'Ewe Firebase emulator ese chúen pwonúweni: minen eféérú mwekid a fós ngeni i, nge ese fós ngeni minen wesewesen amwóchu pwóróus. Féérú npm run emulators non terminal — ika a fen mwékútúkút, asopósopusefáni.',
+	'problem.offline':
+		'Ese chúen wor chónnóókun ngeni ewe server inen mwekid. Nengeni omw internet me sounong sefál.',
+	'problem.reload':
+		'E feino minen mwekid sefál, nge ei ror e nom minen me nóm. Ásopósopusefáni ei pekin taropwe pwe epwe angang meinisin.',
+	'problem.mismatch':
+		'Ekkewe allúkún ewe server ra fen miina sefál seni ei pekin taropwe: a fen kkatóónó sefál ewe mwekid iei. Ásopósopusefáni pekin taropwe mwirin fitu minich, nge ika ese chúen angang, tótóri ewe chón féérú.',
+	'problem.rules':
+		'Ekkewe allúkún minen amwóchu pwóróus esamwo katowu ngeni Firebase: ei minen mwekid e mochen allúk mi sokko seni minen e angang iei wóón ewe server. Kosapw chúen fen sounong pwe ese tíchik — mi fokkun lamot epwe emmwenitiw ekkewe allúk akenap.',
+	'problem.code':
+		'Eew osukosuk seni makkeeyan ewe mwekid — ese tongeni túmúnú ika ka féri sefál. Kose mochen fós ngeni ewe chón féérú: kópikótó ewe repoot me tinano non omw puk.',
+	'problem.emulator':
+		'Ewe Firebase emulator ese chúen pwonúweni: minen eféérú mwekid a fós ngeni i, nge ese fós ngeni minen wesewesen amwóchu pwóróus. Féérú npm run emulators non terminal — ika a fen mwékútúkút, asopósopusefáni.',
 	'problem.copyReport': 'Kopikihda rihpot',
 	'problem.copied': 'Rihpot kopidahr',
 	'problem.contact': 'Koasoi ong sounwiahda',
 	'problem.contactHint': 'Nting nan messenger me komw mwahuki oh kihong rihpot me kopidahr.',
 	'problem.writeVia': 'Kaderlikou ong sounwiahda pohn',
-	'online.searchBusy': 'Nupwen a chék mwékút rapahki aramas, ese wor met kopwe fénú — amwóchu ewe rapahki mwan.',
+	'online.searchBusy':
+		'Nupwen a chék mwékút rapahki aramas, ese wor met kopwe fénú — amwóchu ewe rapahki mwan.',
 	'online.search': 'Rapahkifesen pwisin i',
 	'online.searchGames': 'Met sia mwekid',
 	'online.searchLast': 'Epwe wor epwe nom non mwékútúkút eew chék mwekid',
-	'online.searchHint': 'Aipwe rapahki ngonuk eman chón kukkun mwekid non ekkewe mwekid ka fili — ika ese wor aramas, aipwe witiwit tori epwe feito eman.',
+	'online.searchHint':
+		'Aipwe rapahki ngonuk eman chón kukkun mwekid non ekkewe mwekid ka fili — ika ese wor aramas, aipwe witiwit tori epwe feito eman.',
 	'online.searching': 'A chék rapahki eman chón mwekid…',
-	'online.waiting': 'A witiwit eman chón mwekid. Nupwen eman e rapahki ekkewe mwekid ka fili, oupwe chék nom non ewe chék rumw.',
+	'online.waiting':
+		'A witiwit eman chón mwekid. Nupwen eman e rapahki ekkewe mwekid ka fili, oupwe chék nom non ewe chék rumw.',
 	'online.found': 'A kúna eman chón mwekid — a chónnóókwú…',
 	'online.searchCancel': 'Kaundi',
 	'online.createTitle': 'Rumw kapw:',
 	'online.everyoneHint': 'Rumw wet pahn sansal pohn lista, oh emenemen kak pedelong.',
-	'online.friendsHint': 'Rumw wet sohte sansal pohn lista: aramas pahn pedelong kihte kisin kood me komwi kaderlahng irail.',
+	'online.friendsHint':
+		'Rumw wet sohte sansal pohn lista: aramas pahn pedelong kihte kisin kood me komwi kaderlahng irail.',
 	'online.back': 'Pwurala',
 	'online.join': 'Pedelong',
 	'online.opening': 'Ritingada rumw...',
@@ -74,13 +85,16 @@ export const ui = {
 	'pairs.yourTurn': 'Omwi mwekid!',
 	'pairs.waitingFor': 'Awih {name}...',
 	'pairs.noRoom': 'Sohte rumw me diarada',
-	'pairs.oldVersion': 'A ffééru sefál ei mwekid. Ásopósopusefáni ewe pekin taropwe — ámi me ruoman.',
+	'pairs.oldVersion':
+		'A ffééru sefál ei mwekid. Ásopósopusefáni ewe pekin taropwe — ámi me ruoman.',
 	'pairs.roomClosed': 'A kouno ewe rumw — a wes ewe mwekid.',
 	'pairs.roomLost': 'Rumw sohrala',
 	'pairs.removed': 'Komwi pweisang nan rumw',
 	'pairs.offline': 'Sohte internet',
-	'pairs.rulesChanged': 'Ekkewe allúkún ewe server ra fen miina sefál nge ei pekin taropwe a nom me nóm, ina popun ese chúen mwékút ewe mwékútúkút. Ásopósopusefáni ewe pekin taropwe — ewe mwekid epwe chék sópósópónó me ia a kouno me ie.',
-	'pairs.newBuild': 'A katowu minen mwekid miina — ásopósopusefáni ei pekin taropwe. Ewe rumw ka nom non epwe suk sefál tiwenó ika e siwil allúkún ewe mwekid.',
+	'pairs.rulesChanged':
+		'Ekkewe allúkún ewe server ra fen miina sefál nge ei pekin taropwe a nom me nóm, ina popun ese chúen mwékút ewe mwékútúkút. Ásopósopusefáni ewe pekin taropwe — ewe mwekid epwe chék sópósópónó me ia a kouno me ie.',
+	'pairs.newBuild':
+		'A katowu minen mwekid miina — ásopósopusefáni ei pekin taropwe. Ewe rumw ka nom non epwe suk sefál tiwenó ika e siwil allúkún ewe mwekid.',
 	'pairs.reload': 'Kapwurehda page',
 	'pairs.noLead': 'Sohte kaun',
 	'pairs.leaveRoom': 'Pweisang nan rumw',
@@ -195,7 +209,8 @@ export const ui = {
 	'beta.coverage.covered': 'Katingeidahr',
 	'beta.coverage.manualHint': 'Katingei ki pein omw nsensuwed',
 	'beta.coverage.testableHint': 'Mwadong me kak katingei ki kisin nting',
-	'beta.coverage.coveredHint': 'Ewor sossotun mmasin a fen nengeni eei. Ika ka künö eew sapwung ikei, ewe sossot a sapwung — iwe ewe a mmen auchea ngenikem.',
+	'beta.coverage.coveredHint':
+		'Ewor sossotun mmasin a fen nengeni eei. Ika ka künö eew sapwung ikei, ewe sossot a sapwung — iwe ewe a mmen auchea ngenikem.',
 	'beta.stale': 'Kisin nting mahso',
 	'beta.copy': 'Kopikihda checklist',
 	'beta.copied': 'Checklist kopidahr',

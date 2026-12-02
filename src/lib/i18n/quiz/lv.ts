@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Standarta',
 	'quiz.pace.slow': 'Lēns',
 	'quiz.pace.unlimited': 'Bez laika limita',
-	'quiz.paceUnlimitedHint': 'Raunds ilgst, kamēr visi ir atbildējuši, taču ātrāka atbilde dod vairāk punktu.',
+	'quiz.paceUnlimitedHint':
+		'Raunds ilgst, kamēr visi ir atbildējuši, taču ātrāka atbilde dod vairāk punktu.',
 	'quiz.roundUnlimited': 'Nav laika limita, taču ātrāka atbilde dod vairāk punktu',
 	'quiz.pause': 'Pauze',
 	'quiz.pauseResume': 'Atsākt',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Tava balss ir ieskaitīta',
 	'quiz.awayKick': 'Noņemt',
 	'quiz.nextRound': 'Nākamais raunds',
-	'quiz.waitingLeader': 'Gaida, kad spēles vadītājs sāks jaunu spēli.',
+	'quiz.waitingLeader': 'Gaida, kad spēles vadītājs sāks jaunu spēli.'
 } as const;

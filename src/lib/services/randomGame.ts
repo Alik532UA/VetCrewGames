@@ -1,5 +1,5 @@
-import { LANGUAGE_ROUTES, type RouteRest } from '$lib/i18n/routing';
-import { QUIZ_GAMES } from '$lib/config/menu-games';
+import { LANGUAGE_ROUTES, type RouteRest } from '#lib/i18n/routing.ts';
+import { QUIZ_GAMES } from '#lib/config/menu-games.ts';
 
 /**
  * Випадкова гра з меню «Вікторина».

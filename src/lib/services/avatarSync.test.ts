@@ -27,7 +27,7 @@ vi.mock('./accountFlag', () => ({ hasAccount: () => flagged }));
 vi.mock('./logService.svelte', () => ({ logService: { warn, error: vi.fn() } }));
 vi.mock('./nameSync', () => ({ profileName, profileAvatar }));
 vi.mock('./playerAvatar.svelte', () => ({ playerAvatar }));
-vi.mock('$lib/net/account', () => ({ saveAvatar }));
+vi.mock('#lib/net/account.ts', () => ({ saveAvatar }));
 vi.mock('./playerSync', () => ({ refreshProfile }));
 
 const { forgetPulledAvatar, pullAvatar, pushAvatar } = await import('./avatarSync');

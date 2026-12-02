@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RESUME_BONUS_MS } from '$lib/config/quizOnline';
+import { RESUME_BONUS_MS } from '#lib/config/quizOnline.ts';
 import { QuizHold } from './quizHold';
 
 /**

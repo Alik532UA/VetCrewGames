@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { CirclePlus, LogIn, Zap } from 'lucide-svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import IdentityRow from '$lib/components/pairs/IdentityRow.svelte';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
-	import type { HubWindowKind } from '$lib/controllers/onlineHub.svelte';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import IdentityRow from '#lib/components/pairs/IdentityRow.svelte';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
+	import type { HubWindowKind } from '#lib/controllers/onlineHub.svelte.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 	/**
 	 * ХАБ «ГРАТИ ОНЛАЙН» — вигляд (рішення автора 2026-09-26; розкладка — 2026-09-27).

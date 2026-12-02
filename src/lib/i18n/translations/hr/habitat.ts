@@ -30,10 +30,16 @@ export const habitat = {
 	'habitat.biome.tundra': 'Tundra',
 	'habitat.biome.ocean': 'Ocean',
 	'habitat.biome.freshwater': 'Slatke vode',
-	'habitat.lion.note': 'Azija ovdje nije pogreška: nekoliko stotina azijskih lavova još uvijek živi u šumi Gir u zapadnoj Indiji. To je sve što je preostalo od populacije koja se nekada protezala od Grčke do Indije.',
-	'habitat.camel.note': 'I u Australiji ima deva — na stotine tisuća podivljalih dromedara. Dovedene su u 19. stoljeću za transport i poslije puštene; ondje nisu autohtona vrsta.',
-	'habitat.bison.note': 'Riječ je o dvjema različitim vrstama: američkom bizonu i europskom bizonu (vizentu). Europski bizon spašen je zahvaljujući preostalih dvanaest jedinki u zoološkim vrtovima i vraćen u šume Poljske i Bjelorusa.',
-	'habitat.lemur.note': 'Lemuri u divljini žive isključivo na Madagaskaru, otoku uz obalu Afrike, i nigdje drugdje. Takve vrste nazivaju se endemi.',
-	'habitat.penguin.note': 'Ne žive svi pingvini na ledu: galapagoški pingvin obitava na ekvatoru, a afrički pingvin na toplim obalama Južne Afrike. Zajednička im je južna polutka, a ne hladnoća.',
-	'habitat.raccoon.note': 'Rakuni žive i u Europi, ali su tamo uneseni: nekoliko ih je 1930-ih pobjeglo s farmi krznaša u Njemačkoj, a danas ih ima na stotine tisuća. Za europsku prirodu oni su strana, invazivna vrsta.',
+	'habitat.lion.note':
+		'Azija ovdje nije pogreška: nekoliko stotina azijskih lavova još uvijek živi u šumi Gir u zapadnoj Indiji. To je sve što je preostalo od populacije koja se nekada protezala od Grčke do Indije.',
+	'habitat.camel.note':
+		'I u Australiji ima deva — na stotine tisuća podivljalih dromedara. Dovedene su u 19. stoljeću za transport i poslije puštene; ondje nisu autohtona vrsta.',
+	'habitat.bison.note':
+		'Riječ je o dvjema različitim vrstama: američkom bizonu i europskom bizonu (vizentu). Europski bizon spašen je zahvaljujući preostalih dvanaest jedinki u zoološkim vrtovima i vraćen u šume Poljske i Bjelorusa.',
+	'habitat.lemur.note':
+		'Lemuri u divljini žive isključivo na Madagaskaru, otoku uz obalu Afrike, i nigdje drugdje. Takve vrste nazivaju se endemi.',
+	'habitat.penguin.note':
+		'Ne žive svi pingvini na ledu: galapagoški pingvin obitava na ekvatoru, a afrički pingvin na toplim obalama Južne Afrike. Zajednička im je južna polutka, a ne hladnoća.',
+	'habitat.raccoon.note':
+		'Rakuni žive i u Europi, ali su tamo uneseni: nekoliko ih je 1930-ih pobjeglo s farmi krznaša u Njemačkoj, a danas ih ima na stotine tisuća. Za europsku prirodu oni su strana, invazivna vrsta.'
 } as const;

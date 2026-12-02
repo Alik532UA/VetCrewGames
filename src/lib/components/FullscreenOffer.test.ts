@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
-import { install as uk } from '$lib/i18n/install/uk';
+import { install as uk } from '#lib/i18n/install/uk.ts';
 import { Expand } from 'lucide-svelte';
 
 /**
@@ -44,10 +44,14 @@ const promptInstall = vi.fn(
 	async (): Promise<'accepted' | 'dismissed' | 'unavailable'> => 'accepted'
 );
 
-vi.mock('$lib/i18n', () => ({ t: (key: string) => key, formatFont: (s: string) => s }));
-vi.mock('$lib/i18n/install', () => ({ loadInstallText: async () => uk }));
-vi.mock('$lib/services/settings.svelte', () => ({ settings: { locale: 'uk' } }));
-vi.mock('$lib/pwa/installPrompt', () => ({ canPromptInstall, isAppAlreadyInstalled, promptInstall }));
+vi.mock('#lib/i18n/index.ts', () => ({ t: (key: string) => key, formatFont: (s: string) => s }));
+vi.mock('#lib/i18n/install/index.ts', () => ({ loadInstallText: async () => uk }));
+vi.mock('#lib/services/settings.svelte', () => ({ settings: { locale: 'uk' } }));
+vi.mock('#lib/pwa/installPrompt.ts', () => ({
+	canPromptInstall,
+	isAppAlreadyInstalled,
+	promptInstall
+}));
 
 const { default: FullscreenOffer } = await import('./FullscreenOffer.svelte');
 

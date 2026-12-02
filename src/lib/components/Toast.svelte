@@ -2,8 +2,8 @@
 	import { CheckCircle2, AlertCircle, AlertTriangle, Info, X } from 'lucide-svelte';
 	import { fly, fade } from 'svelte/transition';
 	import { MediaQuery } from 'svelte/reactivity';
-	import { toast } from '$lib/controllers/toast.svelte';
-	import { t, formatFont } from '$lib/i18n';
+	import { toast } from '#lib/controllers/toast.svelte.ts';
+	import { t, formatFont } from '#lib/i18n/index.ts';
 
 	/**
 	 * Показ тостів. Один екземпляр на весь сайт, у кореневому layout.

@@ -1,18 +1,18 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
+	import { t, formatFont } from '#lib/i18n/index.ts';
 	import { slide } from 'svelte/transition';
-	import { motionMs } from '$lib/utils/transitions';
-	import type { QuizMatch } from '$lib/controllers/quizMatch.svelte';
+	import { motionMs } from '#lib/utils/transitions.ts';
+	import type { QuizMatch } from '#lib/controllers/quizMatch.svelte.ts';
 	import { Pause } from 'lucide-svelte';
-	import type { WaitView } from '$lib/utils/awayWait';
-	import type { IdleView } from '$lib/utils/idleWait';
+	import type { WaitView } from '#lib/utils/awayWait.ts';
+	import type { IdleView } from '#lib/utils/idleWait.ts';
 	import QuizScores from './QuizScores.svelte';
 	import QuizAway from './QuizAway.svelte';
 	import QuizIdle from './QuizIdle.svelte';
 	import QuizRound from './QuizRound.svelte';
 	import QuizReveal from './QuizReveal.svelte';
-	import { isFinalTable, playedRounds } from '$lib/utils/quizScreen';
-	import type { CrossGameLinks } from '$lib/utils/crossGame';
+	import { isFinalTable, playedRounds } from '#lib/utils/quizScreen.ts';
+	import type { CrossGameLinks } from '#lib/utils/crossGame.ts';
 
 	/**
 	 * ЕКРАН КІМНАТИ: партія й підсумок. Мережі тут немає зовсім.

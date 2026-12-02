@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Member } from '$lib/net/roomTypes';
+import type { Member } from '#lib/net/roomTypes.ts';
 import { leadCandidates, quizPartyOf, rosterOf, stayingOf } from './roster';
 
 /**
@@ -109,7 +109,11 @@ describe('хто може підхопити ведення', () => {
 	 */
 	it('після партії — гравці кімнати за своїм рядком, а не склад', () => {
 		const party = [...started, row(LATE, 'Новачок', 3)];
-		const rows = [row(HOST, 'Лідер', 1), { ...row(GUEST, 'Гість', 2), role: 'spectator' as const }, row(LATE, 'Новачок', 3)];
+		const rows = [
+			row(HOST, 'Лідер', 1),
+			{ ...row(GUEST, 'Гість', 2), role: 'spectator' as const },
+			row(LATE, 'Новачок', 3)
+		];
 		expect(uids(leadCandidates(party, rows, 'over', roster))).toEqual([HOST, LATE]);
 	});
 

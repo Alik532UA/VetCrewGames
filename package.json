@@ -1,10 +1,10 @@
 {
 	"name": "app",
 	"private": true,
-	"version": "0.6.677",
+	"version": "0.6.678",
 	"type": "module",
 	"engines": {
-		"node": ">=22.12.0"
+		"node": ">=24"
 	},
 	"scripts": {
 		"dev": "vite dev",
@@ -41,8 +41,9 @@
 		"@axe-core/playwright": "^4.13.0",
 		"@eslint/js": "^10.0.1",
 		"@playwright/test": "^1.62.1",
-		"@sveltejs/adapter-static": "^3.0.10",
-		"@sveltejs/kit": "^2.57.0",
+		"@sveltejs/adapter-static": "^4.0.0",
+		"@sveltejs/kit": "^3.0.0",
+		"@sveltejs/load-config": "^0.2.2",
 		"@sveltejs/vite-plugin-svelte": "^7.0.0",
 		"@testing-library/jest-dom": "^6.9.1",
 		"@testing-library/svelte": "^5.3.1",
@@ -57,11 +58,11 @@
 		"jsdom": "^29.0.2",
 		"prettier": "^3.8.3",
 		"prettier-plugin-svelte": "^3.5.1",
-		"svelte": "^5.55.2",
-		"svelte-check": "^4.4.6",
+		"svelte": "^5.57.2",
+		"svelte-check": "^4.7.5",
 		"typescript": "^6.0.2",
 		"typescript-eslint": "^8.59.1",
-		"vite": "^8.0.7",
+		"vite": "^8.0.12",
 		"vitest": "^4.1.11"
 	},
 	"dependencies": {
@@ -73,7 +74,10 @@
 		"three": "^0.185.1"
 	},
 	"overrides": {
-		"@grpc/grpc-js": "^1.14.0",
-		"cookie": "^0.7.2"
+		"@grpc/grpc-js": "^1.14.0"
+	},
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
 	}
 }

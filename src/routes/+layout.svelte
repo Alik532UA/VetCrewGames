@@ -1,27 +1,27 @@
 <script lang="ts">
-	import '$lib/styles/global.css';
-	import '$lib/styles/animations.css';
-	import { t, formatFont, ensureLocaleLoaded } from '$lib/i18n/index';
-	import { logService } from '$lib/services/logService.svelte';
-	import { settings } from '$lib/services/settings.svelte';
-	import { scrollbar } from '$lib/controllers/scrollbar.svelte';
-	import PageScrollbar from '$lib/components/PageScrollbar.svelte';
-	import Toast from '$lib/components/Toast.svelte';
-	import A11yAnnouncer from '$lib/components/ui/A11yAnnouncer.svelte';
-	import ScrollbarContextMenu from '$lib/components/ScrollbarContextMenu.svelte';
-	import ServiceBadge from '$lib/components/ServiceBadge.svelte';
-	import GameHeader from '$lib/components/GameHeader.svelte';
-	import ErrorFallback from '$lib/components/ErrorFallback.svelte';
+	import '#lib/styles/global.css';
+	import '#lib/styles/animations.css';
+	import { t, formatFont, ensureLocaleLoaded } from '#lib/i18n/index.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { scrollbar } from '#lib/controllers/scrollbar.svelte.ts';
+	import PageScrollbar from '#lib/components/PageScrollbar.svelte';
+	import Toast from '#lib/components/Toast.svelte';
+	import A11yAnnouncer from '#lib/components/ui/A11yAnnouncer.svelte';
+	import ScrollbarContextMenu from '#lib/components/ScrollbarContextMenu.svelte';
+	import ServiceBadge from '#lib/components/ServiceBadge.svelte';
+	import GameHeader from '#lib/components/GameHeader.svelte';
+	import ErrorFallback from '#lib/components/ErrorFallback.svelte';
 	import { onMount } from 'svelte';
 	import { asset } from '$app/paths';
-	import { ogLocale } from '$lib/i18n/languages';
+	import { ogLocale } from '#lib/i18n/languages.ts';
 	import { page, updated } from '$app/state';
 	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
-	import { freshLoad } from '$lib/utils/staleBuild';
-	import { finishHydration } from '$lib/services/hydration.svelte';
-	import { trackPageView } from '$lib/services/analytics';
-	import { trackClicks } from '$lib/services/clickTrail';
-	import { webVitals } from '$lib/controllers/webVitals.svelte';
+	import { freshLoad } from '#lib/utils/staleBuild.ts';
+	import { finishHydration } from '#lib/services/hydration.svelte.ts';
+	import { trackPageView } from '#lib/services/analytics.ts';
+	import { trackClicks } from '#lib/services/clickTrail.ts';
+	import { webVitals } from '#lib/controllers/webVitals.svelte.ts';
 	import { fly } from 'svelte/transition';
 	import {
 		INDEXED_LANGUAGES,
@@ -34,7 +34,7 @@
 		langUrl,
 		languageFromParam,
 		routeRestFromId
-	} from '$lib/i18n/routing';
+	} from '#lib/i18n/routing.ts';
 
 	let { children } = $props();
 
@@ -56,7 +56,7 @@
 	 * монтується сама, у `features/awaitedBanner`.
 	 */
 	const checkAwaited = () =>
-		void import('$lib/features/awaitedBanner').then((m) => m.showAwaitedRoom());
+		void import('#lib/features/awaitedBanner.ts').then((m) => m.showAwaitedRoom());
 
 	/**
 	 * Мова сторінки береться з АДРЕСИ, і присвоюється тут — у layout, ДО рендеру
@@ -171,6 +171,7 @@
 	 * (Pages тримає HTML десять хвилин) показувала б на ті самі зниклі частини.
 	 */
 	beforeNavigate((navigation) => {
+		if (navigation.shallow && navigation.type === 'goto') return;
 		if (!updated.current || navigation.willUnload || !navigation.to?.url) return;
 		logService.info('app', 'new build — full navigation', { to: navigation.to.url.pathname });
 		navigation.cancel();
@@ -180,7 +181,9 @@
 	// Fires on the initial load too, so this covers the first view and each
 	// client-side move between the games. trackPageView initialises analytics
 	// itself, so there is no ordering to get wrong against onMount.
-	afterNavigate(({ from, to, type }) => {
+	afterNavigate(({ from, to, type, shallow }) => {
+		if (shallow && type === 'goto') return;
+
 		trackPageView();
 		/*
 		 * ПЕРЕХІД — У ЖУРНАЛ (прохання автора 2026-09-27): звіт із табло має адресу лише
@@ -316,8 +319,8 @@
 			const chosen = (isLanguage(asked) ? asked : null) ?? settings.savedLocale();
 			if (chosen && chosen !== DEFAULT_LANGUAGE) {
 				goto(langPath(chosen, routeRestFromId(page.route.id)), {
-					replaceState: true,
-					noScroll: true
+					replace: true,
+					reset: false
 				});
 			}
 		}
@@ -348,7 +351,7 @@
 </script>
 
 <svelte:head>
-	<link rel="icon" href={asset('/favicon.svg')} />
+	<link rel="icon" href={asset('favicon.svg')} />
 	<title>{pageTitle}</title>
 	<meta name="description" content={seoDescription} />
 

@@ -1,5 +1,5 @@
-import type { ScrollbarMode } from '$lib/services/settings.svelte';
-import type { TranslationKey } from '$lib/i18n/translations/uk';
+import type { ScrollbarMode } from '#lib/services/settings.svelte.ts';
+import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 /**
  * Перелік режимів смуги — один на всі місця, де їх показують (SCROLLBAR-v8 § 2.2).

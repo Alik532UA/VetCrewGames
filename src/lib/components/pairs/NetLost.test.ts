@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render } from '@testing-library/svelte';
 
 // Справжній синглтон налаштувань питає `window.matchMedia`, якого в jsdom немає.
-vi.mock('$lib/services/settings.svelte', () => ({ settings: { locale: 'uk', font: 'default' } }));
+vi.mock('#lib/services/settings.svelte', () => ({ settings: { locale: 'uk', font: 'default' } }));
 
 const { default: NetLost } = await import('./NetLost.svelte');
 
@@ -66,7 +66,10 @@ describe('смуга кімнати', () => {
 		vi.useFakeTimers();
 		try {
 			const view = render(NetLost, { props: { lost: true, stranded: true } });
-			expect(view.queryByTestId('room-no-lead-new-btn'), 'обрив ще не видно — видно «нікому»').not.toBeNull();
+			expect(
+				view.queryByTestId('room-no-lead-new-btn'),
+				'обрив ще не видно — видно «нікому»'
+			).not.toBeNull();
 			await vi.advanceTimersByTimeAsync(1500);
 			expect(view.queryByTestId('room-no-lead-new-btn')).toBeNull();
 			expect(view.getByTestId('net-lost-text').textContent).toContain('звʼязку');

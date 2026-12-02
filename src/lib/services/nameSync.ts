@@ -68,8 +68,8 @@ export async function profileName(): Promise<string> {
 	if (known !== null) return known;
 	try {
 		const [{ connect }, account] = await Promise.all([
-			import('$lib/net/firebase'),
-			import('$lib/net/account')
+			import('#lib/net/firebase.ts'),
+			import('#lib/net/account.ts')
 		]);
 		const { uid } = await connect();
 		const profile = await account.readProfile(uid);
@@ -101,7 +101,7 @@ export async function pushName(name: string): Promise<void> {
 		if (known === null) await profileName();
 		if (known === null || known === name) return;
 
-		const account = await import('$lib/net/account');
+		const account = await import('#lib/net/account.ts');
 		await account.saveName(name);
 		known = name;
 

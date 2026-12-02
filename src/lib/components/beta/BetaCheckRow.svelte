@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
-	import type { BetaCheck, Vote } from '$lib/config/betaChecks';
-	import { betaProgress } from '$lib/services/betaProgress.svelte';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
+	import type { BetaCheck, Vote } from '#lib/config/betaChecks.ts';
+	import { betaProgress } from '#lib/services/betaProgress.svelte.ts';
 
 	/**
 	 * Один пункт чеклиста з чотирма кнопками відповіді.

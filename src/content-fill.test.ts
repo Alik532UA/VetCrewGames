@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { MAX_ZOOM } from '$lib/utils/fitZoom';
+import { MAX_ZOOM } from '#lib/utils/fitZoom.ts';
 
 /**
  * ВМІСТ ЗАЙМАЄ ЕКРАН, І РОСТЕ ВСЕ ОДНИМ МАСШТАБОМ (прохання автора 2026-09-27).

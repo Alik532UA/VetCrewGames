@@ -165,10 +165,10 @@ test('на сторінці видно версію, екрани вкладки
 	expect(await links.count(), 'вкладка не показала жодного екрана').toBeGreaterThan(0);
 	await expect(links.first()).toHaveAttribute('href', /.+/);
 
-	await expect(page.getByTestId('beta-home-link'), 'зі службової сторінки нема куди піти').toHaveAttribute(
-		'href',
-		/.+/
-	);
+	await expect(
+		page.getByTestId('beta-home-link'),
+		'зі службової сторінки нема куди піти'
+	).toHaveAttribute('href', /.+/);
 });
 
 /**

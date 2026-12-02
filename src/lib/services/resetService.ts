@@ -1,4 +1,4 @@
-import { base } from '$app/paths';
+import { resolve } from '$app/paths';
 import { PREFIX, sessionStore, storage } from './storage';
 
 /**
@@ -107,7 +107,9 @@ async function clearOwnCaches(): Promise<void> {
 	if (!('caches' in window)) return;
 	try {
 		const names = await caches.keys();
-		await Promise.all(names.filter((name) => name.startsWith(PREFIX)).map((name) => caches.delete(name)));
+		await Promise.all(
+			names.filter((name) => name.startsWith(PREFIX)).map((name) => caches.delete(name))
+		);
 	} catch {
 		/* Cache API недоступний або заблокований */
 	}
@@ -131,7 +133,9 @@ async function unregisterOwnWorkers(): Promise<void> {
 	if (!('serviceWorker' in navigator)) return;
 	try {
 		const registrations = await navigator.serviceWorker.getRegistrations();
+		const base = resolve('/[[lang=lang]]', {}).replace(/\/$/, '');
 		const scopePrefix = new URL(`${base || ''}/`, window.location.origin).href;
+
 		await Promise.all(
 			registrations
 				.filter((registration) => registration.scope.startsWith(scopePrefix))
@@ -161,6 +165,7 @@ const CONFIRM_TEXT =
  * `/VetCrewGames`, у dev — порожньо.
  */
 function clearOwnCookies(): void {
+	const base = resolve('/[[lang=lang]]', {}).replace(/\/$/, '');
 	const path = base || '/';
 	for (const raw of document.cookie.split(';')) {
 		const name = raw.split('=')[0]?.trim();

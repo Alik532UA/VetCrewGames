@@ -2,7 +2,7 @@
 	import { T } from '@threlte/core';
 	import { BufferAttribute, BufferGeometry } from 'three';
 	import { riverStrip } from './riverStrip';
-	import type { RiverPath } from '$lib/reserve/water';
+	import type { RiverPath } from '#lib/reserve/water.ts';
 
 	/**
 	 * Річка — СМУГА, а не ланцюг кіл.

@@ -1,4 +1,4 @@
-import type { Member } from '$lib/net/roomTypes';
+import type { Member } from '#lib/net/roomTypes.ts';
 
 /**
  * МІСЦЕ — ЗА РАХУНКОМ, А НЕ ЗА НОМЕРОМ РЯДКА (прохання автора 2026-09-26).

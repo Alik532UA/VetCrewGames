@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { LANGUAGES, type Language } from '$lib/i18n/routing';
+import { LANGUAGES, type Language } from '#lib/i18n/routing.ts';
 import { uk } from './uk';
 import { en } from './en';
 import { enUS } from './en-us';

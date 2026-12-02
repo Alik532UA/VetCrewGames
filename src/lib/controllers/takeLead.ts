@@ -1,5 +1,5 @@
-import type { RoomTransport } from '$lib/net/roomTypes';
-import { freeSeq } from '$lib/utils/journalSeq';
+import type { RoomTransport } from '#lib/net/roomTypes.ts';
+import { freeSeq } from '#lib/utils/journalSeq.ts';
 
 /**
  * Скільки номерів спробувати, перш ніж визнати, що ведення не взяти.

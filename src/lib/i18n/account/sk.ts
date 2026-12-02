@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Prihlásiť sa alebo zaregistrovať',
-	'account.infoFriends': 'Priateľstvo znamená vzájomné sledovanie, takže obe strany potrebujú účet. Používateľské meno (@handle) a avatar sa nastavujú po prihlásení v profile.',
-	'account.infoSignIn': 'Prihlásením do existujúceho účtu sa otvorí daný účet – jeho meno, používateľské meno aj priatelia. Skóre a záznamy z tohto prehliadača sa k nemu pridajú; nedokončené miestnosti začaté pred prihlásením sa do účtu neprenesú.',
-	'account.infoRegister': 'Registráciou nezačínate odznova. Zostávate rovnakým hráčom, dosiahnuté skóre vám zostane – a odvtedy sa uchováva v účte, takže sa vám otvorí aj na ostatných zariadeniach.',
-	'account.infoWhy': 'Všetko funguje aj bez účtu: hranie, zakladanie miestností, získavanie bodov. Skóre a záznamy však v takom prípade existujú iba v tomto prehliadači – a zaniknú spolu s jeho dátami.',
+	'account.infoFriends':
+		'Priateľstvo znamená vzájomné sledovanie, takže obe strany potrebujú účet. Používateľské meno (@handle) a avatar sa nastavujú po prihlásení v profile.',
+	'account.infoSignIn':
+		'Prihlásením do existujúceho účtu sa otvorí daný účet – jeho meno, používateľské meno aj priatelia. Skóre a záznamy z tohto prehliadača sa k nemu pridajú; nedokončené miestnosti začaté pred prihlásením sa do účtu neprenesú.',
+	'account.infoRegister':
+		'Registráciou nezačínate odznova. Zostávate rovnakým hráčom, dosiahnuté skóre vám zostane – a odvtedy sa uchováva v účte, takže sa vám otvorí aj na ostatných zariadeniach.',
+	'account.infoWhy':
+		'Všetko funguje aj bez účtu: hranie, zakladanie miestností, získavanie bodov. Skóre a záznamy však v takom prípade existujú iba v tomto prehliadači – a zaniknú spolu s jeho dátami.',
 	'account.infoOpen': 'Ako účet funguje',
 	'account.signIn': 'Prihlásiť sa',
 	'account.register': 'Zaregistrovať sa',
@@ -21,7 +25,8 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Meno v hre',
 	'account.gameNameHint': 'Takto vás uvidia ostatní – v miestnosti aj v rebríčku.',
 	'account.handle': '@handle na vyhľadávanie',
-	'account.handleHint': 'Malé písmená latinky, číslice a podčiarkovníky; 3 až 20 znakov. Podľa tohto vás nájdu priatelia – meno v hre nestačí, pretože nie je jedinečné.',
+	'account.handleHint':
+		'Malé písmená latinky, číslice a podčiarkovníky; 3 až 20 znakov. Podľa tohto vás nájdu priatelia – meno v hre nestačí, pretože nie je jedinečné.',
 	'account.handleTaken': 'Toto používateľské meno je už obsadené.',
 	'account.errorNameEmpty': 'Meno je prázdne – vidia ho ostatní, preto nemôže zostať nevyplnené.',
 	'account.errorHandleShape': 'Používateľské meno je príliš krátke – musí mať aspoň tri znaky.',
@@ -91,7 +96,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Hľadať krajinu',
 	'account.countryNotFound': 'Nič sa nenašlo',
 	'account.privacyTitle': 'Súkromie',
-	'account.privacyHint': 'Tieto nastavenia spravuje priamo databáza: čo je tu vypnuté, je skryté pred všetkými, nielen na tejto obrazovke.',
+	'account.privacyHint':
+		'Tieto nastavenia spravuje priamo databáza: čo je tu vypnuté, je skryté pred všetkými, nielen na tejto obrazovke.',
 	'account.privacy.search': 'Zobrazovať ma vo vyhľadávaní',
 	'account.privacy.follow': 'Povoliť ostatným sledovať ma',
 	'account.privacy.board': 'Zobrazovať ma v rebríčku',
@@ -101,7 +107,8 @@ export const account: Record<string, string> = {
 	'account.boardAll': 'Všetci',
 	'account.boardFriends': 'Priatelia',
 	'account.boardEmpty': 'Prázdne: rebríček začína na hranici {score} bodov.',
-	'account.boardNoFriends': 'Tu sa zobrazia priatelia – vzájomne sledovaní používatelia, ktorí už dosiahli skóre.',
+	'account.boardNoFriends':
+		'Tu sa zobrazia priatelia – vzájomne sledovaní používatelia, ktorí už dosiahli skóre.',
 	'account.errorNotAllowed': 'Nepovolené – táto osoba môže mať sledovanie zakázané.',
 	'account.securityTitle': 'Heslo a vymazanie',
 	'account.passwordCurrent': 'Súčasné heslo',
@@ -110,9 +117,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Heslo bolo zmenené.',
 	'account.passwordGoogle': 'Prihlasujete sa cez Google – samostatné heslo tu nemáte.',
 	'account.deleteTitle': 'Odstrániť účet',
-	'account.deleteHint': 'Odstránenie účtu nie je možné vrátiť späť: profil, používateľské meno, sledovania, skóre aj záznamy budú vymazané.',
+	'account.deleteHint':
+		'Odstránenie účtu nie je možné vrátiť späť: profil, používateľské meno, sledovania, skóre aj záznamy budú vymazané.',
 	'account.deletePassword': 'Heslo na potvrdenie',
 	'account.deleteConfirm': 'Áno, odstrániť',
 	'account.deleteCancel': 'Zrušiť',
-	'account.errorPasswordNeeded': 'Na potvrdenie je potrebné zadať heslo.',
+	'account.errorPasswordNeeded': 'Na potvrdenie je potrebné zadať heslo.'
 };

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Trash2 } from 'lucide-svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import type { Food } from '$lib/config/feeding-game';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import type { Food } from '#lib/config/feeding-game.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 	import FeedingPlated from './FeedingPlated.svelte';
 	import FeedingHints from './FeedingHints.svelte';
 
@@ -294,5 +294,4 @@
 		 */
 		min-height: 64px;
 	}
-
 </style>

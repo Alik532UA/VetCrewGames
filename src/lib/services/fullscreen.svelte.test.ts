@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { buttonAction, canFullscreen, fullscreen, isStandalone } from './fullscreen.svelte';
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * Повний екран — лише там, де браузер його ВМІЄ (прохання автора 2026-09-26).
@@ -42,7 +42,7 @@ afterEach(() => {
 	patched.length = 0;
 	fullscreen.active = false;
 	vi.restoreAllMocks();
-	vi.doUnmock('$app/environment');
+	vi.doUnmock('$app/env');
 	vi.resetModules();
 });
 
@@ -63,7 +63,11 @@ describe('чи вміє браузер', () => {
 
 	it('браузер сказав «ні» — це «ні», хоч би які методи в нього були', () => {
 		patch(document, 'fullscreenEnabled', false);
-		patch(document.documentElement, 'requestFullscreen', vi.fn(async () => {}));
+		patch(
+			document.documentElement,
+			'requestFullscreen',
+			vi.fn(async () => {})
+		);
 		expect(canFullscreen()).toBe(false);
 	});
 });
@@ -255,7 +259,7 @@ describe('чи відкрито як застосунок', () => {
 describe('без браузера', () => {
 	it('нічого не роблять і не кидають', async () => {
 		vi.resetModules();
-		vi.doMock('$app/environment', () => ({ browser: false, dev: false }));
+		vi.doMock('$app/env', () => ({ browser: false, dev: false }));
 		const ssr = await import('./fullscreen.svelte');
 
 		expect(ssr.canFullscreen()).toBe(false);

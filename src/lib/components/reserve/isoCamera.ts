@@ -1,4 +1,4 @@
-import { WORLD_RADIUS } from '$lib/reserve/terrain';
+import { WORLD_RADIUS } from '#lib/reserve/terrain.ts';
 import type { OrthographicCamera, Vector3 } from 'three';
 
 /**

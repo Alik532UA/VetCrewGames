@@ -76,9 +76,7 @@ describe('таймер натискає «Перевірити»', () => {
 		 * час, а тоді, коли ХТОСЬ ІНШИЙ відповів: застигле число не доходить до нуля
 		 * ніколи, або доходить у чужий момент. Тому їй потрібен `limitLeftMs`.
 		 */
-		expect(code(ROUND), 'автовідповідь узяла застигле число').not.toMatch(
-			/timeLeftMs=\{leftMs\}/
-		);
+		expect(code(ROUND), 'автовідповідь узяла застигле число').not.toMatch(/timeLeftMs=\{leftMs\}/);
 		expect(code(ROUND), 'раунд не отримує справжнього залишку').toMatch(/limitLeftMs: number/);
 	});
 

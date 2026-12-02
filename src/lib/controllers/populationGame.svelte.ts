@@ -1,9 +1,9 @@
-import { randomFor } from '$lib/utils/seededRandom';
-import { animalsByIds, getRandomAnimals, type Animal } from '$lib/config/population-game';
-import { playerData } from '$lib/services/playerData.svelte';
-import { GAME_ID } from '$lib/config/menu-games';
-import { maxSessionPoints, roundPoints } from '$lib/config/scoring';
-import type { RoundOutcome } from '$lib/types/game';
+import { randomFor } from '#lib/utils/seededRandom.ts';
+import { animalsByIds, getRandomAnimals, type Animal } from '#lib/config/population-game.ts';
+import { playerData } from '#lib/services/playerData.svelte.ts';
+import { GAME_ID } from '#lib/config/menu-games.ts';
+import { maxSessionPoints, roundPoints } from '#lib/config/scoring.ts';
+import type { RoundOutcome } from '#lib/types/game.ts';
 
 /**
  * Стан гри «Кого більше?»: дошка, вибір картки й правила раунду.

@@ -13,7 +13,8 @@ export const reserve = {
 	'reserve.origin.official': 'Moli ke masap',
 	'reserve.origin.black-market': 'Moli srohsro',
 	'reserve.origin.rescue': 'Moulweni',
-	'reserve.origin.official.hint': 'Tohtoh mani ac oan ke masap. Kosro se inge koflah in fohlohk nuhke acn mwesahs.',
+	'reserve.origin.official.hint':
+		'Tohtoh mani ac oan ke masap. Kosro se inge koflah in fohlohk nuhke acn mwesahs.',
 	'reserve.origin.black-market.hint': 'Mani srihk — mweyen oasr mwet eis liki acn mwesahs nuhsum.',
 	'reserve.origin.rescue.hint': 'Kosro se inge wangin molin; kom moliyac mukena fahsr sac.',
 	'reserve.staff': 'Mwet orekma',

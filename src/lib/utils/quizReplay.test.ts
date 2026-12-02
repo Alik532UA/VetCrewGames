@@ -5,9 +5,9 @@ import {
 	FAST_POINTS,
 	PAUSE_COOLDOWN_MS,
 	RESUME_BONUS_MS
-} from '$lib/config/quizOnline';
+} from '#lib/config/quizOnline.ts';
 import { totalScores } from './quizScore';
-import type { Member, Move, RoomSnapshot } from '$lib/net/roomTypes';
+import type { Member, Move, RoomSnapshot } from '#lib/net/roomTypes.ts';
 
 /**
  * ПЕРЕПРОГІН ЖУРНАЛУ ВІКТОРИНИ — правила, які база перевірити не може.

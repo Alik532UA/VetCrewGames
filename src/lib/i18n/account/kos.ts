@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Utucklac ac sihmihs',
-	'account.infoFriends': 'Kawuk kalmac pa ukwefengen, pa oruh kais sie enenuh account se. Handle ac avatar ac ekla tohkohsok ke profile.',
-	'account.infoSignIn': 'Utucklac nuhke account se inge ac ikaslah account sac — inel, handle, ac kawuk natuhl. Score ac record liki browser se inge ac fahsryang nuh loac; room ma soenna tari tiac som nuhke account sac.',
-	'account.infoRegister': 'Sihmihs nuhke account tiac sifil mutwacwacxack. Kom pa mwet sritacl sacna, score lom ac luhlahlah sum — ac liki pacl sac ac oan nan account in kuh in ikaslah fin nien sritacl sahyac lom pac.',
-	'account.infoWhy': 'Ma nuhkwewa kuh in orekma fin wangin account: sritacl, oraclah room, eis score. Tuh score ac record oan mukena nan browser se inge — ac kuh in lacfahlac fin data sac lacfahlac.',
+	'account.infoFriends':
+		'Kawuk kalmac pa ukwefengen, pa oruh kais sie enenuh account se. Handle ac avatar ac ekla tohkohsok ke profile.',
+	'account.infoSignIn':
+		'Utucklac nuhke account se inge ac ikaslah account sac — inel, handle, ac kawuk natuhl. Score ac record liki browser se inge ac fahsryang nuh loac; room ma soenna tari tiac som nuhke account sac.',
+	'account.infoRegister':
+		'Sihmihs nuhke account tiac sifil mutwacwacxack. Kom pa mwet sritacl sacna, score lom ac luhlahlah sum — ac liki pacl sac ac oan nan account in kuh in ikaslah fin nien sritacl sahyac lom pac.',
+	'account.infoWhy':
+		'Ma nuhkwewa kuh in orekma fin wangin account: sritacl, oraclah room, eis score. Tuh score ac record oan mukena nan browser se inge — ac kuh in lacfahlac fin data sac lacfahlac.',
 	'account.infoOpen': 'Orekmwo luhn account se inge',
 	'account.signIn': 'Utucklac',
 	'account.register': 'Sihmihs',
@@ -21,7 +25,8 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Inom ke sritacl',
 	'account.gameNameHint': 'Pa inge aramas ac liyekom — nan room ac fin board luhn score.',
 	'account.handle': '@handle in suk mwet',
-	'account.handleHint': 'Leter Latin srihk, nuhmpuh ac underscores (_); 3 nuhke 20. Pa inge kawuk lom ac suk kom kac — inom ke sritacl kuh in oacna sie.',
+	'account.handleHint':
+		'Leter Latin srihk, nuhmpuh ac underscores (_); 3 nuhke 20. Pa inge kawuk lom ac suk kom kac — inom ke sritacl kuh in oacna sie.',
 	'account.handleTaken': 'Ine in suk se inge oasr met.',
 	'account.errorNameEmpty': 'Wangin ine — pa inge mwet ac liye, enenuh in oasr.',
 	'account.errorHandleShape': 'Handle in suk mwet arulac fototo — enenuh leter 3.',
@@ -91,7 +96,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Suk acn',
 	'account.countryNotFound': 'Wangin acn sokack',
 	'account.privacyTitle': 'Ohyaclac',
-	'account.privacyHint': 'Ma inge oan nan database mukena: ma ohyaclac tiac ahkkahlwemyeyuck nuhsin mwet sahyac.',
+	'account.privacyHint':
+		'Ma inge oan nan database mukena: ma ohyaclac tiac ahkkahlwemyeyuck nuhsin mwet sahyac.',
 	'account.privacy.search': 'Ahkkahlwemye ke suk mwet',
 	'account.privacy.follow': 'Lwelah mwet in ukweyuck',
 	'account.privacy.board': 'Ahkkahlwemye fin board luhn score',
@@ -110,7 +116,8 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Password eklac.',
 	'account.passwordGoogle': 'Kom utucklac ke Google — wangin password ingena.',
 	'account.deleteTitle': 'Kunlah account',
-	'account.deleteHint': 'Kom koflah in sifilpa fohlohkihnyac: profile, handle, ukwefengen, score ac record nuhkwewa ac kunlah.',
+	'account.deleteHint':
+		'Kom koflah in sifilpa fohlohkihnyac: profile, handle, ukwefengen, score ac record nuhkwewa ac kunlah.',
 	'account.deletePassword': 'Password in ahkkweye',
 	'account.deleteConfirm': 'Aok, kunlah',
 	'account.deleteCancel': 'Mo',

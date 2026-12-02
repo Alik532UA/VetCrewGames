@@ -1,8 +1,8 @@
-import { loadQuizText } from '$lib/i18n/quiz';
-import { languageFromParam } from '$lib/i18n/routing';
+import { loadQuizText } from '#lib/i18n/quiz/index.ts';
+import { languageFromParam } from '#lib/i18n/routing.ts';
 import type { PageLoad } from './$types';
 
-export { languageEntries as entries } from '$lib/i18n/entries';
+export { languageEntries as entries } from '#lib/i18n/entries.ts';
 
 /**
  * Словник спільної вікторини приїжджає РАЗОМ ЗІ СТОРІНКОЮ.

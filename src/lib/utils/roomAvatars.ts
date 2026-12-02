@@ -1,5 +1,5 @@
-import { AVATAR_COLORS, AVATAR_ICONS, formatAvatar, normaliseAvatar } from '$lib/config/avatars';
-import type { Member } from '$lib/net/roomTypes';
+import { AVATAR_COLORS, AVATAR_ICONS, formatAvatar, normaliseAvatar } from '#lib/config/avatars.ts';
+import type { Member } from '#lib/net/roomTypes.ts';
 import { fnv1a } from './fnv';
 
 /**

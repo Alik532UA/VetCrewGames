@@ -1,6 +1,6 @@
 import type { QuizAnswer } from './quizReplay';
-import { answerPoints } from '$lib/config/quizOnline';
-import type { RoundStatus } from '$lib/types/game';
+import { answerPoints } from '#lib/config/quizOnline.ts';
+import type { RoundStatus } from '#lib/types/game.ts';
 
 /**
  * РАХУНОК СПІЛЬНОЇ ВІКТОРИНИ — чиста функція від журналу, і тут це буквально.

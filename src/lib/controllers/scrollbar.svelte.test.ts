@@ -43,10 +43,10 @@ type Mode = 'native' | 'custom';
 async function load(options: { hover?: boolean; mode?: Mode; browser?: boolean } = {}) {
 	vi.resetModules();
 	hoverMatches = options.hover ?? true;
-	vi.doMock('$lib/services/settings.svelte', () => ({
+	vi.doMock('#lib/services/settings.svelte.ts', () => ({
 		settings: { scrollbarMode: options.mode ?? 'custom' }
 	}));
-	vi.doMock('$app/environment', () => ({ browser: options.browser ?? true, dev: false }));
+	vi.doMock('$app/env', () => ({ browser: options.browser ?? true, dev: false }));
 	return (await import('./scrollbar.svelte')).scrollbar;
 }
 
@@ -56,8 +56,8 @@ describe('scrollbar', () => {
 	});
 
 	afterEach(() => {
-		vi.doUnmock('$lib/services/settings.svelte');
-		vi.doUnmock('$app/environment');
+		vi.doUnmock('#lib/services/settings.svelte.ts');
+		vi.doUnmock('$app/env');
 		vi.resetModules();
 	});
 

@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ReserveController, TICK_MS } from './reserve.svelte';
-import { TICKS_PER_DAY } from '$lib/reserve/constants';
+import { TICKS_PER_DAY } from '#lib/reserve/constants.ts';
 
 /**
  * Контролер партії заповідника.

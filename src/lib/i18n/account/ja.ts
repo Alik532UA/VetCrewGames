@@ -1,15 +1,20 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'サインインまたは新規登録',
-	'account.infoFriends': 'フレンド機能は相互フォロー制のため、双方にアカウントが必要です。ハンドル名とアバターはサインイン後、プロフィールから設定できます。',
-	'account.infoSignIn': '既存のアカウントにサインインすると、そのアカウント名、ハンドル名、フレンド情報が読み込まれます。このブラウザで記録されたスコアや実績はアカウントに追加されますが、サインイン前に開始した未終了のルームはアカウントへ引き継がれません。',
-	'account.infoRegister': '新規登録してもデータは最初からやり直しにはなりません。プレイヤーデータや獲得スコアはそのまま保持され、以降はアカウントに保存されるため、他のデバイスからでもプレイ可能になります。',
-	'account.infoWhy': 'プレイ、ルーム作成、スコア記録など、すべての機能はアカウントなしでも利用できます。ただし、その場合スコアや実績はこのブラウザ内にのみ保存され、ブラウザのデータ消去と同時に失われます。',
+	'account.infoFriends':
+		'フレンド機能は相互フォロー制のため、双方にアカウントが必要です。ハンドル名とアバターはサインイン後、プロフィールから設定できます。',
+	'account.infoSignIn':
+		'既存のアカウントにサインインすると、そのアカウント名、ハンドル名、フレンド情報が読み込まれます。このブラウザで記録されたスコアや実績はアカウントに追加されますが、サインイン前に開始した未終了のルームはアカウントへ引き継がれません。',
+	'account.infoRegister':
+		'新規登録してもデータは最初からやり直しにはなりません。プレイヤーデータや獲得スコアはそのまま保持され、以降はアカウントに保存されるため、他のデバイスからでもプレイ可能になります。',
+	'account.infoWhy':
+		'プレイ、ルーム作成、スコア記録など、すべての機能はアカウントなしでも利用できます。ただし、その場合スコアや実績はこのブラウザ内にのみ保存され、ブラウザのデータ消去と同時に失われます。',
 	'account.infoOpen': 'アカウントの仕組みについて',
 	'account.signIn': 'サインイン',
 	'account.register': '新規登録',
 	'account.email': 'メールアドレス',
 	'account.password': 'パスワード',
-	'account.errorTaken': 'このメールアドレスは既に使用されています。「サインイン」をお試しください。',
+	'account.errorTaken':
+		'このメールアドレスは既に使用されています。「サインイン」をお試しください。',
 	'account.errorWeak': 'パスワードが単純すぎます。6文字以上で設定してください。',
 	'account.errorEmail': 'メールアドレスの形式が正しくありません。',
 	'account.errorWrong': 'メールアドレスまたはパスワードが一致しません。',
@@ -21,9 +26,11 @@ export const account: Record<string, string> = {
 	'account.gameName': 'ゲーム内表示名',
 	'account.gameNameHint': 'ルーム内やリーダーボードで他のプレイヤーに表示される名前です。',
 	'account.handle': '検索用 @ハンドル名',
-	'account.handleHint': '半角英小文字、数字、アンダースコア（3〜20文字）。ゲーム内表示名は重複可能なため、フレンド検索にはこの固有のハンドル名が使用されます。',
+	'account.handleHint':
+		'半角英小文字、数字、アンダースコア（3〜20文字）。ゲーム内表示名は重複可能なため、フレンド検索にはこの固有のハンドル名が使用されます。',
 	'account.handleTaken': 'そのハンドル名は既に使用されています。',
-	'account.errorNameEmpty': '表示名が入力されていません。他プレイヤーへ表示されるため、空欄にはできません。',
+	'account.errorNameEmpty':
+		'表示名が入力されていません。他プレイヤーへ表示されるため、空欄にはできません。',
 	'account.errorHandleShape': 'ハンドル名が短すぎます。3文字以上で入力してください。',
 	'account.avatarColors': 'カラー',
 	'account.avatarIcons': 'アイコン',
@@ -70,17 +77,20 @@ export const account: Record<string, string> = {
 	'account.passwordShow': 'パスワードを表示',
 	'account.passwordHide': 'パスワードを非表示',
 	'account.capsLock': 'Caps Lockがオンになっています',
-	'account.checkLayout': 'キーボードの入力モードを確認してください（非ラテン文字が入力されています）',
+	'account.checkLayout':
+		'キーボードの入力モードを確認してください（非ラテン文字が入力されています）',
 	'account.forgotPassword': 'パスワードの再設定',
 	'account.resetTitle': 'パスワードの再設定',
 	'account.resetHint': 'アカウントに登録されているメールアドレスを入力してください。',
-	'account.resetSpam': '新規サービスのため、案内メールが迷惑メールフォルダに振り分けられる場合があります。',
+	'account.resetSpam':
+		'新規サービスのため、案内メールが迷惑メールフォルダに振り分けられる場合があります。',
 	'account.resetSend': 'メールを送信',
 	'account.resetBack': 'サインインに戻る',
 	'account.resetSent': '該当するメールアドレスが存在する場合、再設定メールが送信されました。',
 	'account.google': 'Googleで続行',
 	'account.or': 'または',
-	'account.errorGoogleOff': 'Googleサインインは現在ご利用いただけません。メールアドレスをご利用ください。',
+	'account.errorGoogleOff':
+		'Googleサインインは現在ご利用いただけません。メールアドレスをご利用ください。',
 	'account.regionEurope': 'ヨーロッパ',
 	'account.regionAsia': 'アジア',
 	'account.regionAfrica': 'アフリカ',
@@ -91,7 +101,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': '国を検索',
 	'account.countryNotFound': '見つかりませんでした',
 	'account.privacyTitle': 'プライバシー設定',
-	'account.privacyHint': 'これらの設定はデータベース側で管理されます。オフにすると、本画面だけでなく全プレイヤーに対して非表示となります。',
+	'account.privacyHint':
+		'これらの設定はデータベース側で管理されます。オフにすると、本画面だけでなく全プレイヤーに対して非表示となります。',
 	'account.privacy.search': '検索結果に表示する',
 	'account.privacy.follow': '他ユーザーからのフォローを許可する',
 	'account.privacy.board': 'リーダーボードに表示する',
@@ -102,17 +113,20 @@ export const account: Record<string, string> = {
 	'account.boardFriends': 'フレンド',
 	'account.boardEmpty': 'データがありません。リーダーボードは {score} 点から表示されます。',
 	'account.boardNoFriends': 'スコアを獲得した相互フォロワー（フレンド）がここに表示されます。',
-	'account.errorNotAllowed': '許可されていません（対象ユーザーがフォロー受付を制限している可能性があります）。',
+	'account.errorNotAllowed':
+		'許可されていません（対象ユーザーがフォロー受付を制限している可能性があります）。',
 	'account.securityTitle': 'パスワードとアカウント削除',
 	'account.passwordCurrent': '現在のパスワード',
 	'account.passwordNew': '新しいパスワード',
 	'account.passwordChange': 'パスワードを変更',
 	'account.passwordChanged': 'パスワードを変更しました。',
-	'account.passwordGoogle': 'Googleアカウントでサインインしているため、ここでの個別パスワード設定はありません。',
+	'account.passwordGoogle':
+		'Googleアカウントでサインインしているため、ここでの個別パスワード設定はありません。',
 	'account.deleteTitle': 'アカウントの削除',
-	'account.deleteHint': '削除すると元に戻せません。プロフィール、ハンドル名、フォロー関係、スコア、記録された実績データはすべて完全に消去されます。',
+	'account.deleteHint':
+		'削除すると元に戻せません。プロフィール、ハンドル名、フォロー関係、スコア、記録された実績データはすべて完全に消去されます。',
 	'account.deletePassword': '確認用パスワード',
 	'account.deleteConfirm': '削除する',
 	'account.deleteCancel': 'キャンセル',
-	'account.errorPasswordNeeded': '確認のためパスワードの入力が必要です。',
+	'account.errorPasswordNeeded': '確認のためパスワードの入力が必要です。'
 };

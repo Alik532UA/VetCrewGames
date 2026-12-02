@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
-	import { formatFont } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import { langPath } from '$lib/i18n/routing';
-	import { loadAwaitedText } from '$lib/i18n/awaited';
-	import { awaitedRoom } from '$lib/controllers/awaitedRoom.svelte';
-	import { roomQuery, roomRoute } from '$lib/utils/awaitedRoom';
+	import { formatFont } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { langPath } from '#lib/i18n/routing.ts';
+	import { loadAwaitedText } from '#lib/i18n/awaited/index.ts';
+	import { awaitedRoom } from '#lib/controllers/awaitedRoom.svelte.ts';
+	import { roomQuery, roomRoute } from '#lib/utils/awaitedRoom.ts';
 
 	/**
 	 * «ВАС ЧЕКАЮТЬ У ГРІ» — праворуч знизу, на будь-якій сторінці.

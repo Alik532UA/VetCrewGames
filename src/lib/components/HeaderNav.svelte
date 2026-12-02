@@ -2,10 +2,10 @@
 	import { ArrowLeft, House } from 'lucide-svelte';
 	import { fade } from 'svelte/transition';
 	import { page } from '$app/state';
-	import { t } from '$lib/i18n';
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
-	import { settings } from '$lib/services/settings.svelte';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
+	import { t } from '#lib/i18n/index.ts';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 	/**
 	 * Ліва частина шапки: «назад» і «додому».

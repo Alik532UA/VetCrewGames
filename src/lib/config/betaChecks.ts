@@ -1,4 +1,4 @@
-import type { RouteRest } from '$lib/i18n/routing';
+import type { RouteRest } from '#lib/i18n/routing.ts';
 import { commonTab } from './beta/common';
 import { memoryTab } from './beta/memory';
 import { hubTab } from './beta/hub';

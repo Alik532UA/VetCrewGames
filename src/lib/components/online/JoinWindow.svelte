@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { Delete, LogIn } from 'lucide-svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import InputTools from '$lib/components/ui/InputTools.svelte';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import InputTools from '#lib/components/ui/InputTools.svelte';
 	import OnlineWindow from './OnlineWindow.svelte';
-	import { CODE_MAX, CODE_MIN } from '$lib/controllers/onlineHub.svelte';
+	import { CODE_MAX, CODE_MIN } from '#lib/controllers/onlineHub.svelte.ts';
 
 	/**
 	 * «ПІДКЛЮЧИТИСЯ» — ВІКНО З КОДОМ (рішення автора 2026-09-27: кожна з трьох доріг хабу

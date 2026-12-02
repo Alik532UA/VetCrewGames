@@ -1,7 +1,8 @@
 export const quiz = {
 	'quiz.gamesInRoom': 'このルームのゲーム',
 	'quiz.gamesLast': '少なくとも1つのゲームを有効にしておく必要があります',
-	'quiz.unknownGame': 'このゲームは新しいバージョンで作成されています。ページを再読み込みしてください。',
+	'quiz.unknownGame':
+		'このゲームは新しいバージョンで作成されています。ページを再読み込みしてください。',
 	'quiz.skipStep': 'スキップ',
 	'quiz.roundTimer': 'ラウンド時間',
 	'quiz.revealTimer': '次のラウンドまで',
@@ -22,7 +23,8 @@ export const quiz = {
 	'quiz.pace.normal': '標準',
 	'quiz.pace.slow': '遅い',
 	'quiz.pace.unlimited': '無制限',
-	'quiz.paceUnlimitedHint': '全員が回答するまでラウンドは続きますが、早く回答するほど多くのポイントを獲得できます。',
+	'quiz.paceUnlimitedHint':
+		'全員が回答するまでラウンドは続きますが、早く回答するほど多くのポイントを獲得できます。',
 	'quiz.roundUnlimited': '時間無制限（早く回答するほど高得点）',
 	'quiz.pause': '一時停止',
 	'quiz.pauseResume': '再開',
@@ -30,5 +32,5 @@ export const quiz = {
 	'quiz.awayVoted': '投票を受け付けました',
 	'quiz.awayKick': '除名',
 	'quiz.nextRound': '次のラウンド',
-	'quiz.waitingLeader': 'ホストが新しいゲームを開始するのを待っています。',
+	'quiz.waitingLeader': 'ホストが新しいゲームを開始するのを待っています。'
 } as const;

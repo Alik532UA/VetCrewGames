@@ -1,4 +1,4 @@
-import type { TranslationKey } from '$lib/i18n/translations/uk';
+import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 /**
  * Теми сайту: перелік і підпис до кожної.

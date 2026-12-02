@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { CheckCircle2, Copy } from 'lucide-svelte';
-	import { browser, dev } from '$app/environment';
+	import { browser, dev } from '$app/env';
 	import { page } from '$app/state';
 	import { onDestroy } from 'svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import { debugMode } from '$lib/services/debugMode.svelte';
-	import { createKeySequence } from '$lib/services/keySequence';
-	import { copyLogReport } from '$lib/services/reportCopy';
-	import { logService } from '$lib/services/logService.svelte';
-	import { hardReset, RESET_PRESSES_DEV, RESET_PRESSES_PROD } from '$lib/services/resetService';
-	import { settings } from '$lib/services/settings.svelte';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { debugMode } from '#lib/services/debugMode.svelte.ts';
+	import { createKeySequence } from '#lib/services/keySequence.ts';
+	import { copyLogReport } from '#lib/services/reportCopy.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
+	import { hardReset, RESET_PRESSES_DEV, RESET_PRESSES_PROD } from '#lib/services/resetService.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
 	import ServiceBadgeMenu from './ServiceBadgeMenu.svelte';
 
 	const appVersion = __APP_VERSION__;
@@ -40,7 +40,8 @@
 
 	const ESC_KEY = 'Esc' + 'ape';
 	function handleKeydown(event: KeyboardEvent) {
-		if ((event.key === ESC_KEY || event.code === ESC_KEY) && menuOpen) return void (menuOpen = false);
+		if ((event.key === ESC_KEY || event.code === ESC_KEY) && menuOpen)
+			return void (menuOpen = false);
 		if (!settings.shortcutsEnabled) return (versionSequence.reset(), resetSequence.reset());
 		versionSequence.handle(event);
 		resetSequence.handle(event);

@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { formatFont } from '$lib/i18n';
+	import { formatFont } from '#lib/i18n/index.ts';
 	import { slide } from 'svelte/transition';
-	import { motionMs } from '$lib/utils/transitions';
-	import type { QuizPhase } from '$lib/controllers/quizMatch.svelte';
-	import type { QuizStep } from '$lib/config/quizOnline';
+	import { motionMs } from '#lib/utils/transitions.ts';
+	import type { QuizPhase } from '#lib/controllers/quizMatch.svelte.ts';
+	import type { QuizStep } from '#lib/config/quizOnline.ts';
 	import QuizBoard from './QuizBoard.svelte';
-	import TimerBar from '$lib/components/ui/TimerBar.svelte';
+	import TimerBar from '#lib/components/ui/TimerBar.svelte';
 
 	/**
 	 * Один раунд спільної вікторини: таймер, дошка, табло між раундами.

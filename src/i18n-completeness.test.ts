@@ -1,13 +1,13 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import { LANGUAGES, type Language } from '$lib/i18n/routing';
+import { LANGUAGES, type Language } from '#lib/i18n/routing.ts';
 
 /**
  * Мова, якою «розмовляє» `td()`, береться з налаштувань. Тут вона просто
  * змінна: перевірці потрібно проговорити всі мови поспіль, а не одну.
  */
 const settingsMock = { locale: 'uk' as string };
-vi.mock('$lib/services/settings.svelte', () => ({ settings: settingsMock }));
+vi.mock('#lib/services/settings.svelte.ts', () => ({ settings: settingsMock }));
 
 /**
  * Мова або є цілком, або її немає.
@@ -76,7 +76,7 @@ describe('повнота мов', () => {
 	 * шляхом, яким ходить сторінка.
 	 */
 	it('кожна оголошена мова підключена до перекладача', async () => {
-		const { td, ensureLocaleLoaded } = await import('$lib/i18n');
+		const { td, ensureLocaleLoaded } = await import('#lib/i18n/index.ts');
 		// Ключ навмисно з даних, а не з інтерфейсу: саме такі йдуть через `td()`.
 		const probe = 'animal.cat';
 
@@ -99,7 +99,7 @@ describe('повнота мов', () => {
 	it('у кожної мови є підпис, прапор і файл прапора', async () => {
 		// Імпорт тут, а не вгорі: модуль тягне `$app/paths`, і для решти перевірок
 		// він не потрібен.
-		const { LANGUAGE_META } = await import('$lib/i18n/languages');
+		const { LANGUAGE_META } = await import('#lib/i18n/languages.ts');
 
 		const covered = new Set(LANGUAGE_META.map((meta) => meta.code));
 		const uncovered = LANGUAGES.filter((lang) => !covered.has(lang));
@@ -123,7 +123,7 @@ describe('повнота мов', () => {
 	 * який споживач просто ігнорує.
 	 */
 	it('у кожної мови є локаль для og:locale у формі `xx_XX`', async () => {
-		const { ogLocale } = await import('$lib/i18n/languages');
+		const { ogLocale } = await import('#lib/i18n/languages.ts');
 
 		const bad = LANGUAGES.map((lang) => [lang, ogLocale(lang)] as const).filter(
 			([, locale]) => !/^[a-z]{2,3}_[A-Z]{2}$/.test(locale ?? '')

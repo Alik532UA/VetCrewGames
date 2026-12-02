@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { claimsFirst, commonGames, planSeek, type SeekInput } from './seekPlan';
-import type { LobbyRoom } from '$lib/net/lobby';
-import type { Seek } from '$lib/net/seek';
+import type { LobbyRoom } from '#lib/net/lobby.ts';
+import type { Seek } from '#lib/net/seek.ts';
 
 /**
  * ХТО КОГО ЗНАХОДИТЬ В АВТОМАТИЧНОМУ ПОШУКУ (рішення автора 2026-09-26).

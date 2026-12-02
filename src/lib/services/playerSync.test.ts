@@ -23,10 +23,10 @@ const net = {
 	watchPlay: vi.fn()
 };
 
-vi.mock('$lib/net/play', async (importOriginal) => {
+vi.mock('#lib/net/play.ts', async (importOriginal) => {
 	// `mergePlay` лишається СПРАВЖНЬОЮ: підмінити її означало б перевіряти
 	// підміну. Мокаються рівно три функції, яким потрібна база.
-	const actual = await importOriginal<typeof import('$lib/net/play')>();
+	const actual = await importOriginal<typeof import('#lib/net/play.ts')>();
 	return { ...actual, ...net };
 });
 
@@ -38,13 +38,13 @@ vi.mock('$lib/net/play', async (importOriginal) => {
  * Тест проходив, бо `readMyProfile` не кидає. Знайшов це запобіжник мережі
  * (`src/no-network.setup.ts`).
  */
-type Profile = import('$lib/net/account').Profile;
+type Profile = import('#lib/net/account.ts').Profile;
 const board = {
 	readMyProfile: vi.fn<() => Promise<Profile | null>>(),
 	publishLeader: vi.fn<(profile: Profile, score: number) => Promise<boolean>>()
 };
-vi.mock('$lib/net/account', () => ({ readMyProfile: board.readMyProfile }));
-vi.mock('$lib/net/leaders', () => ({ publishLeader: board.publishLeader }));
+vi.mock('#lib/net/account.ts', () => ({ readMyProfile: board.readMyProfile }));
+vi.mock('#lib/net/leaders.ts', () => ({ publishLeader: board.publishLeader }));
 
 const profileOf = (name: string): Profile => ({ uid: `uid-${name}`, name, handle: name });
 
@@ -206,7 +206,10 @@ describe('синхронізація рахунку', () => {
 		vi.runAllTimers();
 
 		expect(unwatch, 'підписка лишалася б жити після демонтажу').toHaveBeenCalled();
-		expect(net.writePlay, 'запис після зупинки — це запит із мертвого екрана').not.toHaveBeenCalled();
+		expect(
+			net.writePlay,
+			'запис після зупинки — це запит із мертвого екрана'
+		).not.toHaveBeenCalled();
 		vi.useRealTimers();
 	});
 

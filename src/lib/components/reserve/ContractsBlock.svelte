@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import { shownProgress } from '$lib/reserve/contracts';
-	import type { ReserveCommand, ReserveState } from '$lib/reserve/types';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { shownProgress } from '#lib/reserve/contracts.ts';
+	import type { ReserveCommand, ReserveState } from '#lib/reserve/types.ts';
 
 	/**
 	 * Контракти зі спонсорами: обіцянка з дедлайном.

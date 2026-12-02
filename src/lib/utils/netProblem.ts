@@ -1,4 +1,4 @@
-import { isDenied } from '$lib/net/denied';
+import { isDenied } from '#lib/net/denied.ts';
 import { chunkMissing } from './staleBuild';
 
 /**

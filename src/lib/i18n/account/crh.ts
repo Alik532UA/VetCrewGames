@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Kiriş yap ya da qayd ol',
-	'account.infoFriends': 'Dostlar bir-birini taqip etmekni bildire, bunıñ içün eki tarafqa da esap kerek. Nik ve avatar kiriş yapqan soñ, profilde belgilenir.',
-	'account.infoSignIn': 'Mevcut esapqa kirgeniñizde şu esap — adı, niki ve dostları açıla. Bu brauzerden qazanılğan bal ve neticeler oña qoşula; kirişten evel başlanıp bitirilmegen odalar esapqa keçmey.',
-	'account.infoRegister': 'Qayd oluv episini başından başlatmay. Siz aynı oyunı olıp qala beresiñiz, qazanğan ballarıñız özüñizde qala — ve bundan soñ olar esapta saqlana, böylece başqa cihazlarıñızda da açıla.',
-	'account.infoWhy': 'Esapsız da er şey işte: oynav, odalar açuv, ballar qazanuv. Lâkin o vaqıt bal ve neticeler tek bu brauzerde saqlana — ve onıñ malümatları silingende coyula.',
+	'account.infoFriends':
+		'Dostlar bir-birini taqip etmekni bildire, bunıñ içün eki tarafqa da esap kerek. Nik ve avatar kiriş yapqan soñ, profilde belgilenir.',
+	'account.infoSignIn':
+		'Mevcut esapqa kirgeniñizde şu esap — adı, niki ve dostları açıla. Bu brauzerden qazanılğan bal ve neticeler oña qoşula; kirişten evel başlanıp bitirilmegen odalar esapqa keçmey.',
+	'account.infoRegister':
+		'Qayd oluv episini başından başlatmay. Siz aynı oyunı olıp qala beresiñiz, qazanğan ballarıñız özüñizde qala — ve bundan soñ olar esapta saqlana, böylece başqa cihazlarıñızda da açıla.',
+	'account.infoWhy':
+		'Esapsız da er şey işte: oynav, odalar açuv, ballar qazanuv. Lâkin o vaqıt bal ve neticeler tek bu brauzerde saqlana — ve onıñ malümatları silingende coyula.',
 	'account.infoOpen': 'Esap nasıl işte',
 	'account.signIn': 'Kiriş',
 	'account.register': 'Qayd oluv',
@@ -21,9 +25,11 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Oyundaki ad',
 	'account.gameNameHint': 'Başqaları sizi böyle körer — odada ve liderler cedvelinde.',
 	'account.handle': 'Qıdıruv içün @nik',
-	'account.handleHint': 'Kişkene latin arifleri, raqamlar ve sızıqlar; 3-ten 20-ge qadar işaret. Dostlarıñız sizi bunen tapar — oyundaki ad yaramaz, çünki o unikal degil.',
+	'account.handleHint':
+		'Kişkene latin arifleri, raqamlar ve sızıqlar; 3-ten 20-ge qadar işaret. Dostlarıñız sizi bunen tapar — oyundaki ad yaramaz, çünki o unikal degil.',
 	'account.handleTaken': 'Bu nik artıq qullanıla.',
-	'account.errorNameEmpty': 'Ad boş qaldırılğan — onı başqaları körer, bunıñ içün boş qaldırmaq yaramay.',
+	'account.errorNameEmpty':
+		'Ad boş qaldırılğan — onı başqaları körer, bunıñ içün boş qaldırmaq yaramay.',
 	'account.errorHandleShape': 'Nik pek qısqa — eñ az üç işaret olmalı.',
 	'account.avatarColors': 'Tüs',
 	'account.avatarIcons': 'İkona',
@@ -91,7 +97,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Memleket qıdır',
 	'account.countryNotFound': 'İç bir şey tapılmadı',
 	'account.privacyTitle': 'Mahremiyet',
-	'account.privacyHint': 'Bu ayırmalarnı malümat bazası doğrudan-doğru saqlay: mında qapatılğan şey tek bu ekranda degil, er kesten gizlenecek.',
+	'account.privacyHint':
+		'Bu ayırmalarnı malümat bazası doğrudan-doğru saqlay: mında qapatılğan şey tek bu ekranda degil, er kesten gizlenecek.',
 	'account.privacy.search': 'Meni qıdıruvda köster',
 	'account.privacy.follow': 'Başqaları meni taqip ete bilsin',
 	'account.privacy.board': 'Meni liderler cedvelinde köster',
@@ -110,9 +117,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Parol deñiştirildi.',
 	'account.passwordGoogle': 'Siz Google ile kiresiñiz — mında ayırı parol yoq.',
 	'account.deleteTitle': 'Esapnı yoq et',
-	'account.deleteHint': 'Esapnı yoq etüv keri qaytarılmaz: profil, nik, taqipler, bal ve rekordlar episi silinir.',
+	'account.deleteHint':
+		'Esapnı yoq etüv keri qaytarılmaz: profil, nik, taqipler, bal ve rekordlar episi silinir.',
 	'account.deletePassword': 'Tasdıq içün parol',
 	'account.deleteConfirm': 'Ebet, yoq et',
 	'account.deleteCancel': 'Vazgeç',
-	'account.errorPasswordNeeded': 'Tasdıq içün parol kerek.',
+	'account.errorPasswordNeeded': 'Tasdıq içün parol kerek.'
 };

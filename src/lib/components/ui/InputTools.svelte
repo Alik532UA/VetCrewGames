@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { ClipboardPaste, Copy, Eraser } from 'lucide-svelte';
-	import { browser } from '$app/environment';
-	import { t } from '$lib/i18n';
-	import { toast } from '$lib/controllers/toast.svelte';
-	import { logService } from '$lib/services/logService.svelte';
+	import { browser } from '$app/env';
+	import { t } from '#lib/i18n/index.ts';
+	import { toast } from '#lib/controllers/toast.svelte.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
 
 	/**
 	 * Кнопки поля вводу: вставити, скопіювати, стерти.

@@ -2,7 +2,7 @@
 // Перевірка лише читає файли — DOM їй не потрібен.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { HIDDEN_ROUTES, LANGUAGES, LANGUAGE_ROUTES } from '$lib/i18n/routing';
+import { HIDDEN_ROUTES, LANGUAGES, LANGUAGE_ROUTES } from '#lib/i18n/routing.ts';
 
 /**
  * `README.md` — перший файл, який читає людина, і він казав неправду про
@@ -79,7 +79,9 @@ describe(`факти ${README} проти routing.ts (PIT-DOC-FACTS)`, () => {
 			`мова живе в адресі, а README про її префікс не каже: ${missing.join(', ')}`
 		).toEqual([]);
 
-		const mentionedPrefixes = [...text.matchAll(/`\/([a-z]{2,3}(?:-[a-z]{2})?)\/`/g)].map((m) => m[1]);
+		const mentionedPrefixes = [...text.matchAll(/`\/([a-z]{2,3}(?:-[a-z]{2})?)\/`/g)].map(
+			(m) => m[1]
+		);
 		const extra = [...new Set(mentionedPrefixes)].filter(
 			(code) => !(LANGUAGES as readonly string[]).includes(code)
 		);

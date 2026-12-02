@@ -1,6 +1,6 @@
-import { logService } from '$lib/services/logService.svelte';
-import { chunkMissing } from '$lib/utils/staleBuild';
-import type { RoomStatus } from '$lib/net/roomTypes';
+import { logService } from '#lib/services/logService.svelte.ts';
+import { chunkMissing } from '#lib/utils/staleBuild.ts';
+import type { RoomStatus } from '#lib/net/roomTypes.ts';
 
 /**
  * ЧОМУ СТОРІНКУ ТРЕБА ОНОВИТИ — одне поле на обидві причини (аудит 2026-09-26).

@@ -1,5 +1,5 @@
-import { ROOM_BEAT_MS } from '$lib/config/roomLife';
-import { logService } from '$lib/services/logService.svelte';
+import { ROOM_BEAT_MS } from '#lib/config/roomLife.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
 import type { RoomTransport } from './roomTypes';
 
 /**

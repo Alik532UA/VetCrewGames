@@ -1,6 +1,6 @@
 import { connect } from './firebase';
-import { GAME_ID } from '$lib/config/menu-games';
-import { logService } from '$lib/services/logService.svelte';
+import { GAME_ID } from '#lib/config/menu-games.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * ДАНІ ГРАВЦЯ В АКАУНТІ: наскрізний рахунок і рекорд кожної гри.

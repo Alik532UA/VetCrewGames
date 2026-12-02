@@ -30,10 +30,16 @@ export const habitat = {
 	'habitat.biome.tundra': 'Tundra',
 	'habitat.biome.ocean': 'Oceán',
 	'habitat.biome.freshwater': 'Sladké vody',
-	'habitat.lion.note': 'Asie zde není omylem: v Girském lese v západní Indii stále žije několik stovek lvů indických (perských). To je vše, co zbylo z populace, která se kdysi táhla od Řecka až po Indii.',
-	'habitat.camel.note': 'V Austrálii žijí velbloudi také – stovky tisíc zdivočelých dromedárů. Byli dovezeni v 19. století jako tažná zvířata a později vypuštěni; nejsou zde původním druhem.',
-	'habitat.bison.note': 'Jedná se o dva různé druhy: bizona amerického a zubra evropského. Zubr byl zachráněn z pouhých dvanácti jedinců přežívajících v zoologických zahradách a navrácen do lesů v Polsku a Bělorusku.',
-	'habitat.lemur.note': 'Lemuři žijí ve volné přírodě pouze na Madagaskaru, ostrově u pobřeží Afriky, a nikde jinde na světě. Takovým druhům se říká endemity.',
-	'habitat.penguin.note': 'Ne všichni tučňáci žijí mezi ledovci: tučňák galapážský žije přímo na rovníku a tučňák brýlový na teplém pobřeží Jihoafrické republiky. Spojuje je jižní polokoule, nikoli mráz.',
-	'habitat.raccoon.note': 'Mývalové v Evropě skutečně žijí, ale byli sem zavlečeni: ve 30. letech 20. století jich několik uteklo z kožešinových farem v Německu a dnes jich tu jsou stovky tisíc. Pro evropskou přírodu představují invazní nepůvodní druh.',
+	'habitat.lion.note':
+		'Asie zde není omylem: v Girském lese v západní Indii stále žije několik stovek lvů indických (perských). To je vše, co zbylo z populace, která se kdysi táhla od Řecka až po Indii.',
+	'habitat.camel.note':
+		'V Austrálii žijí velbloudi také – stovky tisíc zdivočelých dromedárů. Byli dovezeni v 19. století jako tažná zvířata a později vypuštěni; nejsou zde původním druhem.',
+	'habitat.bison.note':
+		'Jedná se o dva různé druhy: bizona amerického a zubra evropského. Zubr byl zachráněn z pouhých dvanácti jedinců přežívajících v zoologických zahradách a navrácen do lesů v Polsku a Bělorusku.',
+	'habitat.lemur.note':
+		'Lemuři žijí ve volné přírodě pouze na Madagaskaru, ostrově u pobřeží Afriky, a nikde jinde na světě. Takovým druhům se říká endemity.',
+	'habitat.penguin.note':
+		'Ne všichni tučňáci žijí mezi ledovci: tučňák galapážský žije přímo na rovníku a tučňák brýlový na teplém pobřeží Jihoafrické republiky. Spojuje je jižní polokoule, nikoli mráz.',
+	'habitat.raccoon.note':
+		'Mývalové v Evropě skutečně žijí, ale byli sem zavlečeni: ve 30. letech 20. století jich několik uteklo z kožešinových farem v Německu a dnes jich tu jsou stovky tisíc. Pro evropskou přírodu představují invazní nepůvodní druh.'
 } as const;

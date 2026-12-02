@@ -30,5 +30,5 @@ export const quiz = {
 	'quiz.awayVoted': 'הצבעתך נקלטה',
 	'quiz.awayKick': 'הסרה',
 	'quiz.nextRound': 'הסיבוב הבא',
-	'quiz.waitingLeader': 'ממתינים למנחה שיתחיל משחק חדש.',
+	'quiz.waitingLeader': 'ממתינים למנחה שיתחיל משחק חדש.'
 } as const;

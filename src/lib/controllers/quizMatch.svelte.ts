@@ -1,15 +1,15 @@
-import { envelopeOf } from '$lib/utils/roomEnvelope';
+import { envelopeOf } from '#lib/utils/roomEnvelope.ts';
 import { RoomEnvelopeState } from './roomEnvelopeState.svelte';
-import type { Member, RoomSnapshot, RoomTransport } from '$lib/net/roomTypes';
-import type { RoundStatus } from '$lib/types/game';
-import { EMPTY_QUIZ_LOG, replayQuizLog, type QuizLog } from '$lib/utils/quizReplay';
-import { freeSeq } from '$lib/utils/journalSeq';
-import { quizPartyOf, stayingOf } from '$lib/utils/roster';
-import { heldPayloads } from '$lib/utils/awayWait';
-import { awaitedOf, idlePatienceOf } from '$lib/utils/idleWait';
-import { QuizHold, type ReleasedHold } from '$lib/utils/quizHold';
+import type { Member, RoomSnapshot, RoomTransport } from '#lib/net/roomTypes.ts';
+import type { RoundStatus } from '#lib/types/game.ts';
+import { EMPTY_QUIZ_LOG, replayQuizLog, type QuizLog } from '#lib/utils/quizReplay.ts';
+import { freeSeq } from '#lib/utils/journalSeq.ts';
+import { quizPartyOf, stayingOf } from '#lib/utils/roster.ts';
+import { heldPayloads } from '#lib/utils/awayWait.ts';
+import { awaitedOf, idlePatienceOf } from '#lib/utils/idleWait.ts';
+import { QuizHold, type ReleasedHold } from '#lib/utils/quizHold.ts';
 import { takeLead } from './takeLead';
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 import {
 	barLeftMs,
 	deadlineAt,
@@ -17,8 +17,8 @@ import {
 	nextDue,
 	phaseAt,
 	revealLeftMs
-} from '$lib/utils/quizClock';
-import { roundGains, roundOutcomes, totalScores, type QuizLogView } from '$lib/utils/quizScore';
+} from '#lib/utils/quizClock.ts';
+import { roundGains, roundOutcomes, totalScores, type QuizLogView } from '#lib/utils/quizScore.ts';
 import {
 	DEFAULT_ROOM_PACE,
 	PAUSE_COOLDOWN_MS,
@@ -33,7 +33,7 @@ import {
 	scoreLimitFor,
 	type RoomPace,
 	type QuizStep
-} from '$lib/config/quizOnline';
+} from '#lib/config/quizOnline.ts';
 
 /** Що зараз на екрані партії. */
 export type QuizPhase = 'round' | 'reveal' | 'over';

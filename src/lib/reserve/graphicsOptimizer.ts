@@ -18,7 +18,10 @@ export interface GraphicsConfig {
  * Clamps DPR to [1, 1.5] on high-density Retina displays to prevent 9x fill-rate exhaustion,
  * and sets stencil/alpha off to eliminate compositor blending overhead.
  */
-export function getGraphicsConfig(options?: { reducedMotion?: boolean; lowPower?: boolean }): GraphicsConfig {
+export function getGraphicsConfig(options?: {
+	reducedMotion?: boolean;
+	lowPower?: boolean;
+}): GraphicsConfig {
 	const isReducedMotion = options?.reducedMotion ?? false;
 
 	const isLowPower = options?.lowPower ?? false;
@@ -59,7 +62,15 @@ export function disposeSceneGraph(scene?: Scene | null, renderer?: WebGLRenderer
 			for (const mat of materials) {
 				// Dispose standard textures if present
 				const matWithTextures = mat as unknown as Record<string, unknown>;
-				const textureKeys = ['map', 'lightMap', 'bumpMap', 'normalMap', 'specularMap', 'envMap', 'alphaMap'];
+				const textureKeys = [
+					'map',
+					'lightMap',
+					'bumpMap',
+					'normalMap',
+					'specularMap',
+					'envMap',
+					'alphaMap'
+				];
 				for (const key of textureKeys) {
 					const tex = matWithTextures[key] as Texture | undefined;
 					if (tex && typeof tex.dispose === 'function') {

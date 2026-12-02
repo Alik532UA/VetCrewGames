@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { LANGUAGE_ROUTES, LANGUAGES, type RouteRest } from '$lib/i18n/routing';
+import { LANGUAGE_ROUTES, LANGUAGES, type RouteRest } from '#lib/i18n/routing.ts';
 import {
 	BETA_TABS,
 	BETA_UNCOVERED_ROUTES,
@@ -559,9 +559,10 @@ describe('чеклист бета-тестування', () => {
 		expect(pageSource, 'перелік екранів лишився лише для перевірок').toContain(
 			'data-testid="beta-screen-'
 		);
-		expect(pageSource, 'тестувальник приходить за прямим посиланням і лишається в пастці').toContain(
-			'data-testid="beta-home-link"'
-		);
+		expect(
+			pageSource,
+			'тестувальник приходить за прямим посиланням і лишається в пастці'
+		).toContain('data-testid="beta-home-link"');
 	});
 
 	/**

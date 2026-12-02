@@ -1,4 +1,4 @@
-import { rosterOf } from '$lib/utils/roster';
+import { rosterOf } from '#lib/utils/roster.ts';
 import { toast } from './toast.svelte';
 import type { RoomMatch, RoomSession } from './roomSession.svelte';
 

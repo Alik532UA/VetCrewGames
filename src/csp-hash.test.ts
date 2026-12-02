@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import config from '../svelte.config.js';
+import { loadConfig } from '@sveltejs/load-config';
 
 /**
  * Хеш інлайн-скрипта у CSP мусить збігатися з тим, що обчислить БРАУЗЕР
@@ -54,15 +54,23 @@ function inlineScripts(): string[] {
 	return bodies;
 }
 
+const loaded = await loadConfig('./', { traverse: false });
+const loadedConfig =
+	loaded && 'config' in loaded
+		? (loaded.config as { csp?: { directives?: Record<string, string[]> } })
+		: undefined;
+
 /** Хеші зі зібраного конфігу — те, що справді поїде в заголовок. */
-const cspHashes: string[] = (
-	(config as { kit?: { csp?: { directives?: Record<string, string[]> } } }).kit?.csp
-		?.directives?.['script-src'] ?? []
-).filter((value) => typeof value === 'string' && value.startsWith('sha256-'));
+const cspHashes: string[] = (loadedConfig?.csp?.directives?.['script-src'] ?? []).filter(
+	(value) => typeof value === 'string' && value.startsWith('sha256-')
+);
 
 describe('CSP: хеш інлайн-скрипта збігається з тим, що обчислить браузер', () => {
 	it('перевірка жива: інлайн-скрипт знайдено і в CSP є sha256', () => {
-		expect(inlineScripts().length, 'у app.html немає інлайн-скриптів — хешувати нічого').toBeGreaterThan(0);
+		expect(
+			inlineScripts().length,
+			'у app.html немає інлайн-скриптів — хешувати нічого'
+		).toBeGreaterThan(0);
 		expect(cspHashes.length, 'у script-src немає жодного sha256').toBeGreaterThan(0);
 	});
 

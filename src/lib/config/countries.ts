@@ -1,5 +1,5 @@
 import { FLAG_COUNTRIES } from './countries.generated';
-import type { TranslationKey } from '$lib/i18n/translations/uk';
+import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 /**
  * Країна гравця: код, назва мовою інтерфейсу й перевірка на чинність.

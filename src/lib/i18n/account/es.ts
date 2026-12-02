@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Inicia sesión o regístrate',
-	'account.infoFriends': 'Amigos significa seguirse unos a otros, por lo que ambas partes necesitan una cuenta. El identificador y el avatar se configuran después de iniciar sesión en el perfil.',
-	'account.infoSignIn': 'Iniciar sesión en una cuenta existente abre esa cuenta: su nombre, su identificador, sus amigos. Se le añaden la puntuación y los registros de este navegador; Las salas sin terminar iniciadas antes del inicio de sesión no se transfieren a la cuenta.',
-	'account.infoRegister': 'El registro no comienza de nuevo. Sigues siendo el mismo jugador, lo que anotaste se queda contigo y, a partir de ese momento, se guarda en la cuenta, por lo que se abre en tus otros dispositivos.',
-	'account.infoWhy': 'Todo funciona sin una cuenta: jugar, crear salas, anotar. Pero entonces la puntuación y los registros permanecen sólo en este navegador y desaparecen con sus datos.',
+	'account.infoFriends':
+		'Amigos significa seguirse unos a otros, por lo que ambas partes necesitan una cuenta. El identificador y el avatar se configuran después de iniciar sesión en el perfil.',
+	'account.infoSignIn':
+		'Iniciar sesión en una cuenta existente abre esa cuenta: su nombre, su identificador, sus amigos. Se le añaden la puntuación y los registros de este navegador; Las salas sin terminar iniciadas antes del inicio de sesión no se transfieren a la cuenta.',
+	'account.infoRegister':
+		'El registro no comienza de nuevo. Sigues siendo el mismo jugador, lo que anotaste se queda contigo y, a partir de ese momento, se guarda en la cuenta, por lo que se abre en tus otros dispositivos.',
+	'account.infoWhy':
+		'Todo funciona sin una cuenta: jugar, crear salas, anotar. Pero entonces la puntuación y los registros permanecen sólo en este navegador y desaparecen con sus datos.',
 	'account.infoOpen': 'Cómo funciona la cuenta',
 	'account.signIn': 'Iniciar sesión',
 	'account.register': 'Registrarse',
@@ -19,11 +23,14 @@ export const account: Record<string, string> = {
 	'account.avatarFailed': 'No se pudo guardar el avatar. Por favor inténtalo de nuevo.',
 	'account.profileTitle': 'Perfil',
 	'account.gameName': 'Nombre en el juego',
-	'account.gameNameHint': 'Así es como te ven los demás: en la sala y en la tabla de clasificación.',
+	'account.gameNameHint':
+		'Así es como te ven los demás: en la sala y en la tabla de clasificación.',
 	'account.handle': '@handle para buscar',
-	'account.handleHint': 'Letras latinas minúsculas, dígitos y guiones bajos; De 3 a 20 caracteres. Así es como te encuentran tus amigos; el nombre del juego no sirve porque no es único.',
+	'account.handleHint':
+		'Letras latinas minúsculas, dígitos y guiones bajos; De 3 a 20 caracteres. Así es como te encuentran tus amigos; el nombre del juego no sirve porque no es único.',
 	'account.handleTaken': 'Ese mango ya está ocupado.',
-	'account.errorNameEmpty': 'El nombre está vacío: es lo que otros ven, por lo que no puede omitirse.',
+	'account.errorNameEmpty':
+		'El nombre está vacío: es lo que otros ven, por lo que no puede omitirse.',
 	'account.errorHandleShape': 'El identificador es demasiado corto: al menos tres caracteres.',
 	'account.avatarColors': 'Color',
 	'account.avatarIcons': 'Icono',
@@ -70,7 +77,8 @@ export const account: Record<string, string> = {
 	'account.passwordShow': 'Mostrar contraseña',
 	'account.passwordHide': 'Ocultar contraseña',
 	'account.capsLock': 'El bloqueo de mayúsculas está activado',
-	'account.checkLayout': 'Verifique la distribución de su teclado: se ingresaron caracteres no latinos',
+	'account.checkLayout':
+		'Verifique la distribución de su teclado: se ingresaron caracteres no latinos',
 	'account.forgotPassword': 'Restablecer contraseña',
 	'account.resetTitle': 'Restablecer contraseña',
 	'account.resetHint': 'Ingrese el correo electrónico en el que está registrada la cuenta.',
@@ -80,7 +88,8 @@ export const account: Record<string, string> = {
 	'account.resetSent': 'Si ese correo electrónico existe, el mensaje ya está en camino.',
 	'account.google': 'Continuar con Google',
 	'account.or': 'o',
-	'account.errorGoogleOff': 'El inicio de sesión de Google aún no está habilitado. Utilice el correo electrónico en su lugar.',
+	'account.errorGoogleOff':
+		'El inicio de sesión de Google aún no está habilitado. Utilice el correo electrónico en su lugar.',
 	'account.regionEurope': 'Europa',
 	'account.regionAsia': 'Asia',
 	'account.regionAfrica': 'África',
@@ -91,7 +100,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Buscar país',
 	'account.countryNotFound': 'No se encontró nada',
 	'account.privacyTitle': 'Privacidad',
-	'account.privacyHint': 'Estos interruptores los mantiene la propia base de datos: lo que está desactivado aquí está oculto para todos, no sólo en esta pantalla.',
+	'account.privacyHint':
+		'Estos interruptores los mantiene la propia base de datos: lo que está desactivado aquí está oculto para todos, no sólo en esta pantalla.',
 	'account.privacy.search': 'Muéstrame en la búsqueda',
 	'account.privacy.follow': 'Deja que otros me sigan',
 	'account.privacy.board': 'Muéstrame en la tabla de clasificación',
@@ -101,8 +111,10 @@ export const account: Record<string, string> = {
 	'account.boardAll': 'todos',
 	'account.boardFriends': 'Amigos',
 	'account.boardEmpty': 'Vacío: el tablero comienza en {score} puntos.',
-	'account.boardNoFriends': 'Aquí aparecerán amigos: seguidores mutuos que ya tienen una puntuación.',
-	'account.errorNotAllowed': 'No permitido: es posible que esta persona haya cerrado sus seguidores.',
+	'account.boardNoFriends':
+		'Aquí aparecerán amigos: seguidores mutuos que ya tienen una puntuación.',
+	'account.errorNotAllowed':
+		'No permitido: es posible que esta persona haya cerrado sus seguidores.',
 	'account.securityTitle': 'Contraseña y eliminación',
 	'account.passwordCurrent': 'Contraseña actual',
 	'account.passwordNew': 'Nueva contraseña',
@@ -110,9 +122,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Contraseña cambiada.',
 	'account.passwordGoogle': 'Inicia sesión con Google; aquí no hay una contraseña separada.',
 	'account.deleteTitle': 'Eliminar cuenta',
-	'account.deleteHint': 'La eliminación no se puede deshacer: el perfil, el identificador, los seguidores, la puntuación y los registros desaparecen.',
+	'account.deleteHint':
+		'La eliminación no se puede deshacer: el perfil, el identificador, los seguidores, la puntuación y los registros desaparecen.',
 	'account.deletePassword': 'Contraseña para confirmar',
 	'account.deleteConfirm': 'Si, eliminar',
 	'account.deleteCancel': 'Cancelar',
-	'account.errorPasswordNeeded': 'Se necesita una contraseña para confirmar.',
+	'account.errorPasswordNeeded': 'Se necesita una contraseña para confirmar.'
 };

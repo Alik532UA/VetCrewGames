@@ -13,8 +13,10 @@ export const reserve = {
 	'reserve.origin.official': 'Köp lagligt',
 	'reserve.origin.black-market': 'Svarta marknaden',
 	'reserve.origin.rescue': 'Räddningsinsats',
-	'reserve.origin.official.hint': 'Dyr och laglig. Den här individen kan aldrig återvända till det vilda.',
-	'reserve.origin.black-market.hint': 'Billig – eftersom någon fångade in djuret från det vilda åt dig.',
+	'reserve.origin.official.hint':
+		'Dyr och laglig. Den här individen kan aldrig återvända till det vilda.',
+	'reserve.origin.black-market.hint':
+		'Billig – eftersom någon fångade in djuret från det vilda åt dig.',
 	'reserve.origin.rescue.hint': 'Djuret kostar inget; du betalar bara för transporten.',
 	'reserve.staff': 'Personal',
 	'reserve.staff.vet': 'Veterinärer',
@@ -56,11 +58,14 @@ export const reserve = {
 	'reserve.news.hunger': 'Ett djur blev utan foder. Köp in foder till förrådet.',
 	'reserve.news.contractOffered': 'Ett uppdrag från en donator är tillgängligt.',
 	'reserve.news.contractDone': 'Uppdraget slutfört – belöningen har satts in i budgeten.',
-	'reserve.news.contractVoid': 'Sponsorn drog tillbaka uppdraget: villkoren kan inte längre uppfyllas.',
+	'reserve.news.contractVoid':
+		'Sponsorn drog tillbaka uppdraget: villkoren kan inte längre uppfyllas.',
 	'reserve.news.contractMissed': 'Tiden för uppdraget löpte ut – anseendet försämrades.',
-	'reserve.news.offerExpired': 'Donatorerna tröttnade på att vänta på besked och lämnade reservatet.',
+	'reserve.news.offerExpired':
+		'Donatorerna tröttnade på att vänta på besked och lämnade reservatet.',
 	'reserve.news.collapse': 'Stiftelsen har upphört: den planetära nyttan låg på minus för länge.',
-	'reserve.milestone': 'Milstolpe nådd! Reservatet har bidragit med ännu större naturvårdsnytta för planeten.',
+	'reserve.milestone':
+		'Milstolpe nådd! Reservatet har bidragit med ännu större naturvårdsnytta för planeten.',
 	'reserve.newGame': 'Börja om',
 	'reserve.saveBroken': 'Sparfilen kunde inte läsas in – ett nytt spel har startats.',
 	'reserve.saveFuture': 'Sparfilen härstammar från en nyare spelversion. Ladda om sidan.',
@@ -68,7 +73,8 @@ export const reserve = {
 	'reserve.reject.no-money': 'Inte tillräckligt med pengar.',
 	'reserve.reject.subsidy-mode': 'Kan inte expandera medan reservatets budget går med förlust.',
 	'reserve.reject.not-healthy': 'Detta djur har ännu inte återhämtat sig helt.',
-	'reserve.reject.not-releasable': 'Född i fångenskap – individen skulle inte överleva i det vilda.',
+	'reserve.reject.not-releasable':
+		'Född i fångenskap – individen skulle inte överleva i det vilda.',
 	'reserve.reject.too-stressed': 'Detta djur är för stressat för att kunna återintroduceras.',
 	'reserve.reject.nobody-to-dismiss': 'Det finns ingen personal att säga upp.',
 	'reserve.reject.no-such-animal': 'Det djuret finns inte kvar.',
@@ -96,7 +102,8 @@ export const reserve = {
 	'reserve.inReserve': 'I reservatet',
 	'reserve.inReserves': 'I reservaten',
 	'reserve.inWild': 'I det vilda',
-	'reserve.noVetWarning': 'Det finns ingen veterinär: djuret tas emot, men fonden kommer att kritiseras för det.',
+	'reserve.noVetWarning':
+		'Det finns ingen veterinär: djuret tas emot, men fonden kommer att kritiseras för det.',
 	'reserve.reject.no-such-species': 'Reservatet tar inte emot denna art.',
 	'reserve.reject.no-such-enclosure': 'Bygg ett hägn först.',
 	'reserve.reject.enclosure-taken': 'Detta hägn är redan upptaget.',
@@ -134,7 +141,8 @@ export const reserve = {
 	'reserve.goal.release': 'Återbörda ett djur till det vilda',
 	'reserve.reject.campaign-done': 'En kampanj har redan genomförts idag.',
 	'reserve.campaign': 'Kampanj i sociala medier',
-	'reserve.campaignHint': 'Berätta om reservatet för allmänheten. Gör ingen skillnad för naturen, men stärker anseendet.',
+	'reserve.campaignHint':
+		'Berätta om reservatet för allmänheten. Gör ingen skillnad för naturen, men stärker anseendet.',
 	'reserve.toWin': 'Mot seger',
 	'reserve.contract.release': 'Återbörda två djur till det vilda',
 	'reserve.contract.heal': 'Rehabilitera tre djur',
@@ -201,7 +209,8 @@ export const reserve = {
 	'reserve.why.eaten': 'Uppätet av djuren',
 	'reserve.why.module': 'Hägninredning',
 	'reserve.reject.already-equipped': 'Detta finns redan i hägnet.',
-	'reserve.reject.water-nearby': 'Naturligt vatten finns precis intill – ingen anledning att gräva.',
+	'reserve.reject.water-nearby':
+		'Naturligt vatten finns precis intill – ingen anledning att gräva.',
 	'reserve.reject.bad-amount': 'Det där är inte en giltig mängd foder.',
-	'reserve.noHistory': 'Inga ändringar ännu.',
+	'reserve.noHistory': 'Inga ändringar ännu.'
 } as const;

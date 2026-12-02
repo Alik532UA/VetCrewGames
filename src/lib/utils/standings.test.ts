@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { placesOf, rankedBy } from './standings';
-import type { Member } from '$lib/net/roomTypes';
+import type { Member } from '#lib/net/roomTypes.ts';
 
 /**
  * РІВНІ БАЛИ ДІЛЯТЬ МІСЦЕ (прохання автора 2026-09-26): 1, 1, 3.

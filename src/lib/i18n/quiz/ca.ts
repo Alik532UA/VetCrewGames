@@ -22,13 +22,14 @@ export const quiz = {
 	'quiz.pace.normal': 'Estàndard',
 	'quiz.pace.slow': 'Lent',
 	'quiz.pace.unlimited': 'Sense límit',
-	'quiz.paceUnlimitedHint': 'La ronda dura fins que tothom respongui, però una resposta més ràpida atorga més punts.',
+	'quiz.paceUnlimitedHint':
+		'La ronda dura fins que tothom respongui, però una resposta més ràpida atorga més punts.',
 	'quiz.roundUnlimited': 'Sense límit de temps, però una resposta més ràpida atorga més punts',
 	'quiz.pause': 'Pausa',
 	'quiz.pauseResume': 'Reprèn',
 	'quiz.awayGoOn': 'Continua jugant',
-	'quiz.awayVoted': 'S\'ha comptabilitzat el teu vot',
+	'quiz.awayVoted': "S'ha comptabilitzat el teu vot",
 	'quiz.awayKick': 'Elimina',
 	'quiz.nextRound': 'Ronda següent',
-	'quiz.waitingLeader': 'Esperant que l\'amfitrió comenci una nova partida.',
+	'quiz.waitingLeader': "Esperant que l'amfitrió comenci una nova partida."
 } as const;

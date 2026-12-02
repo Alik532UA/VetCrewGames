@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 	/**
 	 * ПЕРЕГЛЯД МИНУЛОГО ПИТАННЯ — рамка, спільна на пʼять соло-ігор (прохання автора

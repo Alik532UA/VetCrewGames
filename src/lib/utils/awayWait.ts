@@ -1,4 +1,4 @@
-import type { Member } from '$lib/net/roomTypes';
+import type { Member } from '#lib/net/roomTypes.ts';
 
 /**
  * ПРАВИЛА ОЧІКУВАННЯ ЗНИКЛОГО: скільки ще чекаємо і чи стоїть партія.

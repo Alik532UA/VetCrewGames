@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
  * питає `window.matchMedia`, якого в jsdom немає. Шрифт — типовий `inglobal`,
  * тобто той, під яким `formatFont` справді щось робить.
  */
-vi.mock('$lib/services/settings.svelte', () => ({ settings: { font: 'inglobal', locale: 'uk' } }));
+vi.mock('#lib/services/settings.svelte', () => ({ settings: { font: 'inglobal', locale: 'uk' } }));
 
 const { formatUserText } = await import('./index');
 

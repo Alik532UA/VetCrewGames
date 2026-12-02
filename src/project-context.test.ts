@@ -56,7 +56,7 @@ const read = (file: string) => readFileSync(file, 'utf8');
 const RESOLVERS: Record<string, () => string> = {
 	/** Мови, які сайт СПРАВДІ віддає. Найдорожчий рядок: він визначає обсяг I18N. */
 	languages() {
-		const source = read('src/lib/i18n/routing.ts');
+		const source = read('src/lib/i18n/supportedLanguages.ts');
 		const list = source.match(/export const LANGUAGES: readonly Language\[\] = \[([^\]]*)\]/)?.[1];
 		expect(list, 'у routing.ts не знайдено LANGUAGES — джерело перейменували').toBeTruthy();
 		return [...(list as string).matchAll(/'([a-z0-9-]+)'/g)].map((m) => m[1]).join(', ');
@@ -81,8 +81,8 @@ const RESOLVERS: Record<string, () => string> = {
 
 	/** Адаптер визначає профіль (static / server), а з ним — половину пакета. */
 	adapter() {
-		const from = read('svelte.config.js').match(/import adapter from '([^']+)'/)?.[1];
-		expect(from, 'у svelte.config.js не знайдено імпорт адаптера').toBeTruthy();
+		const from = read('vite.config.ts').match(/import adapter from '([^']+)'/)?.[1];
+		expect(from, 'у vite.config.ts не знайдено імпорт адаптера').toBeTruthy();
 		return from as string;
 	},
 

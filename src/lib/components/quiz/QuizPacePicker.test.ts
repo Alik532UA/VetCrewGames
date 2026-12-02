@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render } from '@testing-library/svelte';
-import type { RoomPace } from '$lib/config/quizOnline';
+import type { RoomPace } from '#lib/config/quizOnline.ts';
 import QuizPacePicker from './QuizPacePicker.svelte';
 
-// `formatFont` приїжджає транзитивно з `$lib/i18n` — підміна, як у `RoundIndicator.test.ts`.
-vi.mock('$lib/i18n/index', () => ({
+// `formatFont` приїжджає транзитивно з `#lib/i18n` — підміна, як у `RoundIndicator.test.ts`.
+vi.mock('#lib/i18n/index.ts', () => ({
 	formatFont: (s: string) => s
 }));
 

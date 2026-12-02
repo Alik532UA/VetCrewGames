@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { Dices } from 'lucide-svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import InputTools from '$lib/components/ui/InputTools.svelte';
-	import CountryPicker from '$lib/components/ui/CountryPicker.svelte';
-	import AvatarChooser from '$lib/components/ui/AvatarChooser.svelte';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import InputTools from '#lib/components/ui/InputTools.svelte';
+	import CountryPicker from '#lib/components/ui/CountryPicker.svelte';
+	import AvatarChooser from '#lib/components/ui/AvatarChooser.svelte';
 
 	/**
 	 * «ХТО Я» — ПІДПИС ГРАВЦЯ ОДНИМ РЯДКОМ: прапор, аватарка, імʼя, кубик.

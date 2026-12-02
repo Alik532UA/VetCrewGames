@@ -13,8 +13,10 @@ export const reserve = {
 	'reserve.origin.official': 'Kúpiť legálne',
 	'reserve.origin.black-market': 'Čierny trh',
 	'reserve.origin.rescue': 'Záchrana',
-	'reserve.origin.official.hint': 'Drahé a legálne. Toto zviera sa už nikdy nemôže vrátiť do voľnej prírody.',
-	'reserve.origin.black-market.hint': 'Lacné – pretože ho pre vás niekto odchytil z voľnej prírody.',
+	'reserve.origin.official.hint':
+		'Drahé a legálne. Toto zviera sa už nikdy nemôže vrátiť do voľnej prírody.',
+	'reserve.origin.black-market.hint':
+		'Lacné – pretože ho pre vás niekto odchytil z voľnej prírody.',
 	'reserve.origin.rescue.hint': 'Zviera nestojí nič, platíte len za prepravu.',
 	'reserve.staff': 'Personál',
 	'reserve.staff.vet': 'Veterinári',
@@ -59,11 +61,13 @@ export const reserve = {
 	'reserve.news.contractVoid': 'Sponzor stiahol úlohu: jej podmienku už nie je možné splniť.',
 	'reserve.news.contractMissed': 'Vypršal čas na splnenie úlohy – reputácia klesla.',
 	'reserve.news.offerExpired': 'Darci nečakali na odpoveď a odišli.',
-	'reserve.news.collapse': 'Fond ukončil činnosť: environmentálny prínos zostal príliš dlho v záporných číslach.',
+	'reserve.news.collapse':
+		'Fond ukončil činnosť: environmentálny prínos zostal príliš dlho v záporných číslach.',
 	'reserve.milestone': 'Míľnik dosiahnutý! Rezervácia priniesla planéte ešte väčší úžitok.',
 	'reserve.newGame': 'Začať odznova',
 	'reserve.saveBroken': 'Uloženú pozíciu sa nepodarilo načítať – začala sa nová hra.',
-	'reserve.saveFuture': 'Táto uložená pozícia pochádza z novšej verzie hry. Znova načítajte stránku.',
+	'reserve.saveFuture':
+		'Táto uložená pozícia pochádza z novšej verzie hry. Znova načítajte stránku.',
 	'reserve.saveFailed': 'Hra sa neukladá: prehliadač blokuje lokálne úložisko.',
 	'reserve.reject.no-money': 'Nedostatok peňazí.',
 	'reserve.reject.subsidy-mode': 'Rozširovanie nie je možné, kým je rozpočet v červených číslach.',
@@ -203,5 +207,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'Toto sa už vo výbehu nachádza.',
 	'reserve.reject.water-nearby': 'Prirodzený vodný zdroj je hneď vedľa – netreba kopať.',
 	'reserve.reject.bad-amount': 'Neplatné množstvo krmiva.',
-	'reserve.noHistory': 'Zatiaľ žiadne zmeny.',
+	'reserve.noHistory': 'Zatiaľ žiadne zmeny.'
 } as const;

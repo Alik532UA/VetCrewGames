@@ -1,5 +1,5 @@
-import { ensureLocaleLoaded } from '$lib/i18n';
-import { languageFromParam } from '$lib/i18n/routing';
+import { ensureLocaleLoaded } from '#lib/i18n/index.ts';
+import { languageFromParam } from '#lib/i18n/routing.ts';
 import type { LayoutLoad } from './$types';
 
 export const prerender = true;

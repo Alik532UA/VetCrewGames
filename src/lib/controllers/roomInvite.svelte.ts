@@ -1,6 +1,6 @@
-import { logService } from '$lib/services/logService.svelte';
-import { takenAvatars } from '$lib/utils/roomAvatars';
-import type { Member } from '$lib/net/roomTypes';
+import { logService } from '#lib/services/logService.svelte.ts';
+import { takenAvatars } from '#lib/utils/roomAvatars.ts';
+import type { Member } from '#lib/net/roomTypes.ts';
 import type { RoomMatch, RoomSession } from './roomSession.svelte';
 
 /**

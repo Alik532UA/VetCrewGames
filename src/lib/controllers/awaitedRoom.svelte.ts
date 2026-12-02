@@ -1,8 +1,8 @@
-import { logService } from '$lib/services/logService.svelte';
-import { hasSession, rememberSession } from '$lib/services/accountFlag';
-import type { OwnRoom } from '$lib/net/ownRooms';
-import { roomsAwaitingMe } from '$lib/utils/awaitedRoom';
-import { chunkMissing, reloadOnce } from '$lib/utils/staleBuild';
+import { logService } from '#lib/services/logService.svelte.ts';
+import { hasSession, rememberSession } from '#lib/services/accountFlag.ts';
+import type { OwnRoom } from '#lib/net/ownRooms.ts';
+import { roomsAwaitingMe } from '#lib/utils/awaitedRoom.ts';
+import { chunkMissing, reloadOnce } from '#lib/utils/staleBuild.ts';
 
 /** Так Firebase Auth називає свою базу в IndexedDB — там лежить відновлювана сесія. */
 const FIREBASE_AUTH_STORE = 'firebaseLocalStorageDb';
@@ -100,9 +100,9 @@ export class AwaitedRoom {
 			}
 
 			const [{ listOwnRooms }, { othersPresent }, { serverTime }] = await Promise.all([
-				import('$lib/net/ownRooms'),
-				import('$lib/net/presence'),
-				import('$lib/net/firebase')
+				import('#lib/net/ownRooms.ts'),
+				import('#lib/net/presence.ts'),
+				import('#lib/net/firebase.ts')
 			]);
 			const rooms = await listOwnRooms();
 			/*
@@ -151,7 +151,7 @@ export class AwaitedRoom {
 		if (!room || this.busy) return;
 		this.busy = true;
 		try {
-			const { leaveRoom } = await import('$lib/net/leave');
+			const { leaveRoom } = await import('#lib/net/leave.ts');
 			// І рядок складу, і свій індекс — одним викликом (`net/leave.ts`).
 			await leaveRoom(room.code);
 			this.#drop();
@@ -210,8 +210,8 @@ export class AwaitedRoom {
 		void (async () => {
 			try {
 				const [{ watchRoomInfo }, { watchOthers }] = await Promise.all([
-					import('$lib/net/rtdbRoom'),
-					import('$lib/net/presence')
+					import('#lib/net/rtdbRoom.ts'),
+					import('#lib/net/presence.ts')
 				]);
 				if (stale()) return;
 

@@ -1,10 +1,10 @@
-import { serverTime } from '$lib/net/firebase';
-import { roomLife } from '$lib/config/roomLife';
-import type { LobbyRoom } from '$lib/net/lobby';
-import type { OwnRoom } from '$lib/net/ownRooms';
-import type { RoomLife } from '$lib/config/roomLife';
-import { friendUids } from '$lib/net/follows';
-import { logService } from '$lib/services/logService.svelte';
+import { serverTime } from '#lib/net/firebase.ts';
+import { roomLife } from '#lib/config/roomLife.ts';
+import type { LobbyRoom } from '#lib/net/lobby.ts';
+import type { OwnRoom } from '#lib/net/ownRooms.ts';
+import type { RoomLife } from '#lib/config/roomLife.ts';
+import { friendUids } from '#lib/net/follows.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /** Своя партія в списку «продовжити» — зі станом, звіреним серверним часом у мить читання. */
 export type ResumeRoom = OwnRoom & { life: RoomLife };
@@ -105,7 +105,7 @@ export class LobbyFeed {
 
 		void (async () => {
 			try {
-				const list = await import('$lib/net/lobby');
+				const list = await import('#lib/net/lobby.ts');
 				const off = await list.watchLobby(this.#gameId, {
 					onRooms: (next, more) => {
 						this.rooms = next;
@@ -184,7 +184,7 @@ export class LobbyFeed {
 		this.#unlist?.();
 		this.#unlist = null;
 		try {
-			const list = await import('$lib/net/lobby');
+			const list = await import('#lib/net/lobby.ts');
 			const unlist = await list.publishRoom({ ...entry, gameId: this.#gameId });
 			if (epoch === this.#epoch) this.#unlist = unlist;
 			else unlist();
@@ -202,7 +202,7 @@ export class LobbyFeed {
 	 */
 	async setGames(code: string, games: Record<string, number>): Promise<void> {
 		if (!this.#unlist) return;
-		const list = await import('$lib/net/lobby');
+		const list = await import('#lib/net/lobby.ts');
 		await list.updateGames(this.#gameId, code, games);
 	}
 
@@ -215,7 +215,7 @@ export class LobbyFeed {
 	 */
 	async setPlayers(code: string, players: number): Promise<void> {
 		if (!this.#unlist) return;
-		const list = await import('$lib/net/lobby');
+		const list = await import('#lib/net/lobby.ts');
 		await list.updatePlayers(this.#gameId, code, players);
 	}
 
@@ -223,7 +223,7 @@ export class LobbyFeed {
 	async setHostAvatar(code: string, avatar: string | undefined): Promise<void> {
 		if (!this.#unlist || this.#listed !== code || this.#hostAvatar === avatar) return;
 		this.#hostAvatar = avatar;
-		const list = await import('$lib/net/lobby');
+		const list = await import('#lib/net/lobby.ts');
 		await list.updateHostAvatar(this.#gameId, code, avatar);
 	}
 
@@ -248,7 +248,7 @@ export class LobbyFeed {
 	 */
 	async close(code: string): Promise<boolean> {
 		try {
-			const net = await import('$lib/net/rtdbRoom');
+			const net = await import('#lib/net/rtdbRoom.ts');
 			await net.closeRoom(code);
 			this.own = this.own.filter((room) => room.code !== code);
 			return true;
@@ -292,7 +292,7 @@ export class LobbyFeed {
 
 	/** Сам запит — без обробки помилки: її веде `load`. `dead` — сторінка вже пішла. */
 	async #loadOwn(dead: () => boolean): Promise<void> {
-		const own = await import('$lib/net/ownRooms');
+		const own = await import('#lib/net/ownRooms.ts');
 		/*
 		 * Одним `Promise.all`, а не двома чеканнями поспіль: обидві відповіді
 		 * потрібні тому самому списку, і послідовні запити подвоїли б час до

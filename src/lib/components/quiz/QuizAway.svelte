@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { formatFont } from '$lib/i18n';
-	import type { Member } from '$lib/net/roomTypes';
-	import Flag from '$lib/components/ui/Flag.svelte';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import GameDialog from '$lib/components/ui/GameDialog.svelte';
+	import { formatFont } from '#lib/i18n/index.ts';
+	import type { Member } from '#lib/net/roomTypes.ts';
+	import Flag from '#lib/components/ui/Flag.svelte';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import GameDialog from '#lib/components/ui/GameDialog.svelte';
 
 	/**
 	 * ВІКНО ОЧІКУВАННЯ: кого чекаємо, скільки ще, і рішення грати далі.

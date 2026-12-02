@@ -26,9 +26,11 @@ export const animals = {
 	'animal.peacock': 'Pikok',
 	'animal.rhino': 'Rinoseros',
 	'animal.spider': 'Likanattau',
-	'fact.chicken': 'Mie malek tohtohsang soangen menpihr teikan koaros pohn sampah. Mie malek kahnepweli pohn emen aramas.',
+	'fact.chicken':
+		'Mie malek tohtohsang soangen menpihr teikan koaros pohn sampah. Mie malek kahnepweli pohn emen aramas.',
 	'fact.cow': 'Kow kin mie kompoakepahrail me keieu kadek oh kin nsensuwedla ma re pesengla.',
-	'fact.dog': 'Kidi kak wehwehki lellahng lokaia oh kahlemeng 250, rasehng kisin seri en sounpar 2.',
+	'fact.dog':
+		'Kidi kak wehwehki lellahng lokaia oh kahlemeng 250, rasehng kisin seri en sounpar 2.',
 	'fact.cat': 'Katu kin mweir nan 70% en mourir — iei awa 13 lellahng 16 nan rahn ehu.',
 	'fact.rat': 'Kitik kin kouruhr ni ansou me re kin kamwekidikin meidirek, ki ngihl en ultrasound.',
 	'fact.sparrow': 'Menpihr tikitik pwukat mihmier mpen aramas sounpar 10,000 samwalahro.',
@@ -39,7 +41,8 @@ export const animals = {
 	'fact.bee': 'Emen lopei kin wiahda kisin tiisipwun 1/12 en hani nan pahr en mouri koaros.',
 	'fact.panda': 'Panda kin kang pahmpu awa 14 nan rahn ehu oh kang lel kilo 38.',
 	'fact.wolf': 'Wolf kin tang lellahng km/h 60 oh daulihla km 30 nan pwohng ehu.',
-	'fact.dolphin': 'Pakias kin mweir ki ehu meseir marain — pali en mohengeir kin mweir ah pali kin rir.',
+	'fact.dolphin':
+		'Pakias kin mweir ki ehu meseir marain — pali en mohengeir kin mweir ah pali kin rir.',
 	'fact.parrot': 'Ekoch ako kin mour sounpar 80 oh sukuhlki lokaia 100.',
 	'fact.alligator': 'Allikeitor mihmier sounpar million 150, mwein dinasor saikinte morolo.',
 	'fact.chameleon': 'Kamalion kin wekidala rohmwahu pwehn sewese karikar oh kasalehda nsenamwahu.',
@@ -65,7 +68,8 @@ export const animals = {
 	'animal.seal': 'Siil',
 	'animal.stork': 'Stork',
 	'animal.turtle': 'Wehi',
-	'fact.blue_whale': 'Mohngiongon pakias laud duwehte kisin sidohsa, oh lowe toutow duwehte elefant.',
+	'fact.blue_whale':
+		'Mohngiongon pakias laud duwehte kisin sidohsa, oh lowe toutow duwehte elefant.',
 	'fact.deer': 'Pwoaren tiiye kin wekidala sounpar koaros, lellahng cm 2.5 nan rahn ehu.',
 	'fact.falcon': 'Falkon kin riridihdo ki km/h 320 ni ansou me e kin song kalonge mahn.',
 	'fact.frog': 'Korkor kin nimpil sang nan kilir.',
@@ -138,7 +142,8 @@ export const animals = {
 	'fact.eagle': 'Ikol kak kilangada kisin rapit sang dohwan kilomita 3.',
 	'fact.flamingo': 'Pwoalen flamingo weitahta pwehki mwenge me re kin kang nan sat.',
 	'fact.fox': 'Foks kin doadoahngki kehlail en sampah pwehn song mahn pahn sno.',
-	'fact.giant_anteater': 'Lowan mahn kang lihan lella cm 60 oh kak kamwekid pahrpak 150 nan minit ehu.',
+	'fact.giant_anteater':
+		'Lowan mahn kang lihan lella cm 60 oh kak kamwekid pahrpak 150 nan minit ehu.',
 	'fact.goose': 'Kuus kin pirapir nan kisin nting en V pwehn doadoahngki roson mwahu.',
 	'fact.hamster': 'Kapehden hamster kak wahu pwehn nekidala mwenge tohto.',
 	'fact.hawk': 'Aas kak kilang lingan en ultraviolet pwehn rapahki mahn.',
@@ -163,7 +168,8 @@ export const animals = {
 	'fact.sifaka': 'Sifaka kin lus pohn pwehl ki peh pohn pwoapwoa.',
 	'fact.sloth': 'Sloth mwadong mang laud kahrehda reh kin pweida pohn kilin.',
 	'fact.snake': 'Snehk kin nempwo ki lowe oh kisin wasa nan pwoahre.',
-	'fact.squirrel': 'Squirrel kin padok tuhke tohto pwehki re kin manokehla wasa me re nekidala ie wahn tuhke.',
+	'fact.squirrel':
+		'Squirrel kin padok tuhke tohto pwehki re kin manokehla wasa me re nekidala ie wahn tuhke.',
 	'fact.toucan': 'Aun toucan reirei ah maraurau duwehte pwoapw.',
 	'fact.walrus': 'Ngihn walrus reirei kak lella mita 1.',
 	'fact.weasel': 'Weasel iei mahn kang uduk keieu tikitik me kak kalonge mahn laud.',

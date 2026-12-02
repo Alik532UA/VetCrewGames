@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
-	import { formatFont } from '$lib/i18n';
-	import { isSuccess, SUCCESS_SHARE } from '$lib/config/scoring';
-	import { distinctProgramme } from '$lib/config/quizOnline';
-	import { loadQuizText } from '$lib/i18n/quiz';
-	import { playerData } from '$lib/services/playerData.svelte';
-	import type { RoundStatus } from '$lib/types/game';
-	import QuizBoard from '$lib/components/quiz/QuizBoard.svelte';
-	import RoundIndicator from '$lib/components/RoundIndicator.svelte';
+	import { formatFont } from '#lib/i18n/index.ts';
+	import { isSuccess, SUCCESS_SHARE } from '#lib/config/scoring.ts';
+	import { distinctProgramme } from '#lib/config/quizOnline.ts';
+	import { loadQuizText } from '#lib/i18n/quiz/index.ts';
+	import { playerData } from '#lib/services/playerData.svelte.ts';
+	import type { RoundStatus } from '#lib/types/game.ts';
+	import QuizBoard from '#lib/components/quiz/QuizBoard.svelte';
+	import RoundIndicator from '#lib/components/RoundIndicator.svelte';
 
 	/**
 	 * ПЕРЕВІРКА «ЗРОБИТИ САМОМУ»: пʼять раундів міні-ігор і поріг 70%.

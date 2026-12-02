@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Hefðbundinn',
 	'quiz.pace.slow': 'Hægur',
 	'quiz.pace.unlimited': 'Engin tímamörk',
-	'quiz.paceUnlimitedHint': 'Umferðin stendur þar til allir svara, en hraðari svör gefa fleiri stig.',
+	'quiz.paceUnlimitedHint':
+		'Umferðin stendur þar til allir svara, en hraðari svör gefa fleiri stig.',
 	'quiz.roundUnlimited': 'Engin tímamörk, en hraðara svar gefur fleiri stig',
 	'quiz.pause': 'Gera hlé',
 	'quiz.pauseResume': 'Halda áfram',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Atkvæði þitt hefur verið móttekið',
 	'quiz.awayKick': 'Fjarlægja',
 	'quiz.nextRound': 'Næsta umferð',
-	'quiz.waitingLeader': 'Bíður eftir að stjórnandi hefji nýjan leik.',
+	'quiz.waitingLeader': 'Bíður eftir að stjórnandi hefji nýjan leik.'
 } as const;

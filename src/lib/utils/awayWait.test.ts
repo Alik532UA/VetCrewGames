@@ -15,7 +15,7 @@ import {
 	waitView,
 	type WaitSource
 } from './awayWait';
-import type { Member } from '$lib/net/roomTypes';
+import type { Member } from '#lib/net/roomTypes.ts';
 import { readFileSync } from 'node:fs';
 
 /**

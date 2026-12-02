@@ -1,4 +1,12 @@
 import { resolve } from '$app/paths';
+import {
+	DEFAULT_LANGUAGE,
+	LANGUAGES,
+	PREFIXED_LANGUAGES,
+	type Language
+} from './supportedLanguages.ts';
+
+export { DEFAULT_LANGUAGE, LANGUAGES, PREFIXED_LANGUAGES, type Language };
 
 /**
  * Єдине джерело правди про мовні адреси (I18N-v8 § 3.1).
@@ -8,106 +16,6 @@ import { resolve } from '$app/paths';
  * `sitemap.xml`, який виконується в Node без застосунку. Розійшовшись, вони
  * дають сайт, де адреса каже одне, а сторінка показує інше.
  */
-
-export type Language =
-	| 'uk'
-	| 'en'
-	| 'en-us'
-	| 'de'
-	| 'nl'
-	| 'be'
-	| 'pl'
-	| 'cs'
-	| 'sk'
-	| 'bg'
-	| 'hr'
-	| 'sl'
-	| 'mk'
-	| 'es'
-	| 'ca'
-	| 'fr'
-	| 'pt'
-	| 'it'
-	| 'ro'
-	| 'sv'
-	| 'no'
-	| 'da'
-	| 'is'
-	| 'ga'
-	| 'cy'
-	| 'et'
-	| 'lv'
-	| 'lt'
-	| 'fi'
-	| 'el'
-	| 'sq'
-	| 'crh'
-	| 'tr'
-	| 'ka'
-	| 'ja'
-	| 'ko'
-	| 'he'
-	| 'mt'
-	| 'chk'
-	| 'pon'
-	| 'kos'
-	| 'yap';
-
-/**
- * Мови, які сайт СПРАВДІ віддає. Порядок тут — порядок у перемикачі.
- *
- * Це не те саме, що `Language`. Тип перелічує коди, про які проєкт знає — для
- * них уже є підпис і прапор; цей масив перелічує ті, у яких є ПОВНИЙ словник.
- * Різниця не формальна: неповна мова показала б ключі замість тексту, а
- * перевірка типів цього не ловить — `td()` бере рядок і повертає рядок.
- *
- * Увімкнути мову — це дописати її сюди й покласти словник. Обидва кроки
- * стереже `src/i18n-completeness.test.ts`: він падає, якщо зроблено лише один.
- */
-export const LANGUAGES: readonly Language[] = [
-	'uk',
-	'en',
-	'en-us',
-	'de',
-	'nl',
-	'be',
-	'pl',
-	'cs',
-	'sk',
-	'bg',
-	'hr',
-	'sl',
-	'mk',
-	'es',
-	'ca',
-	'fr',
-	'pt',
-	'it',
-	'ro',
-	'sv',
-	'no',
-	'da',
-	'is',
-	'ga',
-	'cy',
-	'et',
-	'lv',
-	'lt',
-	'fi',
-	'el',
-	'sq',
-	'crh',
-	'tr',
-	'ka',
-	'ja',
-	'ko',
-	'he',
-	'mt',
-	'chk',
-	'pon',
-	'kos',
-	'yap'
-];
 
 /** Повертає напрямок тексту: 'rtl' для івриту ('he'), 'ltr' для інших мов. */
 export function textDirection(lang: Language): 'rtl' | 'ltr' {
@@ -120,19 +28,6 @@ export function bcp47(lang: Language): string {
 	if (lang === 'crh') return 'crh';
 	return lang;
 }
-
-/** Мова, що живе на ГОЛОМУ шляху: `/`, а не `/uk/`. */
-export const DEFAULT_LANGUAGE: Language = 'uk';
-
-/**
- * Мови в сегменті адреси. `uk` сюди не входить свідомо: інакше той самий
- * вміст існував би за двома адресами (`/` і `/uk/`) і конкурував сам із собою
- * в індексі. Ціна рішення — `/uk/` віддає 404-фолбек; записано в
- * PROJECT-CONTEXT.md.
- */
-export const PREFIXED_LANGUAGES: readonly Language[] = LANGUAGES.filter(
-	(lang) => lang !== DEFAULT_LANGUAGE
-);
 
 /** Мови, які потрапляють у hreflang і sitemap (I18N-v8 § 3.4). */
 export const INDEXED_LANGUAGES: readonly Language[] = LANGUAGES;

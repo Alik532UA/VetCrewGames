@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { PREFIX } from '$lib/services/storage';
+import { PREFIX } from '#lib/services/storage.ts';
 import { CACHE_PREFIX, cacheName, createWorker, type Release, type WorkerRequest } from './cache';
 
 /**

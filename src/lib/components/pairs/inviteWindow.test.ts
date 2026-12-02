@@ -11,12 +11,12 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
  * Зворотний експеримент: не показувати попередження — червоніє «зайнята».
  */
 
-vi.mock('$lib/i18n', () => ({
+vi.mock('#lib/i18n/index.ts', () => ({
 	t: (key: string) => key,
 	td: (key: string) => key,
 	formatFont: (s: string) => s
 }));
-vi.mock('$lib/services/settings.svelte', () => ({ settings: { locale: 'uk', font: 'default' } }));
+vi.mock('#lib/services/settings.svelte', () => ({ settings: { locale: 'uk', font: 'default' } }));
 
 const { default: InviteWindow } = await import('./InviteWindow.svelte');
 

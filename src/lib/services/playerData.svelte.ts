@@ -1,8 +1,8 @@
 import { storage } from './storage';
 import { settings } from './settings.svelte';
-import { ONLINE_TO_LOCAL } from '$lib/config/scoring';
+import { ONLINE_TO_LOCAL } from '#lib/config/scoring.ts';
 import { forgetAccount, hasAccount, rememberAccount } from './accountFlag';
-import type { GameRecord, PlayData } from '$lib/net/play';
+import type { GameRecord, PlayData } from '#lib/net/play.ts';
 
 /**
  * ДАНІ ГРАВЦЯ: наскрізний рахунок і рекорд кожної гри — місцева половина.

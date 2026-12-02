@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { T } from '@threlte/core';
 	import { CELL, innerSpan } from './sceneLayout';
-	import { equipped } from '$lib/reserve/modules';
-	import { effectiveQuality } from '$lib/reserve/simulation';
+	import { equipped } from '#lib/reserve/modules.ts';
+	import { effectiveQuality } from '#lib/reserve/simulation.ts';
 	import { fenceOf } from './fence';
 	import { poseAt } from './animalLife';
 	import AnimalFigure from './AnimalFigure.svelte';
-	import type { Animal, Enclosure } from '$lib/reserve/types';
+	import type { Animal, Enclosure } from '#lib/reserve/types.ts';
 
 	/**
 	 * Вольєр на карті: умовний прямокутник, обмежений ПАРКАНОМ.

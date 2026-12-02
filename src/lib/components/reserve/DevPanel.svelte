@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { formatFont, t } from '$lib/i18n';
-	import { devPanel } from '$lib/services/devPanel.svelte';
+	import { formatFont, t } from '#lib/i18n/index.ts';
+	import { devPanel } from '#lib/services/devPanel.svelte.ts';
 	import { dragWindow } from './dragWindow.svelte';
-	import { REPUTATION_MAX, REPUTATION_MIN, TICKS_PER_DAY } from '$lib/reserve/constants';
-	import { dayOf } from '$lib/reserve/simulation';
-	import { speciesOfBiome, type ReserveBiome } from '$lib/reserve/species';
-	import type { ReserveController } from '$lib/controllers/reserve.svelte';
+	import { REPUTATION_MAX, REPUTATION_MIN, TICKS_PER_DAY } from '#lib/reserve/constants.ts';
+	import { dayOf } from '#lib/reserve/simulation.ts';
+	import { speciesOfBiome, type ReserveBiome } from '#lib/reserve/species.ts';
+	import type { ReserveController } from '#lib/controllers/reserve.svelte.ts';
 
 	/**
 	 * Службове меню розробника: підкрутити показники, не граючи двадцять днів.

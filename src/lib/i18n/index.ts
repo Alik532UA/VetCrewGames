@@ -1,6 +1,6 @@
 import { uk, type LazyTranslationKey, type TranslationKey } from './translations/uk';
 import { lazyText } from './lazyText.svelte';
-import { settings } from '$lib/services/settings.svelte';
+import { settings } from '#lib/services/settings.svelte.ts';
 import type { Language } from './routing';
 
 /**
@@ -199,4 +199,3 @@ export const formatPopulation = (value: number): string => {
 };
 
 export const formatPlain = (text: string): string => text;
-

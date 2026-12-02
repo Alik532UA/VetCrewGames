@@ -3,18 +3,18 @@
 	import { innerWidth } from 'svelte/reactivity/window';
 	import { flip } from 'svelte/animate';
 	import { cubicOut } from 'svelte/easing';
-	import { phaseScore, rankedByPhase } from '$lib/utils/revealOrder';
-	import { placesOf } from '$lib/utils/standings';
-	import { formatFont } from '$lib/i18n';
-	import { revealScroll } from '$lib/utils/revealScroll';
-	import { flyAndSlide, motionMs } from '$lib/utils/transitions';
-	import type { Member } from '$lib/net/roomTypes';
-	import Flag from '$lib/components/ui/Flag.svelte';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import YouTag from '$lib/components/ui/YouTag.svelte';
-	import RoundIndicator from '$lib/components/RoundIndicator.svelte';
-	import TimerBar from '$lib/components/ui/TimerBar.svelte';
-	import type { RoundStatus } from '$lib/types/game';
+	import { phaseScore, rankedByPhase } from '#lib/utils/revealOrder.ts';
+	import { placesOf } from '#lib/utils/standings.ts';
+	import { formatFont } from '#lib/i18n/index.ts';
+	import { revealScroll } from '#lib/utils/revealScroll.ts';
+	import { flyAndSlide, motionMs } from '#lib/utils/transitions.ts';
+	import type { Member } from '#lib/net/roomTypes.ts';
+	import Flag from '#lib/components/ui/Flag.svelte';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import YouTag from '#lib/components/ui/YouTag.svelte';
+	import RoundIndicator from '#lib/components/RoundIndicator.svelte';
+	import TimerBar from '#lib/components/ui/TimerBar.svelte';
+	import type { RoundStatus } from '#lib/types/game.ts';
 	import type { Snippet } from 'svelte';
 
 	/**

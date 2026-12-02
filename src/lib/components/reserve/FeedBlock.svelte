@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import { FEED_PRICE, feedDays } from '$lib/reserve/larder';
-	import type { ReserveCommand } from '$lib/reserve/types';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { FEED_PRICE, feedDays } from '#lib/reserve/larder.ts';
+	import type { ReserveCommand } from '#lib/reserve/types.ts';
 
 	/**
 	 * Комора: скільки корму лежить, на скільки днів його вистачить і як докупити.

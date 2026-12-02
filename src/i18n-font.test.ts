@@ -183,7 +183,7 @@ describe('український текст на екрані', () => {
 				for (const expression of expressions(region)) {
 					if (!DICTIONARY_CALL.test(expression)) continue;
 					if (FORMATTERS.test(expression)) continue;
-				if (file in PLAIN_IN_OPTIONS && /formatPlain/.test(expression)) continue;
+					if (file in PLAIN_IN_OPTIONS && /formatPlain/.test(expression)) continue;
 					problems.push(`${file}: ${expression.replace(/\s+/g, ' ').slice(0, 70)}`);
 				}
 			}

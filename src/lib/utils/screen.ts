@@ -12,7 +12,6 @@ export const COMPACT_SCREEN_QUERY = '(max-width: 559px), (max-height: 559px)';
 /** Чи це телефон. Поза браузером (prerender, тести без `matchMedia`) — ні. */
 export function isCompactScreen(): boolean {
 	return (
-		typeof window !== 'undefined' &&
-		window.matchMedia?.(COMPACT_SCREEN_QUERY).matches === true
+		typeof window !== 'undefined' && window.matchMedia?.(COMPACT_SCREEN_QUERY).matches === true
 	);
 }

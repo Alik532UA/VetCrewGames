@@ -1,5 +1,5 @@
-import { seededRandom } from '$lib/utils/seededRandom';
-import type { TranslationKey } from '$lib/i18n/translations/uk';
+import { seededRandom } from '#lib/utils/seededRandom.ts';
+import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 import { REPUTATION_MAX } from './constants';
 import { RESERVE_BIOMES } from './species';
 import type { Animal, Contract, ReserveState } from './types';

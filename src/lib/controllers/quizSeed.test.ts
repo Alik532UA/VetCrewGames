@@ -1,14 +1,14 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { pickOne, randomFor } from '$lib/utils/seededRandom';
+import { pickOne, randomFor } from '#lib/utils/seededRandom.ts';
 
 /*
  * Налаштування підмінені, як і в решті тестів контролерів: справжній синглтон у
  * конструкторі питає `window.matchMedia`, якого в jsdom немає. Рахунок сайту до
  * детермінізму раундів не має жодного стосунку.
  */
-vi.mock('$lib/services/settings.svelte', () => ({
+vi.mock('#lib/services/settings.svelte.ts', () => ({
 	settings: { addScore: vi.fn(), locale: 'uk' }
 }));
 

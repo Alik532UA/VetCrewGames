@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { Trash2 } from 'lucide-svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import type { Food, Target } from '$lib/config/feeding-game';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
-	import { touchDrag } from '$lib/utils/touchDrag';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import type { Food, Target } from '#lib/config/feeding-game.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
+	import { touchDrag } from '#lib/utils/touchDrag.ts';
 
 	/** Куди можна відправити страву одним рухом. */
 	export interface QuickTarget {
@@ -101,7 +101,14 @@
 				data-testid="feeding-quick-btn-{food.id}-{target.id}"
 			>
 				{#if target.image}
-					<img src={target.image} alt="" class="quick__image" loading="lazy" width="60" height="80" />
+					<img
+						src={target.image}
+						alt=""
+						class="quick__image"
+						loading="lazy"
+						width="60"
+						height="80"
+					/>
 				{:else}
 					<Trash2 size={18} aria-hidden="true" />
 				{/if}
@@ -214,7 +221,36 @@
 		padding: 0;
 		overflow: hidden;
 		border: none;
-		clip-path: polygon(100.0% 50.0%, 99.4% 73.6%, 97.5% 82.9%, 94.2% 89.5%, 89.5% 94.2%, 82.9% 97.5%, 73.6% 99.4%, 50.0% 100.0%, 26.4% 99.4%, 17.1% 97.5%, 10.5% 94.2%, 5.8% 89.5%, 2.5% 82.9%, 0.6% 73.6%, 0.0% 50.0%, 0.6% 26.4%, 2.5% 17.1%, 5.8% 10.5%, 10.5% 5.8%, 17.1% 2.5%, 26.4% 0.6%, 50.0% 0.0%, 73.6% 0.6%, 82.9% 2.5%, 89.5% 5.8%, 94.2% 10.5%, 97.5% 17.1%, 99.4% 26.4%);
+		clip-path: polygon(
+			100% 50%,
+			99.4% 73.6%,
+			97.5% 82.9%,
+			94.2% 89.5%,
+			89.5% 94.2%,
+			82.9% 97.5%,
+			73.6% 99.4%,
+			50% 100%,
+			26.4% 99.4%,
+			17.1% 97.5%,
+			10.5% 94.2%,
+			5.8% 89.5%,
+			2.5% 82.9%,
+			0.6% 73.6%,
+			0% 50%,
+			0.6% 26.4%,
+			2.5% 17.1%,
+			5.8% 10.5%,
+			10.5% 5.8%,
+			17.1% 2.5%,
+			26.4% 0.6%,
+			50% 0%,
+			73.6% 0.6%,
+			82.9% 2.5%,
+			89.5% 5.8%,
+			94.2% 10.5%,
+			97.5% 17.1%,
+			99.4% 26.4%
+		);
 		/* Обідок і підсвітка — фільтром, а не рамкою: рамку `clip-path` зрізав би
 		   саме в кутах, тобто там, де форма й потрібна. Фільтр іде по силуету. */
 		filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--color-accent), transparent 30%));

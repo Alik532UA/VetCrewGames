@@ -30,10 +30,16 @@ export const habitat = {
 	'habitat.biome.tundra': 'Tundra',
 	'habitat.biome.ocean': 'Okyanus',
 	'habitat.biome.freshwater': 'Tatlı su',
-	'habitat.lion.note': 'Asya burada bir hata değildir: Batı Hindistan\'daki Gir Ormanı\'nda hâlâ birkaç yüz Asya aslanı yaşamaktadır. Bu, bir zamanlar Yunanistan\'dan Hindistan\'a kadar uzanan bir popülasyondan geriye kalan tek topluluktur.',
-	'habitat.camel.note': 'Avustralya\'da da yüz binlerce yabani tek hörgüçlü deve bulunmaktadır. Bu hayvanlar 19. yüzyılda taşımacılık amacıyla getirilmiş ve daha sonra serbest bırakılmıştır; bölgenin yerli türü değillerdir.',
-	'habitat.bison.note': 'Bunlar iki farklı türdür: Amerika bizonu ve Avrupa bizonu (wisent). Avrupa bizonu, hayvanat bahçelerinde kalan son on iki birey sayesinde kurtarılmış, Polonya ve Belarus\'taki ormanlara yeniden kazandırılmıştır.',
-	'habitat.lemur.note': 'Lemurlar vahşi doğada yalnızca Afrika açıklarındaki Madagaskar adasında yaşarlar, başka hiçbir yerde bulunmazlar. Bu tür canlılara endemik denir.',
-	'habitat.penguin.note': 'Tüm penguenler buzulların arasında yaşamaz: Galapagos pengueni ekvatorda, Afrika pengueni ise Güney Afrika\'nın ılık kıyılarında yaşar. Ortak noktaları soğuk değil, Güney Yarımküre\'dir.',
-	'habitat.raccoon.note': 'Rakunlar Avrupa\'da yaşarlar ancak buraya sonradan getirilmişlerdir: 1930\'larda Almanya\'daki kürk çiftliklerinden kaçan birkaç birey sayesinde günümüzde sayıları yüz binlere ulaşmıştır. Avrupa doğası için istilacı yabancı bir türdürler.',
+	'habitat.lion.note':
+		"Asya burada bir hata değildir: Batı Hindistan'daki Gir Ormanı'nda hâlâ birkaç yüz Asya aslanı yaşamaktadır. Bu, bir zamanlar Yunanistan'dan Hindistan'a kadar uzanan bir popülasyondan geriye kalan tek topluluktur.",
+	'habitat.camel.note':
+		"Avustralya'da da yüz binlerce yabani tek hörgüçlü deve bulunmaktadır. Bu hayvanlar 19. yüzyılda taşımacılık amacıyla getirilmiş ve daha sonra serbest bırakılmıştır; bölgenin yerli türü değillerdir.",
+	'habitat.bison.note':
+		"Bunlar iki farklı türdür: Amerika bizonu ve Avrupa bizonu (wisent). Avrupa bizonu, hayvanat bahçelerinde kalan son on iki birey sayesinde kurtarılmış, Polonya ve Belarus'taki ormanlara yeniden kazandırılmıştır.",
+	'habitat.lemur.note':
+		'Lemurlar vahşi doğada yalnızca Afrika açıklarındaki Madagaskar adasında yaşarlar, başka hiçbir yerde bulunmazlar. Bu tür canlılara endemik denir.',
+	'habitat.penguin.note':
+		"Tüm penguenler buzulların arasında yaşamaz: Galapagos pengueni ekvatorda, Afrika pengueni ise Güney Afrika'nın ılık kıyılarında yaşar. Ortak noktaları soğuk değil, Güney Yarımküre'dir.",
+	'habitat.raccoon.note':
+		"Rakunlar Avrupa'da yaşarlar ancak buraya sonradan getirilmişlerdir: 1930'larda Almanya'daki kürk çiftliklerinden kaçan birkaç birey sayesinde günümüzde sayıları yüz binlere ulaşmıştır. Avrupa doğası için istilacı yabancı bir türdürler."
 } as const;

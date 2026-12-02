@@ -1,4 +1,4 @@
-import { pickOne } from '$lib/utils/seededRandom';
+import { pickOne } from '#lib/utils/seededRandom.ts';
 import { animals, type Animal } from './population-game';
 
 export interface MythStatement {

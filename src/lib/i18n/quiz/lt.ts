@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Standartinis',
 	'quiz.pace.slow': 'Lėtas',
 	'quiz.pace.unlimited': 'Be apribojimų',
-	'quiz.paceUnlimitedHint': 'Raundas tęsiasi tol, kol atsako visi, tačiau greitesnis atsakymas suteikia daugiau taškų.',
+	'quiz.paceUnlimitedHint':
+		'Raundas tęsiasi tol, kol atsako visi, tačiau greitesnis atsakymas suteikia daugiau taškų.',
 	'quiz.roundUnlimited': 'Be laiko apribojimo, tačiau greitesnis atsakymas suteikia daugiau taškų',
 	'quiz.pause': 'Pauzė',
 	'quiz.pauseResume': 'Tęsti',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Jūsų balsas įskaitytas',
 	'quiz.awayKick': 'Pašalinti',
 	'quiz.nextRound': 'Kitas raundas',
-	'quiz.waitingLeader': 'Laukiama, kol vedėjas pradės naują žaidimą.',
+	'quiz.waitingLeader': 'Laukiama, kol vedėjas pradės naują žaidimą.'
 } as const;

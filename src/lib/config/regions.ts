@@ -1,6 +1,6 @@
 import { countriesByName } from './countries';
 import { COUNTRY_REGION, REGION_ORDER, type RegionId } from './regions.generated';
-import type { TranslationKey } from '$lib/i18n/translations/uk';
+import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 export { COUNTRY_REGION, REGION_ORDER, type RegionId };
 

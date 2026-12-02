@@ -23,7 +23,8 @@ export const reserve: Record<string, string> = {
 	'reserve.reject.no-raid': 'Налёту няма.',
 	'reserve.reject.no-ranger': 'Няма каму ладзіць засаду — няма егераў.',
 	'reserve.raid.title': 'Браканьеры!',
-	'reserve.raid.text': 'Яны прыехалі ў запаведнік па бабло. Рашэнне павінна быць прынята да канца дня.',
+	'reserve.raid.text':
+		'Яны прыехалі ў запаведнік па бабло. Рашэнне павінна быць прынята да канца дня.',
 	'reserve.raid.drone': 'Адправіць дрон',
 	'reserve.raid.droneHint': 'Каштуе грошай, амаль заўсёды без крыві.',
 	'reserve.raid.ambush': 'Засадны патруль',
@@ -54,7 +55,7 @@ export const reserve: Record<string, string> = {
 	'reserve.news.raidLost': 'Браканьеры забралі жывёлу.',
 	'reserve.news.raidExpired': 'Вы не адказалі браканьерам — жывёлу забралі.',
 	'reserve.news.hunger': 'Камусьці корм не дастаўся. Купляйце порцыі ў кладоўцы.',
-	'reserve.news.contractOffered': 'З\'явілася заданне ад донараў.',
+	'reserve.news.contractOffered': "З'явілася заданне ад донараў.",
 	'reserve.news.contractDone': 'Заданне выканана - узнагарода залічана.',
 	'reserve.news.contractVoid': 'Спонсар адклікаў заданне: яго ўмова ўжо невыканальная.',
 	'reserve.news.contractMissed': 'Скончыўся тэрмін выканання задання — упала рэпутацыя.',
@@ -203,5 +204,5 @@ export const reserve: Record<string, string> = {
 	'reserve.reject.already-equipped': 'Гэта ў вальеры ўжо стаіць.',
 	'reserve.reject.water-nearby': 'Побач прыродная вада — капаць няма сэнсу.',
 	'reserve.reject.bad-amount': 'Столькі корму не бывае.',
-	'reserve.noHistory': 'Змен яшчэ не было.',
+	'reserve.noHistory': 'Змен яшчэ не было.'
 };

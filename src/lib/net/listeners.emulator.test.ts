@@ -18,8 +18,8 @@ import { as, closeAll, signedIn, type Connection } from './emulatorSession';
  * Зворотний експеримент: повернути `off(…, 'value', handler)` у будь-якій із
  * підписок — червоніє її випадок.
  */
-vi.mock('$lib/net/firebase', async () => {
-	const { currentConnection } = await import('$lib/net/emulatorSession');
+vi.mock('#lib/net/firebase.ts', async () => {
+	const { currentConnection } = await import('#lib/net/emulatorSession.ts');
 	return {
 		connect: currentConnection,
 		forget: () => {},
@@ -161,7 +161,8 @@ describe('після відписки колбек не приходить', () 
 		const hovers = (onEvent: (byUid: Record<string, number>) => void) =>
 			as(host, () => presence.watchHovers(code, onEvent));
 		await seenByFresh(
-			(onEvent: (online: string[]) => void) => as(host, () => presence.watchPresence(code, onEvent)),
+			(onEvent: (online: string[]) => void) =>
+				as(host, () => presence.watchPresence(code, onEvent)),
 			(online) => online.includes(guest.uid)
 		);
 

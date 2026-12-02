@@ -26,23 +26,34 @@ export const animals = {
 	'animal.peacock': 'Påfågel',
 	'animal.rhino': 'Noshörning',
 	'animal.spider': 'Spindel',
-	'fact.chicken': 'Det finns fler tamhöns på jorden än några andra fåglar. Det finns ungefär fyra kycklingar för varje människa.',
+	'fact.chicken':
+		'Det finns fler tamhöns på jorden än några andra fåglar. Det finns ungefär fyra kycklingar för varje människa.',
 	'fact.cow': 'Kor har bästa vänner och blir stressade när de skiljs åt.',
-	'fact.dog': 'Hundar kan förstå upp till 250 ord och gester, och deras intelligens kan jämföras med ett tvåårigt barns.',
-	'fact.cat': 'Katter tillbringar 70 % av sina liv sovande — det är ungefär 13–16 timmar om dygnet.',
+	'fact.dog':
+		'Hundar kan förstå upp till 250 ord och gester, och deras intelligens kan jämföras med ett tvåårigt barns.',
+	'fact.cat':
+		'Katter tillbringar 70 % av sina liv sovande — det är ungefär 13–16 timmar om dygnet.',
 	'fact.rat': 'Råttor skrattar när de blir kittlade och kan uttrycka glädje med ultraljud.',
 	'fact.sparrow': 'Sparvar har levt sida vid sida med människor i över 10 000 år.',
-	'fact.ant': 'Den sammanlagda massan av alla myror på jorden är ungefär lika stor som den totala massan av alla människor.',
-	'fact.elephant': 'Elefanter är de enda däggdjuren som inte kan hoppa, men de kan simma långa sträckor.',
-	'fact.tiger': 'En tigers ränder är unika, precis som mänskliga fingeravtryck — inga två är likadana.',
+	'fact.ant':
+		'Den sammanlagda massan av alla myror på jorden är ungefär lika stor som den totala massan av alla människor.',
+	'fact.elephant':
+		'Elefanter är de enda däggdjuren som inte kan hoppa, men de kan simma långa sträckor.',
+	'fact.tiger':
+		'En tigers ränder är unika, precis som mänskliga fingeravtryck — inga två är likadana.',
 	'fact.penguin': 'Kejsarpingviner kan dyka till 500 meters djup och hålla andan i 20 minuter.',
 	'fact.bee': 'Ett bi producerar endast 1/12 tesked honung under hela sin livstid.',
-	'fact.panda': 'Pandor äter bambu i upp till 14 timmar om dygnet och sätter i sig upp till 38 kg per dag.',
-	'fact.wolf': 'Vargar kan springa i upp till 60 km/h och tillryggalägga 30 km under en natt på jakt efter föda.',
-	'fact.dolphin': 'Delfiner sover med ett öga öppet — ena hjärnhalvan sover medan den andra håller vakt.',
+	'fact.panda':
+		'Pandor äter bambu i upp till 14 timmar om dygnet och sätter i sig upp till 38 kg per dag.',
+	'fact.wolf':
+		'Vargar kan springa i upp till 60 km/h och tillryggalägga 30 km under en natt på jakt efter föda.',
+	'fact.dolphin':
+		'Delfiner sover med ett öga öppet — ena hjärnhalvan sover medan den andra håller vakt.',
 	'fact.parrot': 'Vissa papegojor kan bli över 80 år gamla och lära sig fler än 100 ord.',
-	'fact.alligator': 'Alligatorer har funnits i över 150 miljoner år och överlevde till och med dinosaurierna.',
-	'fact.chameleon': 'Kameleonter byter färg inte bara för kamouflage, utan även för att reglera kroppstemperaturen och visa känslor.',
+	'fact.alligator':
+		'Alligatorer har funnits i över 150 miljoner år och överlevde till och med dinosaurierna.',
+	'fact.chameleon':
+		'Kameleonter byter färg inte bara för kamouflage, utan även för att reglera kroppstemperaturen och visa känslor.',
 	'fact.giraffe': 'En giraffs tunga är blåaktig och kan bli upp till 50 cm lång.',
 	'fact.jellyfish': 'Maneter består till 95 % av vatten och saknar hjärna, hjärta och blod.',
 	'fact.kangaroo': 'Känguruer kan inte gå baklänges.',
@@ -51,7 +62,8 @@ export const animals = {
 	'fact.monkey': 'Apor kan använda redskap, till exempel stenar, för att knäcka nötter.',
 	'fact.panther': 'En svart panter är inte en egen art, utan en leopard eller jaguar med melanism.',
 	'fact.peacock': 'Endast påfågelhannar har de färgsprakande stjärtfjädrarna.',
-	'fact.rhino': 'Noshörningens horn består av keratin — samma protein som finns i vårt hår och våra naglar.',
+	'fact.rhino':
+		'Noshörningens horn består av keratin — samma protein som finns i vårt hår och våra naglar.',
 	'fact.spider': 'En spindeltråd med samma tjocklek som ett människohår är starkare än stål.',
 	'animal.blue_whale': 'Blåval',
 	'animal.deer': 'Hjort',
@@ -65,18 +77,27 @@ export const animals = {
 	'animal.seal': 'Säl',
 	'animal.stork': 'Stork',
 	'animal.turtle': 'Sköldpadda',
-	'fact.blue_whale': 'Blåvalen är det största djuret som någonsin har funnits, och dess tunga väger lika mycket som en elefant.',
-	'fact.deer': 'Hjortars horn fälls och växer ut på nytt varje år och tillhör de snabbast växande vävnaderna i djurriket.',
-	'fact.falcon': 'Pilgrimsfalken är jordens snabbaste djur och kan nå hastigheter på över 380 km/h i sina dykningar under jakt.',
+	'fact.blue_whale':
+		'Blåvalen är det största djuret som någonsin har funnits, och dess tunga väger lika mycket som en elefant.',
+	'fact.deer':
+		'Hjortars horn fälls och växer ut på nytt varje år och tillhör de snabbast växande vävnaderna i djurriket.',
+	'fact.falcon':
+		'Pilgrimsfalken är jordens snabbaste djur och kan nå hastigheter på över 380 km/h i sina dykningar under jakt.',
 	'fact.frog': 'Grodor absorberar vatten genom huden och behöver därför inte dricka.',
-	'fact.hippo': 'Flodhästar utsöndrar en rödaktig, oljig vätska som ibland kallas "blodsvett", vilket fungerar som ett naturligt solskydd.',
-	'fact.leopard': 'Leoparder är otroligt starka och kan dra upp byten som är mycket tyngre än de själva högt upp i träd.',
-	'fact.lizard': 'Många ödlor kan släppa svansen för att fly undan rovdjur, och svansen växer senare ut igen.',
+	'fact.hippo':
+		'Flodhästar utsöndrar en rödaktig, oljig vätska som ibland kallas "blodsvett", vilket fungerar som ett naturligt solskydd.',
+	'fact.leopard':
+		'Leoparder är otroligt starka och kan dra upp byten som är mycket tyngre än de själva högt upp i träd.',
+	'fact.lizard':
+		'Många ödlor kan släppa svansen för att fly undan rovdjur, och svansen växer senare ut igen.',
 	'fact.ostrich': 'Strutsens öga är större än hela dess hjärna.',
 	'fact.owl': 'Ugglor kan vrida huvudet upp till 270 grader eftersom de har extra nackkotor.',
-	'fact.seal': 'Vissa sälar kan sova under vattnet och kommer bara upp till ytan en kort stund för att andas utan att vakna helt.',
-	'fact.stork': 'Storkar saknar röstorgan (syringx), så de kommunicerar främst genom att klappra med näbben.',
-	'fact.turtle': 'Sköldpaddor är en av världens äldsta kräldjursgrupper och har funnits i över 200 miljoner år.',
+	'fact.seal':
+		'Vissa sälar kan sova under vattnet och kommer bara upp till ytan en kort stund för att andas utan att vakna helt.',
+	'fact.stork':
+		'Storkar saknar röstorgan (syringx), så de kommunicerar främst genom att klappra med näbben.',
+	'fact.turtle':
+		'Sköldpaddor är en av världens äldsta kräldjursgrupper och har funnits i över 200 miljoner år.',
 	'animal.antelope': 'Antilop',
 	'animal.armadillo': 'Bältdjur',
 	'animal.axolotl': 'Axolotl',
@@ -125,7 +146,8 @@ export const animals = {
 	'animal.zebra': 'Zebra',
 	'fact.antelope': 'Vissa antiloper kan springa i hastigheter upp till 95 km/h.',
 	'fact.armadillo': 'Bältdjur är de enda däggdjuren med ett benpansar.',
-	'fact.axolotl': 'Axolotler kan återskapa sina lemmar, sitt hjärta och till och med delar av sin hjärna.',
+	'fact.axolotl':
+		'Axolotler kan återskapa sina lemmar, sitt hjärta och till och med delar av sin hjärna.',
 	'fact.bat': 'Fladdermöss är de enda däggdjuren som har förmåga till aktiv, uthållig flykt.',
 	'fact.bear': 'Björnar har ett utmärkt luktsinne, bättre än hundars.',
 	'fact.beaver': 'Bävrar har orange tänder eftersom deras tandemalj innehåller järn.',
@@ -133,40 +155,54 @@ export const animals = {
 	'fact.camel': 'Kameler lagrar fett, inte vatten, i sina pucklar.',
 	'fact.capybara': 'Kapybaror är världens största nu levande gnagare.',
 	'fact.crow': 'Kråkor kan minnas människoansikten och hysa agg.',
-	'fact.dodo': 'Dronten var en flygoförmögen fågel endemisk för ön Mauritius som dog ut på 1600-talet.',
+	'fact.dodo':
+		'Dronten var en flygoförmögen fågel endemisk för ön Mauritius som dog ut på 1600-talet.',
 	'fact.duck': 'Änder har vattenavvisande fjädrar som håller dem torra även när de dyker.',
 	'fact.eagle': 'Örnar har upp till åtta gånger skarpare syn än människor.',
 	'fact.flamingo': 'Flamingor är rosa på grund av betakaroten i deras föda av räkor och alger.',
 	'fact.fox': 'Rävar utnyttjar jordens magnetfält som hjälp vid jakt.',
-	'fact.giant_anteater': 'Jättemyrslokar saknar tänder och använder sin långa, klibbiga tunga för att fånga upp till 30 000 myror om dagen.',
-	'fact.goose': 'Gäss kacklar när de flyger i plogformation för att uppmuntra de främre fåglarna att hålla farten.',
-	'fact.hamster': 'Hamstrar har elastiska kindpåsar som kan sträcka sig ända bak till skuldrorna för att lagra föda.',
+	'fact.giant_anteater':
+		'Jättemyrslokar saknar tänder och använder sin långa, klibbiga tunga för att fånga upp till 30 000 myror om dagen.',
+	'fact.goose':
+		'Gäss kacklar när de flyger i plogformation för att uppmuntra de främre fåglarna att hålla farten.',
+	'fact.hamster':
+		'Hamstrar har elastiska kindpåsar som kan sträcka sig ända bak till skuldrorna för att lagra föda.',
 	'fact.hawk': 'Hökartade rovfåglar kan se ultraviolett ljus, vilket hjälper dem att spåra byten.',
 	'fact.hedgehog': 'En igelkott har mellan 5 000 och 7 000 taggar på ryggen.',
-	'fact.honey_badger': 'Honungsgrävlingar har anmärkningsvärt tjock hud som står emot machetehugg och bistick.',
+	'fact.honey_badger':
+		'Honungsgrävlingar har anmärkningsvärt tjock hud som står emot machetehugg och bistick.',
 	'fact.horse': 'Hästar kan sova både stående och liggande.',
-	'fact.koala': 'Koalor har fingeravtryck som nästan inte går att skilja från mänskliga fingeravtryck.',
-	'fact.mammoth': 'Mammutar dog ut för omkring 4 000 år sedan, vilket innebär att de levde samtidigt som Cheopspyramiden i Giza byggdes.',
+	'fact.koala':
+		'Koalor har fingeravtryck som nästan inte går att skilja från mänskliga fingeravtryck.',
+	'fact.mammoth':
+		'Mammutar dog ut för omkring 4 000 år sedan, vilket innebär att de levde samtidigt som Cheopspyramiden i Giza byggdes.',
 	'fact.manta_ray': 'Mantor har den största hjärn-till-kroppsvikt-kvoten av alla fiskar.',
-	'fact.manul': 'Manulen har den längsta och tätaste pälsen av alla kattdjur för att överleva i kalla bergsområden.',
+	'fact.manul':
+		'Manulen har den längsta och tätaste pälsen av alla kattdjur för att överleva i kalla bergsområden.',
 	'fact.mole': 'Mullvader kan gräva upp till 5,5 meter gångar i timmen.',
 	'fact.octopus': 'Åttaarmade bläckfiskar har tre hjärtan och blått blod.',
-	'fact.passenger_pigeon': 'Vandringsduvan var en gång Nordamerikas talrikaste fågel innan den dog ut 1914.',
+	'fact.passenger_pigeon':
+		'Vandringsduvan var en gång Nordamerikas talrikaste fågel innan den dog ut 1914.',
 	'fact.pelican': 'En pelikans halssäck rymmer över 11 liter vatten.',
 	'fact.pig': 'Grisar är mycket intelligenta och kan lära sig spela datorspel.',
 	'fact.platypus': 'Näbbdjuret är ett däggdjur som lägger ägg och utsöndrar mjölk genom huden.',
 	'fact.porcupine': 'Ett piggsvin har omkring 30 000 taggar på kroppen.',
-	'fact.raccoon': 'Tvättbjörnar har ytterst känsliga framtassar som fungerar likt mänskliga händer.',
+	'fact.raccoon':
+		'Tvättbjörnar har ytterst känsliga framtassar som fungerar likt mänskliga händer.',
 	'fact.red_panda': 'Röda pandor använder sina yviga svansar som värmande filtar i kylan.',
 	'fact.shark': 'Hajar har inga ben i kroppen; deras skelett består helt av brosk.',
 	'fact.sheep': 'Får har rektangulära pupiller som ger dem ett synfält på 320 till 360 grader.',
 	'fact.sifaka': 'Sifakor rör sig över öppen mark genom en upprätt, sidledes hoppdans.',
 	'fact.sloth': 'Sengångare rör sig så långsamt att alger kan växa i deras päls.',
 	'fact.snake': 'Ormar känner lukter med tungan via ett särskilt organ i gommen.',
-	'fact.squirrel': 'Ekorrar planterar tusentals nya träd varje år genom att glömma var de gömt sina nötter.',
+	'fact.squirrel':
+		'Ekorrar planterar tusentals nya träd varje år genom att glömma var de gömt sina nötter.',
 	'fact.toucan': 'Tukanens näbb kan utgöra upp till hälften av dess totala kroppsyta.',
-	'fact.walrus': 'Valrossar använder sina långa betar för att häva upp sina tunga kroppar ur vattnet och upp på isen.',
-	'fact.weasel': 'Vesslor utför en hypnotisk ”krigsdans” för att förvirra och fascinera sina byten.',
-	'fact.yak': 'Jakar har exceptionellt stora lungor för att kunna ta upp tillräckligt med syre på höga höjder.',
-	'fact.zebra': 'Varje zebra har ett unikt randmönster, precis som mänskliga fingeravtryck.',
+	'fact.walrus':
+		'Valrossar använder sina långa betar för att häva upp sina tunga kroppar ur vattnet och upp på isen.',
+	'fact.weasel':
+		'Vesslor utför en hypnotisk ”krigsdans” för att förvirra och fascinera sina byten.',
+	'fact.yak':
+		'Jakar har exceptionellt stora lungor för att kunna ta upp tillräckligt med syre på höga höjder.',
+	'fact.zebra': 'Varje zebra har ett unikt randmönster, precis som mänskliga fingeravtryck.'
 } as const;

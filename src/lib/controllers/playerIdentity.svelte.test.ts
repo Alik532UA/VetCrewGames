@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { AVATAR_KEY } from '$lib/config/avatars';
-import { COUNTRY_KEY, NAME_KEY } from '$lib/config/playerName';
+import { AVATAR_KEY } from '#lib/config/avatars.ts';
+import { COUNTRY_KEY, NAME_KEY } from '#lib/config/playerName.ts';
 
 /**
  * ХТО Я В КІМНАТІ: підпис, прапор, аватар.
@@ -34,8 +34,8 @@ const storageMock = {
 
 const detectCountry = vi.fn<() => Promise<string | null>>(async () => null);
 
-vi.mock('$lib/services/storage', () => ({ storage: storageMock }));
-vi.mock('$lib/net/country', () => ({ detectCountry }));
+vi.mock('#lib/services/storage.ts', () => ({ storage: storageMock }));
+vi.mock('#lib/net/country.ts', () => ({ detectCountry }));
 
 /**
  * Синхронізація імені з профілем — підставна, і саме тут межа цього тесту.
@@ -48,14 +48,14 @@ vi.mock('$lib/net/country', () => ({ detectCountry }));
  */
 const profileName = vi.fn<() => Promise<string>>(async () => '');
 const pushName = vi.fn<(name: string) => Promise<void>>(async () => {});
-vi.mock('$lib/services/nameSync', () => ({ profileName, pushName }));
+vi.mock('#lib/services/nameSync.ts', () => ({ profileName, pushName }));
 
 /** Аватарка в профіль — теж мережа, і теж підставна: тут перевіряється лише, що її кличуть. */
 const pushAvatar = vi.fn<(avatar: string) => Promise<void>>(async () => {});
-vi.mock('$lib/services/avatarSync', () => ({ pushAvatar, pullAvatar: vi.fn(async () => {}) }));
+vi.mock('#lib/services/avatarSync.ts', () => ({ pushAvatar, pullAvatar: vi.fn(async () => {}) }));
 
 const { PlayerIdentity } = await import('./playerIdentity.svelte');
-const { playerAvatar } = await import('$lib/services/playerAvatar.svelte');
+const { playerAvatar } = await import('#lib/services/playerAvatar.svelte.ts');
 
 /** Кидок за списком: перевірка стверджує «перше», «друге», а не «щось». */
 const rolls = (...values: number[]) => {
@@ -462,8 +462,8 @@ describe('імʼя для кімнати не буває ключем', () => {
 		 * Без цього пункту попередній нічого не доводить: він тримає порядок, а не
 		 * причину. Тут — сама причина, і саме вона робить порядок обовʼязковим.
 		 */
-		const { crewTranslate } = await import('$lib/i18n/crew');
-		const { CREW_NAME_KEYS, randomCrewName } = await import('$lib/config/crewNames');
+		const { crewTranslate } = await import('#lib/i18n/crew/index.ts');
+		const { CREW_NAME_KEYS, randomCrewName } = await import('#lib/config/crewNames.ts');
 		const key = CREW_NAME_KEYS[0];
 		expect(crewTranslate({})(key), 'порожній словник мусить віддавати ключ').toBe(key);
 		expect(

@@ -8,8 +8,8 @@ import {
 	randomCrewName
 } from './crewNames';
 import { animals } from './population-game';
-import { LANGUAGES as ALL_LANGUAGES } from '$lib/i18n/routing';
-import { loadCrewNames } from '$lib/i18n/crew';
+import { LANGUAGES as ALL_LANGUAGES } from '#lib/i18n/routing.ts';
+import { loadCrewNames } from '#lib/i18n/crew/index.ts';
 
 const LANGUAGES: Record<string, Record<string, string>> = {};
 for (const lang of ALL_LANGUAGES) {
@@ -95,7 +95,7 @@ describe('імена команди', () => {
 	 *
 	 * Справжній словник тут не потрібен і не бажаний: перевіряється поведінка
 	 * вибору, а не текст. Саме тому `crewNames.ts` навмисно не імпортує
-	 * `$lib/i18n` — див. докблок модуля.
+	 * `#lib/i18n/index.ts` — див. докблок модуля.
 	 */
 	const fake = (key: string) => `Імʼя ${key.replace('pairs.crew.', '')}`;
 
@@ -128,7 +128,10 @@ describe('імена команди', () => {
 		for (let step = 0; step < CREW_NAME_COUNT; step += 1) {
 			// Рівно в середину кожного відрізка: так перевіряється кожен можливий вибір.
 			const at = (step + 0.5) / CREW_NAME_COUNT;
-			expect(randomCrewName(fake, () => at, [excluded]), `кидок ${at}`).not.toBe(excluded);
+			expect(
+				randomCrewName(fake, () => at, [excluded]),
+				`кидок ${at}`
+			).not.toBe(excluded);
 		}
 	});
 

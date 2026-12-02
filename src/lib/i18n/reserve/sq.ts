@@ -13,7 +13,8 @@ export const reserve = {
 	'reserve.origin.official': 'Bli ligjërisht',
 	'reserve.origin.black-market': 'Tregu i zi',
 	'reserve.origin.rescue': 'Shpëtim',
-	'reserve.origin.official.hint': 'E shtrenjtë dhe e ligjshme. Kjo kafshë nuk mund të kthehet kurrë në natyrë.',
+	'reserve.origin.official.hint':
+		'E shtrenjtë dhe e ligjshme. Kjo kafshë nuk mund të kthehet kurrë në natyrë.',
 	'reserve.origin.black-market.hint': 'E lirë — sepse dikush e kapi nga natyra për ty.',
 	'reserve.origin.rescue.hint': 'Kafsha nuk kushton asgjë; ju paguani vetëm transportin.',
 	'reserve.staff': 'Stafi',
@@ -56,11 +57,13 @@ export const reserve = {
 	'reserve.news.hunger': 'Një kafshë mbeti pa ushqim. Blini racione për hambarin.',
 	'reserve.news.contractOffered': 'Ka dalë një detyrë nga donatorët.',
 	'reserve.news.contractDone': 'Detyra përfundoi — shpërblimi është shtuar në buxhet.',
-	'reserve.news.contractVoid': 'Sponsori e tërhoqi detyrën: kushti i saj nuk mund të plotësohet më.',
+	'reserve.news.contractVoid':
+		'Sponsori e tërhoqi detyrën: kushti i saj nuk mund të plotësohet më.',
 	'reserve.news.contractMissed': 'Kohëzgjatja e detyrës skadoi — reputacioni ra.',
 	'reserve.news.offerExpired': 'Donatorët nuk pritën për përgjigje dhe u larguan.',
 	'reserve.news.collapse': 'Fondi u mbyll: përfitimi planetar mbeti negativ për shumë gjatë.',
-	'reserve.milestone': 'U arrit arritja kryesore! Rezervati i ka sjellë planetit edhe më shumë të mira.',
+	'reserve.milestone':
+		'U arrit arritja kryesore! Rezervati i ka sjellë planetit edhe më shumë të mira.',
 	'reserve.newGame': 'Fillo nga e para',
 	'reserve.saveBroken': 'Ruajtja nuk mund të lexohej — nisi një lojë e re.',
 	'reserve.saveFuture': 'Kjo ruajtje vjen nga një version më i ri i lojës. Ringarko faqen.',
@@ -69,8 +72,8 @@ export const reserve = {
 	'reserve.reject.subsidy-mode': 'Nuk mund të zgjeroheni për sa kohë buxheti është me humbje.',
 	'reserve.reject.not-healthy': 'Kjo kafshë nuk është shëruar ende.',
 	'reserve.reject.not-releasable': 'Lindur në robëri — nuk do të mbijetonte dot në natyrë.',
-	'reserve.reject.too-stressed': 'Kjo kafshë është shumë e frikësuar për t\'u lëshuar.',
-	'reserve.reject.nobody-to-dismiss': 'Nuk ka njeri për t\'u liruar nga detyra.',
+	'reserve.reject.too-stressed': "Kjo kafshë është shumë e frikësuar për t'u lëshuar.",
+	'reserve.reject.nobody-to-dismiss': "Nuk ka njeri për t'u liruar nga detyra.",
 	'reserve.reject.no-such-animal': 'Ajo kafshë nuk gjendet më këtu.',
 	'reserve.reject.game-over': 'Loja mbaroi.',
 	'reserve.enclosures': 'Hapësirat e mbyllura',
@@ -96,7 +99,8 @@ export const reserve = {
 	'reserve.inReserve': 'Në rezervat',
 	'reserve.inReserves': 'Në rezervate',
 	'reserve.inWild': 'Në natyrë',
-	'reserve.noVetWarning': 'Nuk ka veteriner: kafsha do të pranohet, por fondi do të kritikohet për këtë.',
+	'reserve.noVetWarning':
+		'Nuk ka veteriner: kafsha do të pranohet, por fondi do të kritikohet për këtë.',
 	'reserve.reject.no-such-species': 'Rezervati nuk e pranon këtë specie.',
 	'reserve.reject.no-such-enclosure': 'Ndërtoni fillimisht një rrethim.',
 	'reserve.reject.enclosure-taken': 'Ky rrethim është tashmë i zënë.',
@@ -134,7 +138,8 @@ export const reserve = {
 	'reserve.goal.release': 'Riktheni një kafshë në natyrë',
 	'reserve.reject.campaign-done': 'Është zhvilluar tashmë një fushatë sot.',
 	'reserve.campaign': 'Fushatë në rrjetet sociale',
-	'reserve.campaignHint': 'Informoni njerëzit për rezervatin. Pa përfitim për natyrën, një plus për reputacionin.',
+	'reserve.campaignHint':
+		'Informoni njerëzit për rezervatin. Pa përfitim për natyrën, një plus për reputacionin.',
 	'reserve.toWin': 'Drejt fitores',
 	'reserve.contract.release': 'Riktheni dy kafshë në natyrë',
 	'reserve.contract.heal': 'Shëroni tre kafshë deri në rikuperim të plotë',
@@ -201,7 +206,7 @@ export const reserve = {
 	'reserve.why.eaten': 'Ngrënë nga kafshët',
 	'reserve.why.module': 'Pajisje të hapësirës së rrethuar',
 	'reserve.reject.already-equipped': 'Kjo tashmë ndodhet në hapësirën e rrethuar.',
-	'reserve.reject.water-nearby': 'Uji natyror është mu aty — s\'ka nevojë për gërmim.',
+	'reserve.reject.water-nearby': "Uji natyror është mu aty — s'ka nevojë për gërmim.",
 	'reserve.reject.bad-amount': 'Kjo nuk është një sasi e vlefshme ushqimi.',
-	'reserve.noHistory': 'Ende pa ndryshime.',
+	'reserve.noHistory': 'Ende pa ndryshime.'
 } as const;

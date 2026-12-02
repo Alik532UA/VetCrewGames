@@ -13,7 +13,8 @@ export const reserve = {
 	'reserve.origin.official': 'Kjøp lovlig',
 	'reserve.origin.black-market': 'Svartebørsen',
 	'reserve.origin.rescue': 'Redningsaksjon',
-	'reserve.origin.official.hint': 'Kostbart og lovlig. Dette dyret kan aldri vende tilbake til villmarken.',
+	'reserve.origin.official.hint':
+		'Kostbart og lovlig. Dette dyret kan aldri vende tilbake til villmarken.',
 	'reserve.origin.black-market.hint': 'Billig — fordi noen har fanget det fra villmarken for deg.',
 	'reserve.origin.rescue.hint': 'Dyret koster ingenting; du betaler for transporten.',
 	'reserve.staff': 'Personell',
@@ -56,14 +57,16 @@ export const reserve = {
 	'reserve.news.hunger': 'Noen var uten fôr. Kjøp porsjoner til fôrlageret.',
 	'reserve.news.contractOffered': 'Et donoroppdrag har dukket opp.',
 	'reserve.news.contractDone': 'Oppdrag fullført — belønningen er overført til budsjettet.',
-	'reserve.news.contractVoid': 'Sponsoren trakk tilbake oppdraget: vilkårene kan ikke lenger oppfylles.',
+	'reserve.news.contractVoid':
+		'Sponsoren trakk tilbake oppdraget: vilkårene kan ikke lenger oppfylles.',
 	'reserve.news.contractMissed': 'Et oppdrag gikk ut på tid — omdømmet sank.',
 	'reserve.news.offerExpired': 'Donorene ventet ikke på svar og forlot stedet.',
 	'reserve.news.collapse': 'Fondet er stengt: gevinsten for planeten forble negativ for lenge.',
 	'reserve.milestone': 'Milepæl nådd! Reservatet har gjort planeten enda mer nytte.',
 	'reserve.newGame': 'Start på nytt',
 	'reserve.saveBroken': 'Kunne ikke lese lagringsfilen — et nytt spill har startet.',
-	'reserve.saveFuture': 'Denne lagringen kommer fra en nyere versjon av spillet. Last inn siden på nytt.',
+	'reserve.saveFuture':
+		'Denne lagringen kommer fra en nyere versjon av spillet. Last inn siden på nytt.',
 	'reserve.saveFailed': 'Spillet lagres ikke: nettleseren blokkerer datalagring.',
 	'reserve.reject.no-money': 'Ikke nok penger.',
 	'reserve.reject.subsidy-mode': 'Kan ikke utvide så lenge budsjettet er i minus.',
@@ -96,7 +99,8 @@ export const reserve = {
 	'reserve.inReserve': 'I reservatet',
 	'reserve.inReserves': 'I reservatene',
 	'reserve.inWild': 'I naturen',
-	'reserve.noVetWarning': 'Det er ingen veterinær her: Dyret vil bli tatt inn, men fondet vil bli kritisert for det.',
+	'reserve.noVetWarning':
+		'Det er ingen veterinær her: Dyret vil bli tatt inn, men fondet vil bli kritisert for det.',
 	'reserve.reject.no-such-species': 'Reservatet tar ikke imot denne arten.',
 	'reserve.reject.no-such-enclosure': 'Bygg en innhegning først.',
 	'reserve.reject.enclosure-taken': 'Denne innhegningen er allerede opptatt.',
@@ -134,7 +138,8 @@ export const reserve = {
 	'reserve.goal.release': 'Sett et dyr tilbake i naturen',
 	'reserve.reject.campaign-done': 'Det har allerede vært en kampanje i dag.',
 	'reserve.campaign': 'Kampanje i sosiale medier',
-	'reserve.campaignHint': 'Fortell folk om reservatet. Ingen nytte for naturen, men et pluss for omdømmet.',
+	'reserve.campaignHint':
+		'Fortell folk om reservatet. Ingen nytte for naturen, men et pluss for omdømmet.',
 	'reserve.toWin': 'Til seier',
 	'reserve.contract.release': 'Sett to dyr tilbake i naturen',
 	'reserve.contract.heal': 'Plei tre dyr tilbake til god helse',
@@ -203,5 +208,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'Dette finnes allerede i inngjerdingen.',
 	'reserve.reject.water-nearby': 'Det er naturlig vann rett ved – ikke nødvendig å grave.',
 	'reserve.reject.bad-amount': 'Det er ikke en gyldig mengde fôr.',
-	'reserve.noHistory': 'Ingen endringer ennå.',
+	'reserve.noHistory': 'Ingen endringer ennå.'
 } as const;

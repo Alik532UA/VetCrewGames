@@ -1,12 +1,12 @@
-import { PAIRS_RULES_VERSION, QUIZ_RULES_VERSION } from '$lib/config/roomRules';
-import { logService } from '$lib/services/logService.svelte';
-import { planSeek, type GameVersions, type SeekStep } from '$lib/utils/seekPlan';
+import { PAIRS_RULES_VERSION, QUIZ_RULES_VERSION } from '#lib/config/roomRules.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
+import { planSeek, type GameVersions, type SeekStep } from '#lib/utils/seekPlan.ts';
 import { logFailure, type Diagnosis } from './diagnose';
 import { PAIRS_PLAYERS, QUIZ_MIN_PLAYERS } from './newRoom';
 import { toast } from './toast.svelte';
-import type { LobbyRoom } from '$lib/net/lobby';
-import type { Seek, SeekHandle, SeekMatch, SeekNet } from '$lib/net/seek';
-import type { OnlineGame } from '$lib/utils/crossGame';
+import type { LobbyRoom } from '#lib/net/lobby.ts';
+import type { Seek, SeekHandle, SeekMatch, SeekNet } from '#lib/net/seek.ts';
+import type { OnlineGame } from '#lib/utils/crossGame.ts';
 
 /**
  * «АВТОМАТИЧНИЙ ПОШУК» НА ХАБІ «ГРАТИ ОНЛАЙН» (рішення автора 2026-09-26).

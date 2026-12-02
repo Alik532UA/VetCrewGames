@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { fenceOf } from './fence';
-import { QUALITIES, type Quality } from '$lib/reserve/constants';
+import { QUALITIES, type Quality } from '#lib/reserve/constants.ts';
 
 /**
  * ТРИ ПАРКАНИ МУСЯТЬ РІЗНИТИСЯ ВИДИМО, а не просто різнитися.

@@ -54,7 +54,7 @@ import { readFileSync } from 'node:fs';
  * `freshLoad` у запасному шарі — кожен червонить свій рядок (прогнано).
  */
 
-const CONFIG = 'svelte.config.js';
+const CONFIG = 'vite.config.ts';
 const LAYOUT = 'src/routes/+layout.svelte';
 const HOOKS = 'src/hooks.client.ts';
 /** Розпізнавання й захист від циклу — спільні для переходів і імпортів усередині сторінки. */

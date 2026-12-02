@@ -119,7 +119,7 @@ describe('обробка помилок (ERROR-HANDLING-v8 § 7)', () => {
 	});
 
 	it('експортує базовий клас AppError та підкласи (§ 1.1–§ 1.2)', async () => {
-		const errors = await import('$lib/errors');
+		const errors = await import('#lib/errors/index.ts');
 		expect(errors.AppError).toBeDefined();
 		expect(errors.ValidationError).toBeDefined();
 		expect(errors.NotFoundError).toBeDefined();
@@ -133,7 +133,7 @@ describe('обробка помилок (ERROR-HANDLING-v8 § 7)', () => {
 
 	it('маппер errorToMessageKey повертає власні ключі для кожного класу (§ 4.1)', async () => {
 		const { errorToMessageKey, ValidationError, NotFoundError, NetworkError, AuthError } =
-			await import('$lib/errors');
+			await import('#lib/errors/index.ts');
 
 		const keys = new Set<string>();
 		const samples = [

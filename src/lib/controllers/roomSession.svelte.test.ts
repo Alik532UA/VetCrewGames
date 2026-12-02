@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flushSync } from 'svelte';
-import { LocalRoom } from '$lib/net/localRoom';
-import { rosterOf } from '$lib/utils/roster';
-import type { RoomNet } from '$lib/net/roomNet';
-import type { Member, RoomInfo, RoomTransport } from '$lib/net/roomTypes';
-import { gamesToConfig, ONLINE_GAMES } from '$lib/config/quizOnline';
+import { LocalRoom } from '#lib/net/localRoom.ts';
+import { rosterOf } from '#lib/utils/roster.ts';
+import type { RoomNet } from '#lib/net/roomNet.ts';
+import type { Member, RoomInfo, RoomTransport } from '#lib/net/roomTypes.ts';
+import { gamesToConfig, ONLINE_GAMES } from '#lib/config/quizOnline.ts';
 
 /**
  * СЕСІЯ КІМНАТИ — оркестровка, яка доти не мала жодного тесту.
@@ -18,22 +18,22 @@ import { gamesToConfig, ONLINE_GAMES } from '$lib/config/quizOnline';
 const toast = { error: vi.fn(), info: vi.fn(), problem: vi.fn() };
 const playerData = { beginOnline: vi.fn(), endOnline: vi.fn(), awardOnline: vi.fn() };
 vi.mock('./toast.svelte', () => ({ toast }));
-vi.mock('$lib/services/settings.svelte', () => ({ settings: { locale: 'uk', addScore: vi.fn() } }));
-vi.mock('$lib/services/playerData.svelte', () => ({ playerData }));
-vi.mock('$lib/services/logService.svelte', () => ({
+vi.mock('#lib/services/settings.svelte', () => ({ settings: { locale: 'uk', addScore: vi.fn() } }));
+vi.mock('#lib/services/playerData.svelte.ts', () => ({ playerData }));
+vi.mock('#lib/services/logService.svelte.ts', () => ({
 	logService: { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
 }));
 
 const { RoomSession } = await import('./roomSession.svelte');
-const { logService } = await import('$lib/services/logService.svelte');
+const { logService } = await import('#lib/services/logService.svelte.ts');
 const { LEAD_AFTER_MS, OVER_LEAD_AFTER_MS } = await import('./roomPolicies.svelte');
 const { PairsMatch } = await import('./pairsMatch.svelte');
 const { QuizMatch } = await import('./quizMatch.svelte');
 const { pairsGame: realPairsGame, attachPairsPolicies } = await import('./pairsRoom.svelte');
 const { QuizRoomState } = await import('./quizRoom.svelte');
-const { QUIZ_RULES_VERSION, PAIRS_RULES_VERSION } = await import('$lib/config/roomRules');
+const { QUIZ_RULES_VERSION, PAIRS_RULES_VERSION } = await import('#lib/config/roomRules.ts');
 const { chooseRoomAvatar, SWAP_TOLD_KEY } = await import('./roomAvatar');
-const { sessionStore } = await import('$lib/services/storage');
+const { sessionStore } = await import('#lib/services/storage.ts');
 
 type Session = InstanceType<typeof RoomSession<InstanceType<typeof PairsMatch>>>;
 
@@ -1168,7 +1168,7 @@ describe('відмова бази на автоматичному записі',
 
 	it('старт, який база відкинула, не повторюється по колу', async () => {
 		vi.useFakeTimers();
-		const { COUNTDOWN_MS } = await import('$lib/config/roomLife');
+		const { COUNTDOWN_MS } = await import('#lib/config/roomLife.ts');
 		const room = new LocalRoom(roomInfo({ autoStart: true }), members());
 		room.refuseWrites(['setStatus']);
 		const transport = room.transport({ echo: true });

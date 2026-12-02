@@ -13,7 +13,8 @@ export const reserve = {
 	'reserve.origin.official': 'Kupi legalno',
 	'reserve.origin.black-market': 'Crno tržište',
 	'reserve.origin.rescue': 'Spašavanje',
-	'reserve.origin.official.hint': 'Skupo i legalno. Ova se jedinka nikada ne može vratiti u divljinu.',
+	'reserve.origin.official.hint':
+		'Skupo i legalno. Ova se jedinka nikada ne može vratiti u divljinu.',
 	'reserve.origin.black-market.hint': 'Jeftino — jer ju je netko uzeo iz divljine za vas.',
 	'reserve.origin.rescue.hint': 'Životinja je besplatna; plaćate samo troškove prijevoza.',
 	'reserve.staff': 'Osoblje',
@@ -63,7 +64,8 @@ export const reserve = {
 	'reserve.milestone': 'Dosegnuta prekretnica! Rezervat donosi još veću korist planetu.',
 	'reserve.newGame': 'Kreni ispočetka',
 	'reserve.saveBroken': 'Spremljena pozicija ne može se pročitati — pokrenuta je nova igra.',
-	'reserve.saveFuture': 'Ova spremljena pozicija potječe iz novije verzije igre. Ponovno učitajte stranicu.',
+	'reserve.saveFuture':
+		'Ova spremljena pozicija potječe iz novije verzije igre. Ponovno učitajte stranicu.',
 	'reserve.saveFailed': 'Igra se ne sprema: preglednik blokira pohranu.',
 	'reserve.reject.no-money': 'Nedovoljno novca.',
 	'reserve.reject.subsidy-mode': 'Nema proširenja dok je proračun u minusu.',
@@ -96,7 +98,8 @@ export const reserve = {
 	'reserve.inReserve': 'U rezervatu',
 	'reserve.inReserves': 'U rezervatima',
 	'reserve.inWild': 'U divljini',
-	'reserve.noVetWarning': 'Nema veterinara: životinja će biti primljena, no zaklada će zbog toga biti kritizirana.',
+	'reserve.noVetWarning':
+		'Nema veterinara: životinja će biti primljena, no zaklada će zbog toga biti kritizirana.',
 	'reserve.reject.no-such-species': 'Rezervat ne prima ovu vrstu.',
 	'reserve.reject.no-such-enclosure': 'Prvo izgradite nastambu.',
 	'reserve.reject.enclosure-taken': 'Ova je nastamba već zauzeta.',
@@ -134,7 +137,8 @@ export const reserve = {
 	'reserve.goal.release': 'Vrati životinju u divljinu',
 	'reserve.reject.campaign-done': 'Danas je već provedena kampanja.',
 	'reserve.campaign': 'Kampanja na društvenim mrežama',
-	'reserve.campaignHint': 'Upoznajte javnost s rezervatom. Nema izravnog učinka na prirodu, ali donosi bodove za ugled.',
+	'reserve.campaignHint':
+		'Upoznajte javnost s rezervatom. Nema izravnog učinka na prirodu, ali donosi bodove za ugled.',
 	'reserve.toWin': 'Do pobjede',
 	'reserve.contract.release': 'Vrati dvije životinje u divljinu',
 	'reserve.contract.heal': 'Oporavi tri bolesne ili ozlijeđene životinje',
@@ -201,7 +205,8 @@ export const reserve = {
 	'reserve.why.eaten': 'Pojeli su stanovnici nastambe',
 	'reserve.why.module': 'Oprema za nastambu',
 	'reserve.reject.already-equipped': 'Ovo se već nalazi u nastambi.',
-	'reserve.reject.water-nearby': 'Prirodna voda je u neposrednoj blizini — nema potrebe za kopanjem.',
+	'reserve.reject.water-nearby':
+		'Prirodna voda je u neposrednoj blizini — nema potrebe za kopanjem.',
 	'reserve.reject.bad-amount': 'To nije valjana količina hrane.',
-	'reserve.noHistory': 'Još nema promjena.',
+	'reserve.noHistory': 'Još nema promjena.'
 } as const;

@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { Users } from 'lucide-svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import type { LobbyRoom } from '$lib/net/lobby';
-	import type { ResumeRoom } from '$lib/controllers/lobbyFeed.svelte';
-	import Flag from '$lib/components/ui/Flag.svelte';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import type { LobbyRoom } from '#lib/net/lobby.ts';
+	import type { ResumeRoom } from '#lib/controllers/lobbyFeed.svelte.ts';
+	import Flag from '#lib/components/ui/Flag.svelte';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 	/**
 	 * Перелік відкритих кімнат — у другому стовпці хабу «Грати онлайн», ОБИДВІ ГРИ РАЗОМ, і в

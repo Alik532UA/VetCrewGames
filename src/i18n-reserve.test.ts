@@ -1,9 +1,9 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
-vi.mock('$lib/services/settings.svelte', () => ({ settings: { locale: 'uk' } }));
-import { LANGUAGES } from '$lib/i18n/routing';
-import { getReserveText } from '$lib/i18n/reserve';
-import { reserve as uk } from '$lib/i18n/reserve/uk';
+vi.mock('#lib/services/settings.svelte', () => ({ settings: { locale: 'uk' } }));
+import { LANGUAGES } from '#lib/i18n/routing.ts';
+import { getReserveText } from '#lib/i18n/reserve/index.ts';
+import { reserve as uk } from '#lib/i18n/reserve/uk.ts';
 
 /**
  * ПАРИТЕТ СЛОВНИКА ЗАПОВІДНИКА — бо `check:i18n` його більше не бачить.

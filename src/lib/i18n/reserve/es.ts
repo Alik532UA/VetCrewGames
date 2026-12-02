@@ -45,7 +45,8 @@ export const reserve: Record<string, string> = {
 	'reserve.stress': 'Estrés',
 	'reserve.captiveBorn': 'Nacido en cautiverio',
 	'reserve.release': 'Liberar a la naturaleza',
-	'reserve.subsidy': 'Subsidio: los alimentos y las medicinas continúan, la expansión está bloqueada.',
+	'reserve.subsidy':
+		'Subsidio: los alimentos y las medicinas continúan, la expansión está bloqueada.',
 	'reserve.gameOver': 'La reserva perjudica más de lo que ayuda. El juego ha terminado.',
 	'reserve.news.death': 'Un animal murió de enfermedad.',
 	'reserve.news.healed': 'Un animal se ha recuperado.',
@@ -56,17 +57,21 @@ export const reserve: Record<string, string> = {
 	'reserve.news.hunger': 'Alguien se quedó sin alimento. Compra porciones para la despensa.',
 	'reserve.news.contractOffered': 'Ha aparecido una tarea de donante.',
 	'reserve.news.contractDone': 'Tarea completa: la recompensa está en el presupuesto.',
-	'reserve.news.contractVoid': 'El patrocinador retiró la tarea: su condición ya no se puede cumplir.',
+	'reserve.news.contractVoid':
+		'El patrocinador retiró la tarea: su condición ya no se puede cumplir.',
 	'reserve.news.contractMissed': 'A una tarea se le acabó el tiempo y la reputación cayó.',
 	'reserve.news.offerExpired': 'Los donantes no esperaron respuesta y se marcharon.',
-	'reserve.news.collapse': 'El fondo ha cerrado: el beneficio planetario permaneció negativo durante demasiado tiempo.',
+	'reserve.news.collapse':
+		'El fondo ha cerrado: el beneficio planetario permaneció negativo durante demasiado tiempo.',
 	'reserve.milestone': '¡Hito alcanzado! La reserva le ha hecho aún más bien al planeta.',
 	'reserve.newGame': 'Empezar de nuevo',
 	'reserve.saveBroken': 'No se pudo leer el guardado: ha comenzado un nuevo juego.',
-	'reserve.saveFuture': 'Este guardado proviene de una versión más nueva del juego. Vuelva a cargar la página.',
+	'reserve.saveFuture':
+		'Este guardado proviene de una versión más nueva del juego. Vuelva a cargar la página.',
 	'reserve.saveFailed': 'El juego no se guarda: el navegador bloquea el almacenamiento.',
 	'reserve.reject.no-money': 'Hace falta dinero.',
-	'reserve.reject.subsidy-mode': 'No habrá ampliación mientras el presupuesto esté en números rojos.',
+	'reserve.reject.subsidy-mode':
+		'No habrá ampliación mientras el presupuesto esté en números rojos.',
 	'reserve.reject.not-healthy': 'Este animal aún no se ha recuperado.',
 	'reserve.reject.not-releasable': 'Nacido en cautiverio, no sobreviviría en la naturaleza.',
 	'reserve.reject.too-stressed': 'Este animal está demasiado asustado para ser liberado.',
@@ -96,7 +101,8 @@ export const reserve: Record<string, string> = {
 	'reserve.inReserve': 'en la reserva',
 	'reserve.inReserves': 'en las reservas',
 	'reserve.inWild': 'en la naturaleza',
-	'reserve.noVetWarning': 'No hay veterinario: el animal será acogido, pero la fundación será criticada por ello.',
+	'reserve.noVetWarning':
+		'No hay veterinario: el animal será acogido, pero la fundación será criticada por ello.',
 	'reserve.reject.no-such-species': 'La reserva no acepta esta especie.',
 	'reserve.reject.no-such-enclosure': 'Primero construye un recinto.',
 	'reserve.reject.enclosure-taken': 'Este recinto ya está ocupado.',
@@ -134,7 +140,8 @@ export const reserve: Record<string, string> = {
 	'reserve.goal.release': 'Devolver un animal a la naturaleza',
 	'reserve.reject.campaign-done': 'Ya ha habido una campaña hoy.',
 	'reserve.campaign': 'Campaña en redes sociales',
-	'reserve.campaignHint': 'Cuéntale a la gente sobre la reserva. Nada por la naturaleza, un plus por la reputación.',
+	'reserve.campaignHint':
+		'Cuéntale a la gente sobre la reserva. Nada por la naturaleza, un plus por la reputación.',
 	'reserve.toWin': 'A la victoria',
 	'reserve.contract.release': 'Devuelve dos animales a la naturaleza',
 	'reserve.contract.heal': 'Cuida a tres animales para que recuperen la salud',
@@ -203,5 +210,5 @@ export const reserve: Record<string, string> = {
 	'reserve.reject.already-equipped': 'Esto ya está en el recinto.',
 	'reserve.reject.water-nearby': 'El agua natural está ahí, no es necesario excavar.',
 	'reserve.reject.bad-amount': 'Esa no es una cantidad válida de alimento.',
-	'reserve.noHistory': 'Aún no hay cambios.',
+	'reserve.noHistory': 'Aún no hay cambios.'
 };

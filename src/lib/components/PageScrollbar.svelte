@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { Spring } from 'svelte/motion';
 	import { MediaQuery } from 'svelte/reactivity';
 	// `t` звідси прибраний разом із `aria-label` нижче: інших перекладів у цьому
 	// компоненті немає, і залишений імпорт валив `no-unused-vars` як помилку.
-	import { scrollbar } from '$lib/controllers/scrollbar.svelte';
-	import { readMetrics, watchScroller } from '$lib/utils/scrollMetrics';
+	import { scrollbar } from '#lib/controllers/scrollbar.svelte.ts';
+	import { readMetrics, watchScroller } from '#lib/utils/scrollMetrics.ts';
 
 	/**
 	 * Власна смуга прокрутки (SCROLLBAR-v8 § 4).

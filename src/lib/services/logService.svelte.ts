@@ -1,5 +1,5 @@
-import { browser, dev } from '$app/environment';
-import { sessionStore } from '$lib/services/storage';
+import { browser, dev } from '$app/env';
+import { sessionStore } from '#lib/services/storage.ts';
 
 export type LogLevel = 'info' | 'warn' | 'error';
 export type LogCategory = 'app' | 'ui' | 'network' | 'game_engine' | 'i18n';
@@ -193,7 +193,10 @@ class LogService {
 		].join('\n');
 
 		const body = this.logs
-			.map((l) => `[${l.timestamp}] [${l.level.toUpperCase()}] [${l.category.toUpperCase()}] ${l.message}`)
+			.map(
+				(l) =>
+					`[${l.timestamp}] [${l.level.toUpperCase()}] [${l.category.toUpperCase()}] ${l.message}`
+			)
 			.join('\n');
 
 		return `${header}\n--- RECENT LOGS ---\n${body}`;

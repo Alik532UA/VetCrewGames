@@ -5,15 +5,15 @@
 	import { DEFAULT_ZOOM, isoControls } from './isoCamera';
 	import type { MapView } from './mapView.svelte';
 	import { CELL, placeEnclosures } from './sceneLayout';
-	import { placementProblem, type PlacementProblem } from '$lib/reserve/placement';
+	import { placementProblem, type PlacementProblem } from '#lib/reserve/placement.ts';
 	import { createPicker } from './picking';
-	import { footprintOf, worldOf, type Cell } from '$lib/reserve/grid';
-	import { terrainOf } from '$lib/reserve/terrain';
+	import { footprintOf, worldOf, type Cell } from '#lib/reserve/grid.ts';
+	import { terrainOf } from '#lib/reserve/terrain.ts';
 	import EnclosureShape from './EnclosureShape.svelte';
 	import SceneWorld from './SceneWorld.svelte';
-	import type { ReserveBiome } from '$lib/reserve/species';
-	import type { Animal, Enclosure } from '$lib/reserve/types';
-	import { disposeSceneGraph } from '$lib/reserve/graphicsOptimizer';
+	import type { ReserveBiome } from '#lib/reserve/species.ts';
+	import type { Animal, Enclosure } from '#lib/reserve/types.ts';
+	import { disposeSceneGraph } from '#lib/reserve/graphicsOptimizer.ts';
 
 	/**
 	 * Те, з чим гравець ПРАЦЮЄ: камера, тапи, вольєри, привид майбутньої будівлі.

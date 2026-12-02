@@ -1,8 +1,8 @@
 import { connect } from './firebase';
 import { isDenied } from './denied';
 import { keepNode } from './presence';
-import { logService } from '$lib/services/logService.svelte';
-import type { OnlineGame } from '$lib/utils/crossGame';
+import { logService } from '#lib/services/logService.svelte.ts';
+import type { OnlineGame } from '#lib/utils/crossGame.ts';
 
 /**
  * АВТОМАТИЧНИЙ ПОШУК — запис «шукаю гру» (рішення автора 2026-09-26).

@@ -13,7 +13,8 @@ export const reserve = {
 	'reserve.origin.official': 'ლეგალურად შეძენა',
 	'reserve.origin.black-market': 'შავი ბაზარი',
 	'reserve.origin.rescue': 'გადარჩენა',
-	'reserve.origin.official.hint': 'ძვირი და ლეგალური. ეს ცხოველი ველურ ბუნებაში ვეღარასდროს დაბრუნდება.',
+	'reserve.origin.official.hint':
+		'ძვირი და ლეგალური. ეს ცხოველი ველურ ბუნებაში ვეღარასდროს დაბრუნდება.',
 	'reserve.origin.black-market.hint': 'იაფი — რადგან ის თქვენთვის ველური ბუნებიდან მოიტაცეს.',
 	'reserve.origin.rescue.hint': 'ცხოველი უფასოა; თქვენ მხოლოდ ტრანსპორტირების საფასურს იხდით.',
 	'reserve.staff': 'პერსონალი',
@@ -56,11 +57,14 @@ export const reserve = {
 	'reserve.news.hunger': 'ვიღაც საკვების გარეშე დარჩა. შეიძინეთ ულუფები საწყობისთვის.',
 	'reserve.news.contractOffered': 'დონორის დავალება გამოჩნდა.',
 	'reserve.news.contractDone': 'დავალება შესრულებულია — ჯილდო ბიუჯეტში ჩაირიცხა.',
-	'reserve.news.contractVoid': 'სპონსორმა დავალება გააუქმა: მისი პირობის შესრულება უკვე შეუძლებელია.',
+	'reserve.news.contractVoid':
+		'სპონსორმა დავალება გააუქმა: მისი პირობის შესრულება უკვე შეუძლებელია.',
 	'reserve.news.contractMissed': 'დავალების ვადა ამოიწურა — რეპუტაცია შემცირდა.',
 	'reserve.news.offerExpired': 'დონორებმა პასუხს აღარ დაელოდნენ და წავიდნენ.',
-	'reserve.news.collapse': 'ფონდმა მუშაობა შეწყვიტა: პლანეტისთვის სარგებელი ზედმეტად დიდი ხნით დარჩა უარყოფითი.',
-	'reserve.milestone': 'ახალი ეტაპი მიღწეულია! ნაკრძალმა პლანეტას კიდევ უფრო მეტი სარგებელი მოუტანა.',
+	'reserve.news.collapse':
+		'ფონდმა მუშაობა შეწყვიტა: პლანეტისთვის სარგებელი ზედმეტად დიდი ხნით დარჩა უარყოფითი.',
+	'reserve.milestone':
+		'ახალი ეტაპი მიღწეულია! ნაკრძალმა პლანეტას კიდევ უფრო მეტი სარგებელი მოუტანა.',
 	'reserve.newGame': 'თავიდან დაწყება',
 	'reserve.saveBroken': 'შენახული ფაილი ვერ წაიკითხა — დაიწყო ახალი თამაში.',
 	'reserve.saveFuture': 'ეს შენახული მონაცემი თამაშის უფრო ახალი ვერსიიდანაა. გადატვირთეთ გვერდი.',
@@ -96,7 +100,8 @@ export const reserve = {
 	'reserve.inReserve': 'ნაკრძალში',
 	'reserve.inReserves': 'ნაკრძალებში',
 	'reserve.inWild': 'ველურ ბუნებაში',
-	'reserve.noVetWarning': 'ვეტერინარი არ არის: ცხოველს მივიღებთ, მაგრამ ფონდი ამის გამო გაიკიცხება.',
+	'reserve.noVetWarning':
+		'ვეტერინარი არ არის: ცხოველს მივიღებთ, მაგრამ ფონდი ამის გამო გაიკიცხება.',
 	'reserve.reject.no-such-species': 'ნაკრძალი ამ სახეობას არ იღებს.',
 	'reserve.reject.no-such-enclosure': 'ჯერ ააშენეთ ვოლიერი.',
 	'reserve.reject.enclosure-taken': 'ეს ვოლიერი უკვე დაკავებულია.',
@@ -134,7 +139,8 @@ export const reserve = {
 	'reserve.goal.release': 'დააბრუნეთ ცხოველი ველურ ბუნებაში',
 	'reserve.reject.campaign-done': 'დღეს კამპანია უკვე ჩატარდა.',
 	'reserve.campaign': 'სოციალური მედიის კამპანია',
-	'reserve.campaignHint': 'უამბეთ ხალხს ნაკრძალის შესახებ. ბუნებისთვის არაფერი, რეპუტაციისთვის კი პლუსი.',
+	'reserve.campaignHint':
+		'უამბეთ ხალხს ნაკრძალის შესახებ. ბუნებისთვის არაფერი, რეპუტაციისთვის კი პლუსი.',
 	'reserve.toWin': 'გამარჯვებამდე',
 	'reserve.contract.release': 'დააბრუნეთ ორი ცხოველი ველურ ბუნებაში',
 	'reserve.contract.heal': 'განკურნეთ სამი ცხოველი',
@@ -203,5 +209,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'ეს უკვე არის ვოლიერში.',
 	'reserve.reject.water-nearby': 'ბუნებრივი წყალი იქვეა — გათხრა საჭირო არ არის.',
 	'reserve.reject.bad-amount': 'საკვების არასწორი რაოდენობაა.',
-	'reserve.noHistory': 'ცვლილებები ჯერ არ არის.',
+	'reserve.noHistory': 'ცვლილებები ჯერ არ არის.'
 } as const;

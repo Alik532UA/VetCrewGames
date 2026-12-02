@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import { WAGES, type StaffRole } from '$lib/reserve/constants';
-	import type { ReserveCommand } from '$lib/reserve/types';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { WAGES, type StaffRole } from '#lib/reserve/constants.ts';
+	import type { ReserveCommand } from '#lib/reserve/types.ts';
 
 	/**
 	 * Персонал: ветеринари лікують, доглядачі знімають стрес.

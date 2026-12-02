@@ -1,4 +1,4 @@
-import { fnv1a } from '$lib/utils/fnv';
+import { fnv1a } from '#lib/utils/fnv.ts';
 
 /**
  * АВАТАР — КОРОТКИЙ РЯДОК `значок:колір`, а не картинка.

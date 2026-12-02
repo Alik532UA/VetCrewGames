@@ -1,8 +1,8 @@
-import { myths } from '$lib/config/myth-game';
-import { feedingSets } from '$lib/config/feeding-game';
-import { habitatEntries } from '$lib/config/habitat-game';
-import { familyPuzzles } from '$lib/config/family-game';
-import { animals } from '$lib/config/population-game';
+import { myths } from '#lib/config/myth-game.ts';
+import { feedingSets } from '#lib/config/feeding-game.ts';
+import { habitatEntries } from '#lib/config/habitat-game.ts';
+import { familyPuzzles } from '#lib/config/family-game.ts';
+import { animals } from '#lib/config/population-game.ts';
 import { seededRandom, shuffle } from './seededRandom';
 import { fnv1a } from './fnv';
 

@@ -12,7 +12,7 @@ import JoinWindow from './JoinWindow.svelte';
  */
 afterEach(cleanup);
 
-vi.mock('$lib/services/settings.svelte', () => ({
+vi.mock('#lib/services/settings.svelte.ts', () => ({
 	settings: { locale: 'uk', font: 'default' }
 }));
 

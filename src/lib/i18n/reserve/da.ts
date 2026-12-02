@@ -56,7 +56,8 @@ export const reserve = {
 	'reserve.news.hunger': 'Et dyr måtte undvære foder. Køb rationer til spisekammeret.',
 	'reserve.news.contractOffered': 'En donormission er tilgængelig.',
 	'reserve.news.contractDone': 'Opgave fuldført — belønningen er overført til budgettet.',
-	'reserve.news.contractVoid': 'Sponsoren trak opgaven tilbage: betingelsen kan ikke længere opfyldes.',
+	'reserve.news.contractVoid':
+		'Sponsoren trak opgaven tilbage: betingelsen kan ikke længere opfyldes.',
 	'reserve.news.contractMissed': 'Tiden udløb for en opgave — omdømmet dalede.',
 	'reserve.news.offerExpired': 'Donorerne ventede ikke på svar og forlod stedet.',
 	'reserve.news.collapse': 'Fonden er lukket: den planetariske gavn har været negativ for længe.',
@@ -96,7 +97,8 @@ export const reserve = {
 	'reserve.inReserve': 'I reservatet',
 	'reserve.inReserves': 'I reservaterne',
 	'reserve.inWild': 'I naturen',
-	'reserve.noVetWarning': 'Der er ingen dyrlæge: Dyret vil blive modtaget, men fonden vil blive kritiseret for det.',
+	'reserve.noVetWarning':
+		'Der er ingen dyrlæge: Dyret vil blive modtaget, men fonden vil blive kritiseret for det.',
 	'reserve.reject.no-such-species': 'Reservatet modtager ikke denne art.',
 	'reserve.reject.no-such-enclosure': 'Byg et indhegningsanlæg først.',
 	'reserve.reject.enclosure-taken': 'Dette indhegningsanlæg er allerede optaget.',
@@ -134,7 +136,8 @@ export const reserve = {
 	'reserve.goal.release': 'Genudsæt et dyr i naturen',
 	'reserve.reject.campaign-done': 'Der har allerede været en kampagne i dag.',
 	'reserve.campaign': 'Kampagne på sociale medier',
-	'reserve.campaignHint': 'Fortæl folk om reservatet. Ingen betydning for naturen, men et plus for omdømmet.',
+	'reserve.campaignHint':
+		'Fortæl folk om reservatet. Ingen betydning for naturen, men et plus for omdømmet.',
 	'reserve.toWin': 'Mod sejr',
 	'reserve.contract.release': 'Genudsæt to dyr i naturen',
 	'reserve.contract.heal': 'Plej tre dyr raske',
@@ -203,5 +206,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'Dette findes allerede i indhegningen.',
 	'reserve.reject.water-nearby': 'Der er naturligt vand lige dér – ingen grund til at grave.',
 	'reserve.reject.bad-amount': 'Det er ikke en gyldig mængde foder.',
-	'reserve.noHistory': 'Ingen ændringer endnu.',
+	'reserve.noHistory': 'Ingen ændringer endnu.'
 } as const;

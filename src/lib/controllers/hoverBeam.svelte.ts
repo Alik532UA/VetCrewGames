@@ -56,7 +56,7 @@ export class HoverBeam {
 	 * зникне сама.
 	 */
 	async listen(code: string): Promise<() => void> {
-		const live = await import('$lib/net/presence');
+		const live = await import('#lib/net/presence.ts');
 		const off = await live.watchHovers(code, (byUid) => (this.seen = byUid));
 		this.attach((card) => void live.setHover(code, card));
 		return () => {

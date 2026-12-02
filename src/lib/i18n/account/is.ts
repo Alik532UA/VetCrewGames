@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Skrá inn eða nýskrá',
-	'account.infoFriends': 'Vinir fylgja hvor öðrum og því þurfa báðir aðilar að eiga aðgang. Notandanafn og persónutákn (avatar) eru stillt í prófílnum eftir innskráningu.',
-	'account.infoSignIn': 'Innskráning á núverandi aðgang opnar viðkomandi aðgang — nafn hans, notandanafn og vini. Stig og met úr þessum vafra bætast við hann; ókláruð herbergi sem voru hafin fyrir innskráningu færast ekki yfir á aðganginn.',
-	'account.infoRegister': 'Nýskráning byrjar ekki allt upp á nýtt. Þú ert sami leikmaðurinn og stigin sem þú hefur unnið haldast — og verða héðan í frá geymd á aðganginum svo hann opnist á öðrum tækjum þínum.',
-	'account.infoWhy': 'Allt virkar án aðgangs: spilun, stofnun herbergja, stigatalning. En þá eru stig og met eingöngu geymd í þessum vafra — og eyðast með gögnum hans.',
+	'account.infoFriends':
+		'Vinir fylgja hvor öðrum og því þurfa báðir aðilar að eiga aðgang. Notandanafn og persónutákn (avatar) eru stillt í prófílnum eftir innskráningu.',
+	'account.infoSignIn':
+		'Innskráning á núverandi aðgang opnar viðkomandi aðgang — nafn hans, notandanafn og vini. Stig og met úr þessum vafra bætast við hann; ókláruð herbergi sem voru hafin fyrir innskráningu færast ekki yfir á aðganginn.',
+	'account.infoRegister':
+		'Nýskráning byrjar ekki allt upp á nýtt. Þú ert sami leikmaðurinn og stigin sem þú hefur unnið haldast — og verða héðan í frá geymd á aðganginum svo hann opnist á öðrum tækjum þínum.',
+	'account.infoWhy':
+		'Allt virkar án aðgangs: spilun, stofnun herbergja, stigatalning. En þá eru stig og met eingöngu geymd í þessum vafra — og eyðast með gögnum hans.',
 	'account.infoOpen': 'Hvernig aðgangurinn virkar',
 	'account.signIn': 'Skrá inn',
 	'account.register': 'Nýskrá',
@@ -21,7 +25,8 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Nafn í leik',
 	'account.gameNameHint': 'Svona sjá aðrir þig — í herberginu og á stigatöflunni.',
 	'account.handle': '@notandanafn fyrir leit',
-	'account.handleHint': 'Lágstafir úr latneska stafrófinu, tölustafir og undirstrik; 3 til 20 stafir. Þetta er nafnið sem vinir finna þig á — leikjanafnið dugar ekki þar sem það er ekki einkvæmt.',
+	'account.handleHint':
+		'Lágstafir úr latneska stafrófinu, tölustafir og undirstrik; 3 til 20 stafir. Þetta er nafnið sem vinir finna þig á — leikjanafnið dugar ekki þar sem það er ekki einkvæmt.',
 	'account.handleTaken': 'Þetta notandanafn er þegar tekið.',
 	'account.errorNameEmpty': 'Nafnið er tómt — þetta er það sem aðrir sjá og má því ekki vanta.',
 	'account.errorHandleShape': 'Notandanafnið er of stutt — að minnsta kosti þrír stafir.',
@@ -80,7 +85,8 @@ export const account: Record<string, string> = {
 	'account.resetSent': 'Ef netfangið er til er skilaboðið þegar á leiðinni.',
 	'account.google': 'Halda áfram með Google',
 	'account.or': 'eða',
-	'account.errorGoogleOff': 'Innskráning með Google er ekki virkjuð ennþá. Notaðu netfang í staðinn.',
+	'account.errorGoogleOff':
+		'Innskráning með Google er ekki virkjuð ennþá. Notaðu netfang í staðinn.',
 	'account.regionEurope': 'Evrópa',
 	'account.regionAsia': 'Asía',
 	'account.regionAfrica': 'Afríka',
@@ -91,7 +97,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Leita að landi',
 	'account.countryNotFound': 'Ekkert fannst',
 	'account.privacyTitle': 'Persónuvernd',
-	'account.privacyHint': 'Gagnagrunnurinn sjálfur sér um þessar stillingar: það sem er slökkt á hér er falið fyrir öllum, ekki bara á þessum skjá.',
+	'account.privacyHint':
+		'Gagnagrunnurinn sjálfur sér um þessar stillingar: það sem er slökkt á hér er falið fyrir öllum, ekki bara á þessum skjá.',
 	'account.privacy.search': 'Sýna mig í leit',
 	'account.privacy.follow': 'Leyfa öðrum að fylgja mér',
 	'account.privacy.board': 'Sýna mig á stigatöflunni',
@@ -101,7 +108,8 @@ export const account: Record<string, string> = {
 	'account.boardAll': 'Allir',
 	'account.boardFriends': 'Vinir',
 	'account.boardEmpty': 'Tóm: taflan byrjar við {score} stig.',
-	'account.boardNoFriends': 'Vinir munu birtast hér — gagnkvæmir fylgjendur sem hafa þegar fengið stig.',
+	'account.boardNoFriends':
+		'Vinir munu birtast hér — gagnkvæmir fylgjendur sem hafa þegar fengið stig.',
 	'account.errorNotAllowed': 'Ekki leyft — viðkomandi gæti hafa lokað á fylgjendur.',
 	'account.securityTitle': 'Lykilorð og eyðing',
 	'account.passwordCurrent': 'Núverandi lykilorð',
@@ -110,9 +118,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Lykilorði breytt.',
 	'account.passwordGoogle': 'Þú skráir þig inn með Google — hér er ekkert sérstakt lykilorð.',
 	'account.deleteTitle': 'Eyða aðgangi',
-	'account.deleteHint': 'Ekki er hægt að afturkalla eyðingu: prófíll, notandanafn, fylgjendur, stig og met hverfa öll.',
+	'account.deleteHint':
+		'Ekki er hægt að afturkalla eyðingu: prófíll, notandanafn, fylgjendur, stig og met hverfa öll.',
 	'account.deletePassword': 'Lykilorð til staðfestingar',
 	'account.deleteConfirm': 'Já, eyða',
 	'account.deleteCancel': 'Hætta við',
-	'account.errorPasswordNeeded': 'Lykilorðs er krafist til að staðfesta.',
+	'account.errorPasswordNeeded': 'Lykilorðs er krafist til að staðfesta.'
 };

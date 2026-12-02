@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Autentificare sau înregistrare',
-	'account.infoFriends': 'A fi prieteni înseamnă urmărire reciprocă, așa că ambele părți au nevoie de un cont. Numele de utilizator (@handle) și avatarul se configurează în profil după autentificare.',
-	'account.infoSignIn': 'Autentificarea într-un cont existent deschide acel cont — numele său, pseudonimul (@handle), prietenii. Scorul și recordurile din acest browser îi vor fi adăugate; camerele neterminate începute înainte de autentificare nu se transferă în cont.',
-	'account.infoRegister': 'Înregistrarea nu resetează progresul. Rămâi același jucător, scorul acumulat rămâne cu tine — și de acum înainte este păstrat în cont, astfel încât se va deschide și pe celelalte dispozitive ale tale.',
-	'account.infoWhy': 'Totul funcționează și fără cont: jocul, crearea de camere, acumularea punctajului. Însă, în acest caz, scorul și recordurile există doar în acest browser — și dispar odată cu datele lui.',
+	'account.infoFriends':
+		'A fi prieteni înseamnă urmărire reciprocă, așa că ambele părți au nevoie de un cont. Numele de utilizator (@handle) și avatarul se configurează în profil după autentificare.',
+	'account.infoSignIn':
+		'Autentificarea într-un cont existent deschide acel cont — numele său, pseudonimul (@handle), prietenii. Scorul și recordurile din acest browser îi vor fi adăugate; camerele neterminate începute înainte de autentificare nu se transferă în cont.',
+	'account.infoRegister':
+		'Înregistrarea nu resetează progresul. Rămâi același jucător, scorul acumulat rămâne cu tine — și de acum înainte este păstrat în cont, astfel încât se va deschide și pe celelalte dispozitive ale tale.',
+	'account.infoWhy':
+		'Totul funcționează și fără cont: jocul, crearea de camere, acumularea punctajului. Însă, în acest caz, scorul și recordurile există doar în acest browser — și dispar odată cu datele lui.',
 	'account.infoOpen': 'Cum funcționează contul',
 	'account.signIn': 'Autentificare',
 	'account.register': 'Înregistrare',
@@ -21,9 +25,11 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Nume în joc',
 	'account.gameNameHint': 'Așa te văd ceilalți — în cameră și în clasament.',
 	'account.handle': '@handle pentru căutare',
-	'account.handleHint': 'Litere latine mici, cifre și caractere de subliniere; între 3 și 20 de caractere. După acesta te găsesc prietenii — numele din joc nu este suficient, nefiind unic.',
+	'account.handleHint':
+		'Litere latine mici, cifre și caractere de subliniere; între 3 și 20 de caractere. După acesta te găsesc prietenii — numele din joc nu este suficient, nefiind unic.',
 	'account.handleTaken': 'Acest pseudonim (@handle) este deja utilizat.',
-	'account.errorNameEmpty': 'Numele lipsește — acesta este văzut de ceilalți, deci nu poate fi lăsat necompletat.',
+	'account.errorNameEmpty':
+		'Numele lipsește — acesta este văzut de ceilalți, deci nu poate fi lăsat necompletat.',
 	'account.errorHandleShape': 'Pseudonimul (@handle) este prea scurt — cel puțin trei caractere.',
 	'account.avatarColors': 'Culoare',
 	'account.avatarIcons': 'Pictogramă',
@@ -91,7 +97,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Caută țara',
 	'account.countryNotFound': 'Nu s-a găsit nimic',
 	'account.privacyTitle': 'Confidențialitate',
-	'account.privacyHint': 'Aceste opțiuni sunt gestionate direct de baza de date: ce este dezactivat aici este ascuns pentru toată lumea, nu doar pe acest ecran.',
+	'account.privacyHint':
+		'Aceste opțiuni sunt gestionate direct de baza de date: ce este dezactivat aici este ascuns pentru toată lumea, nu doar pe acest ecran.',
 	'account.privacy.search': 'Afișează-mă la căutare',
 	'account.privacy.follow': 'Permite altora să mă urmărească',
 	'account.privacy.board': 'Afișează-mă în clasament',
@@ -101,7 +108,8 @@ export const account: Record<string, string> = {
 	'account.boardAll': 'Toți',
 	'account.boardFriends': 'Prieteni',
 	'account.boardEmpty': 'Gol: clasamentul începe de la {score} puncte.',
-	'account.boardNoFriends': 'Prietenii vor apărea aici — urmăririle reciproce care au deja un scor.',
+	'account.boardNoFriends':
+		'Prietenii vor apărea aici — urmăririle reciproce care au deja un scor.',
 	'account.errorNotAllowed': 'Nepermis — acest utilizator ar putea avea urmăririle dezactivate.',
 	'account.securityTitle': 'Parolă și ștergere',
 	'account.passwordCurrent': 'Parola actuală',
@@ -110,9 +118,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Parola a fost schimbată.',
 	'account.passwordGoogle': 'Te autentifici cu Google — nu există o parolă separată aici.',
 	'account.deleteTitle': 'Șterge contul',
-	'account.deleteHint': 'Ștergerea este ireversibilă: profilul, pseudonimul (@handle), urmăririle, scorul și recordurile vor fi eliminate definitiv.',
+	'account.deleteHint':
+		'Ștergerea este ireversibilă: profilul, pseudonimul (@handle), urmăririle, scorul și recordurile vor fi eliminate definitiv.',
 	'account.deletePassword': 'Parola pentru confirmare',
 	'account.deleteConfirm': 'Da, șterge',
 	'account.deleteCancel': 'Anulează',
-	'account.errorPasswordNeeded': 'Este necesară parola pentru confirmare.',
+	'account.errorPasswordNeeded': 'Este necesară parola pentru confirmare.'
 };

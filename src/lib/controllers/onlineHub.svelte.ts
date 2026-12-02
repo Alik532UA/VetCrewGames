@@ -1,18 +1,18 @@
-import { settings } from '$lib/services/settings.svelte';
-import { storage } from '$lib/services/storage';
-import { isCompactScreen } from '$lib/config/memory-game';
-import { PAIRS_RULES_VERSION, QUIZ_RULES_VERSION } from '$lib/config/roomRules';
-import { listedSince } from '$lib/utils/roomEntry';
-import { isOnlineGame, type OnlineGame } from '$lib/utils/crossGame';
-import { liveNet, type RoomNet } from '$lib/net/roomNet';
-import { liveSeekNet, type SeekNet } from '$lib/net/seek';
+import { settings } from '#lib/services/settings.svelte.ts';
+import { storage } from '#lib/services/storage.ts';
+import { isCompactScreen } from '#lib/config/memory-game.ts';
+import { PAIRS_RULES_VERSION, QUIZ_RULES_VERSION } from '#lib/config/roomRules.ts';
+import { listedSince } from '#lib/utils/roomEntry.ts';
+import { isOnlineGame, type OnlineGame } from '#lib/utils/crossGame.ts';
+import { liveNet, type RoomNet } from '#lib/net/roomNet.ts';
+import { liveSeekNet, type SeekNet } from '#lib/net/seek.ts';
 import { AutoSearch } from './autoSearch.svelte';
 import { diagnose, logFailure, type ProblemProbe } from './diagnose';
 import { newPairsRoom, newQuizRoom } from './newRoom';
 import { toast } from './toast.svelte';
 import type { LobbyFeed, ResumeRoom } from './lobbyFeed.svelte';
 import type { PlayerIdentity } from './playerIdentity.svelte';
-import type { LobbyRoom } from '$lib/net/lobby';
+import type { LobbyRoom } from '#lib/net/lobby.ts';
 
 /**
  * ХАБ «ГРАТИ ОНЛАЙН» — усе до кімнати, для обох ігор разом (рішення автора 2026-09-26).
@@ -46,7 +46,7 @@ export const liveHubNet: HubNet = {
 	peekRoom: (code) => liveNet.peekRoom(code),
 	me: () => liveNet.me(),
 	watchOthers: async (code, onCount) =>
-		(await import('$lib/net/presence')).watchOthers(code, onCount)
+		(await import('#lib/net/presence.ts')).watchOthers(code, onCount)
 };
 
 /** Куди веде хаб — переходи робить сторінка (`goto` і мова адреси). */

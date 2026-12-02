@@ -1,4 +1,4 @@
-import { pickOne, shuffle } from '$lib/utils/seededRandom';
+import { pickOne, shuffle } from '#lib/utils/seededRandom.ts';
 import { animals, type Animal } from './population-game';
 
 /**

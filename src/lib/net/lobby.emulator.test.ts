@@ -20,8 +20,8 @@ import type { LobbyRoom } from './lobby';
  * відсутнього запису — червоніє перший, на самій публікації.
  */
 
-vi.mock('$lib/net/firebase', async () => {
-	const { currentConnection } = await import('$lib/net/emulatorSession');
+vi.mock('#lib/net/firebase.ts', async () => {
+	const { currentConnection } = await import('#lib/net/emulatorSession.ts');
 	return {
 		connect: currentConnection,
 		forget: () => {},

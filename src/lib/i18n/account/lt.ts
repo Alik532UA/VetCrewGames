@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Prisijungti arba registruotis',
-	'account.infoFriends': 'Draugai reiškia abipusį sekimą, todėl abiems reikalinga paskyra. Slapyvardis (@handle) ir avataras nustatomi profilyje po prisijungimo.',
-	'account.infoSignIn': 'Prisijungus prie esamos paskyros atveriama ta paskyra – jos vardas, slapyvardis ir draugai. Šios naršyklės taškai ir rekordai pridedami prie jos; nebaigti kambariai, pradėti iki prisijungimo, į paskyrą neperkeliami.',
-	'account.infoRegister': 'Registracija nepradeda visko iš naujo. Liekate tas pats žaidėjas, o surinkti taškai išsaugomi – nuo tol jie saugomi paskyroje ir pasiekiami kituose jūsų įrenginiuose.',
-	'account.infoWhy': 'Viskas veikia ir be paskyros: žaidimas, kambarių kūrimas, taškų rinkimas. Tačiau tokiu atveju taškai ir rekordai lieka tik šioje naršyklėje ir dings išvalius jos duomenis.',
+	'account.infoFriends':
+		'Draugai reiškia abipusį sekimą, todėl abiems reikalinga paskyra. Slapyvardis (@handle) ir avataras nustatomi profilyje po prisijungimo.',
+	'account.infoSignIn':
+		'Prisijungus prie esamos paskyros atveriama ta paskyra – jos vardas, slapyvardis ir draugai. Šios naršyklės taškai ir rekordai pridedami prie jos; nebaigti kambariai, pradėti iki prisijungimo, į paskyrą neperkeliami.',
+	'account.infoRegister':
+		'Registracija nepradeda visko iš naujo. Liekate tas pats žaidėjas, o surinkti taškai išsaugomi – nuo tol jie saugomi paskyroje ir pasiekiami kituose jūsų įrenginiuose.',
+	'account.infoWhy':
+		'Viskas veikia ir be paskyros: žaidimas, kambarių kūrimas, taškų rinkimas. Tačiau tokiu atveju taškai ir rekordai lieka tik šioje naršyklėje ir dings išvalius jos duomenis.',
 	'account.infoOpen': 'Kaip veikia paskyra',
 	'account.signIn': 'Prisijungti',
 	'account.register': 'Registruotis',
@@ -21,9 +25,11 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Vardas žaidime',
 	'account.gameNameHint': 'Taip jus matys kiti žaidėjai kambaryje ir lyderių lentelėje.',
 	'account.handle': 'Paieškos slapyvardis (@handle)',
-	'account.handleHint': 'Mažosios lotyniškos raidės, skaitmenys ir pabraukimo brūkšniai; nuo 3 iki 20 simbolių. Pagal jį jus randa draugai – žaidimo vardo nepakanka, nes jis nėra unikalus.',
+	'account.handleHint':
+		'Mažosios lotyniškos raidės, skaitmenys ir pabraukimo brūkšniai; nuo 3 iki 20 simbolių. Pagal jį jus randa draugai – žaidimo vardo nepakanka, nes jis nėra unikalus.',
 	'account.handleTaken': 'Šis slapyvardis jau užimtas.',
-	'account.errorNameEmpty': 'Vardas neįvestas – jį mato kiti žaidėjai, todėl laukelis negali būti tuščias.',
+	'account.errorNameEmpty':
+		'Vardas neįvestas – jį mato kiti žaidėjai, todėl laukelis negali būti tuščias.',
 	'account.errorHandleShape': 'Slapyvardis per trumpas – turi būti bent trys simboliai.',
 	'account.avatarColors': 'Spalva',
 	'account.avatarIcons': 'Piktograma',
@@ -91,7 +97,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Ieškoti šalies',
 	'account.countryNotFound': 'Nieko nerasta',
 	'account.privacyTitle': 'Privatumas',
-	'account.privacyHint': 'Šiuos nustatymus valdo pati duomenų bazė: tai, kas čia išjungta, yra nematoma niekam, ne tik šiame ekrane.',
+	'account.privacyHint':
+		'Šiuos nustatymus valdo pati duomenų bazė: tai, kas čia išjungta, yra nematoma niekam, ne tik šiame ekrane.',
 	'account.privacy.search': 'Rodyti mane paieškoje',
 	'account.privacy.follow': 'Leisti kitiems mane sekti',
 	'account.privacy.board': 'Rodyti mane lyderių lentelėje',
@@ -101,7 +108,8 @@ export const account: Record<string, string> = {
 	'account.boardAll': 'Visi',
 	'account.boardFriends': 'Draugai',
 	'account.boardEmpty': 'Tuščia: lyderių lentelė prasideda nuo {score} tšk.',
-	'account.boardNoFriends': 'Čia bus rodomi draugai – abipusiai sekami žaidėjai, kurie jau turi taškų.',
+	'account.boardNoFriends':
+		'Čia bus rodomi draugai – abipusiai sekami žaidėjai, kurie jau turi taškų.',
 	'account.errorNotAllowed': 'Neleidžiama – šis naudotojas gali būti išjungęs sekimo galimybę.',
 	'account.securityTitle': 'Slaptažodis ir paskyros šalinimas',
 	'account.passwordCurrent': 'Dabartinis slaptažodis',
@@ -110,9 +118,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Slaptažodis pakeistas.',
 	'account.passwordGoogle': 'Prisijungiate su „Google“ – atskiro slaptažodžio čia nėra.',
 	'account.deleteTitle': 'Ištrinti paskyrą',
-	'account.deleteHint': 'Ištrynimo negalima atšaukti: profilis, slapyvardis, sekimai, taškai ir visi rekordai bus ištrinti.',
+	'account.deleteHint':
+		'Ištrynimo negalima atšaukti: profilis, slapyvardis, sekimai, taškai ir visi rekordai bus ištrinti.',
 	'account.deletePassword': 'Patvirtinimo slaptažodis',
 	'account.deleteConfirm': 'Taip, ištrinti',
 	'account.deleteCancel': 'Atšaukti',
-	'account.errorPasswordNeeded': 'Patvirtinimui reikalingas slaptažodis.',
+	'account.errorPasswordNeeded': 'Patvirtinimui reikalingas slaptažodis.'
 };

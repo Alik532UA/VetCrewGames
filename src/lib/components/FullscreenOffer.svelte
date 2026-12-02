@@ -1,13 +1,17 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
 	import { CircleAlert, Grid2X2Plus, MonitorDown, type Share, X } from 'lucide-svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import { loadInstallText } from '$lib/i18n/install';
-	import { settings } from '$lib/services/settings.svelte';
-	import { canPromptInstall, isAppAlreadyInstalled, promptInstall } from '$lib/pwa/installPrompt';
-	import { GUIDES, guideFor } from '$lib/pwa/installGuide';
-	import { STEP_ICONS } from '$lib/pwa/installIcons';
-	import { closeOnBackdrop } from '$lib/utils/closeOnBackdrop';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { loadInstallText } from '#lib/i18n/install/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import {
+		canPromptInstall,
+		isAppAlreadyInstalled,
+		promptInstall
+	} from '#lib/pwa/installPrompt.ts';
+	import { GUIDES, guideFor } from '#lib/pwa/installGuide.ts';
+	import { STEP_ICONS } from '#lib/pwa/installIcons.ts';
+	import { closeOnBackdrop } from '#lib/utils/closeOnBackdrop.ts';
 	import DynamicIcon from './ui/DynamicIcon.svelte';
 	import FullscreenAlready from './FullscreenAlready.svelte';
 
@@ -64,7 +68,11 @@
 	const which = guideFor(navigator.userAgent, navigator.maxTouchPoints ?? 0);
 	const guide = GUIDES[which];
 	const titleKey = $derived(
-		view === 'choice' ? 'install.title.choice' : view === 'already' ? 'install.title.already' : guide.title
+		view === 'choice'
+			? 'install.title.choice'
+			: view === 'already'
+				? 'install.title.already'
+				: guide.title
 	);
 
 	let dialog = $state<HTMLDialogElement>();

@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Prijava ali registracija',
-	'account.infoFriends': 'Prijateljstvo pomeni medsebojno sledenje, zato oba potrebujeta račun. Uporabniško ime (@vzdevek) in avatar se določita po prijavi, v profilu.',
-	'account.infoSignIn': 'Prijava v obstoječi račun odpre ta račun — njegovo ime, vzdevek in prijatelje. Rezultati in dosežki iz tega brskalnika se prenesejo vanj; nedokončane sobe, ustvarjene pred prijavo, se ne prenesejo v račun.',
-	'account.infoRegister': 'Z registracijo ne začnete znova. Ostanete isti igralec, vaši dosežki ostanejo shranjeni — odtlej pa se hranijo v računu, tako da se odprejo tudi na vaših drugih napravah.',
-	'account.infoWhy': 'Vse deluje tudi brez računa: igranje, ustvarjanje sob, zbiranje točk. Vendar so v tem primeru rezultati in dosežki shranjeni le v tem brskalniku — in se izbrišejo skupaj z njegovimi podatki.',
+	'account.infoFriends':
+		'Prijateljstvo pomeni medsebojno sledenje, zato oba potrebujeta račun. Uporabniško ime (@vzdevek) in avatar se določita po prijavi, v profilu.',
+	'account.infoSignIn':
+		'Prijava v obstoječi račun odpre ta račun — njegovo ime, vzdevek in prijatelje. Rezultati in dosežki iz tega brskalnika se prenesejo vanj; nedokončane sobe, ustvarjene pred prijavo, se ne prenesejo v račun.',
+	'account.infoRegister':
+		'Z registracijo ne začnete znova. Ostanete isti igralec, vaši dosežki ostanejo shranjeni — odtlej pa se hranijo v računu, tako da se odprejo tudi na vaših drugih napravah.',
+	'account.infoWhy':
+		'Vse deluje tudi brez računa: igranje, ustvarjanje sob, zbiranje točk. Vendar so v tem primeru rezultati in dosežki shranjeni le v tem brskalniku — in se izbrišejo skupaj z njegovimi podatki.',
 	'account.infoOpen': 'Kako deluje račun',
 	'account.signIn': 'Prijava',
 	'account.register': 'Registracija',
@@ -21,9 +25,11 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Ime v igri',
 	'account.gameNameHint': 'Tako vas vidijo drugi — v sobi in na lestvici najboljših.',
 	'account.handle': '@vzdevek za iskanje',
-	'account.handleHint': 'Male latinične črke, številke in podčrtaji; 3 do 20 znakov. Po tem vas prijatelji najdejo — ime v igri ne zadošča, saj ni unikatno.',
+	'account.handleHint':
+		'Male latinične črke, številke in podčrtaji; 3 do 20 znakov. Po tem vas prijatelji najdejo — ime v igri ne zadošča, saj ni unikatno.',
 	'account.handleTaken': 'Ta vzdevek je že zaseden.',
-	'account.errorNameEmpty': 'Ime je prazno — to je ime, ki ga vidijo drugi, zato ga ne morete izpustiti.',
+	'account.errorNameEmpty':
+		'Ime je prazno — to je ime, ki ga vidijo drugi, zato ga ne morete izpustiti.',
 	'account.errorHandleShape': 'Vzdevek je prekratek — vsebovati mora vsaj tri znake.',
 	'account.avatarColors': 'Barva',
 	'account.avatarIcons': 'Ikona',
@@ -91,7 +97,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Išči državo',
 	'account.countryNotFound': 'Nič ni bilo najdeno',
 	'account.privacyTitle': 'Zasebnost',
-	'account.privacyHint': 'Ta stikala upravlja sama podatkovna baza: kar je tukaj izklopljeno, je skrito pred vsemi, ne le na tem zaslonu.',
+	'account.privacyHint':
+		'Ta stikala upravlja sama podatkovna baza: kar je tukaj izklopljeno, je skrito pred vsemi, ne le na tem zaslonu.',
 	'account.privacy.search': 'Pokaži me v iskanju',
 	'account.privacy.follow': 'Dovoli drugim, da mi sledijo',
 	'account.privacy.board': 'Prikaži me na lestvici najboljših',
@@ -101,7 +108,8 @@ export const account: Record<string, string> = {
 	'account.boardAll': 'Vsi',
 	'account.boardFriends': 'Prijatelji',
 	'account.boardEmpty': 'Prazno: lestvica se začne pri {score} točkah.',
-	'account.boardNoFriends': 'Tu se bodo prikazali prijatelji — medsebojni sledilci, ki že imajo dosežen rezultat.',
+	'account.boardNoFriends':
+		'Tu se bodo prikazali prijatelji — medsebojni sledilci, ki že imajo dosežen rezultat.',
 	'account.errorNotAllowed': 'Ni dovoljeno — ta oseba ima morda zaprto možnost sledenja.',
 	'account.securityTitle': 'Geslo in izbris',
 	'account.passwordCurrent': 'Trenutno geslo',
@@ -110,9 +118,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Geslo je bilo spremenjeno.',
 	'account.passwordGoogle': 'Prijavljate se prek Googla — tukaj ni ločenega gesla.',
 	'account.deleteTitle': 'Izbris računa',
-	'account.deleteHint': 'Izbrisa ni mogoče razveljaviti: profil, vzdevek, sledenja, rezultati in dosežki bodo trajno izbrisani.',
+	'account.deleteHint':
+		'Izbrisa ni mogoče razveljaviti: profil, vzdevek, sledenja, rezultati in dosežki bodo trajno izbrisani.',
 	'account.deletePassword': 'Geslo za potrditev',
 	'account.deleteConfirm': 'Da, izbriši',
 	'account.deleteCancel': 'Prekliči',
-	'account.errorPasswordNeeded': 'Za potrditev je potrebno geslo.',
+	'account.errorPasswordNeeded': 'Za potrditev je potrebno geslo.'
 };

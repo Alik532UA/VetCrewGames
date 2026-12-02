@@ -30,5 +30,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Stemmen din er registrert',
 	'quiz.awayKick': 'Fjern',
 	'quiz.nextRound': 'Neste runde',
-	'quiz.waitingLeader': 'Venter på at verten skal starte et nytt spill.',
+	'quiz.waitingLeader': 'Venter på at verten skal starte et nytt spill.'
 } as const;

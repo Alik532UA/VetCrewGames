@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
-	import { countryName, isCountry } from '$lib/config/countries';
-	import { settings } from '$lib/services/settings.svelte';
+	import { countryName, isCountry } from '#lib/config/countries.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
 
 	/**
 	 * Прапор країни гравця.
@@ -37,6 +37,7 @@
 
 	let { code, height = 14 }: Props = $props();
 
+	type AssetPath = Parameters<typeof asset>[0];
 	const known = $derived(isCountry(code) ? String(code).toLowerCase() : null);
 	const label = $derived(known === null ? '' : countryName(known, settings.locale));
 </script>
@@ -52,7 +53,7 @@
 {#if known !== null}
 	<img
 		class="flag"
-		src={asset(`/flags/${known}.svg`)}
+		src={asset(`flags/${known}.svg` as AssetPath)}
 		alt={label}
 		title={label}
 		width={Math.round(height * 1.5)}

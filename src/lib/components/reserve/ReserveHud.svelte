@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import { deltaOf } from '$lib/reserve/journal';
-	import type { JournalDay, JournalNote, MetricSet } from '$lib/reserve/types';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { deltaOf } from '#lib/reserve/journal.ts';
+	import type { JournalDay, JournalNote, MetricSet } from '#lib/reserve/types.ts';
 	import HudHistory from './HudHistory.svelte';
 	import { hudProbe } from './hudProbe.svelte';
 	import { hudStats } from './hudStats';

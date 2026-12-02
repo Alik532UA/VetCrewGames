@@ -1,5 +1,5 @@
-import type { RouteRest } from '$lib/i18n/routing';
-import type { TranslationKey } from '$lib/i18n/translations/uk';
+import type { RouteRest } from '#lib/i18n/routing.ts';
+import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 /**
  * Перелік ігор вікторини для меню — один на весь проєкт.

@@ -26,7 +26,8 @@ export const animals = {
 	'animal.peacock': 'Pikok',
 	'animal.rhino': 'Rinoseros',
 	'animal.spider': 'Likanattau',
-	'fact.chicken': 'Won chicken pa yohk emet fin facluh liki kain in won nuhkwewa. Oasr chicken acna ahkosr nuhsin mwet se.',
+	'fact.chicken':
+		'Won chicken pa yohk emet fin facluh liki kain in won nuhkwewa. Oasr chicken acna ahkosr nuhsin mwet se.',
 	'fact.cow': 'Kow oasr kawuk lalos ac sikalweni fin elos fahsryang liki sie sin sie.',
 	'fact.dog': 'Kosro kuh in etuh kahs ac mwe ahkkahlwemye 250, oacna tulik srihk yac 2.',
 	'fact.cat': 'Katu mutwac ke pacl 70% luhn moul lalos — ao 13 nuhke 16 ke lwen se.',
@@ -39,7 +40,8 @@ export const animals = {
 	'fact.bee': 'Lopei se oraclah mukena 1/12 tiisipwun luhn honey ke moul lal nuhkwewa.',
 	'fact.panda': 'Panda kang pahmpu ao 14 ke lwen se ac kang kilo 38.',
 	'fact.wolf': 'Wolf kuh in kahsruhsr km/h 60 ac som km 30 ke fong se.',
-	'fact.dolphin': 'Dolphin mutwac ke muhtahl se ikaslah — pahl sie luhn muhnahs mutwac ac pahl sie tuhlwe.',
+	'fact.dolphin':
+		'Dolphin mutwac ke muhtahl se ikaslah — pahl sie luhn muhnahs mutwac ac pahl sie tuhlwe.',
 	'fact.parrot': 'Parrot tohkohsok moul yac 80 ac etuh kahs 100.',
 	'fact.alligator': 'Alligator mutwac yac million 150 meet ah, meet liki dinosaur.',
 	'fact.chameleon': 'Chameleon ekla kahlwem in kahsruhsr folo ac ahkkahlwemye insiac.',

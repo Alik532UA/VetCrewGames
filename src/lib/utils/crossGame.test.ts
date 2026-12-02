@@ -38,7 +38,7 @@ vi.mock('$app/paths', () => ({
 }));
 
 const { crossGameLinks } = await import('./crossGame');
-const { langPath } = await import('$lib/i18n/routing');
+const { langPath } = await import('#lib/i18n/routing.ts');
 
 describe('переїзд у другу гру', () => {
 	it('кожна гра веде в ДРУГУ, і підпис називає саме її', () => {
@@ -118,7 +118,7 @@ describe('обвʼязка переїзду', () => {
 	it('оголошення переїзду стоїть на ОБОХ сторінках', () => {
 		// Адреса кімнати тепер одна на обидві сторінки (`controllers/roomPlace.ts`,
 		// аудит 2026-09-24): оголошення — у ній, а сторінки мусять її брати.
-		expect(read('src/lib/controllers/roomPlace.ts')).toContain('announceFrom(url(), code)');
+		expect(read('src/lib/controllers/roomPlace.ts')).toContain('announceFrom(currentUrl(), code)');
 		for (const file of [
 			'src/routes/[[lang=lang]]/pairs/online/+page.svelte',
 			'src/routes/[[lang=lang]]/quiz/online/+page.svelte'

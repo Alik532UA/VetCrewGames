@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import type { Food } from '$lib/config/feeding-game';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
+	import { t } from '#lib/i18n/index.ts';
+	import type { Food } from '#lib/config/feeding-game.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 	/**
 	 * Натяки в порожній зоні: що сюди взагалі можна покласти.

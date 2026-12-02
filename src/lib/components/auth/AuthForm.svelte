@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { formatFont } from '$lib/i18n';
+	import { formatFont } from '#lib/i18n/index.ts';
 	import EmailField from './EmailField.svelte';
 	import GoogleMark from './GoogleMark.svelte';
 	import ResetPanel from './ResetPanel.svelte';
-	import PasswordInput from '$lib/components/ui/PasswordInput.svelte';
-	import InfoPopover from '$lib/components/ui/InfoPopover.svelte';
+	import PasswordInput from '#lib/components/ui/PasswordInput.svelte';
+	import InfoPopover from '#lib/components/ui/InfoPopover.svelte';
 
 	/**
 	 * ФОРМА ВХОДУ: чотири шляхи ввійти, ДВІ КНОПКИ, жодного вибору режиму.

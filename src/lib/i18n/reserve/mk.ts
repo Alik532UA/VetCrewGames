@@ -13,7 +13,8 @@ export const reserve = {
 	'reserve.origin.official': 'Купи легално',
 	'reserve.origin.black-market': 'Црн пазар',
 	'reserve.origin.rescue': 'Спасување',
-	'reserve.origin.official.hint': 'Скапо и легално. Ова животно никогаш не може да се врати во дивината.',
+	'reserve.origin.official.hint':
+		'Скапо и легално. Ова животно никогаш не може да се врати во дивината.',
 	'reserve.origin.black-market.hint': 'Евтино — затоа што некој го одзел од дивината за тебе.',
 	'reserve.origin.rescue.hint': 'Животното не чини ништо; плаќаш само за транспортот.',
 	'reserve.staff': 'Персонал',
@@ -56,14 +57,18 @@ export const reserve = {
 	'reserve.news.hunger': 'Некое животно остана без храна. Купете порции за оставата.',
 	'reserve.news.contractOffered': 'Се појави задача од донатор.',
 	'reserve.news.contractDone': 'Задачата е завршена — наградата е во буџетот.',
-	'reserve.news.contractVoid': 'Спонзорот ја повлече задачата: нејзиниот услов повеќе не може да се исполни.',
+	'reserve.news.contractVoid':
+		'Спонзорот ја повлече задачата: нејзиниот услов повеќе не може да се исполни.',
 	'reserve.news.contractMissed': 'Времето за задачата истече — угледот падна.',
 	'reserve.news.offerExpired': 'Донаторите не дочекаа одговор и си заминаа.',
-	'reserve.news.collapse': 'Фондот згасна: придобивката за планетата остана негативна предолго време.',
-	'reserve.milestone': 'Достигнат е значаен напредок! Резерватот ѝ донесе уште поголема корист на планетата.',
+	'reserve.news.collapse':
+		'Фондот згасна: придобивката за планетата остана негативна предолго време.',
+	'reserve.milestone':
+		'Достигнат е значаен напредок! Резерватот ѝ донесе уште поголема корист на планетата.',
 	'reserve.newGame': 'Почни одново',
 	'reserve.saveBroken': 'Зачуваната игра не можеше да се прочита — започна нова игра.',
-	'reserve.saveFuture': 'Оваа зачувана игра потекнува од понова верзија на играта. Превчитајте ја страницата.',
+	'reserve.saveFuture':
+		'Оваа зачувана игра потекнува од понова верзија на играта. Превчитајте ја страницата.',
 	'reserve.saveFailed': 'Играта не се зачувува: прелистувачот го блокира складирањето податоци.',
 	'reserve.reject.no-money': 'Нема доволно пари.',
 	'reserve.reject.subsidy-mode': 'Нема проширување додека буџетот е во минус.',
@@ -96,7 +101,8 @@ export const reserve = {
 	'reserve.inReserve': 'Во резерватот',
 	'reserve.inReserves': 'Во резерватите',
 	'reserve.inWild': 'Во дивината',
-	'reserve.noVetWarning': 'Нема ветеринар: животното ќе биде прифатено, но фондот ќе биде критикуван поради тоа.',
+	'reserve.noVetWarning':
+		'Нема ветеринар: животното ќе биде прифатено, но фондот ќе биде критикуван поради тоа.',
 	'reserve.reject.no-such-species': 'Резерватот не го прифаќа овој вид.',
 	'reserve.reject.no-such-enclosure': 'Прво изградете оградено живеалиште.',
 	'reserve.reject.enclosure-taken': 'Ова оградено живеалиште е веќе зафатено.',
@@ -134,7 +140,8 @@ export const reserve = {
 	'reserve.goal.release': 'Врати животно во дивината',
 	'reserve.reject.campaign-done': 'Денес веќе е спроведена кампања.',
 	'reserve.campaign': 'Кампања на социјалните мрежи',
-	'reserve.campaignHint': 'Информирајте ја јавноста за резерватот. Нема директен ефект врз природата, но носи плус за репутацијата.',
+	'reserve.campaignHint':
+		'Информирајте ја јавноста за резерватот. Нема директен ефект врз природата, но носи плус за репутацијата.',
 	'reserve.toWin': 'До победа',
 	'reserve.contract.release': 'Врати две животни во дивината',
 	'reserve.contract.heal': 'Излекувај три животни',
@@ -203,5 +210,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'Ова веќе го има во живеалиштето.',
 	'reserve.reject.water-nearby': 'Природната вода е веднаш тука — нема потреба од копање.',
 	'reserve.reject.bad-amount': 'Тоа не е важечко количество храна.',
-	'reserve.noHistory': 'Сè уште нема промени.',
+	'reserve.noHistory': 'Сè уште нема промени.'
 } as const;

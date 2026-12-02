@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Zaloguj się lub zarejestruj',
-	'account.infoFriends': 'Przyjaciele to wzajemna subskrypcja, więc oboje potrzebujecie konta. Pseudonim i awatar ustawia się po zalogowaniu w profilu.',
-	'account.infoSignIn': 'Zalogowanie się na już utworzone konto otwiera dokładnie to konto – z jego nazwą, nickiem i znajomymi. Dodawane jest do niego konto i zapisy z tej przeglądarki; niedokończone pokoje utworzone przed zalogowaniem nie są przenoszone na konto.',
-	'account.infoRegister': 'Rejestracja nie powoduje ponownego uruchomienia gry. Gracz jest ten sam, zebrane dane pozostają przy Tobie — i są dalej przechowywane na koncie, czyli otwierane na innych Twoich urządzeniach.',
-	'account.infoWhy': 'Wszystko działa bez konta: graj, twórz pokoje, zbieraj punkty. Jednak wyniki i rekordy są przechowywane tylko w tej przeglądarce i znikają wraz z zawartymi w niej danymi.',
+	'account.infoFriends':
+		'Przyjaciele to wzajemna subskrypcja, więc oboje potrzebujecie konta. Pseudonim i awatar ustawia się po zalogowaniu w profilu.',
+	'account.infoSignIn':
+		'Zalogowanie się na już utworzone konto otwiera dokładnie to konto – z jego nazwą, nickiem i znajomymi. Dodawane jest do niego konto i zapisy z tej przeglądarki; niedokończone pokoje utworzone przed zalogowaniem nie są przenoszone na konto.',
+	'account.infoRegister':
+		'Rejestracja nie powoduje ponownego uruchomienia gry. Gracz jest ten sam, zebrane dane pozostają przy Tobie — i są dalej przechowywane na koncie, czyli otwierane na innych Twoich urządzeniach.',
+	'account.infoWhy':
+		'Wszystko działa bez konta: graj, twórz pokoje, zbieraj punkty. Jednak wyniki i rekordy są przechowywane tylko w tej przeglądarce i znikają wraz z zawartymi w niej danymi.',
 	'account.infoOpen': 'Jak działa konto',
 	'account.signIn': 'Zaloguj się',
 	'account.register': 'Zarejestruj się',
@@ -21,9 +25,11 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Imię w grze',
 	'account.gameNameHint': 'Tak widzą Cię inni – w pokoju i na tablicy wyników.',
 	'account.handle': '@nick do wyszukiwania',
-	'account.handleHint': 'Małe litery łacińskie, cyfry i podkreślenia; od 3 do 20 znaków. To dzięki niemu znajdą Cię Twoi znajomi - nazwa w grze nie nadaje się do wyszukiwania, ponieważ nie jest unikalna.',
+	'account.handleHint':
+		'Małe litery łacińskie, cyfry i podkreślenia; od 3 do 20 znaków. To dzięki niemu znajdą Cię Twoi znajomi - nazwa w grze nie nadaje się do wyszukiwania, ponieważ nie jest unikalna.',
 	'account.handleTaken': 'Ten alias jest już zajęty.',
-	'account.errorNameEmpty': 'Nazwa jest pusta - jest tym, co widzą inni, więc bez niej nie da się jej uratować.',
+	'account.errorNameEmpty':
+		'Nazwa jest pusta - jest tym, co widzą inni, więc bez niej nie da się jej uratować.',
 	'account.errorHandleShape': 'Pseudonim jest za krótki - co najmniej trzy znaki.',
 	'account.avatarColors': 'Kolor',
 	'account.avatarIcons': 'ikona',
@@ -80,7 +86,8 @@ export const account: Record<string, string> = {
 	'account.resetSent': 'Jeżeli taka poczta istnieje, oznacza to, że list został już wysłany.',
 	'account.google': 'Autoryzacja przez Google',
 	'account.or': 'lub',
-	'account.errorGoogleOff': 'Logowanie za pomocą Google nie jest jeszcze włączone. Skorzystaj z poczty.',
+	'account.errorGoogleOff':
+		'Logowanie za pomocą Google nie jest jeszcze włączone. Skorzystaj z poczty.',
 	'account.regionEurope': 'Europa',
 	'account.regionAsia': 'Azja',
 	'account.regionAfrica': 'Afryka',
@@ -91,7 +98,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Wyszukiwanie kraju',
 	'account.countryNotFound': 'Nic nie znaleziono',
 	'account.privacyTitle': 'Prywatność',
-	'account.privacyHint': 'Przełączniki te są przytrzymywane przez samą bazę: wyłączone tutaj nie są widoczne dla nikogo, nie tylko na tym ekranie.',
+	'account.privacyHint':
+		'Przełączniki te są przytrzymywane przez samą bazę: wyłączone tutaj nie są widoczne dla nikogo, nie tylko na tym ekranie.',
 	'account.privacy.search': 'Pokaż mi w wyszukiwarce',
 	'account.privacy.follow': 'Pozwól mi podążać',
 	'account.privacy.board': 'Pokaż mi w tabeli liderów',
@@ -110,9 +118,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Hasło zostało zmienione.',
 	'account.passwordGoogle': 'Zaloguj się przez Google - nie ma tu osobnego hasła.',
 	'account.deleteTitle': 'Usuń konto',
-	'account.deleteHint': 'Usunięcie jest nieodwracalne: profil, pseudonim, subskrypcje, konto i zapisy znikną.',
+	'account.deleteHint':
+		'Usunięcie jest nieodwracalne: profil, pseudonim, subskrypcje, konto i zapisy znikną.',
 	'account.deletePassword': 'Hasło do potwierdzenia',
 	'account.deleteConfirm': 'Tak, usuń',
 	'account.deleteCancel': 'anulować',
-	'account.errorPasswordNeeded': 'Do potwierdzenia wymagane jest hasło.',
+	'account.errorPasswordNeeded': 'Do potwierdzenia wymagane jest hasło.'
 };

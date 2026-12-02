@@ -1,4 +1,4 @@
-import type { Member, RoomSnapshot, RoomStatus, RosterEntry } from '$lib/net/roomTypes';
+import type { Member, RoomSnapshot, RoomStatus, RosterEntry } from '#lib/net/roomTypes.ts';
 import { uniqueAvatars } from './roomAvatars';
 
 /**

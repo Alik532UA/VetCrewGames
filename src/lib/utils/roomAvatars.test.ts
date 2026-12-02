@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { hasAvatar, normaliseAvatar } from '$lib/config/avatars';
-import type { Member } from '$lib/net/roomTypes';
+import { hasAvatar, normaliseAvatar } from '#lib/config/avatars.ts';
+import type { Member } from '#lib/net/roomTypes.ts';
 import { ROOM_AVATARS, takenAvatars, uniqueAvatars } from './roomAvatars';
 
 /**

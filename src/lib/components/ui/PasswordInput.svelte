@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Lock, Eye, EyeOff, AlertCircle } from 'lucide-svelte';
-	import { formatFont } from '$lib/i18n';
+	import { formatFont } from '#lib/i18n/index.ts';
 
 	/**
 	 * Поле пароля: показати/приховати, CapsLock, попередження про розкладку.

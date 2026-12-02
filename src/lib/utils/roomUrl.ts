@@ -22,8 +22,8 @@
  * Доти він лишався в адресі й після «назад», і КОЖНЕ наступне створення
  * оголошувало переїзд у стару кімнату знову — туди, куди група вже не йшла.
  */
-export function withRoom(url: URL, code: string): URL {
-	const next = new URL(url);
+export function withRoom(url: URL | { href: string }, code: string): URL {
+	const next = new URL(url.href);
 	next.searchParams.set('room', code);
 	next.searchParams.delete('from');
 	// `?move` теж відслужив: він потрібен лише до входу (`RoomInvite.check`).
@@ -40,8 +40,8 @@ export function withRoom(url: URL, code: string): URL {
  * Саме крок, а не окремий вихід: сторінка слухає адресу, тож зняття параметра
  * розбирає кімнату тим самим шляхом, яким її й збирали.
  */
-export function withoutRoom(url: URL): URL {
-	const next = new URL(url);
+export function withoutRoom(url: URL | { href: string }): URL {
+	const next = new URL(url.href);
 	next.searchParams.delete('room');
 	return next;
 }

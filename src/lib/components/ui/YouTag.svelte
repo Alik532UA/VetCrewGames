@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
+	import { t, formatFont } from '#lib/i18n/index.ts';
 	import PlayerBadge from './PlayerBadge.svelte';
 
 	/**

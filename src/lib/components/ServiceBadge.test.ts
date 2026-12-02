@@ -104,7 +104,7 @@ describe('службове табло', () => {
 	});
 
 	it('4. серія V: 55 щоб показати в проді, 5 щоб сховати', async () => {
-		const { SHOW_PRESSES_PROD, HIDE_PRESSES } = await import('$lib/services/debugMode.svelte');
+		const { SHOW_PRESSES_PROD, HIDE_PRESSES } = await import('#lib/services/debugMode.svelte.ts');
 		expect(SHOW_PRESSES_PROD).toBe(55);
 		expect(HIDE_PRESSES).toBe(5);
 
@@ -202,7 +202,7 @@ describe('службове табло', () => {
 	});
 
 	it('7 і 8. скидання: 5 натискань у dev, 55 у проді', async () => {
-		const { RESET_PRESSES_DEV, RESET_PRESSES_PROD } = await import('$lib/services/resetService');
+		const { RESET_PRESSES_DEV, RESET_PRESSES_PROD } = await import('#lib/services/resetService.ts');
 		expect(RESET_PRESSES_DEV).toBe(5);
 		expect(RESET_PRESSES_PROD).toBe(55);
 		expect(badge, 'поріг мусить залежати від середовища').toMatch(

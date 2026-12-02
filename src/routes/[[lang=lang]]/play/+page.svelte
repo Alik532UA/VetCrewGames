@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { dev } from '$app/environment';
+	import { dev } from '$app/env';
 	import { CircleQuestionMark, LayoutGrid, TreePine } from 'lucide-svelte';
 	import { page } from '$app/state';
-	import { t, formatFont } from '$lib/i18n';
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
-	import { settings } from '$lib/services/settings.svelte';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
 
 	/**
 	 * «ГРАТИ» — соло-ігри обох розділів (рішення автора 2026-09-26, 1-A).

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { toast, REJECT_MS, WORLD_EVENT_MS } from '$lib/controllers/toast.svelte';
-	import type { ReserveController } from '$lib/controllers/reserve.svelte';
-	import type { RaidTactic } from '$lib/reserve/types';
+	import { toast, REJECT_MS, WORLD_EVENT_MS } from '#lib/controllers/toast.svelte.ts';
+	import type { ReserveController } from '#lib/controllers/reserve.svelte.ts';
+	import type { RaidTactic } from '#lib/reserve/types.ts';
 	import RaidModal from './RaidModal.svelte';
 	import ReserveTrial from './ReserveTrial.svelte';
 

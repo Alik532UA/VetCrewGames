@@ -13,7 +13,8 @@ export const reserve = {
 	'reserve.origin.official': 'Comprar legalmente',
 	'reserve.origin.black-market': 'Mercado negro',
 	'reserve.origin.rescue': 'Resgate',
-	'reserve.origin.official.hint': 'Dispendioso e legal. Este exemplar nunca poderá regressar à natureza.',
+	'reserve.origin.official.hint':
+		'Dispendioso e legal. Este exemplar nunca poderá regressar à natureza.',
 	'reserve.origin.black-market.hint': 'Barato — porque alguém o capturou na natureza para si.',
 	'reserve.origin.rescue.hint': 'O animal não tem custo; paga apenas o transporte.',
 	'reserve.staff': 'Equipa',
@@ -45,7 +46,8 @@ export const reserve = {
 	'reserve.stress': 'Stresse',
 	'reserve.captiveBorn': 'Nascido em cativeiro',
 	'reserve.release': 'Libertar na natureza',
-	'reserve.subsidy': 'Subsídio: alimentação e cuidados médicos continuam, mas a expansão está bloqueada.',
+	'reserve.subsidy':
+		'Subsídio: alimentação e cuidados médicos continuam, mas a expansão está bloqueada.',
 	'reserve.gameOver': 'A reserva causa mais danos do que benefícios. Fim de jogo.',
 	'reserve.news.death': 'Um animal morreu de doença.',
 	'reserve.news.healed': 'Um animal recuperou.',
@@ -56,15 +58,19 @@ export const reserve = {
 	'reserve.news.hunger': 'Um animal ficou sem alimento. Compre porções para o celeiro.',
 	'reserve.news.contractOffered': 'Surgiu uma tarefa de um doador.',
 	'reserve.news.contractDone': 'Tarefa concluída — a recompensa foi adicionada ao orçamento.',
-	'reserve.news.contractVoid': 'O patrocinador cancelou a tarefa: a condição já não pode ser cumprida.',
+	'reserve.news.contractVoid':
+		'O patrocinador cancelou a tarefa: a condição já não pode ser cumprida.',
 	'reserve.news.contractMissed': 'O prazo de uma tarefa expirou — a reputação caiu.',
 	'reserve.news.offerExpired': 'Os doadores não esperaram por uma resposta e retiraram-se.',
-	'reserve.news.collapse': 'O fundo encerrou: o impacto planetário permaneceu negativo durante demasiado tempo.',
+	'reserve.news.collapse':
+		'O fundo encerrou: o impacto planetário permaneceu negativo durante demasiado tempo.',
 	'reserve.milestone': 'Marco alcançado! A reserva gerou um benefício ainda maior para o planeta.',
 	'reserve.newGame': 'Recomeçar',
 	'reserve.saveBroken': 'Não foi possível carregar a gravação — foi iniciado um novo jogo.',
-	'reserve.saveFuture': 'Esta gravação pertence a uma versão mais recente do jogo. Recarregue a página.',
-	'reserve.saveFailed': 'O jogo não está a ser gravado: o navegador bloqueou o armazenamento local.',
+	'reserve.saveFuture':
+		'Esta gravação pertence a uma versão mais recente do jogo. Recarregue a página.',
+	'reserve.saveFailed':
+		'O jogo não está a ser gravado: o navegador bloqueou o armazenamento local.',
 	'reserve.reject.no-money': 'Fundos insuficientes.',
 	'reserve.reject.subsidy-mode': 'Não é possível expandir com o orçamento no vermelho.',
 	'reserve.reject.not-healthy': 'Este animal ainda não recuperou totalmente.',
@@ -96,7 +102,8 @@ export const reserve = {
 	'reserve.inReserve': 'Na reserva',
 	'reserve.inReserves': 'Nas reservas',
 	'reserve.inWild': 'Na natureza',
-	'reserve.noVetWarning': 'Não há veterinário: o animal será acolhido, mas a organização será criticada por isso.',
+	'reserve.noVetWarning':
+		'Não há veterinário: o animal será acolhido, mas a organização será criticada por isso.',
 	'reserve.reject.no-such-species': 'A reserva não acolhe esta espécie.',
 	'reserve.reject.no-such-enclosure': 'Constrói primeiro um recinto.',
 	'reserve.reject.enclosure-taken': 'Este recinto já está ocupado.',
@@ -134,7 +141,8 @@ export const reserve = {
 	'reserve.goal.release': 'Devolver um animal à natureza',
 	'reserve.reject.campaign-done': 'Já foi realizada uma campanha hoje.',
 	'reserve.campaign': 'Campanha nas redes sociais',
-	'reserve.campaignHint': 'Divulga a reserva ao público. Nada traz à natureza, mas beneficia a reputação.',
+	'reserve.campaignHint':
+		'Divulga a reserva ao público. Nada traz à natureza, mas beneficia a reputação.',
 	'reserve.toWin': 'Rumo à vitória',
 	'reserve.contract.release': 'Devolver dois animais à natureza',
 	'reserve.contract.heal': 'Reabilitar três animais',
@@ -203,5 +211,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'Isto já se encontra no cercado.',
 	'reserve.reject.water-nearby': 'Há água natural mesmo ali — não é necessário escavar.',
 	'reserve.reject.bad-amount': 'Essa não é uma quantidade válida de alimento.',
-	'reserve.noHistory': 'Ainda sem alterações.',
+	'reserve.noHistory': 'Ainda sem alterações.'
 } as const;

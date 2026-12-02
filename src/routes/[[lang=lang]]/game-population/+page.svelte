@@ -1,22 +1,22 @@
 <script lang="ts">
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { RotateCcw } from 'lucide-svelte';
-	import { t, td, formatFont } from '$lib/i18n/index';
-	import { settings } from '$lib/services/settings.svelte';
+	import { t, td, formatFont } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
 	import {
 		PopulationGameController,
 		populationReview
-	} from '$lib/controllers/populationGame.svelte';
-	import { fitToViewport } from '$lib/utils/fitToViewport';
-	import { pinToBottom } from '$lib/utils/pinToBottom';
-	import RoundIndicator from '$lib/components/RoundIndicator.svelte';
-	import PopulationBoard from '$lib/components/PopulationBoard.svelte';
-	import ReviewPanel from '$lib/components/ReviewPanel.svelte';
-	import ReviewList from '$lib/components/ReviewList.svelte';
+	} from '#lib/controllers/populationGame.svelte.ts';
+	import { fitToViewport } from '#lib/utils/fitToViewport.ts';
+	import { pinToBottom } from '#lib/utils/pinToBottom.ts';
+	import RoundIndicator from '#lib/components/RoundIndicator.svelte';
+	import PopulationBoard from '#lib/components/PopulationBoard.svelte';
+	import ReviewPanel from '#lib/components/ReviewPanel.svelte';
+	import ReviewList from '#lib/components/ReviewList.svelte';
 
 	const lang = $derived(languageFromParam(page.params.lang));
 

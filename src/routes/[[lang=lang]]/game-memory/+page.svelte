@@ -2,15 +2,15 @@
 	import { goto } from '$app/navigation';
 	import { onMount, onDestroy } from 'svelte';
 	import { page } from '$app/state';
-	import { t, formatFont } from '$lib/i18n';
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
-	import { settings } from '$lib/services/settings.svelte';
-	import { MemoryGameController } from '$lib/controllers/memoryGame.svelte';
-	import { layoutForViewport } from '$lib/config/memory-game';
-	import { toast } from '$lib/controllers/toast.svelte';
-	import GameOverCard from '$lib/components/GameOverCard.svelte';
-	import MemoryCard from '$lib/components/MemoryCard.svelte';
-	import MemoryDeck from '$lib/components/MemoryDeck.svelte';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { MemoryGameController } from '#lib/controllers/memoryGame.svelte.ts';
+	import { layoutForViewport } from '#lib/config/memory-game.ts';
+	import { toast } from '#lib/controllers/toast.svelte.ts';
+	import GameOverCard from '#lib/components/GameOverCard.svelte';
+	import MemoryCard from '#lib/components/MemoryCard.svelte';
+	import MemoryDeck from '#lib/components/MemoryDeck.svelte';
 
 	/**
 	 * Правила — у контролері; тут показ і введення (SVELTE-CORE-v8 § 3.1).

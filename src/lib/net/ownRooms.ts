@@ -1,7 +1,7 @@
 import { connect, serverTime } from './firebase';
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 import type { RoomInfo } from './roomTypes';
-import { roomLife } from '$lib/config/roomLife';
+import { roomLife } from '#lib/config/roomLife.ts';
 
 /**
  * Індекс СВОїх кімнат і прибирання за собою — `myRooms/{uid}/{code}`.

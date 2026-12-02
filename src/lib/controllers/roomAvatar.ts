@@ -1,5 +1,5 @@
-import { sessionStore } from '$lib/services/storage';
-import { takenAvatars } from '$lib/utils/roomAvatars';
+import { sessionStore } from '#lib/services/storage.ts';
+import { takenAvatars } from '#lib/utils/roomAvatars.ts';
 import { toast } from './toast.svelte';
 import type { RoomMatch, RoomSession } from './roomSession.svelte';
 

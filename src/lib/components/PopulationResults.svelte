@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { td, formatFont, formatPopulation } from '$lib/i18n/index';
-	import type { Animal } from '$lib/config/population-game';
+	import { td, formatFont, formatPopulation } from '#lib/i18n/index.ts';
+	import type { Animal } from '#lib/config/population-game.ts';
 
 	/**
 	 * Розбір «Кого більше?»: тварини ПРАВИЛЬНИМ порядком, із чисельністю й фактом.

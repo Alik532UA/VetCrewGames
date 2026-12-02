@@ -30,10 +30,16 @@ export const habitat = {
 	'habitat.biome.tundra': 'Tundra',
 	'habitat.biome.ocean': 'Ocean',
 	'habitat.biome.freshwater': 'Sladka voda',
-	'habitat.lion.note': 'Azija tukaj ni napaka: v gozdu Gir v zahodni Indiji še vedno živi nekaj sto azijskih levov. To je vse, kar je ostalo od populacije, ki se je nekoč razprostirala od Grčije do Indije.',
-	'habitat.camel.note': 'Tudi v Avstraliji živijo kamele — več sto tisoč podivjanih enogrbih kamel (dromedarjev). V 19. stoletju so jih uvozili za prevoz tovora in jih kasneje izpustili; tam niso avtohtone.',
-	'habitat.bison.note': 'Gre za dve različni vrsti: ameriškega bizona in evropskega zobrona. Zobrona so rešili iz dvanajstih osebkov, preostalih v živalskih vrtovih, in ga vrnili v gozdove na Poljskem in v Belorusiji.',
-	'habitat.lemur.note': 'Lemurji živijo le na Madagaskarju, otoku ob obali Afrike, in nikjer drugje v divjini. Takim vrstam pravimo endemične vrste (endemi).',
-	'habitat.penguin.note': 'Ne živijo vsi pingvini med ledom: galapaški pingvin živi na ekvatorju, afriški pingvin pa na toplih obalah Južne Afrike. Skupna jim je južna polobla, ne pa mraz.',
-	'habitat.raccoon.note': 'Rjakasti stoperji (pralni medvedki) sicer živijo v Evropi, vendar so bili tja vnešeni: v tridesetih letih 20. stoletja jih je nekaj ušlo iz krznarskih farm v Nemčiji, danes pa jih je na stotisoče. Za evropsko naravo so invazivna tujerodna vrsta.',
+	'habitat.lion.note':
+		'Azija tukaj ni napaka: v gozdu Gir v zahodni Indiji še vedno živi nekaj sto azijskih levov. To je vse, kar je ostalo od populacije, ki se je nekoč razprostirala od Grčije do Indije.',
+	'habitat.camel.note':
+		'Tudi v Avstraliji živijo kamele — več sto tisoč podivjanih enogrbih kamel (dromedarjev). V 19. stoletju so jih uvozili za prevoz tovora in jih kasneje izpustili; tam niso avtohtone.',
+	'habitat.bison.note':
+		'Gre za dve različni vrsti: ameriškega bizona in evropskega zobrona. Zobrona so rešili iz dvanajstih osebkov, preostalih v živalskih vrtovih, in ga vrnili v gozdove na Poljskem in v Belorusiji.',
+	'habitat.lemur.note':
+		'Lemurji živijo le na Madagaskarju, otoku ob obali Afrike, in nikjer drugje v divjini. Takim vrstam pravimo endemične vrste (endemi).',
+	'habitat.penguin.note':
+		'Ne živijo vsi pingvini med ledom: galapaški pingvin živi na ekvatorju, afriški pingvin pa na toplih obalah Južne Afrike. Skupna jim je južna polobla, ne pa mraz.',
+	'habitat.raccoon.note':
+		'Rjakasti stoperji (pralni medvedki) sicer živijo v Evropi, vendar so bili tja vnešeni: v tridesetih letih 20. stoletja jih je nekaj ušlo iz krznarskih farm v Nemčiji, danes pa jih je na stotisoče. Za evropsko naravo so invazivna tujerodna vrsta.'
 } as const;

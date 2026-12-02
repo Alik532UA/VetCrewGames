@@ -1,4 +1,4 @@
-import type { RiverPath } from '$lib/reserve/water';
+import type { RiverPath } from '#lib/reserve/water.ts';
 
 /**
  * Смуга русла: вершини й трикутники, з яких складається річка.

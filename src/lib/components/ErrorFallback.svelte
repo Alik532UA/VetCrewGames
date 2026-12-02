@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { t, formatPlain, formatFont } from '$lib/i18n';
-	import { langPath, type Language } from '$lib/i18n/routing';
+	import { t, formatPlain, formatFont } from '#lib/i18n/index.ts';
+	import { langPath, type Language } from '#lib/i18n/routing.ts';
 
 	/**
 	 * Те, що показує межа помилок замість вмісту, який упав.

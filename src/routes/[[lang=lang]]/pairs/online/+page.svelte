@@ -1,29 +1,29 @@
 <script lang="ts">
-	import { withoutRoom } from '$lib/utils/roomUrl';
-	import { fitToViewport } from '$lib/utils/fitToViewport';
+	import { withoutRoom } from '#lib/utils/roomUrl.ts';
+	import { fitToViewport } from '#lib/utils/fitToViewport.ts';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { page, updated } from '$app/state';
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
-	import { settings } from '$lib/services/settings.svelte';
-	import { PlayerIdentity } from '$lib/controllers/playerIdentity.svelte';
-	import { LobbyFeed } from '$lib/controllers/lobbyFeed.svelte';
-	import { HoverBeam } from '$lib/controllers/hoverBeam.svelte';
-	import { RoomSession } from '$lib/controllers/roomSession.svelte';
-	import { liveProbe } from '$lib/controllers/diagnose';
-	import { reloadBanner } from '$lib/controllers/reloadAdvice.svelte';
-	import { chooseRoomAvatar } from '$lib/controllers/roomAvatar';
-	import { RoomInvite } from '$lib/controllers/roomInvite.svelte';
-	import InviteWindow from '$lib/components/pairs/InviteWindow.svelte';
-	import { attachPairsPolicies, pairsGame } from '$lib/controllers/pairsRoom.svelte';
-	import { roomPlace } from '$lib/controllers/roomPlace';
-	import CreateWindow from '$lib/components/online/CreateWindow.svelte';
-	import RoomDoor from '$lib/components/online/RoomDoor.svelte';
-	import OnlineLobby from '$lib/components/pairs/OnlineLobby.svelte';
-	import OnlineRoom from '$lib/components/pairs/OnlineRoom.svelte';
-	import NetLost from '$lib/components/pairs/NetLost.svelte';
-	import { crossGameLinks, onlineRoutes } from '$lib/utils/crossGame';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { PlayerIdentity } from '#lib/controllers/playerIdentity.svelte.ts';
+	import { LobbyFeed } from '#lib/controllers/lobbyFeed.svelte.ts';
+	import { HoverBeam } from '#lib/controllers/hoverBeam.svelte.ts';
+	import { RoomSession } from '#lib/controllers/roomSession.svelte.ts';
+	import { liveProbe } from '#lib/controllers/diagnose.ts';
+	import { reloadBanner } from '#lib/controllers/reloadAdvice.svelte.ts';
+	import { chooseRoomAvatar } from '#lib/controllers/roomAvatar.ts';
+	import { RoomInvite } from '#lib/controllers/roomInvite.svelte.ts';
+	import InviteWindow from '#lib/components/pairs/InviteWindow.svelte';
+	import { attachPairsPolicies, pairsGame } from '#lib/controllers/pairsRoom.svelte.ts';
+	import { roomPlace } from '#lib/controllers/roomPlace.ts';
+	import CreateWindow from '#lib/components/online/CreateWindow.svelte';
+	import RoomDoor from '#lib/components/online/RoomDoor.svelte';
+	import OnlineLobby from '#lib/components/pairs/OnlineLobby.svelte';
+	import OnlineRoom from '#lib/components/pairs/OnlineRoom.svelte';
+	import NetLost from '#lib/components/pairs/NetLost.svelte';
+	import { crossGameLinks, onlineRoutes } from '#lib/utils/crossGame.ts';
 
 	/**
 	 * Спільна партія «Знайди пару» — КІМНАТА. Форма входу переїхала на хаб «Грати онлайн»
@@ -120,8 +120,7 @@
 			'memory.title',
 			() =>
 				void goto(session.code === '' ? langPath(lang, 'online') : withoutRoom(page.url), {
-					noScroll: true,
-					keepFocus: true
+					reset: false
 				})
 		);
 		// Прапор питається РІВНО ОДИН РАЗ: запит іде до сторонньої служби з IP.

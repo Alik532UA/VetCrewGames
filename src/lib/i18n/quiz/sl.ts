@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Običajno',
 	'quiz.pace.slow': 'Poasi',
 	'quiz.pace.unlimited': 'Brez omejitve',
-	'quiz.paceUnlimitedHint': 'Krog traja, dokler ne odgovorijo vsi, vendar hitrejši odgovor prinese več točk.',
+	'quiz.paceUnlimitedHint':
+		'Krog traja, dokler ne odgovorijo vsi, vendar hitrejši odgovor prinese več točk.',
 	'quiz.roundUnlimited': 'Brez časovne omejitve, vendar hitrejši odgovor prinese več točk',
 	'quiz.pause': 'Premor',
 	'quiz.pauseResume': 'Nadaljuj',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Vaš glas je zabeležen',
 	'quiz.awayKick': 'Odstrani',
 	'quiz.nextRound': 'Naslednji krog',
-	'quiz.waitingLeader': 'Čakanje gostitelja, da začne novo igro.',
+	'quiz.waitingLeader': 'Čakanje gostitelja, da začne novo igro.'
 } as const;

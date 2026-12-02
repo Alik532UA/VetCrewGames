@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { formatFont } from '$lib/i18n';
+	import { formatFont } from '#lib/i18n/index.ts';
 	import EmailField from './EmailField.svelte';
 
 	/**

@@ -22,7 +22,8 @@ export const quiz: Record<string, string> = {
 	'quiz.pace.normal': 'Стандартны',
 	'quiz.pace.slow': 'павольна',
 	'quiz.pace.unlimited': 'Не абмежаваны',
-	'quiz.paceUnlimitedHint': 'Раунд працягваецца, пакуль усе не адкажуць, але больш хуткі адказ набірае больш ачкоў.',
+	'quiz.paceUnlimitedHint':
+		'Раунд працягваецца, пакуль усе не адкажуць, але больш хуткі адказ набірае больш ачкоў.',
 	'quiz.roundUnlimited': 'Час не абмежаваны, але больш хуткі адказ дае больш ачкоў',
 	'quiz.pause': 'паўза',
 	'quiz.pauseResume': 'Працягнуць',
@@ -30,5 +31,5 @@ export const quiz: Record<string, string> = {
 	'quiz.awayVoted': 'Ваш голас залічаны',
 	'quiz.awayKick': 'Выключыць',
 	'quiz.nextRound': 'Наступны раунд',
-	'quiz.waitingLeader': 'Чакаем лідэра, каб стварыць новую партыю.',
+	'quiz.waitingLeader': 'Чакаем лідэра, каб стварыць новую партыю.'
 };

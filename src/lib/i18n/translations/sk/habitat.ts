@@ -30,10 +30,16 @@ export const habitat = {
 	'habitat.biome.tundra': 'Tundra',
 	'habitat.biome.ocean': 'Oceán',
 	'habitat.biome.freshwater': 'Sladká voda',
-	'habitat.lion.note': 'Ázia tu nie je chybou: v Girskom lese v západnej Indii dodnes žije niekoľko stoviek levov ázijských. To je všetko, čo zostalo z populácie, ktorá kedysi siahala od Grécka až po Indiu.',
-	'habitat.camel.note': 'Aj v Austrálii žijú ťavy — stovky tisíc zdivočených dromedárov. Boli tam dovezené v 19. storočí na prepravu nákladu a neskôr vypustené do voľnej prírody; nie sú tam pôvodným druhom.',
-	'habitat.bison.note': 'Ide o dva odlišné druhy: bizóna amerického a zubra lesného. Zubor lesný bol zachránený z posledných dvanástich jedincov prežívajúcich v zoologických záhradách a úspešne navrátený do lesov v Poľsku a Bielorusku.',
-	'habitat.lemur.note': 'Lemury žijú vo voľnej prírode iba na Madagaskare, ostrove pri pobreží Afriky, a nikde inde. Takéto druhy sa nazývajú endemity.',
-	'habitat.penguin.note': 'Nie všetky tučniaky žijú medzi ľadom: tučniak galapágsky žije priamo na rovníku a tučniak okuliarnatý na teplom pobreží Južnej Afriky. To, čo ich spája, je južná pologuľa, nie chlad.',
-	'habitat.raccoon.note': 'Mývaly v Európe skutočne žijú, no boli sem zavlečené: niekoľko jedincov ušlo z kožušinových fariem v Nemecku v 30. rokoch 20. storočia a dnes ich tu žijú stovky tisíc. Pre európsku prírodu predstavujú invázny nepôvodný druh.',
+	'habitat.lion.note':
+		'Ázia tu nie je chybou: v Girskom lese v západnej Indii dodnes žije niekoľko stoviek levov ázijských. To je všetko, čo zostalo z populácie, ktorá kedysi siahala od Grécka až po Indiu.',
+	'habitat.camel.note':
+		'Aj v Austrálii žijú ťavy — stovky tisíc zdivočených dromedárov. Boli tam dovezené v 19. storočí na prepravu nákladu a neskôr vypustené do voľnej prírody; nie sú tam pôvodným druhom.',
+	'habitat.bison.note':
+		'Ide o dva odlišné druhy: bizóna amerického a zubra lesného. Zubor lesný bol zachránený z posledných dvanástich jedincov prežívajúcich v zoologických záhradách a úspešne navrátený do lesov v Poľsku a Bielorusku.',
+	'habitat.lemur.note':
+		'Lemury žijú vo voľnej prírode iba na Madagaskare, ostrove pri pobreží Afriky, a nikde inde. Takéto druhy sa nazývajú endemity.',
+	'habitat.penguin.note':
+		'Nie všetky tučniaky žijú medzi ľadom: tučniak galapágsky žije priamo na rovníku a tučniak okuliarnatý na teplom pobreží Južnej Afriky. To, čo ich spája, je južná pologuľa, nie chlad.',
+	'habitat.raccoon.note':
+		'Mývaly v Európe skutočne žijú, no boli sem zavlečené: niekoľko jedincov ušlo z kožušinových fariem v Nemecku v 30. rokoch 20. storočia a dnes ich tu žijú stovky tisíc. Pre európsku prírodu predstavujú invázny nepôvodný druh.'
 } as const;

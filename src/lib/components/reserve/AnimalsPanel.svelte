@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import { speciesById, type ReserveBiome } from '$lib/reserve/species';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { speciesById, type ReserveBiome } from '#lib/reserve/species.ts';
 	import AcquireTab from './AcquireTab.svelte';
 	import FeedBlock from './FeedBlock.svelte';
-	import type { Animal, Enclosure, ReserveCommand } from '$lib/reserve/types';
+	import type { Animal, Enclosure, ReserveCommand } from '#lib/reserve/types.ts';
 
 	/**
 	 * Мешканці, випущені й прийом — три вкладки в одній панелі.

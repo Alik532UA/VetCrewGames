@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PLAYABLE_ROUTES, pickRandomRoute } from './randomGame';
-import type { RouteRest } from '$lib/i18n/routing';
-import { QUIZ_GAMES } from '$lib/config/menu-games';
+import type { RouteRest } from '#lib/i18n/routing.ts';
+import { QUIZ_GAMES } from '#lib/config/menu-games.ts';
 
 /**
  * «ВИПАДКОВА ГРА» — ЛИШЕ ГРА З МЕНЮ ВІКТОРИНИ.

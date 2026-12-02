@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { FLAG_COUNTRIES } from './countries.generated';
 import { COUNTRY_REGION, REGION_ORDER, type RegionId } from './regions.generated';
 import { REGION_KEY, countriesByRegion, filterRegions, foldForSearch } from './regions';
-import { account as uk } from '$lib/i18n/account/uk';
-import type { TranslationKey } from '$lib/i18n/translations/uk';
+import { account as uk } from '#lib/i18n/account/uk.ts';
+import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 /**
  * КОЖНА КРАЇНА В РІВНО ОДНІЙ ГРУПІ — і це стереже саме тест, а не лише скрипт.

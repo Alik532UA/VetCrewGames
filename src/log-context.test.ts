@@ -58,7 +58,9 @@ describe('контекст журналу серіалізується', () => {
 	const files = walk('src').filter((file) => !file.endsWith('.test.ts'));
 
 	it('перевірка жива: виклики журналу знайдено', () => {
-		const calls = files.filter((file) => /logService\.(info|warn|error)\(/.test(readFileSync(file, 'utf8')));
+		const calls = files.filter((file) =>
+			/logService\.(info|warn|error)\(/.test(readFileSync(file, 'utf8'))
+		);
 		// Число не з голови: стільки файлів пишуть у журнал. Нуль означав би, що
 		// перевірка дивиться не туди й зеленіє на порожньому місці.
 		expect(calls.length).toBeGreaterThan(5);

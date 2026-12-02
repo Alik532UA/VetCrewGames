@@ -2,13 +2,13 @@
 // Перевірка лише читає файли — DOM їй не потрібен.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { EMULATOR_COMMAND, EMULATOR_PORTS, EMULATOR_PROJECT } from '$lib/net/emulator';
+import { EMULATOR_COMMAND, EMULATOR_PORTS, EMULATOR_PROJECT } from '#lib/net/emulator.ts';
 
 /**
  * DEV НА ЕМУЛЯТОРІ FIREBASE (прохання автора 2026-09-27) — ЧОТИРИ МІСЦЯ, ЯКІ МУСЯТЬ ЗБІГАТИСЯ.
  *
  * Порти dev-емулятора записані в `firebase.dev.json` (їх займає емулятор), у
- * `net/emulator.ts` (туди під'єднується застосунок) і в CSP `svelte.config.js` (без них
+ * `net/emulator.ts` (туди під'єднується застосунок) і в CSP `vite.config.ts` (без них
  * браузер не пустить до емулятора). Розійдуться — dev мовчки ходитиме в порожнечу, а
  * тост казатиме «запустіть емулятор» людині, в якої він запущений.
  *
@@ -25,7 +25,7 @@ import { EMULATOR_COMMAND, EMULATOR_PORTS, EMULATOR_PROJECT } from '$lib/net/emu
 
 const dev = JSON.parse(readFileSync('firebase.dev.json', 'utf8'));
 const gate = JSON.parse(readFileSync('firebase.json', 'utf8'));
-const config = readFileSync('svelte.config.js', 'utf8');
+const config = readFileSync('vite.config.ts', 'utf8');
 const scripts = JSON.parse(readFileSync('package.json', 'utf8')).scripts as Record<string, string>;
 const flag = readFileSync('src/lib/net/emulator.ts', 'utf8');
 
@@ -55,7 +55,7 @@ describe('dev на емуляторі', () => {
 	});
 
 	it('CSP знає саме ці адреси — і лише поза production-збіркою', () => {
-		expect(config).toMatch(/process\.env\.NODE_ENV === 'production'\s*\?\s*\[\]/);
+		expect(config).toMatch(/process\.env\.NODE_ENV === 'production'\s*\?\s*(?:\[\]|\(\[\]\s+as const\))/);
 		for (const source of [
 			`http://127.0.0.1:${EMULATOR_PORTS.database}`,
 			`ws://127.0.0.1:${EMULATOR_PORTS.database}`,

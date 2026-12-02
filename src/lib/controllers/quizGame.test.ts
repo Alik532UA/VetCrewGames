@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
-import { ONLINE_GAMES, quizProgramme } from '$lib/config/quizOnline';
+import { ONLINE_GAMES, quizProgramme } from '#lib/config/quizOnline.ts';
 
 /*
  * Налаштування підмінені, як і в решті тестів контролерів: справжній синглтон у
  * конструкторі питає `window.matchMedia`, якого в jsdom немає.
  */
-vi.mock('$lib/services/settings.svelte', () => ({
+vi.mock('#lib/services/settings.svelte.ts', () => ({
 	settings: { addScore: vi.fn(), locale: 'uk' }
 }));
 

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render } from '@testing-library/svelte';
 
 // Справжній синглтон налаштувань питає `window.matchMedia`, якого в jsdom немає.
-vi.mock('$lib/services/settings.svelte', () => ({ settings: { locale: 'uk', font: 'default' } }));
+vi.mock('#lib/services/settings.svelte', () => ({ settings: { locale: 'uk', font: 'default' } }));
 
 /*
  * Сам тост теж питає `matchMedia` — `prefers-reduced-motion`. Відповідь «так»: переходи
@@ -23,7 +23,7 @@ Object.defineProperty(window, 'matchMedia', {
 });
 
 const { default: Toast } = await import('./Toast.svelte');
-const { toast } = await import('$lib/controllers/toast.svelte');
+const { toast } = await import('#lib/controllers/toast.svelte.ts');
 
 /**
  * ТОСТ ПРО ЗБІЙ — ЯК ЙОГО ВИДНО (прохання автора 2026-09-27: «як сповіщення», а не блоком

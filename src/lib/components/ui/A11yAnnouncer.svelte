@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { announcer } from '$lib/services/announcer.svelte';
+	import { announcer } from '#lib/services/announcer.svelte.ts';
 </script>
 
 <!-- Прихований живий регіон для допоміжних технологій (Screen Readers) -->

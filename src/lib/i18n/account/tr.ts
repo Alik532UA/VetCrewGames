@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Giriş yap veya kaydol',
-	'account.infoFriends': 'Arkadaşlık karşılıklı takipleşme anlamına gelir, bu nedenle her iki tarafın da bir hesaba ihtiyacı vardır. Kullanıcı adı ve profil resmi, giriş yaptıktan sonra profilden ayarlanır.',
-	'account.infoSignIn': 'Mevcut bir hesaba giriş yapmak o hesabı açar — adını, kullanıcı adını ve arkadaşlarını. Bu tarayıcıdaki puanlar ve kayıtlar hesaba eklenir; giriş yapmadan önce başlatılan ve henüz tamamlanmamış odalar hesaba aktarılmaz.',
-	'account.infoRegister': 'Kaydolmak baştan başlamak anlamına gelmez. Aynı oyuncu olarak kalırsınız, kazandığınız puanlar sizinle kalır — ve o andan itibaren hesapta tutulur, böylece diğer cihazlarınızda da açılır.',
-	'account.infoWhy': 'Her şey bir hesap olmadan da çalışır: oyun oynamak, oda oluşturmak, puan kazanmak. Ancak bu durumda puanlar ve kayıtlar yalnızca bu tarayıcıda saklanır — ve tarayıcı verileriyle birlikte silinir.',
+	'account.infoFriends':
+		'Arkadaşlık karşılıklı takipleşme anlamına gelir, bu nedenle her iki tarafın da bir hesaba ihtiyacı vardır. Kullanıcı adı ve profil resmi, giriş yaptıktan sonra profilden ayarlanır.',
+	'account.infoSignIn':
+		'Mevcut bir hesaba giriş yapmak o hesabı açar — adını, kullanıcı adını ve arkadaşlarını. Bu tarayıcıdaki puanlar ve kayıtlar hesaba eklenir; giriş yapmadan önce başlatılan ve henüz tamamlanmamış odalar hesaba aktarılmaz.',
+	'account.infoRegister':
+		'Kaydolmak baştan başlamak anlamına gelmez. Aynı oyuncu olarak kalırsınız, kazandığınız puanlar sizinle kalır — ve o andan itibaren hesapta tutulur, böylece diğer cihazlarınızda da açılır.',
+	'account.infoWhy':
+		'Her şey bir hesap olmadan da çalışır: oyun oynamak, oda oluşturmak, puan kazanmak. Ancak bu durumda puanlar ve kayıtlar yalnızca bu tarayıcıda saklanır — ve tarayıcı verileriyle birlikte silinir.',
 	'account.infoOpen': 'Hesap nasıl çalışır?',
 	'account.signIn': 'Giriş yap',
 	'account.register': 'Kaydol',
@@ -21,9 +25,11 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Oyun içi ad',
 	'account.gameNameHint': 'Diğer oyuncular sizi odada ve liderlik tablosunda bu adla görür.',
 	'account.handle': 'Arama için @kullanıcıadı',
-	'account.handleHint': 'Küçük Latin harfleri, rakamlar ve alt çizgi; 3 ila 20 karakter. Arkadaşlarınız sizi bu adla bulur — oyun içi ad benzersiz olmadığı için aramalarda kullanılamaz.',
+	'account.handleHint':
+		'Küçük Latin harfleri, rakamlar ve alt çizgi; 3 ila 20 karakter. Arkadaşlarınız sizi bu adla bulur — oyun içi ad benzersiz olmadığı için aramalarda kullanılamaz.',
 	'account.handleTaken': 'Bu kullanıcı adı zaten alınmış.',
-	'account.errorNameEmpty': 'Ad alanı boş bırakılamaz — diğer oyuncular sizi bu adla gördüğü için zorunludur.',
+	'account.errorNameEmpty':
+		'Ad alanı boş bırakılamaz — diğer oyuncular sizi bu adla gördüğü için zorunludur.',
 	'account.errorHandleShape': 'Kullanıcı adı çok kısa — en az üç karakter olmalı.',
 	'account.avatarColors': 'Renk',
 	'account.avatarIcons': 'Simge',
@@ -80,7 +86,8 @@ export const account: Record<string, string> = {
 	'account.resetSent': 'Böyle bir e-posta adresi kayıtlıysa, sıfırlama iletisi yola çıkmıştır.',
 	'account.google': 'Google ile devam et',
 	'account.or': 'veya',
-	'account.errorGoogleOff': 'Google ile giriş henüz etkinleştirilmedi. Lütfen e-posta ile giriş yapın.',
+	'account.errorGoogleOff':
+		'Google ile giriş henüz etkinleştirilmedi. Lütfen e-posta ile giriş yapın.',
 	'account.regionEurope': 'Avrupa',
 	'account.regionAsia': 'Asya',
 	'account.regionAfrica': 'Afrika',
@@ -91,7 +98,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Ülke ara',
 	'account.countryNotFound': 'Sonuç bulunamadı',
 	'account.privacyTitle': 'Gizlilik',
-	'account.privacyHint': 'Bu ayarlar doğrudan veritabanında saklanır: burada kapatılan bilgiler yalnızca bu ekranda değil, herkesten gizlenir.',
+	'account.privacyHint':
+		'Bu ayarlar doğrudan veritabanında saklanır: burada kapatılan bilgiler yalnızca bu ekranda değil, herkesten gizlenir.',
 	'account.privacy.search': 'Beni aramada göster',
 	'account.privacy.follow': 'Diğer oyuncuların beni takip etmesine izin ver',
 	'account.privacy.board': 'Beni liderlik tablosunda göster',
@@ -101,8 +109,10 @@ export const account: Record<string, string> = {
 	'account.boardAll': 'Herkes',
 	'account.boardFriends': 'Arkadaşlar',
 	'account.boardEmpty': 'Boş: Sıralama {score} puandan başlar.',
-	'account.boardNoFriends': 'Karşılıklı takip ettiğiniz ve skoru bulunan arkadaşlarınız burada görünür.',
-	'account.errorNotAllowed': 'İşleme izin verilmedi — bu kullanıcı takip isteklerini kapatmış olabilir.',
+	'account.boardNoFriends':
+		'Karşılıklı takip ettiğiniz ve skoru bulunan arkadaşlarınız burada görünür.',
+	'account.errorNotAllowed':
+		'İşleme izin verilmedi — bu kullanıcı takip isteklerini kapatmış olabilir.',
 	'account.securityTitle': 'Şifre ve hesap silme',
 	'account.passwordCurrent': 'Mevcut şifre',
 	'account.passwordNew': 'Yeni şifre',
@@ -110,9 +120,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Şifre değiştirildi.',
 	'account.passwordGoogle': 'Google ile giriş yapıyorsunuz — burada ayrı bir şifre bulunmaz.',
 	'account.deleteTitle': 'Hesabı sil',
-	'account.deleteHint': 'Hesap silme işlemi geri alınamaz: profil, kullanıcı adı, takipler, puanlar ve tüm kayıtlar kalıcı olarak silinir.',
+	'account.deleteHint':
+		'Hesap silme işlemi geri alınamaz: profil, kullanıcı adı, takipler, puanlar ve tüm kayıtlar kalıcı olarak silinir.',
 	'account.deletePassword': 'Onaylamak için şifrenizi girin',
 	'account.deleteConfirm': 'Evet, sil',
 	'account.deleteCancel': 'İptal',
-	'account.errorPasswordNeeded': 'İşlemi onaylamak için şifre gereklidir.',
+	'account.errorPasswordNeeded': 'İşlemi onaylamak için şifre gereklidir.'
 };

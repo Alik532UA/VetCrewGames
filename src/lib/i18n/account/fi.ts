@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Kirjaudu sisään tai rekisteröidy',
-	'account.infoFriends': 'Kaveruus tarkoittaa toistensa seuraamista, joten molemmat tarvitsevat tilin. Nimimerkki ja avatar valitaan profiilissa sisäänkirjautumisen jälkeen.',
-	'account.infoSignIn': 'Olemassa olevalle tilille kirjautuminen avaa kyseisen tilin – nimen, käyttäjätunnuksen ja kaverit. Tämän selaimen pisteet ja ennätykset lisätään tiliin; ennen sisäänkirjautumista aloitetut keskeneräiset huoneet eivät siirry tilille.',
-	'account.infoRegister': 'Rekisteröityminen ei aloita alusta. Pysyt samana pelaajana, ja keräämäsi pisteet säilyvät – tästä eteenpäin ne tallennetaan tilillesi, joten tili avautuu myös muilla laitteillasi.',
-	'account.infoWhy': 'Kaikki toimii myös ilman tiliä: pelaaminen, huoneiden luominen ja pisteiden kerääminen. Silloin pisteet ja ennätykset säilyvät kuitenkin vain tässä selaimessa – ja katoavat sen tietojen mukana.',
+	'account.infoFriends':
+		'Kaveruus tarkoittaa toistensa seuraamista, joten molemmat tarvitsevat tilin. Nimimerkki ja avatar valitaan profiilissa sisäänkirjautumisen jälkeen.',
+	'account.infoSignIn':
+		'Olemassa olevalle tilille kirjautuminen avaa kyseisen tilin – nimen, käyttäjätunnuksen ja kaverit. Tämän selaimen pisteet ja ennätykset lisätään tiliin; ennen sisäänkirjautumista aloitetut keskeneräiset huoneet eivät siirry tilille.',
+	'account.infoRegister':
+		'Rekisteröityminen ei aloita alusta. Pysyt samana pelaajana, ja keräämäsi pisteet säilyvät – tästä eteenpäin ne tallennetaan tilillesi, joten tili avautuu myös muilla laitteillasi.',
+	'account.infoWhy':
+		'Kaikki toimii myös ilman tiliä: pelaaminen, huoneiden luominen ja pisteiden kerääminen. Silloin pisteet ja ennätykset säilyvät kuitenkin vain tässä selaimessa – ja katoavat sen tietojen mukana.',
 	'account.infoOpen': 'Miten tili toimii',
 	'account.signIn': 'Kirjaudu sisään',
 	'account.register': 'Rekisteröidy',
@@ -21,7 +25,8 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Pelinimi',
 	'account.gameNameHint': 'Tämä näkyy muille – pelihuoneessa ja tulostaulukossa.',
 	'account.handle': 'Hakutunnus (@handle)',
-	'account.handleHint': 'Pieniä latinalaisia kirjaimia, numeroita ja alaviivoja; 3–20 merkkiä. Tämän avulla kaverit löytävät sinut – pelinimi ei riitä, koska se ei ole yksilöllinen.',
+	'account.handleHint':
+		'Pieniä latinalaisia kirjaimia, numeroita ja alaviivoja; 3–20 merkkiä. Tämän avulla kaverit löytävät sinut – pelinimi ei riitä, koska se ei ole yksilöllinen.',
 	'account.handleTaken': 'Tämä käyttäjätunnus on jo varattu.',
 	'account.errorNameEmpty': 'Nimi on tyhjä – se näkyy muille, joten sitä ei voi jättää pois.',
 	'account.errorHandleShape': 'Käyttäjätunnus on liian lyhyt – vähintään kolme merkkiä.',
@@ -80,7 +85,8 @@ export const account: Record<string, string> = {
 	'account.resetSent': 'Jos sähköpostiosoite on olemassa, viesti on jo matkalla.',
 	'account.google': 'Jatka Googlella',
 	'account.or': 'tai',
-	'account.errorGoogleOff': 'Google-kirjautuminen ei ole vielä käytössä. Käytä sen sijaan sähköpostia.',
+	'account.errorGoogleOff':
+		'Google-kirjautuminen ei ole vielä käytössä. Käytä sen sijaan sähköpostia.',
 	'account.regionEurope': 'Eurooppa',
 	'account.regionAsia': 'Aasia',
 	'account.regionAfrica': 'Afrikka',
@@ -91,7 +97,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Hae maata',
 	'account.countryNotFound': 'Mitään ei löytynyt',
 	'account.privacyTitle': 'Yksityisyys',
-	'account.privacyHint': 'Nämä valinnat tallennetaan suoraan tietokantaan: se, mikä on kytketty pois päältä, on piilotettu kaikilta eikä vain tässä näkymässä.',
+	'account.privacyHint':
+		'Nämä valinnat tallennetaan suoraan tietokantaan: se, mikä on kytketty pois päältä, on piilotettu kaikilta eikä vain tässä näkymässä.',
 	'account.privacy.search': 'Näytä minut haussa',
 	'account.privacy.follow': 'Salli muiden seurata minua',
 	'account.privacy.board': 'Näytä minut tulostaulukossa',
@@ -101,7 +108,8 @@ export const account: Record<string, string> = {
 	'account.boardAll': 'Kaikki',
 	'account.boardFriends': 'Kaverit',
 	'account.boardEmpty': 'Tyhjä: taulukko alkaa pistemäärästä {score}.',
-	'account.boardNoFriends': 'Kaverit näkyvät täällä – molemminpuoliset seuraajat, joilla on jo tulos.',
+	'account.boardNoFriends':
+		'Kaverit näkyvät täällä – molemminpuoliset seuraajat, joilla on jo tulos.',
 	'account.errorNotAllowed': 'Ei sallittu – tämä käyttäjä on saattanut estää seuraamisen.',
 	'account.securityTitle': 'Salasana ja tilin poistaminen',
 	'account.passwordCurrent': 'Nykyinen salasana',
@@ -110,9 +118,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Salasana vaihdettu.',
 	'account.passwordGoogle': 'Kirjaudut Googlella – erillistä salasanaa ei ole täällä.',
 	'account.deleteTitle': 'Poista tili',
-	'account.deleteHint': 'Poistoa ei voi kumota: profiili, käyttäjätunnus, seurannat, pisteet ja ennätykset poistetaan pysyvästi.',
+	'account.deleteHint':
+		'Poistoa ei voi kumota: profiili, käyttäjätunnus, seurannat, pisteet ja ennätykset poistetaan pysyvästi.',
 	'account.deletePassword': 'Vahvista salasanalla',
 	'account.deleteConfirm': 'Kyllä, poista',
 	'account.deleteCancel': 'Peruuta',
-	'account.errorPasswordNeeded': 'Vahvistamiseen tarvitaan salasana.',
+	'account.errorPasswordNeeded': 'Vahvistamiseen tarvitaan salasana.'
 };

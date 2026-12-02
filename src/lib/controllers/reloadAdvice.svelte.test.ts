@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$lib/services/logService.svelte', () => ({
+vi.mock('#lib/services/logService.svelte.ts', () => ({
 	logService: { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
 }));
 
 const { ReloadAdvice, RULES_RECHECK_MS, reloadBanner } = await import('./reloadAdvice.svelte');
-const { logService } = await import('$lib/services/logService.svelte');
+const { logService } = await import('#lib/services/logService.svelte.ts');
 
 /**
  * ЧОМУ СТОРІНКУ ТРЕБА ОНОВИТИ (аудит 2026-09-26).
@@ -22,7 +22,9 @@ const settle = async () => {
 	for (let tick = 0; tick < 5; tick += 1) await Promise.resolve();
 };
 
-const missing = new TypeError('Failed to fetch dynamically imported module: https://x/rulesLive.js');
+const missing = new TypeError(
+	'Failed to fetch dynamically imported module: https://x/rulesLive.js'
+);
 
 describe('звірка правил після відмови', () => {
 	let now: number;

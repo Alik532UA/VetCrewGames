@@ -84,5 +84,5 @@ export const crew = {
 	'pairs.crew.weasel': 'Nevăstuică vicleană',
 	'pairs.crew.yak': 'Iac flocos',
 	'pairs.crew.zebra': 'Zebră dungată',
-	'pairs.crew.wombat': 'Wombat confortabil',
+	'pairs.crew.wombat': 'Wombat confortabil'
 } as const;

@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Pedelong oh intingdi',
-	'account.infoFriends': 'Komwipene wehwehki idahwengpehn aramas riemen, eri komwi pahn anahne akkaun. Adomw en rapahki oh avatar pahn kak wekila mwuhr pohn profile.',
-	'account.infoSignIn': 'Pedelong nan akkaun me miehier pahn kapikida akkauno — ede, adan rapahki, oh komwipene kan. Poing oh rekoot sang nan browser wet pahn patopato pohn akkauno; rumw me sohte imwisekla sohte pahn kohla nan akkauno.',
-	'account.infoRegister': 'Intingdi nan akkaun sohte pahn tapiada sefal. Komw pahn kisin sounmwadong mehtehte, omwi poing kan pahn nekinek rehmwi — oh sang mwuhr pahn nekinek nan akkaun pwehn kak pweida pohn kapikipik teikan.',
-	'account.infoWhy': 'Soahng koaros kin kak doadoahk ma sohte akkaun: mwadong, wiahda rumw, ale poing. Ah poing oh rekoot pahn mihmihte nan browser wet — oh kak salongala ma data salongala.',
+	'account.infoFriends':
+		'Komwipene wehwehki idahwengpehn aramas riemen, eri komwi pahn anahne akkaun. Adomw en rapahki oh avatar pahn kak wekila mwuhr pohn profile.',
+	'account.infoSignIn':
+		'Pedelong nan akkaun me miehier pahn kapikida akkauno — ede, adan rapahki, oh komwipene kan. Poing oh rekoot sang nan browser wet pahn patopato pohn akkauno; rumw me sohte imwisekla sohte pahn kohla nan akkauno.',
+	'account.infoRegister':
+		'Intingdi nan akkaun sohte pahn tapiada sefal. Komw pahn kisin sounmwadong mehtehte, omwi poing kan pahn nekinek rehmwi — oh sang mwuhr pahn nekinek nan akkaun pwehn kak pweida pohn kapikipik teikan.',
+	'account.infoWhy':
+		'Soahng koaros kin kak doadoahk ma sohte akkaun: mwadong, wiahda rumw, ale poing. Ah poing oh rekoot pahn mihmihte nan browser wet — oh kak salongala ma data salongala.',
 	'account.infoOpen': 'Iada doadoahk en akkaun wet',
 	'account.signIn': 'Pedelong',
 	'account.register': 'Intingdi',
@@ -21,7 +25,8 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Edomw nan mwadong',
 	'account.gameNameHint': 'Iei adomw me aramas pahn kilang — nan rumw oh pohn tehnpel en poing.',
 	'account.handle': '@handle en rapahki',
-	'account.handleHint': 'Nting en Latin tikitik, nempe oh underscores (_); 3 lellahng 20. Iei me komwipene kan pahn rapahki komwi ki — edomw nan mwadong sohte lipilipil.',
+	'account.handleHint':
+		'Nting en Latin tikitik, nempe oh underscores (_); 3 lellahng 20. Iei me komwipene kan pahn rapahki komwi ki — edomw nan mwadong sohte lipilipil.',
 	'account.handleTaken': 'Adan en rapahki wet mehn emen pil.',
 	'account.errorNameEmpty': 'Sohte ede — iei adomw me aramas pahn kilang, eri anahne ntingidi.',
 	'account.errorHandleShape': 'Adan rapahki nohn mwotomwot — anahne lella lepin lokaia 3.',
@@ -91,7 +96,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Rapahki wehi',
 	'account.countryNotFound': 'Sohte wasa diarada',
 	'account.privacyTitle': 'Ririla',
-	'account.privacyHint': 'Soahng pwukat nekinek nan database: me ririla met sohte pahn sansal ong aramas koaros.',
+	'account.privacyHint':
+		'Soahng pwukat nekinek nan database: me ririla met sohte pahn sansal ong aramas koaros.',
 	'account.privacy.search': 'Sansal nan rapahki',
 	'account.privacy.follow': 'Mweidada aramas en idahweng',
 	'account.privacy.board': 'Sansal pohn tehnpel en poing',
@@ -101,7 +107,8 @@ export const account: Record<string, string> = {
 	'account.boardAll': 'Aramas koaros',
 	'account.boardFriends': 'Komwipene kan',
 	'account.boardEmpty': 'Sohte: teten wet tapiada sang {score} poing.',
-	'account.boardNoFriends': 'Komwipene kan pahn sansalda met — irail me idapene oh mie poing rehrail.',
+	'account.boardNoFriends':
+		'Komwipene kan pahn sansalda met — irail me idapene oh mie poing rehrail.',
 	'account.errorNotAllowed': 'Sohte mweimwei — mwein aramas wet karirila pein ih.',
 	'account.securityTitle': 'Password oh kamwomwala',
 	'account.passwordCurrent': 'Password met',
@@ -110,7 +117,8 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Password wekidahr.',
 	'account.passwordGoogle': 'Komw pedelong ki Google — sohte password kapw met.',
 	'account.deleteTitle': 'Kamwomwala akkaun',
-	'account.deleteHint': 'Komwi sohte pahn kak kapwurala: profile, handle, komwipene, poing oh rekoot pahn sohrala koaros.',
+	'account.deleteHint':
+		'Komwi sohte pahn kak kapwurala: profile, handle, komwipene, poing oh rekoot pahn sohrala koaros.',
 	'account.deletePassword': 'Password pwehn kapweida',
 	'account.deleteConfirm': 'Ei, kamwomwala',
 	'account.deleteCancel': 'Soh',

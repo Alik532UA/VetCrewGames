@@ -1,4 +1,4 @@
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * ПІДКЛЮЧЕННЯ СМУГИ «ВАС ЧЕКАЮТЬ У ГРІ» — і чому воно імперативне.
@@ -40,13 +40,13 @@ let mounted = false;
  */
 export async function showAwaitedRoom(): Promise<void> {
 	try {
-		const { awaitedRoom } = await import('$lib/controllers/awaitedRoom.svelte');
+		const { awaitedRoom } = await import('#lib/controllers/awaitedRoom.svelte.ts');
 		await awaitedRoom.refresh();
 		if (!awaitedRoom.room || mounted) return;
 
 		const [{ mount }, panel] = await Promise.all([
 			import('svelte'),
-			import('$lib/components/AwaitedRoom.svelte')
+			import('#lib/components/AwaitedRoom.svelte')
 		]);
 		mount(panel.default, { target: document.body });
 		mounted = true;

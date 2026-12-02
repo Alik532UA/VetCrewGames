@@ -1,5 +1,5 @@
-import type { GoneReason, Member, Role, RoomTransport } from '$lib/net/roomTypes';
-import type { RoomEnvelope } from '$lib/utils/roomEnvelope';
+import type { GoneReason, Member, Role, RoomTransport } from '#lib/net/roomTypes.ts';
+import type { RoomEnvelope } from '#lib/utils/roomEnvelope.ts';
 
 /*
  * ТЕ, ЧИМ СЕСІЯ КІМНАТИ ГОВОРИТЬ ІЗ ГРОЮ Й СТОРІНКОЮ, — окремо від самої сесії.

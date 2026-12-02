@@ -3,27 +3,27 @@
 	import { MediaQuery } from 'svelte/reactivity';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { t, formatFont } from '$lib/i18n';
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
-	import { settings } from '$lib/services/settings.svelte';
-	import { toast, REJECT_MS, WORLD_EVENT_MS } from '$lib/controllers/toast.svelte';
-	import { loadReserveCareText } from '$lib/i18n/reserveCare';
-	import { loadReserveText } from '$lib/i18n/reserve';
-	import type { ReserveEvent } from '$lib/reserve/events';
-	import { createMilestoneWatch } from '$lib/reserve/milestones.svelte';
-	import { reserve, type Speed } from '$lib/controllers/reserve.svelte';
-	import type { Quality } from '$lib/reserve/constants';
-	import { reserveHalf } from '$lib/reserve/plot';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { toast, REJECT_MS, WORLD_EVENT_MS } from '#lib/controllers/toast.svelte.ts';
+	import { loadReserveCareText } from '#lib/i18n/reserveCare/index.ts';
+	import { loadReserveText } from '#lib/i18n/reserve/index.ts';
+	import type { ReserveEvent } from '#lib/reserve/events.ts';
+	import { createMilestoneWatch } from '#lib/reserve/milestones.svelte.ts';
+	import { reserve, type Speed } from '#lib/controllers/reserve.svelte.ts';
+	import type { Quality } from '#lib/reserve/constants.ts';
+	import { reserveHalf } from '#lib/reserve/plot.ts';
 	import {
 		freeEnclosures,
 		populatedSites,
 		released,
 		residents,
 		residentsAt
-	} from '$lib/reserve/simulation';
-	import type { ReserveCommand } from '$lib/reserve/types';
-	import type { ReserveBiome } from '$lib/reserve/species';
-	import type { RouteRest } from '$lib/i18n/routing';
+	} from '#lib/reserve/simulation.ts';
+	import type { ReserveCommand } from '#lib/reserve/types.ts';
+	import type { ReserveBiome } from '#lib/reserve/species.ts';
+	import type { RouteRest } from '#lib/i18n/routing.ts';
 	import ReserveHud from './ReserveHud.svelte';
 	import ReserveStage from './ReserveStage.svelte';
 	import ReserveOutcome from './ReserveOutcome.svelte';
@@ -31,10 +31,10 @@
 	import MapSelection from './MapSelection.svelte';
 	import ReserveRaid from './ReserveRaid.svelte';
 	import CareChoice from './CareChoice.svelte';
-	import { WAGES } from '$lib/reserve/constants';
+	import { WAGES } from '#lib/reserve/constants.ts';
 	import DevPanel from './DevPanel.svelte';
-	import { devPanel } from '$lib/services/devPanel.svelte';
-	import { dev } from '$app/environment';
+	import { devPanel } from '#lib/services/devPanel.svelte.ts';
+	import { dev } from '$app/env';
 	import ReserveBar, { type Panel } from './ReserveBar.svelte';
 	import ReserveSpeeds from './ReserveSpeeds.svelte';
 
@@ -46,7 +46,7 @@
 	 * тут місцеві, а показники в шапці — фондові: витрати савани з'їдають ліс, і
 	 * бачити це треба з будь-якої ділянки.
 	 *
-	 * Правила — у `$lib/reserve/`, час — у контролері, тут лише показ і введення
+	 * Правила — у `#lib/reserve/`, час — у контролері, тут лише показ і введення
 	 * (SVELTE-CORE-v8 § 3.1). Сторінка не викликає `tick()` напряму й не рахує
 	 * гроші: інакше та сама арифметика жила б у двох місцях, і мультиплеєр
 	 * довелося б писати проти обох.

@@ -1,4 +1,4 @@
-import { pickOne } from '$lib/utils/seededRandom';
+import { pickOne } from '#lib/utils/seededRandom.ts';
 import { asset } from '$app/paths';
 import { animals, type Animal } from './population-game';
 
@@ -46,7 +46,11 @@ export const BIOMES = [
  * немає не-ASCII в іменах».
  */
 export const habitatImage = (mode: HabitatMode, option: string): string =>
-	asset(`/images/${mode === 'continents' ? 'continents' : 'biomes'}/${option}.webp`);
+	asset(
+		`images/${mode === 'continents' ? 'continents' : 'biomes'}/${option}.webp` as Parameters<
+			typeof asset
+		>[0]
+	);
 
 export type Continent = (typeof CONTINENTS)[number];
 export type Biome = (typeof BIOMES)[number];
@@ -143,11 +147,7 @@ export const habitatEntries: readonly HabitatEntry[] = [
 		biomes: ['forest', 'freshwater'],
 		noteKey: 'habitat.raccoon.note'
 	},
-	{
-		animalId: 'yak',
-		continents: ['asia'],
-		biomes: ['mountains']
-	},
+	{ animalId: 'yak', continents: ['asia'], biomes: ['mountains'] },
 	{
 		animalId: 'red_panda',
 		continents: ['asia'],

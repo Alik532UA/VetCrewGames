@@ -1,8 +1,8 @@
-import { buildDeck, MEMORY_PAIRS, type MemoryCard } from '$lib/config/memory-game';
-import { seededRandom } from '$lib/utils/seededRandom';
-import { playerData } from '$lib/services/playerData.svelte';
-import { GAME_ID } from '$lib/config/menu-games';
-import type { TranslationKey } from '$lib/i18n/translations/uk';
+import { buildDeck, MEMORY_PAIRS, type MemoryCard } from '#lib/config/memory-game.ts';
+import { seededRandom } from '#lib/utils/seededRandom.ts';
+import { playerData } from '#lib/services/playerData.svelte.ts';
+import { GAME_ID } from '#lib/config/menu-games.ts';
+import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 /**
  * Стан гри «Знайди пару».

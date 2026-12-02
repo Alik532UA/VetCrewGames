@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { ReserveController } from '$lib/controllers/reserve.svelte';
-	import type { Animal, Enclosure, ReserveCommand } from '$lib/reserve/types';
+	import type { ReserveController } from '#lib/controllers/reserve.svelte.ts';
+	import type { Animal, Enclosure, ReserveCommand } from '#lib/reserve/types.ts';
 	import AnimalCard from './AnimalCard.svelte';
 	import EnclosureCard from './EnclosureCard.svelte';
 

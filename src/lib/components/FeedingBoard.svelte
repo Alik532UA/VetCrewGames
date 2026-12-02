@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { slide } from 'svelte/transition';
-	import { t, td, formatFont } from '$lib/i18n';
-	import { motionMs } from '$lib/utils/transitions';
-	import type { FeedingView } from '$lib/controllers/feedingGame.svelte';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
-	import { BIN } from '$lib/config/feeding-game';
+	import { t, td, formatFont } from '#lib/i18n/index.ts';
+	import { motionMs } from '#lib/utils/transitions.ts';
+	import type { FeedingView } from '#lib/controllers/feedingGame.svelte.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
+	import { BIN } from '#lib/config/feeding-game.ts';
 	import FeedingZone from './FeedingZone.svelte';
 	import type { QuickTarget } from './FeedingDish.svelte';
 	import FeedingTable from './FeedingTable.svelte';
@@ -199,7 +199,10 @@
 
 	.board {
 		display: grid;
-		grid-template-columns: minmax(min(92px, 100%), 1.25fr) minmax(min(76px, 100%), 1fr) minmax(min(92px, 100%), 1.25fr);
+		grid-template-columns: minmax(min(92px, 100%), 1.25fr) minmax(min(76px, 100%), 1fr) minmax(
+				min(92px, 100%),
+				1.25fr
+			);
 		grid-template-areas: 'zone0 table zone1';
 		gap: var(--space-sm);
 		width: 100%;
@@ -331,7 +334,4 @@
 			min-height: 0;
 		}
 	}
-
-
-
 </style>

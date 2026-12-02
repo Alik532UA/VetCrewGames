@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { GAME_FLAG_PREFIX, ONLINE_GAMES, gamesToConfig } from '$lib/config/quizOnline';
+import { GAME_FLAG_PREFIX, ONLINE_GAMES, gamesToConfig } from '#lib/config/quizOnline.ts';
 
 /**
  * КЛЮЧІ ДЛЯ REALTIME DATABASE, виведені з даних, мусять бути допустимі.

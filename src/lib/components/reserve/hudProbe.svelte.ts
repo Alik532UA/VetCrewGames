@@ -1,4 +1,4 @@
-import type { MetricSet } from '$lib/reserve/types';
+import type { MetricSet } from '#lib/reserve/types.ts';
 
 /**
  * Як відкривається й ТРИМАЄТЬСЯ підказка над показником.

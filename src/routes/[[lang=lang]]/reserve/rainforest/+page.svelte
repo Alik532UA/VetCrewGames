@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ReserveGame from '$lib/components/reserve/ReserveGame.svelte';
+	import ReserveGame from '#lib/components/reserve/ReserveGame.svelte';
 
 	/**
 	 * Ділянка в біомі «rainforest» — окрема адреса й окреме збереження.

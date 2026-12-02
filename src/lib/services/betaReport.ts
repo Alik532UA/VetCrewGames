@@ -1,5 +1,5 @@
-import { BETA_TABS, type BetaCheck, type Vote } from '$lib/config/betaChecks';
-import type { Mark } from '$lib/services/betaProgress.svelte';
+import { BETA_TABS, type BetaCheck, type Vote } from '#lib/config/betaChecks.ts';
+import type { Mark } from '#lib/services/betaProgress.svelte.ts';
 
 /**
  * Звіт тестувальника — ТЕКСТ у буфер обміну, а не запис у базу.

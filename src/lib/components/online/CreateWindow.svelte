@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { CircleQuestionMark, Globe, LayoutGrid, Lock } from 'lucide-svelte';
-	import { t, formatFont } from '$lib/i18n';
+	import { t, formatFont } from '#lib/i18n/index.ts';
 	import OnlineWindow from './OnlineWindow.svelte';
-	import type { OnlineGame } from '$lib/utils/crossGame';
+	import type { OnlineGame } from '#lib/utils/crossGame.ts';
 
 	/**
 	 * «СТВОРИТИ КІМНАТУ» — ДВА ЕКРАНИ ОДНОГО ВІКНА (рішення автора 2026-09-27, 7-A): спершу

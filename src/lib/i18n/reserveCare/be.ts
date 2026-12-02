@@ -10,7 +10,8 @@ export const reserveCare: Record<string, string> = {
 	'reserve.care.self': 'Зрабіць самому',
 	'reserve.care.trialScore': 'Балаў',
 	'reserve.care.trialNeed': 'патрэбна',
-	'reserve.care.selfHint': 'Пяць раўндаў міні-гульні. Патрэбна больш за 70% балаў; няўдача таксама марнуе дзень.',
+	'reserve.care.selfHint':
+		'Пяць раўндаў міні-гульні. Патрэбна больш за 70% балаў; няўдача таксама марнуе дзень.',
 	'reserve.care.ignore': 'Нічога не рабіць',
 	'reserve.care.done': 'Вы справіліся самі.',
 	'reserve.care.failed': 'Не атрымалася — дзень змарнаваны дарма.'

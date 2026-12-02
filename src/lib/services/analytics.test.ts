@@ -27,7 +27,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 /** Аліас `$app/environment` веде на мок із фіксованими значеннями — тут потрібні свої. */
 function stubEnvironment(env: { browser: boolean; dev: boolean }) {
-	vi.doMock('$app/environment', () => ({ ...env, building: false, version: 'test' }));
+	vi.doMock('$app/env', () => ({ ...env, building: false, version: 'test' }));
 }
 
 /**
@@ -64,7 +64,7 @@ describe('аналітика: гарди (ANALYTICS-v9 § 5)', () => {
 	});
 
 	afterEach(() => {
-		vi.doUnmock('$app/environment');
+		vi.doUnmock('$app/env');
 		vi.restoreAllMocks();
 	});
 

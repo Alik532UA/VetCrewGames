@@ -1,7 +1,7 @@
 import type { Auth } from 'firebase/auth';
 import type { Database } from 'firebase/database';
-import { logService } from '$lib/services/logService.svelte';
-import { rememberSession } from '$lib/services/accountFlag';
+import { logService } from '#lib/services/logService.svelte.ts';
+import { rememberSession } from '#lib/services/accountFlag.ts';
 import {
 	EMULATOR,
 	EMULATOR_COMMAND,

@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import { ORIGINS, type AnimalOrigin } from '$lib/reserve/constants';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { ORIGINS, type AnimalOrigin } from '#lib/reserve/constants.ts';
 
 	/**
 	 * Звідки тварина: три канали з повним переліком наслідків.

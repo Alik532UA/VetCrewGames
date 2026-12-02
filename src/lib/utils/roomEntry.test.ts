@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { entryRefusal, listedSince, newcomerRole } from './roomEntry';
-import type { RoomInfo } from '$lib/net/roomTypes';
+import type { RoomInfo } from '#lib/net/roomTypes.ts';
 
 const game = { gameId: 'quiz', rulesVersion: 3 };
 

@@ -3,7 +3,7 @@ import { fireEvent, render } from '@testing-library/svelte';
 import RoundIndicator from './RoundIndicator.svelte';
 
 // formatFont is imported transitively via $lib/i18n; mock it to a no-op
-vi.mock('$lib/i18n/index', () => ({
+vi.mock('#lib/i18n/index.ts', () => ({
 	formatFont: (s: string) => s,
 	t: (key: string) => key
 }));
@@ -70,7 +70,13 @@ describe('RoundIndicator', () => {
 
 	it('переглядуваний сегмент позначено натиснутим', () => {
 		const { getByTestId } = render(RoundIndicator, {
-			props: { current: 3, total: 4, results: ['correct', 'incorrect'], onreview: vi.fn(), viewing: 1 }
+			props: {
+				current: 3,
+				total: 4,
+				results: ['correct', 'incorrect'],
+				onreview: vi.fn(),
+				viewing: 1
+			}
 		});
 		expect(getByTestId('round-review-2-btn').getAttribute('aria-pressed')).toBe('true');
 		expect(getByTestId('round-review-1-btn').getAttribute('aria-pressed')).toBe('false');

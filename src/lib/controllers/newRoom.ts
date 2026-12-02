@@ -1,5 +1,5 @@
-import { ONLINE_GAMES, gamesToConfig } from '$lib/config/quizOnline';
-import { roomLayoutFor, isCompactScreen } from '$lib/config/memory-game';
+import { ONLINE_GAMES, gamesToConfig } from '#lib/config/quizOnline.ts';
+import { roomLayoutFor, isCompactScreen } from '#lib/config/memory-game.ts';
 
 /**
  * НОВА КІМНАТА КОЖНОЇ ГРИ — без адаптера гри (рішення автора 2026-09-26, хаб «Грати онлайн»).

@@ -3,8 +3,8 @@
 	import { Gamepad2 } from 'lucide-svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { t, formatFont } from '$lib/i18n';
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
 
 	/**
 	 * СТАРА АДРЕСА РОЗДІЛУ ГРИ — переадресація в «Грати» (рішення автора 2026-09-26, 1-A).

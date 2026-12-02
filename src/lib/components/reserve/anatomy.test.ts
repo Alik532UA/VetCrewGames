@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { ANATOMY, bodyOf, type Beast } from './anatomy';
 import { bone, heightOf, neckOf, shareOf, spanOf, spur } from './figure';
-import { SPECIES } from '$lib/reserve/species';
+import { SPECIES } from '#lib/reserve/species.ts';
 
 /**
  * Силует мусить бути ВИДНИМ і мусить ВЛАЗИТИ — обидва боки одразу.

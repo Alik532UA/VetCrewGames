@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { flushSync } from 'svelte';
-import type { Member } from '$lib/net/roomTypes';
-import type { IdleView } from '$lib/utils/idleWait';
+import type { Member } from '#lib/net/roomTypes.ts';
+import type { IdleView } from '#lib/utils/idleWait.ts';
 import QuizIdle from './QuizIdle.svelte';
 
 /**
@@ -23,7 +23,7 @@ afterEach(cleanup);
 
 // Прапор у рядку імені читає мову з налаштувань, а `MediaQuery` — медіазапит: у jsdom
 // немає ні того, ні іншого (та сама підготовка, що в `QuizRoom.final.test.ts`).
-vi.mock('$lib/services/settings.svelte', () => ({
+vi.mock('#lib/services/settings.svelte.ts', () => ({
 	settings: { addScore: vi.fn(), locale: 'uk', font: 'default' }
 }));
 vi.stubGlobal('matchMedia', (media: string) => ({

@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { rankedByPhase, scoreBefore } from './revealOrder';
-import type { Member } from '$lib/net/roomTypes';
+import type { Member } from '#lib/net/roomTypes.ts';
 
 /**
  * ТАБЛО МІЖ РАУНДАМИ: спершу МИНУЛІ місця, потім нові.

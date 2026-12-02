@@ -1,5 +1,5 @@
-import { langPath, type Language } from '$lib/i18n/routing';
-import type { TranslationKey } from '$lib/i18n/translations/uk';
+import { langPath, type Language } from '#lib/i18n/routing.ts';
+import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 /**
  * ПЕРЕЇЗД У ДРУГУ ОНЛАЙН-ГРУ після фіналу.
@@ -115,6 +115,6 @@ export function crossGameLinks(
 export async function announceFrom(url: URL, code: string): Promise<void> {
 	const from = url.searchParams.get('from');
 	if (!from) return;
-	const { announceNext } = await import('$lib/net/rtdbRoom');
+	const { announceNext } = await import('#lib/net/rtdbRoom.ts');
 	await announceNext(from, code);
 }

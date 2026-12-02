@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Standard',
 	'quiz.pace.slow': 'Bil-mod',
 	'quiz.pace.unlimited': 'Bla limitu',
-	'quiz.paceUnlimitedHint': 'Ir-rawnd jibqa’ sejjer sakemm iwieġeb kulħadd, iżda tweġiba aktar mgħaġġla ġġib aktar punti.',
+	'quiz.paceUnlimitedHint':
+		'Ir-rawnd jibqa’ sejjer sakemm iwieġeb kulħadd, iżda tweġiba aktar mgħaġġla ġġib aktar punti.',
 	'quiz.roundUnlimited': 'Bla limitu ta’ ħin, iżda tweġiba aktar mgħaġġla ġġib aktar punti',
 	'quiz.pause': 'Pawża',
 	'quiz.pauseResume': 'Kompli',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Il-vot tiegħek ġie magħdud',
 	'quiz.awayKick': 'Neħħi',
 	'quiz.nextRound': 'Ir-rawnd li jmiss',
-	'quiz.waitingLeader': 'Qed nistennew lill-ospitant biex jibda logħba ġdida.',
+	'quiz.waitingLeader': 'Qed nistennew lill-ospitant biex jibda logħba ġdida.'
 } as const;

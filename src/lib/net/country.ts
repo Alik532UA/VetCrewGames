@@ -1,5 +1,5 @@
-import { isCountry } from '$lib/config/countries';
-import { logService } from '$lib/services/logService.svelte';
+import { isCountry } from '#lib/config/countries.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * Країна за IP — ПІДКАЗКА, а не факт.

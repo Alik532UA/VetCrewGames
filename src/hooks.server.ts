@@ -1,8 +1,8 @@
+import type { Handle } from '@sveltejs/kit/hooks';
 import * as Sentry from '@sentry/sveltekit';
 import { handleErrorWithSentry } from '@sentry/sveltekit';
-import { env } from '$env/dynamic/public';
-import type { Handle } from '@sveltejs/kit';
-import { languageFromParam, textDirection } from '$lib/i18n/routing';
+import { PUBLIC_SENTRY_DSN } from '$app/env/public';
+import { languageFromParam, textDirection } from '#lib/i18n/routing.ts';
 
 /**
  * Профіль static: серверного рантайму немає, тож цей hook виконується РІВНО
@@ -14,7 +14,7 @@ import { languageFromParam, textDirection } from '$lib/i18n/routing';
  * потрапила в ту саму збірку, що й клієнтські.
  */
 Sentry.init({
-	dsn: env.PUBLIC_SENTRY_DSN || '',
+	dsn: PUBLIC_SENTRY_DSN || '',
 	release: __APP_VERSION__,
 	tracesSampleRate: 0.1
 });
@@ -34,8 +34,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 	const lang = languageFromParam(event.params.lang);
 	const dir = textDirection(lang);
 	return resolve(event, {
-		transformPageChunk: ({ html }) =>
-			html.replace('%lang%', lang).replace('%dir%', dir)
+		transformPageChunk: ({ html }) => html.replace('%lang%', lang).replace('%dir%', dir)
 	});
 };
 

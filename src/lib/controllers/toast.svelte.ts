@@ -1,5 +1,5 @@
-import type { TranslationKey } from '$lib/i18n/translations/uk';
-import type { NetProblem } from '$lib/utils/netProblem';
+import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
+import type { NetProblem } from '#lib/utils/netProblem.ts';
 
 /**
  * Тимчасові сповіщення (NOTIFICATIONS-v8 § 2).

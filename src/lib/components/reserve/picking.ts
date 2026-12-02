@@ -1,6 +1,6 @@
 import { Plane, Raycaster, Vector2, Vector3 } from 'three';
 import type { Object3D, OrthographicCamera } from 'three';
-import { cellOf, type Cell } from '$lib/reserve/grid';
+import { cellOf, type Cell } from '#lib/reserve/grid.ts';
 
 /**
  * Що під пальцем: тварина чи клітинка землі.

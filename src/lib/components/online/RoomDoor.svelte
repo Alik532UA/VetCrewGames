@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { LoaderCircle } from 'lucide-svelte';
-	import { t, formatFont } from '$lib/i18n';
+	import { t, formatFont } from '#lib/i18n/index.ts';
 
 	/**
 	 * «ВІДКРИВАЄМО КІМНАТУ…» — двері сторінки гри, поки вона вирішує, куди йти: створити ту

@@ -1,7 +1,7 @@
 export const quiz = {
 	'quiz.gamesInRoom': 'Jeux dans ce salon',
 	'quiz.gamesLast': 'Au moins un jeu doit rester actif',
-	'quiz.unknownGame': 'Ce jeu provient d\'une version plus récente. Rechargez la page.',
+	'quiz.unknownGame': "Ce jeu provient d'une version plus récente. Rechargez la page.",
 	'quiz.skipStep': 'Passer',
 	'quiz.roundTimer': 'Durée de la manche',
 	'quiz.revealTimer': 'Avant la prochaine manche',
@@ -22,13 +22,15 @@ export const quiz = {
 	'quiz.pace.normal': 'Standard',
 	'quiz.pace.slow': 'Lent',
 	'quiz.pace.unlimited': 'Sans limite',
-	'quiz.paceUnlimitedHint': 'La manche dure jusqu\'à ce que tout le monde ait répondu, mais une réponse plus rapide rapporte plus de points.',
-	'quiz.roundUnlimited': 'Aucune limite de temps, mais une réponse plus rapide rapporte plus de points',
+	'quiz.paceUnlimitedHint':
+		"La manche dure jusqu'à ce que tout le monde ait répondu, mais une réponse plus rapide rapporte plus de points.",
+	'quiz.roundUnlimited':
+		'Aucune limite de temps, mais une réponse plus rapide rapporte plus de points',
 	'quiz.pause': 'Pause',
 	'quiz.pauseResume': 'Reprendre',
 	'quiz.awayGoOn': 'Continuer à jouer',
 	'quiz.awayVoted': 'Votre vote a été pris en compte',
 	'quiz.awayKick': 'Exclure',
 	'quiz.nextRound': 'Manche suivante',
-	'quiz.waitingLeader': 'En attente du lancement d\'une nouvelle partie par l\'hôte.',
+	'quiz.waitingLeader': "En attente du lancement d'une nouvelle partie par l'hôte."
 } as const;

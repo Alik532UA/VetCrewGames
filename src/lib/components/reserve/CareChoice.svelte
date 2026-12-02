@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import { speciesById } from '$lib/reserve/species';
-	import { WAGES } from '$lib/reserve/constants';
-	import type { ReserveEvent } from '$lib/reserve/events';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { speciesById } from '#lib/reserve/species.ts';
+	import { WAGES } from '#lib/reserve/constants.ts';
+	import type { ReserveEvent } from '#lib/reserve/events.ts';
 	import ReserveTrial from './ReserveTrial.svelte';
 
 	/**

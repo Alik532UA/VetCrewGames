@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { Move, RoomTransport } from '$lib/net/roomTypes';
+import type { Move, RoomTransport } from '#lib/net/roomTypes.ts';
 import { takeLead } from './takeLead';
-import { moveKey } from '$lib/net/roomShape';
+import { moveKey } from '#lib/net/roomShape.ts';
 
 /**
  * ПЕРЕХОПЛЕННЯ ВЕДЕННЯ: на який номер журналу лягає хід `lead` (аудит 2026-09-25).

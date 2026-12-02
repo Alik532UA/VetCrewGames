@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Check, Copy } from 'lucide-svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import { logService } from '$lib/services/logService.svelte';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
 
 	/**
 	 * QR-код на кімнату: навів камеру — зайшов.

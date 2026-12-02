@@ -13,7 +13,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
  * ключі»; прибрати `PREFIX +` у `set` — падає «усі ключі отримують префікс».
  */
 
-vi.mock('$app/environment', () => ({ browser: true, dev: true }));
+vi.mock('$app/env', () => ({ browser: true, dev: true }));
 
 function makeStorage(overrides: Partial<Storage> = {}): Storage {
 	const data = new Map<string, string>();
@@ -120,7 +120,7 @@ describe('storage', () => {
 describe('storage без браузера (SSR і prerender)', () => {
 	beforeEach(() => {
 		vi.resetModules();
-		vi.doMock('$app/environment', () => ({ browser: false, dev: true }));
+		vi.doMock('$app/env', () => ({ browser: false, dev: true }));
 	});
 
 	it('нічого не читає й не пише, і не кидає', async () => {

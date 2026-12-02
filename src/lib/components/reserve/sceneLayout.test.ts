@@ -2,12 +2,12 @@
 // Розкладка й рельєф — чиста арифметика, DOM їм не потрібен.
 import { describe, expect, it } from 'vitest';
 import { CELL, placeEnclosures } from './sceneLayout';
-import { spiralCell, worldOf } from '$lib/reserve/grid';
-import { inWater, nearWater, terrainOf, WORLD_RADIUS } from '$lib/reserve/terrain';
-import { RESERVE_HALF_MAX } from '$lib/reserve/plot';
-import { RESERVE_BIOMES } from '$lib/reserve/species';
+import { spiralCell, worldOf } from '#lib/reserve/grid.ts';
+import { inWater, nearWater, terrainOf, WORLD_RADIUS } from '#lib/reserve/terrain.ts';
+import { RESERVE_HALF_MAX } from '#lib/reserve/plot.ts';
+import { RESERVE_BIOMES } from '#lib/reserve/species.ts';
 import { DEFAULT_ZOOM } from './isoCamera';
-import type { Animal, Enclosure } from '$lib/reserve/types';
+import type { Animal, Enclosure } from '#lib/reserve/types.ts';
 
 const enclosure = (id: number, size = 3): Enclosure => ({
 	id,

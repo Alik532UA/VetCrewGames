@@ -1,8 +1,8 @@
-import { listedSince } from '$lib/utils/roomEntry';
-import { ROOM_BEAT_MS } from '$lib/config/roomLife';
+import { listedSince } from '#lib/utils/roomEntry.ts';
+import { ROOM_BEAT_MS } from '#lib/config/roomLife.ts';
 import { connect } from './firebase';
 import { keepNode } from './presence';
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * ПЕРЕЛІК ПУБЛІЧНИХ КІМНАТ — `lobby/{gameId}/{code}`.

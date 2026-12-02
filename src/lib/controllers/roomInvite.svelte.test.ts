@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import type { Member } from '$lib/net/roomTypes';
+import type { Member } from '#lib/net/roomTypes.ts';
 
 /**
  * ВАС ЗАПРОСИЛИ — коротке вікно перед кімнатою (рішення автора 2026-09-26, 9-A).
@@ -13,7 +13,7 @@ import type { Member } from '$lib/net/roomTypes';
  * переїзд — червоніє «група»; ковтати невдачу без входу — червоніє «мережа».
  */
 
-vi.mock('$lib/services/logService.svelte', () => ({
+vi.mock('#lib/services/logService.svelte.ts', () => ({
 	logService: { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
 }));
 

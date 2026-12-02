@@ -1,5 +1,5 @@
-import type { OwnRoom } from '$lib/net/ownRooms';
-import { roomLife } from '$lib/config/roomLife';
+import type { OwnRoom } from '#lib/net/ownRooms.ts';
+import { roomLife } from '#lib/config/roomLife.ts';
 
 /**
  * ЯКА З МОЇХ КІМНАТ СПРАВДІ ЧЕКАЄ НА МЕНЕ — і чи взагалі якась.

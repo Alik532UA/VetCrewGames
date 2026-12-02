@@ -19,8 +19,8 @@ import { as, closeAll, peek, signedIn, type Connection } from './emulatorSession
  * а виклик лишено як страховку, що не залежить від порядку всередині SDK.
  */
 
-vi.mock('$lib/net/firebase', async () => {
-	const { currentConnection } = await import('$lib/net/emulatorSession');
+vi.mock('#lib/net/firebase.ts', async () => {
+	const { currentConnection } = await import('#lib/net/emulatorSession.ts');
 	return {
 		connect: currentConnection,
 		forget: () => {},

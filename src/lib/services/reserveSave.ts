@@ -1,13 +1,13 @@
-import { restore, serialize, type RestoreResult } from '$lib/reserve/save';
-import type { ReserveState } from '$lib/reserve/types';
-import { RESERVE_BIOMES } from '$lib/reserve/species';
+import { restore, serialize, type RestoreResult } from '#lib/reserve/save.ts';
+import type { ReserveState } from '#lib/reserve/types.ts';
+import { RESERVE_BIOMES } from '#lib/reserve/species.ts';
 import { storage } from './storage';
 
 /**
  * Тонкий місток між фондом і браузерним сховищем.
  *
  * Уся змістовна робота — версія, міграції, перевірка форми — живе в
- * `$lib/reserve/save`, який про сховище нічого не знає. Тут лишається рівно те,
+ * `#lib/reserve/save.ts`, який про сховище нічого не знає. Тут лишається рівно те,
  * що без браузера не робиться: дістати рядок і покласти рядок.
  *
  * Розрив саме тут, а не деінде, тому що симуляція мусить лишатися чистою: той
@@ -63,4 +63,3 @@ export function loadReserve(): RestoreResult {
 
 	return restore(parsed);
 }
-

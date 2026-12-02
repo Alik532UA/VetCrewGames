@@ -1,10 +1,10 @@
 // @vitest-environment node
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { LANGUAGES } from '$lib/i18n/routing';
-import { loadInstallText } from '$lib/i18n/install';
-import { install as uk } from '$lib/i18n/install/uk';
-import { GUIDES } from '$lib/pwa/installGuide';
+import { LANGUAGES } from '#lib/i18n/routing.ts';
+import { loadInstallText } from '#lib/i18n/install/index.ts';
+import { install as uk } from '#lib/i18n/install/uk.ts';
+import { GUIDES } from '#lib/pwa/installGuide.ts';
 
 /**
  * Паритет ЛІНИВОГО словника вікна «На весь екран».

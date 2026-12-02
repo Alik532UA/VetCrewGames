@@ -29,7 +29,9 @@ for (const file of htmlFiles(BUILD)) {
 	const canonical = html.match(/<link[^>]+rel="canonical"[^>]+href="([^"]+)"/)?.[1];
 	if (!canonical) continue;
 
-	const alternates = [...html.matchAll(/<link[^>]+rel="alternate"[^>]+hreflang="([^"]+)"[^>]+href="([^"]+)"/g)]
+	const alternates = [
+		...html.matchAll(/<link[^>]+rel="alternate"[^>]+hreflang="([^"]+)"[^>]+href="([^"]+)"/g)
+	]
 		.map((m) => ({ lang: m[1], href: m[2] }))
 		// `x-default` дублює типову мову: у sitemap він зайвий, там перелічують
 		// самі адреси, а не політику вибору.

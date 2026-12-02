@@ -1,5 +1,5 @@
-import { browser } from '$app/environment';
-import { logService } from '$lib/services/logService.svelte';
+import { browser } from '$app/env';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * Core Web Vitals (OBSERVABILITY-v8 § 2.1).

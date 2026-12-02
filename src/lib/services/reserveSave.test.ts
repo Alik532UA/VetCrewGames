@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { createReserve, execute, tick } from '$lib/reserve/simulation';
-import type { ReserveBiome } from '$lib/reserve/species';
-import type { ReserveCommand, ReserveState } from '$lib/reserve/types';
+import { createReserve, execute, tick } from '#lib/reserve/simulation.ts';
+import type { ReserveBiome } from '#lib/reserve/species.ts';
+import type { ReserveCommand, ReserveState } from '#lib/reserve/types.ts';
 
 /**
  * Місток «партія ↔ сховище».
@@ -12,7 +12,7 @@ import type { ReserveCommand, ReserveState } from '$lib/reserve/types';
  * перетворюватися на «нової партії ще не було».
  */
 
-vi.mock('$app/environment', () => ({ browser: true, dev: true }));
+vi.mock('$app/env', () => ({ browser: true, dev: true }));
 
 function makeStorage(seed: Record<string, string> = {}): Storage {
 	const data = new Map(Object.entries(seed));
@@ -162,5 +162,4 @@ describe('сейв заповідника у сховищі', () => {
 		expect(raw.getItem('vetcrewgames_reserve.forest')).toBeNull();
 		expect(raw.getItem('vetcrewgames_reserve.savanna')).toBeNull();
 	});
-
 });

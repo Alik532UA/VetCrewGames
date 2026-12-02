@@ -1,4 +1,4 @@
-import type { QuizPhase } from '$lib/controllers/quizMatch.svelte';
+import type { QuizPhase } from '#lib/controllers/quizMatch.svelte.ts';
 
 /**
  * ТАБЛО ОСТАННЬОГО РАУНДУ І Є ФІНАЛ (прохання автора 2026-09-26).

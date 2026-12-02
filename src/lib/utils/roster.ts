@@ -1,4 +1,4 @@
-import type { Member, RoomStatus, RosterEntry } from '$lib/net/roomTypes';
+import type { Member, RoomStatus, RosterEntry } from '#lib/net/roomTypes.ts';
 
 /**
  * Гравці кімнати в порядку входу — те, з чого складається черга.

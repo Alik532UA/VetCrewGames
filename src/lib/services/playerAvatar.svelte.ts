@@ -1,5 +1,5 @@
-import { browser } from '$app/environment';
-import { AVATAR_KEY, isAvatar, normaliseAvatar, randomAvatar } from '$lib/config/avatars';
+import { browser } from '$app/env';
+import { AVATAR_KEY, isAvatar, normaliseAvatar, randomAvatar } from '#lib/config/avatars.ts';
 import { storage } from './storage';
 
 /**

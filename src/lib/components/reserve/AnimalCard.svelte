@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { t, td, formatFont } from '$lib/i18n';
-	import { STRESS_BLOCKS_RELEASE } from '$lib/reserve/constants';
-	import { speciesById } from '$lib/reserve/species';
-	import { unmetNeeds } from '$lib/reserve/modules';
-	import type { Animal, Enclosure, ReserveCommand } from '$lib/reserve/types';
+	import { t, td, formatFont } from '#lib/i18n/index.ts';
+	import { STRESS_BLOCKS_RELEASE } from '#lib/reserve/constants.ts';
+	import { speciesById } from '#lib/reserve/species.ts';
+	import { unmetNeeds } from '#lib/reserve/modules.ts';
+	import type { Animal, Enclosure, ReserveCommand } from '#lib/reserve/types.ts';
 	import MapCard from './MapCard.svelte';
 
 	/**

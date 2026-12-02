@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Стандартно',
 	'quiz.pace.slow': 'Бавно',
 	'quiz.pace.unlimited': 'Без ограничение',
-	'quiz.paceUnlimitedHint': 'Рундът продължава, докато всички отговорят, но по-бързият отговор носи повече точки.',
+	'quiz.paceUnlimitedHint':
+		'Рундът продължава, докато всички отговорят, но по-бързият отговор носи повече точки.',
 	'quiz.roundUnlimited': 'Без ограничение във времето, но по-бързият отговор носи повече точки',
 	'quiz.pause': 'Пауза',
 	'quiz.pauseResume': 'Възобнови',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Гласът ви е отчетен',
 	'quiz.awayKick': 'Премахни',
 	'quiz.nextRound': 'Следващ рунд',
-	'quiz.waitingLeader': 'Изчакване водещият да стартира нова игра.',
+	'quiz.waitingLeader': 'Изчакване водещият да стартира нова игра.'
 } as const;

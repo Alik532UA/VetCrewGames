@@ -13,7 +13,8 @@ export const reserve = {
 	'reserve.origin.official': 'Pirkt likumīgi',
 	'reserve.origin.black-market': 'Melnais tirgus',
 	'reserve.origin.rescue': 'Glābšana',
-	'reserve.origin.official.hint': 'Dārgi un likumīgi. Šis dzīvnieks nekad nevarēs atgriezties savvaļā.',
+	'reserve.origin.official.hint':
+		'Dārgi un likumīgi. Šis dzīvnieks nekad nevarēs atgriezties savvaļā.',
 	'reserve.origin.black-market.hint': 'Lēti — jo kāds to jums noķēra savvaļā.',
 	'reserve.origin.rescue.hint': 'Dzīvnieks nemaksā neko; jūs maksājat par transportēšanu.',
 	'reserve.staff': 'Personāls',
@@ -56,7 +57,8 @@ export const reserve = {
 	'reserve.news.hunger': 'Kāds palika bez barības. Nopērciet krājumus noliktavai.',
 	'reserve.news.contractOffered': 'Ir pieejams ziedotāja uzdevums.',
 	'reserve.news.contractDone': 'Uzdevums izpildīts — atlīdzība ir ieskaitīta budžetā.',
-	'reserve.news.contractVoid': 'Sponsors atsauca uzdevumu: tā nosacījumus vairs nav iespējams izpildīt.',
+	'reserve.news.contractVoid':
+		'Sponsors atsauca uzdevumu: tā nosacījumus vairs nav iespējams izpildīt.',
 	'reserve.news.contractMissed': 'Uzdevuma izpildes laiks beidzies — reputācija kritusies.',
 	'reserve.news.offerExpired': 'Ziedotāji nesagaidīja atbildi un aizgāja.',
 	'reserve.news.collapse': 'Fonds ir slēgts: ieguvums planētai pārāk ilgi bija negatīvs.',
@@ -96,7 +98,8 @@ export const reserve = {
 	'reserve.inReserve': 'Rezervātā',
 	'reserve.inReserves': 'Rezervātos',
 	'reserve.inWild': 'Savvaļā',
-	'reserve.noVetWarning': 'Nav veterinārārsta: dzīvnieks tiks uzņemts, taču fonds par to saņems pārmetumus.',
+	'reserve.noVetWarning':
+		'Nav veterinārārsta: dzīvnieks tiks uzņemts, taču fonds par to saņems pārmetumus.',
 	'reserve.reject.no-such-species': 'Rezervātā šo sugu nepieņem.',
 	'reserve.reject.no-such-enclosure': 'Vispirms uzbūvējiet iežogojumu.',
 	'reserve.reject.enclosure-taken': 'Šis iežogojums jau ir aizņemts.',
@@ -134,7 +137,8 @@ export const reserve = {
 	'reserve.goal.release': 'Atgrieziet dzīvnieku savvaļā',
 	'reserve.reject.campaign-done': 'Šodien kampaņa jau tika rīkota.',
 	'reserve.campaign': 'Sociālo tīklu kampaņa',
-	'reserve.campaignHint': 'Pastāstiet cilvēkiem par rezervātu. Dabai tas nedod neko, bet ceļ reputāciju.',
+	'reserve.campaignHint':
+		'Pastāstiet cilvēkiem par rezervātu. Dabai tas nedod neko, bet ceļ reputāciju.',
 	'reserve.toWin': 'Līdz uzvarai',
 	'reserve.contract.release': 'Atgrieziet savvaļā divus dzīvniekus',
 	'reserve.contract.heal': 'Izārstējiet trīs dzīvniekus',
@@ -203,5 +207,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'Tas iežogojumā jau atrodas.',
 	'reserve.reject.water-nearby': 'Dabiska ūdenstilpe ir tepat blakus — nav nepieciešams rakt.',
 	'reserve.reject.bad-amount': 'Norādīts nederīgs barības daudzums.',
-	'reserve.noHistory': 'Izmaiņu vēl nav.',
+	'reserve.noHistory': 'Izmaiņu vēl nav.'
 } as const;

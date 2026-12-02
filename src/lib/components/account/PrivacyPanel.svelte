@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { formatFont } from '$lib/i18n';
-	import type { Privacy } from '$lib/net/privacy';
+	import { formatFont } from '#lib/i18n/index.ts';
+	import type { Privacy } from '#lib/net/privacy.ts';
 
 	/**
 	 * ТРИ ПЕРЕМИКАЧІ ПРИВАТНОСТІ — і жоден із них не фільтр на екрані.

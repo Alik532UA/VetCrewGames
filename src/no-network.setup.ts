@@ -24,7 +24,7 @@ import { afterAll, afterEach, vi } from 'vitest';
  * (`vi.stubGlobal('fetch', …)`) — тоді сюди виклик не доходить. Правила бази
  * перевіряє `check:rules` над емулятором, а не Vitest.
  *
- * Зворотний експеримент: прибрати `vi.mock('$lib/net/account', …)` із
+ * Зворотний експеримент: прибрати `vi.mock('#lib/net/account', …)` із
  * `services/playerSync.test.ts` — червоніє той файл, з адресою `identitytoolkit`.
  */
 const reached: string[] = [];
@@ -59,7 +59,7 @@ function report(): void {
 	const list = [...new Set(reached.splice(0))];
 	throw new Error(
 		`Тест дійшов до мережі: ${list.join(', ')}.\n` +
-			'Замокай межу модуля (`$lib/net/*`), а не покладайся на відмову: без цього ' +
+			'Замокай межу модуля (`#lib/net/*`), а не покладайся на відмову: без цього ' +
 			'файлу запит пішов би в живий проєкт.'
 	);
 }

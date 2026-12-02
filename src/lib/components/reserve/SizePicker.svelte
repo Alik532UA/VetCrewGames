@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import { affordableSize, enclosurePrice } from '$lib/reserve/prices';
-	import { footprintOf } from '$lib/reserve/grid';
-	import { MAX_ENCLOSURE_SIZE } from '$lib/reserve/species';
-	import type { Quality } from '$lib/reserve/constants';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { affordableSize, enclosurePrice } from '#lib/reserve/prices.ts';
+	import { footprintOf } from '#lib/reserve/grid.ts';
+	import { MAX_ENCLOSURE_SIZE } from '#lib/reserve/species.ts';
+	import type { Quality } from '#lib/reserve/constants.ts';
 
 	/**
 	 * Розмір вольєра: лічильник плюс пʼять заготовок.

@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Štandardné',
 	'quiz.pace.slow': 'Pomalé',
 	'quiz.pace.unlimited': 'Bez limitu',
-	'quiz.paceUnlimitedHint': 'Kolo trvá, kým neodpovedia všetci, no rýchlejšia odpoveď získa viac bodov.',
+	'quiz.paceUnlimitedHint':
+		'Kolo trvá, kým neodpovedia všetci, no rýchlejšia odpoveď získa viac bodov.',
 	'quiz.roundUnlimited': 'Bez časového limitu, no rýchlejšia odpoveď získa viac bodov',
 	'quiz.pause': 'Pozastaviť',
 	'quiz.pauseResume': 'Pokračovať',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Váš hlas bol započítaný',
 	'quiz.awayKick': 'Odstrániť',
 	'quiz.nextRound': 'Ďalšie kolo',
-	'quiz.waitingLeader': 'Čaká sa na hostiteľa, kým spustí novú hru.',
+	'quiz.waitingLeader': 'Čaká sa na hostiteľa, kým spustí novú hru.'
 } as const;

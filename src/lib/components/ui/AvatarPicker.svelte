@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { formatFont } from '$lib/i18n';
-	import { AVATAR_COLORS, AVATAR_ICONS, formatAvatar, parseAvatar } from '$lib/config/avatars';
+	import { formatFont } from '#lib/i18n/index.ts';
+	import { AVATAR_COLORS, AVATAR_ICONS, formatAvatar, parseAvatar } from '#lib/config/avatars.ts';
 	import Avatar from './Avatar.svelte';
 
 	/**

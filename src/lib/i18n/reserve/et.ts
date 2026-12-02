@@ -13,7 +13,8 @@ export const reserve = {
 	'reserve.origin.official': 'Osta seaduslikult',
 	'reserve.origin.black-market': 'Must turg',
 	'reserve.origin.rescue': 'Päästetud',
-	'reserve.origin.official.hint': 'Kallis ja seaduslik. Teda ei saa kunagi loodusesse tagasi lasta.',
+	'reserve.origin.official.hint':
+		'Kallis ja seaduslik. Teda ei saa kunagi loodusesse tagasi lasta.',
 	'reserve.origin.black-market.hint': 'Odav — sest keegi püüdis ta sinu jaoks loodusest.',
 	'reserve.origin.rescue.hint': 'Loom ei maksa midagi; maksad vaid transpordi eest.',
 	'reserve.staff': 'Personal',
@@ -96,7 +97,8 @@ export const reserve = {
 	'reserve.inReserve': 'Kaitsealal',
 	'reserve.inReserves': 'Kaitsealadel',
 	'reserve.inWild': 'Looduses',
-	'reserve.noVetWarning': 'Loomaarsti pole: loom võetakse vastu, kuid fond saab selle eest kriitikat.',
+	'reserve.noVetWarning':
+		'Loomaarsti pole: loom võetakse vastu, kuid fond saab selle eest kriitikat.',
 	'reserve.reject.no-such-species': 'Kaitseala ei võta seda liiki vastu.',
 	'reserve.reject.no-such-enclosure': 'Esmalt ehita aedik.',
 	'reserve.reject.enclosure-taken': 'See aedik on juba hõivatud.',
@@ -134,7 +136,8 @@ export const reserve = {
 	'reserve.goal.release': 'Vabasta loom loodusesse',
 	'reserve.reject.campaign-done': 'Täna on juba kampaania tehtud.',
 	'reserve.campaign': 'Sotsiaalmeediakampaania',
-	'reserve.campaignHint': 'Räägi inimestele kaitsealast. Loodusele ei anna midagi, kuid tõstab mainet.',
+	'reserve.campaignHint':
+		'Räägi inimestele kaitsealast. Loodusele ei anna midagi, kuid tõstab mainet.',
 	'reserve.toWin': 'Võiduni',
 	'reserve.contract.release': 'Vabasta kaks looma loodusesse',
 	'reserve.contract.heal': 'Ravitseda kolm looma terveks',
@@ -203,5 +206,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'See on aedikus juba olemas.',
 	'reserve.reject.water-nearby': 'Looduslik veekogu on sealsamas — kaevata pole vaja.',
 	'reserve.reject.bad-amount': 'See ei ole kehtiv söödakogus.',
-	'reserve.noHistory': 'Muudatusi veel pole.',
+	'reserve.noHistory': 'Muudatusi veel pole.'
 } as const;

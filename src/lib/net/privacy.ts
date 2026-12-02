@@ -1,6 +1,6 @@
 import { connect } from './firebase';
 import { setSearchable } from './account';
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * ПРИВАТНІСТЬ: три перемикачі, і кожен тримає ПРАВИЛО БАЗИ, а не екран.

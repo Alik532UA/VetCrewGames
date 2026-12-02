@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
-	import { t, formatFont } from '$lib/i18n';
-	import { loadAccountText } from '$lib/i18n/account';
-	import { settings } from '$lib/services/settings.svelte';
-	import { closeOnBackdrop } from '$lib/utils/closeOnBackdrop';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { loadAccountText } from '#lib/i18n/account/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { closeOnBackdrop } from '#lib/utils/closeOnBackdrop.ts';
 	import Avatar from './Avatar.svelte';
 	import AvatarPicker from './AvatarPicker.svelte';
 

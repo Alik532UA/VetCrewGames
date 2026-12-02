@@ -10,7 +10,7 @@ import { createRawSnippet } from 'svelte';
  * не кликати `onopen` — червоніє «перелік».
  */
 
-vi.mock('$lib/i18n', () => ({ t: (key: string) => key, formatFont: (s: string) => s }));
+vi.mock('#lib/i18n/index.ts', () => ({ t: (key: string) => key, formatFont: (s: string) => s }));
 
 const { default: ReviewPanel } = await import('./ReviewPanel.svelte');
 const { default: ReviewList } = await import('./ReviewList.svelte');
@@ -20,7 +20,9 @@ afterEach(() => cleanup());
 describe('рамка перегляду', () => {
 	it('каже, котре питання, і веде назад', async () => {
 		const onback = vi.fn();
-		const children = createRawSnippet(() => ({ render: () => '<p data-testid="board-text">дошка</p>' }));
+		const children = createRawSnippet(() => ({
+			render: () => '<p data-testid="board-text">дошка</p>'
+		}));
 		render(ReviewPanel, { props: { index: 2, total: 10, onback, children } });
 
 		expect(screen.getByRole('heading').textContent).toContain('review.question 3 review.of 10');

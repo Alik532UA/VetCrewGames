@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { flushSync } from 'svelte';
-import { LocalRoom } from '$lib/net/localRoom';
-import { rosterOf } from '$lib/utils/roster';
-import type { Member, RoomInfo } from '$lib/net/roomTypes';
+import { LocalRoom } from '#lib/net/localRoom.ts';
+import { rosterOf } from '#lib/utils/roster.ts';
+import type { Member, RoomInfo } from '#lib/net/roomTypes.ts';
 
 /**
  * «ЗНАЙДИ ПАРУ» ДЛЯ СЕСІЇ — адаптер і реакції, що доти жили в маршруті (аудит
@@ -15,12 +15,12 @@ import type { Member, RoomInfo } from '$lib/net/roomTypes';
  */
 
 const playerData = { awardOnline: vi.fn() };
-vi.mock('$lib/services/playerData.svelte', () => ({ playerData }));
-vi.mock('$lib/services/settings.svelte', () => ({ settings: { addScore: vi.fn() } }));
+vi.mock('#lib/services/playerData.svelte.ts', () => ({ playerData }));
+vi.mock('#lib/services/settings.svelte.ts', () => ({ settings: { addScore: vi.fn() } }));
 
 const { PairsMatch, PEEK_MS } = await import('./pairsMatch.svelte');
 const { PAIRS_PLAYERS, attachPairsPolicies, pairsGame } = await import('./pairsRoom.svelte');
-const { PAIRS_RULES_VERSION } = await import('$lib/config/roomRules');
+const { PAIRS_RULES_VERSION } = await import('#lib/config/roomRules.ts');
 
 const HOST = 'uid-host';
 const GUEST = 'uid-guest';
@@ -138,7 +138,11 @@ describe('реакції «Знайди пару»', () => {
  * «телефон серед присутніх».
  */
 describe('сітка на старті', () => {
-	const game = pairsGame({ listen: async () => () => {} } as never, () => 0.5, () => ({ pairs: 14, cols: 7 }));
+	const game = pairsGame(
+		{ listen: async () => () => {} } as never,
+		() => 0.5,
+		() => ({ pairs: 14, cols: 7 })
+	);
 	const member = (uid: string, compact?: boolean): Member =>
 		({ uid, name: uid, role: 'player', order: 1, ...(compact ? { compact } : {}) }) as Member;
 

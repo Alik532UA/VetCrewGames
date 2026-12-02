@@ -1,8 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { LANGUAGES } from '$lib/i18n/routing';
-import { loadAwaitedText } from '$lib/i18n/awaited';
-import { awaited as uk } from '$lib/i18n/awaited/uk';
+import { LANGUAGES } from '#lib/i18n/routing.ts';
+import { loadAwaitedText } from '#lib/i18n/awaited/index.ts';
+import { awaited as uk } from '#lib/i18n/awaited/uk.ts';
 
 /**
  * Паритет ЛІНИВОГО словника «вас чекають у грі».

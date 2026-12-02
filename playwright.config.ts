@@ -59,7 +59,9 @@ export default defineConfig({
 		 * Ціна: axe не побачить порушення, яке існує ЛИШЕ під анімацією. Це
 		 * свідомо — такі кадри не є станом сторінки, і їх оцінює око людини.
 		 */
-		reducedMotion: 'reduce'
+		contextOptions: {
+			reducedMotion: 'reduce'
+		}
 	},
 	projects: [
 		/*

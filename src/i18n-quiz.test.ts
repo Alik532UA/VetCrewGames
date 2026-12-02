@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { LANGUAGES } from '$lib/i18n/routing';
-import { loadQuizText } from '$lib/i18n/quiz';
-import { quiz as uk } from '$lib/i18n/quiz/uk';
+import { LANGUAGES } from '#lib/i18n/routing.ts';
+import { loadQuizText } from '#lib/i18n/quiz/index.ts';
+import { quiz as uk } from '#lib/i18n/quiz/uk.ts';
 
 /**
  * ПАРИТЕТ СЛОВНИКА ВІКТОРИНИ — бо `check:i18n` його більше не бачить.

@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { slide } from 'svelte/transition';
-	import { t, td, formatFont } from '$lib/i18n';
-	import type { HabitatView } from '$lib/controllers/habitatGame.svelte';
-	import type { HabitatMode } from '$lib/config/habitat-game';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
-	import { revealScroll } from '$lib/utils/revealScroll';
-	import { fitCaption } from '$lib/utils/fitCaption';
-	import { motionMs } from '$lib/utils/transitions';
-	import HabitatOptions from '$lib/components/HabitatOptions.svelte';
+	import { t, td, formatFont } from '#lib/i18n/index.ts';
+	import type { HabitatView } from '#lib/controllers/habitatGame.svelte.ts';
+	import type { HabitatMode } from '#lib/config/habitat-game.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
+	import { revealScroll } from '#lib/utils/revealScroll.ts';
+	import { fitCaption } from '#lib/utils/fitCaption.ts';
+	import { motionMs } from '#lib/utils/transitions.ts';
+	import HabitatOptions from '#lib/components/HabitatOptions.svelte';
 
 	/**
 	 * ДОШКА «Де живем?»: тварина, питання, варіанти, розбір відповіді.

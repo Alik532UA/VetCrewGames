@@ -41,7 +41,7 @@ const KEY = 'vetcrewgames_debug_mode';
 
 async function load(stored: string | null, dev: boolean) {
 	vi.resetModules();
-	vi.doMock('$app/environment', () => ({ browser: true, dev }));
+	vi.doMock('$app/env', () => ({ browser: true, dev }));
 	const store = makeStorage(stored === null ? {} : { [KEY]: stored });
 	vi.stubGlobal('localStorage', store);
 	const { debugMode, SHOW_PRESSES_PROD, HIDE_PRESSES } = await import('./debugMode.svelte');

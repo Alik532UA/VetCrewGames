@@ -1,10 +1,10 @@
-import { playerData } from '$lib/services/playerData.svelte';
-import { logService } from '$lib/services/logService.svelte';
-import { awayStamps, settledPresence, waitView, type WaitView } from '$lib/utils/awayWait';
-import { idlePatienceMs, idleView, type IdleView } from '$lib/utils/idleWait';
-import { gamesToConfig } from '$lib/config/quizOnline';
-import { nextGameSeed } from '$lib/utils/quizDeck';
-import { QUIZ_RULES_VERSION } from '$lib/config/roomRules';
+import { playerData } from '#lib/services/playerData.svelte.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
+import { awayStamps, settledPresence, waitView, type WaitView } from '#lib/utils/awayWait.ts';
+import { idlePatienceMs, idleView, type IdleView } from '#lib/utils/idleWait.ts';
+import { gamesToConfig } from '#lib/config/quizOnline.ts';
+import { nextGameSeed } from '#lib/utils/quizDeck.ts';
+import { QUIZ_RULES_VERSION } from '#lib/config/roomRules.ts';
 import { QuizMatch } from './quizMatch.svelte';
 import { QUIZ_MIN_PLAYERS, newQuizRoom } from './newRoom';
 import type { RoomGame } from './roomGame';

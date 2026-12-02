@@ -14,7 +14,9 @@ import { isTypingTarget } from './keyboard';
 
 /** Мінімальний елемент із `closest` — рівно те, що читає `isTypingTarget`. */
 function fakeTarget(matches: string | null): EventTarget {
-	return { closest: (selector: string) => (matches === selector ? {} : null) } as unknown as EventTarget;
+	return {
+		closest: (selector: string) => (matches === selector ? {} : null)
+	} as unknown as EventTarget;
 }
 
 const press = (over: Partial<KeyStroke> = {}): KeyStroke => ({ code: 'KeyR', ...over });
@@ -64,7 +66,11 @@ describe('серія натискань', () => {
 	it('НАБІР ТЕКСТУ не рахується: обробник висить на вікні', () => {
 		const onComplete = vi.fn();
 		const sequence = createKeySequence({ code: 'KeyR', threshold: 2, onComplete });
-		const inField = press({ target: fakeTarget('input, textarea, select, [contenteditable]:not([contenteditable="false"])') });
+		const inField = press({
+			target: fakeTarget(
+				'input, textarea, select, [contenteditable]:not([contenteditable="false"])'
+			)
+		});
 
 		sequence.handle(inField);
 		sequence.handle(inField);
@@ -100,7 +106,13 @@ describe('серія натискань', () => {
 		const sequence = createKeySequence({ code: 'KeyR', threshold: 5, onComplete: vi.fn() });
 
 		sequence.handle(press());
-		sequence.handle(press({ target: fakeTarget('input, textarea, select, [contenteditable]:not([contenteditable="false"])') }));
+		sequence.handle(
+			press({
+				target: fakeTarget(
+					'input, textarea, select, [contenteditable]:not([contenteditable="false"])'
+				)
+			})
+		);
 
 		expect(sequence.count).toBe(1);
 	});

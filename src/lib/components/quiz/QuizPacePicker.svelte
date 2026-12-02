@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { formatFont } from '$lib/i18n';
-	import SegmentedChoice from '$lib/components/ui/SegmentedChoice.svelte';
+	import { formatFont } from '#lib/i18n/index.ts';
+	import SegmentedChoice from '#lib/components/ui/SegmentedChoice.svelte';
 	import {
 		QUIZ_PACES,
 		ROUND_PACES,
 		type QuizPace,
 		type RoomPace,
 		type RoundPace
-	} from '$lib/config/quizOnline';
+	} from '#lib/config/quizOnline.ts';
 
 	/**
 	 * ШВИДКІСТЬ КІМНАТИ: час на раунд і час на перегляд відповіді — ОКРЕМО.

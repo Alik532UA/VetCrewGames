@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import { acceptsShortcut } from '$lib/services/keyboard';
-	import { SPEEDS, type Speed } from '$lib/controllers/reserve.svelte';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { acceptsShortcut } from '#lib/services/keyboard.ts';
+	import { SPEEDS, type Speed } from '#lib/controllers/reserve.svelte.ts';
 
 	/**
 	 * КЕРУВАННЯ ЧАСОМ: пауза, ×1, ×2, ×5 — і клавіші під ними.

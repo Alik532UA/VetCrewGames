@@ -2,10 +2,10 @@
 	import { Canvas } from '@threlte/core';
 	import { WebGLRenderer } from 'three';
 	import SceneBody from './SceneBody.svelte';
-	import type { ReserveBiome } from '$lib/reserve/species';
-	import type { Animal, Enclosure } from '$lib/reserve/types';
+	import type { ReserveBiome } from '#lib/reserve/species.ts';
+	import type { Animal, Enclosure } from '#lib/reserve/types.ts';
 	import type { MapView } from './mapView.svelte';
-	import { getGraphicsConfig } from '$lib/reserve/graphicsOptimizer';
+	import { getGraphicsConfig } from '#lib/reserve/graphicsOptimizer.ts';
 
 	/**
 	 * Обгортка сцени: полотно й розмір, більше нічого.

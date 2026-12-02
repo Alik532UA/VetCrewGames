@@ -1,5 +1,5 @@
 import { connect } from './firebase';
-import { logService } from '$lib/services/logService.svelte';
+import { logService } from '#lib/services/logService.svelte.ts';
 import { readMyProfile } from './account';
 import { leaveRoom } from './leave';
 

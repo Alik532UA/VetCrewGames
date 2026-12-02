@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'התחברות או הרשמה',
-	'account.infoFriends': 'חברים פירושו מעקב הדדי, לכן שני הצדדים זקוקים לחשבון. הכינוי והסמל נקבעים לאחר ההתחברות, בפרופיל.',
-	'account.infoSignIn': 'התחברות לחשבון קיים פותחת את אותו חשבון — שמו, הכינוי שלו וחבריו. הניקוד והשיאים מדפדפן זה מתווספים אליו; חדרים פתוחים שהופעלו לפני ההתחברות אינם מועברים לחשבון.',
-	'account.infoRegister': 'הרשמה אינה מתחילה מחדש. נשארים אותו שחקן, הניקוד שנצבר נשמר עמכם — ומאותו רגע הוא נשמר בחשבון, כך שניתן לפתוח אותו במכשירים אחרים.',
-	'account.infoWhy': 'הכול עובד ללא חשבון: משחק, יצירת חדרים וצבירת ניקוד. אולם במצב כזה הניקוד והשיאים נשמרים רק בדפדפן זה — ונמחקים יחד עם הנתונים שלו.',
+	'account.infoFriends':
+		'חברים פירושו מעקב הדדי, לכן שני הצדדים זקוקים לחשבון. הכינוי והסמל נקבעים לאחר ההתחברות, בפרופיל.',
+	'account.infoSignIn':
+		'התחברות לחשבון קיים פותחת את אותו חשבון — שמו, הכינוי שלו וחבריו. הניקוד והשיאים מדפדפן זה מתווספים אליו; חדרים פתוחים שהופעלו לפני ההתחברות אינם מועברים לחשבון.',
+	'account.infoRegister':
+		'הרשמה אינה מתחילה מחדש. נשארים אותו שחקן, הניקוד שנצבר נשמר עמכם — ומאותו רגע הוא נשמר בחשבון, כך שניתן לפתוח אותו במכשירים אחרים.',
+	'account.infoWhy':
+		'הכול עובד ללא חשבון: משחק, יצירת חדרים וצבירת ניקוד. אולם במצב כזה הניקוד והשיאים נשמרים רק בדפדפן זה — ונמחקים יחד עם הנתונים שלו.',
 	'account.infoOpen': 'כיצד פועל החשבון',
 	'account.signIn': 'התחברות',
 	'account.register': 'הרשמה',
@@ -21,7 +25,8 @@ export const account: Record<string, string> = {
 	'account.gameName': 'שם במשחק',
 	'account.gameNameHint': 'כך שחקנים אחרים רואים אותך — בחדר ובטבלת המובילים.',
 	'account.handle': 'כינוי לחיפוש (handle@)',
-	'account.handleHint': 'אותיות לטיניות קטנות, ספרות וקווים תחתונים; בין 3 ל-20 תווים. כך חברים ימצאו אותך — השם במשחק אינו מספיק, מכיוון שאינו ייחודי.',
+	'account.handleHint':
+		'אותיות לטיניות קטנות, ספרות וקווים תחתונים; בין 3 ל-20 תווים. כך חברים ימצאו אותך — השם במשחק אינו מספיק, מכיוון שאינו ייחודי.',
 	'account.handleTaken': 'הכינוי הזה כבר תפוס.',
 	'account.errorNameEmpty': 'שם השחקן ריק — הוא מוצג לאחרים, ולכן אינו יכול להישאר ריק.',
 	'account.errorHandleShape': 'הכינוי קצר מדי — לפחות שלושה תווים.',
@@ -36,7 +41,7 @@ export const account: Record<string, string> = {
 	'account.avatarColor.blue': 'כחול',
 	'account.avatarColor.navy': 'כחול נייבי',
 	'account.avatarColor.violet': 'סגול',
-	'account.avatarColor.magenta': 'מג\'נטה',
+	'account.avatarColor.magenta': "מג'נטה",
 	'account.avatarColor.pink': 'ורוד',
 	'account.avatarColor.slate': 'אפור צפחה',
 	'account.avatarIcon.cat': 'חתול',
@@ -91,7 +96,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'חיפוש מדינה',
 	'account.countryNotFound': 'לא נמצא דבר',
 	'account.privacyTitle': 'פרטיות',
-	'account.privacyHint': 'מתגים אלה מנוהלים ישירות במסד הנתונים: מה שכבוי כאן מוסתר מכולם, ולא רק במסך זה.',
+	'account.privacyHint':
+		'מתגים אלה מנוהלים ישירות במסד הנתונים: מה שכבוי כאן מוסתר מכולם, ולא רק במסך זה.',
 	'account.privacy.search': 'הצג אותי בחיפוש',
 	'account.privacy.follow': 'אפשר לאחרים לעקוב אחריי',
 	'account.privacy.board': 'הצג אותי בטבלת המובילים',
@@ -110,9 +116,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'הסיסמה שונתה בהצלחה.',
 	'account.passwordGoogle': 'ההתחברות נעשית דרך Google — אין צורך בסיסמה נפרדת כאן.',
 	'account.deleteTitle': 'מחיקת חשבון',
-	'account.deleteHint': 'לא ניתן לבטל מחיקה: הפרופיל, הכינוי, המעקבים, הניקוד והשיאים יימחקו לצמיתות.',
+	'account.deleteHint':
+		'לא ניתן לבטל מחיקה: הפרופיל, הכינוי, המעקבים, הניקוד והשיאים יימחקו לצמיתות.',
 	'account.deletePassword': 'סיסמה לאישור',
 	'account.deleteConfirm': 'כן, למחוק',
 	'account.deleteCancel': 'ביטול',
-	'account.errorPasswordNeeded': 'נדרשת סיסמה לאישור הפעולה.',
+	'account.errorPasswordNeeded': 'נדרשת סיסמה לאישור הפעולה.'
 };

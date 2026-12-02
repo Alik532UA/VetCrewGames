@@ -56,15 +56,18 @@ export const reserve: Record<string, string> = {
 	'reserve.news.hunger': 'Ktoś nie dostał paszy. Kupuj porcje ze spiżarni.',
 	'reserve.news.contractOffered': 'Pojawiło się zadanie od darczyńców.',
 	'reserve.news.contractDone': 'Zadanie wykonane – nagroda przyznana.',
-	'reserve.news.contractVoid': 'Sponsor wycofał się z zadania: jego warunek nie może być już spełniony.',
+	'reserve.news.contractVoid':
+		'Sponsor wycofał się z zadania: jego warunek nie może być już spełniony.',
 	'reserve.news.contractMissed': 'Termin wykonania zadania minął – reputacja spadła.',
 	'reserve.news.offerExpired': 'Darczyńcy nie czekali na odpowiedź i odeszli.',
-	'reserve.news.collapse': 'Fundusz przestał działać: „Korzyść dla planety” zbyt długo był negatywny.',
+	'reserve.news.collapse':
+		'Fundusz przestał działać: „Korzyść dla planety” zbyt długo był negatywny.',
 	'reserve.milestone': 'Punkt orientacyjny! Rezerwat zrobił jeszcze więcej dobrego dla planety.',
 	'reserve.newGame': 'Zacznij od nowa',
 	'reserve.saveBroken': 'Nie udało się odczytać zapisu — rozpoczęto nową partię.',
 	'reserve.saveFuture': 'Zapisz z nowszej wersji gry. Odśwież stronę.',
-	'reserve.saveFailed': 'Partia nie została zapisana: Przeglądarka nie pozwala na dostęp do pamięci.',
+	'reserve.saveFailed':
+		'Partia nie została zapisana: Przeglądarka nie pozwala na dostęp do pamięci.',
 	'reserve.reject.no-money': 'Nie ma wystarczającej ilości pieniędzy.',
 	'reserve.reject.subsidy-mode': 'Dopóki budżet jest na minusie, nie da się go zwiększać.',
 	'reserve.reject.not-healthy': 'Zwierzę jeszcze nie wyzdrowiało.',
@@ -96,7 +99,8 @@ export const reserve: Record<string, string> = {
 	'reserve.inReserve': 'W rezerwie',
 	'reserve.inReserves': 'W rezerwach',
 	'reserve.inWild': 'Na wolności',
-	'reserve.noVetWarning': 'Weterynarza nie ma: zwierzę zostanie zabrane, ale fundacja będzie za to krytykowana.',
+	'reserve.noVetWarning':
+		'Weterynarza nie ma: zwierzę zostanie zabrane, ale fundacja będzie za to krytykowana.',
 	'reserve.reject.no-such-species': 'Rezerwat nie akceptuje tego gatunku.',
 	'reserve.reject.no-such-enclosure': 'Najpierw zbuduj obudowę.',
 	'reserve.reject.enclosure-taken': 'To osiedle jest już zajęte.',
@@ -203,5 +207,5 @@ export const reserve: Record<string, string> = {
 	'reserve.reject.already-equipped': 'Jest już w obudowie.',
 	'reserve.reject.water-nearby': 'W pobliżu jest naturalna woda - nie ma sensu kopać.',
 	'reserve.reject.bad-amount': 'Nie ma tak dużo paszy.',
-	'reserve.noHistory': 'Nie było jeszcze żadnych zmian.',
+	'reserve.noHistory': 'Nie było jeszcze żadnych zmian.'
 };

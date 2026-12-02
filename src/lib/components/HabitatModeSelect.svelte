@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { Globe2, Trees } from 'lucide-svelte';
 	import { fade } from 'svelte/transition';
-	import { t, formatFont } from '$lib/i18n';
-	import { langPath, type Language } from '$lib/i18n/routing';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { langPath, type Language } from '#lib/i18n/routing.ts';
 
 	/**
 	 * Стартовий екран гри «Де живем?»: вибір підрежиму (концепція, гра 3).

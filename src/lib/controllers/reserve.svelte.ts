@@ -1,10 +1,17 @@
-import { createReserve, dayOf, execute, residents, sitesOf, tick } from '$lib/reserve/simulation';
-import type { CommandResult, ReserveCommand, ReserveState } from '$lib/reserve/types';
-import { loadReserve, saveReserve } from '$lib/services/reserveSave';
-import type { RestoreFailure } from '$lib/reserve/save';
-import type { ReserveBiome } from '$lib/reserve/species';
-import type { ReserveEvent } from '$lib/reserve/events';
-import { logService } from '$lib/services/logService.svelte';
+import {
+	createReserve,
+	dayOf,
+	execute,
+	residents,
+	sitesOf,
+	tick
+} from '#lib/reserve/simulation.ts';
+import type { CommandResult, ReserveCommand, ReserveState } from '#lib/reserve/types.ts';
+import { loadReserve, saveReserve } from '#lib/services/reserveSave.ts';
+import type { RestoreFailure } from '#lib/reserve/save.ts';
+import type { ReserveBiome } from '#lib/reserve/species.ts';
+import type { ReserveEvent } from '#lib/reserve/events.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
 
 /**
  * Партія заповідника в рунах: місток між чистою симуляцією й екраном.

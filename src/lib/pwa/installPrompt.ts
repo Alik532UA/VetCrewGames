@@ -1,7 +1,7 @@
-import { browser } from '$app/environment';
-import { isStandalone } from '$lib/services/fullscreen.svelte';
-import { logService } from '$lib/services/logService.svelte';
-import { storage } from '$lib/services/storage';
+import { browser } from '$app/env';
+import { isStandalone } from '#lib/services/fullscreen.svelte.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
+import { storage } from '#lib/services/storage.ts';
 
 /**
  * ВСТАНОВЛЕННЯ ОДНИМ НАТИСКОМ — там, де браузер це дає (прохання автора 2026-09-29).
@@ -79,11 +79,16 @@ export async function isAppAlreadyInstalled(): Promise<boolean> {
 	if (!browser) return false;
 	if (isStandalone()) return true;
 
-	if ('getInstalledRelatedApps' in navigator && typeof navigator.getInstalledRelatedApps === 'function') {
+	if (
+		'getInstalledRelatedApps' in navigator &&
+		typeof navigator.getInstalledRelatedApps === 'function'
+	) {
 		try {
 			const apps = await (
 				navigator as Navigator & {
-					getInstalledRelatedApps: () => Promise<Array<{ id?: string; platform?: string; url?: string }>>;
+					getInstalledRelatedApps: () => Promise<
+						Array<{ id?: string; platform?: string; url?: string }>
+					>;
 				}
 			).getInstalledRelatedApps();
 			if (apps && apps.length > 0) return true;
@@ -98,4 +103,3 @@ export async function isAppAlreadyInstalled(): Promise<boolean> {
 
 	return false;
 }
-

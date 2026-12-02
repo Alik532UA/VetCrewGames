@@ -11,8 +11,8 @@ import { describe, expect, it, vi } from 'vitest';
  */
 const probe = vi.hoisted(() => ({ constructions: 0 }));
 
-vi.mock('$lib/utils/seededRandom', async (importOriginal) => {
-	const actual = await importOriginal<typeof import('$lib/utils/seededRandom')>();
+vi.mock('#lib/utils/seededRandom.ts', async (importOriginal) => {
+	const actual = await importOriginal<typeof import('#lib/utils/seededRandom.ts')>();
 	return {
 		...actual,
 		seededRandom: (seed: number) => {
@@ -22,7 +22,7 @@ vi.mock('$lib/utils/seededRandom', async (importOriginal) => {
 	};
 });
 import { roll } from './roll';
-import { seededRandom } from '$lib/utils/seededRandom';
+import { seededRandom } from '#lib/utils/seededRandom.ts';
 import type { ReserveState } from './types';
 
 /**

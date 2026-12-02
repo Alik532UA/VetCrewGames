@@ -1,12 +1,9 @@
-import { withRoom, withoutRoom } from '$lib/utils/roomUrl';
-import { announceFrom } from '$lib/utils/crossGame';
+import { withRoom, withoutRoom } from '#lib/utils/roomUrl.ts';
+import { announceFrom } from '#lib/utils/crossGame.ts';
 import type { RoomPlace } from './roomGame';
 
 /** Крок в історії — `goto` із `$app/navigation`, переданий сторінкою. */
-export type Navigate = (
-	url: URL,
-	options: { noScroll: boolean; keepFocus: boolean; replaceState?: boolean }
-) => Promise<void>;
+export type Navigate = (url: URL, options: { reset: boolean; replace?: boolean }) => Promise<void>;
 
 /**
  * КУДИ ВЕДУТЬ ДВЕРІ — шляхи з мовою сторінки (`langPath`), бо лише сторінка її знає.
@@ -38,13 +35,16 @@ export interface PlaceRoutes {
  * адресу, з якої сторінка саме пішла сама.
  */
 export function roomPlace(
-	url: () => URL,
+	url: () =>
+		| URL
+		| { readonly searchParams: { get(name: string): string | null }; readonly href: string },
 	navigate: Navigate,
 	browser: boolean,
 	routes: PlaceRoutes
 ): RoomPlace {
-	const step = { noScroll: true, keepFocus: true };
-	const replace = { ...step, replaceState: true };
+	const step = { reset: false };
+	const replace = { ...step, replace: true };
+	const currentUrl = () => new URL(url().href);
 	const param = (name: string) => (browser ? url().searchParams.get(name) : null);
 	/*
 	 * КУДИ ВИХОДИМО, коли це вже названо (`exit(to)`). Господар, що закрив кімнату кнопкою
@@ -60,31 +60,32 @@ export function roomPlace(
 			if (!browser) return;
 			// Адреса з наміром (`?create`, `?from`) свою справу зробила — ЗАМІНОЮ: «назад» із
 			// кімнати не мусить вертати на неї, бо двері створили б ще одну кімнату.
-			const intent = url().searchParams.has('create') || url().searchParams.has('from');
-			await navigate(withRoom(url(), code), intent ? replace : step);
+			const current = currentUrl();
+			const intent = current.searchParams.has('create') || current.searchParams.has('from');
+			await navigate(withRoom(current, code), intent ? replace : step);
 		},
 		exit: (to) => {
 			if (to) leavingTo = to;
 			return leavingTo
-				? navigate(new URL(leavingTo, url()), replace)
-				: navigate(withoutRoom(url()), step);
+				? navigate(new URL(leavingTo, currentUrl()), replace)
+				: navigate(withoutRoom(currentUrl()), step);
 		},
-		announce: (code) => announceFrom(url(), code),
+		announce: (code) => announceFrom(currentUrl(), code),
 		creating: () => {
 			const wanted = param('create');
 			return wanted === 'friends' ? true : wanted === 'everyone' ? false : null;
 		},
 		choosing: () => param('from') !== null && param('create') === null,
-		hub: () => navigate(new URL(routes.hub(), url()), replace),
+		hub: () => navigate(new URL(routes.hub(), currentUrl()), replace),
 		recreate: (isPrivate) => {
-			const next = withoutRoom(url());
+			const next = withoutRoom(currentUrl());
 			next.searchParams.set('create', isPrivate ? 'friends' : 'everyone');
 			return navigate(next, replace);
 		},
 		elsewhere: (gameId, code) => {
 			const path = routes.game(gameId);
 			if (path === null) return false;
-			const next = new URL(path, url());
+			const next = new URL(path, currentUrl());
 			next.searchParams.set('room', code);
 			// Людина вже вирішила зайти — вікна «вас запросили» на тій сторінці їй не треба.
 			next.searchParams.set('move', '1');

@@ -1,10 +1,10 @@
-import { randomFor } from '$lib/utils/seededRandom';
-import { getNextQuestion, questionById, type GameQuestion } from '$lib/config/myth-game';
-import { playerData } from '$lib/services/playerData.svelte';
-import { GAME_ID } from '$lib/config/menu-games';
-import { maxSessionPoints, roundPoints } from '$lib/config/scoring';
-import { storage } from '$lib/services/storage';
-import type { RoundOutcome } from '$lib/types/game';
+import { randomFor } from '#lib/utils/seededRandom.ts';
+import { getNextQuestion, questionById, type GameQuestion } from '#lib/config/myth-game.ts';
+import { playerData } from '#lib/services/playerData.svelte.ts';
+import { GAME_ID } from '#lib/config/menu-games.ts';
+import { maxSessionPoints, roundPoints } from '#lib/config/scoring.ts';
+import { storage } from '#lib/services/storage.ts';
+import type { RoundOutcome } from '#lib/types/game.ts';
 
 /**
  * Стан гри «Правда чи міф?».

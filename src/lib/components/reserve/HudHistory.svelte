@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import type { JournalDay, JournalNote, MetricSet } from '$lib/reserve/types';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import type { JournalDay, JournalNote, MetricSet } from '#lib/reserve/types.ts';
 
 	/**
 	 * Історія одного показника: коли, на скільки — і ЗА ЩО.

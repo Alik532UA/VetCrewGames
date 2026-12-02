@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Logga in eller registrera dig',
-	'account.infoFriends': 'Vänner innebär att ni följer varandra, så båda behöver ett konto. Användarnamn och avatar ställs in i profilen efter inloggning.',
-	'account.infoSignIn': 'När du loggar in på ett befintligt konto öppnas det kontot – dess namn, användarnamn och vänner. Poäng och rekord från den här webbläsaren läggs till; oavslutade rum som påbörjats före inloggningen flyttas inte över till kontot.',
-	'account.infoRegister': 'Att registrera sig innebär inte att du börjar om. Du förblir samma spelare, dina poäng finns kvar – och från och med då sparas allt på kontot så att det kan öppnas på dina andra enheter.',
-	'account.infoWhy': 'Allt fungerar utan ett konto: spela, skapa rum och samla poäng. Men då sparas poäng och rekord endast i den här webbläsaren – och försvinner tillsammans med dess data.',
+	'account.infoFriends':
+		'Vänner innebär att ni följer varandra, så båda behöver ett konto. Användarnamn och avatar ställs in i profilen efter inloggning.',
+	'account.infoSignIn':
+		'När du loggar in på ett befintligt konto öppnas det kontot – dess namn, användarnamn och vänner. Poäng och rekord från den här webbläsaren läggs till; oavslutade rum som påbörjats före inloggningen flyttas inte över till kontot.',
+	'account.infoRegister':
+		'Att registrera sig innebär inte att du börjar om. Du förblir samma spelare, dina poäng finns kvar – och från och med då sparas allt på kontot så att det kan öppnas på dina andra enheter.',
+	'account.infoWhy':
+		'Allt fungerar utan ett konto: spela, skapa rum och samla poäng. Men då sparas poäng och rekord endast i den här webbläsaren – och försvinner tillsammans med dess data.',
 	'account.infoOpen': 'Hur kontot fungerar',
 	'account.signIn': 'Logga in',
 	'account.register': 'Registrera dig',
@@ -21,7 +25,8 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Namn i spelet',
 	'account.gameNameHint': 'Så här ser andra dig – i rummet och på topplistan.',
 	'account.handle': '@användarnamn för sökning',
-	'account.handleHint': 'Små latinska bokstäver, siffror och understreck; 3 till 20 tecken. Det är med detta som vänner hittar dig – namnet i spelet räcker inte eftersom det inte är unikt.',
+	'account.handleHint':
+		'Små latinska bokstäver, siffror och understreck; 3 till 20 tecken. Det är med detta som vänner hittar dig – namnet i spelet räcker inte eftersom det inte är unikt.',
 	'account.handleTaken': 'Det användarnamnet är redan upptaget.',
 	'account.errorNameEmpty': 'Namnet är tomt – det är vad andra ser, så det kan inte lämnas tomt.',
 	'account.errorHandleShape': 'Användarnamnet är för kort – minst tre tecken.',
@@ -80,7 +85,8 @@ export const account: Record<string, string> = {
 	'account.resetSent': 'Om den e-postadressen finns är meddelandet redan på väg.',
 	'account.google': 'Fortsätt med Google',
 	'account.or': 'eller',
-	'account.errorGoogleOff': 'Inloggning med Google är inte aktiverad ännu. Använd e-post i stället.',
+	'account.errorGoogleOff':
+		'Inloggning med Google är inte aktiverad ännu. Använd e-post i stället.',
 	'account.regionEurope': 'Europa',
 	'account.regionAsia': 'Asien',
 	'account.regionAfrica': 'Afrika',
@@ -91,7 +97,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Sök land',
 	'account.countryNotFound': 'Inget hittades',
 	'account.privacyTitle': 'Sekretess',
-	'account.privacyHint': 'Dessa inställningar styrs direkt av databasen: det som är inaktiverat här döljs för alla, inte bara på den här skärmen.',
+	'account.privacyHint':
+		'Dessa inställningar styrs direkt av databasen: det som är inaktiverat här döljs för alla, inte bara på den här skärmen.',
 	'account.privacy.search': 'Visa mig i sökningar',
 	'account.privacy.follow': 'Låt andra följa mig',
 	'account.privacy.board': 'Visa mig på topplistan',
@@ -101,7 +108,8 @@ export const account: Record<string, string> = {
 	'account.boardAll': 'Alla',
 	'account.boardFriends': 'Vänner',
 	'account.boardEmpty': 'Tomt: topplistan startar vid {score} poäng.',
-	'account.boardNoFriends': 'Vänner visas här – personer ni följer varandra med som redan har fått poäng.',
+	'account.boardNoFriends':
+		'Vänner visas här – personer ni följer varandra med som redan har fått poäng.',
 	'account.errorNotAllowed': 'Inte tillåtet – den här personen kan ha stängt av följare.',
 	'account.securityTitle': 'Lösenord och borttagning',
 	'account.passwordCurrent': 'Nuvarande lösenord',
@@ -110,9 +118,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Lösenordet har ändrats.',
 	'account.passwordGoogle': 'Du loggar in med Google – det finns inget separat lösenord här.',
 	'account.deleteTitle': 'Ta bort konto',
-	'account.deleteHint': 'Borttagningen kan inte ångras: profil, användarnamn, följningar, poäng och rekord försvinner helt.',
+	'account.deleteHint':
+		'Borttagningen kan inte ångras: profil, användarnamn, följningar, poäng och rekord försvinner helt.',
 	'account.deletePassword': 'Lösenord för att bekräfta',
 	'account.deleteConfirm': 'Ja, ta bort',
 	'account.deleteCancel': 'Avbryt',
-	'account.errorPasswordNeeded': 'Ett lösenord krävs för att bekräfta.',
+	'account.errorPasswordNeeded': 'Ett lösenord krävs för att bekräfta.'
 };

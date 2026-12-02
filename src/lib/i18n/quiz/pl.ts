@@ -22,7 +22,8 @@ export const quiz: Record<string, string> = {
 	'quiz.pace.normal': 'Standardowe',
 	'quiz.pace.slow': 'powoli',
 	'quiz.pace.unlimited': 'Nieograniczony',
-	'quiz.paceUnlimitedHint': 'Runda trwa, dopóki wszyscy nie udzielą odpowiedzi, ale szybsza odpowiedź zapewnia więcej punktów.',
+	'quiz.paceUnlimitedHint':
+		'Runda trwa, dopóki wszyscy nie udzielą odpowiedzi, ale szybsza odpowiedź zapewnia więcej punktów.',
 	'quiz.roundUnlimited': 'Czas nie jest ograniczony, ale szybsza odpowiedź daje więcej punktów',
 	'quiz.pause': 'pauza',
 	'quiz.pauseResume': 'Kontynuuj',
@@ -30,5 +31,5 @@ export const quiz: Record<string, string> = {
 	'quiz.awayVoted': 'Twój głos jest liczony',
 	'quiz.awayKick': 'Wyklucz',
 	'quiz.nextRound': 'Następna runda',
-	'quiz.waitingLeader': 'Czekamy, aż lider założy nową partię.',
+	'quiz.waitingLeader': 'Czekamy, aż lider założy nową partię.'
 };

@@ -26,23 +26,33 @@ export const animals = {
 	'animal.peacock': 'Pav',
 	'animal.rhino': 'Nosorog',
 	'animal.spider': 'Pajek',
-	'fact.chicken': 'Na Zemlji je več kokoši kot katerih koli drugih ptic. Na vsakega človeka pridejo približno štiri kokoši.',
+	'fact.chicken':
+		'Na Zemlji je več kokoši kot katerih koli drugih ptic. Na vsakega človeka pridejo približno štiri kokoši.',
 	'fact.cow': 'Krave imajo najboljše prijatelje in doživljajo stres, kadar so ločene.',
-	'fact.dog': 'Psi lahko razumejo do 250 besed in kretnjo ter dosegajo inteligenco dvoletnega otroka.',
+	'fact.dog':
+		'Psi lahko razumejo do 250 besed in kretnjo ter dosegajo inteligenco dvoletnega otroka.',
 	'fact.cat': 'Mačke prespijo 70 % svojega življenja — to je približno 13 do 16 ur na dan.',
 	'fact.rat': 'Podgane se smejijo, kadar jih žgečkamo, in veselje izražajo z ultrazvokom.',
 	'fact.sparrow': 'Vrabci živijo ob ljudeh že več kot 10.000 let.',
 	'fact.ant': 'Skupna masa vseh mravelj na Zemlji je približno enaka skupni masi vseh ljudi.',
-	'fact.elephant': 'Sloni so edine živali, ki ne morejo skakati, lahko pa plavajo na dolge razdalje.',
-	'fact.tiger': 'Tigrov vzorec prog je edinstven kot človeški prstni odtis — nobena dva nista enaka.',
-	'fact.penguin': 'Cesarski pingvini se lahko potopijo do globine 500 metrov in zadržijo dih do 20 minut.',
+	'fact.elephant':
+		'Sloni so edine živali, ki ne morejo skakati, lahko pa plavajo na dolge razdalje.',
+	'fact.tiger':
+		'Tigrov vzorec prog je edinstven kot človeški prstni odtis — nobena dva nista enaka.',
+	'fact.penguin':
+		'Cesarski pingvini se lahko potopijo do globine 500 metrov in zadržijo dih do 20 minut.',
 	'fact.bee': 'Ena čebela v svojem celotnem življenju prirela le za 1/12 čajne žličke medu.',
-	'fact.panda': 'Pande se prehranjujejo z bambusom do 14 ur na dan in ga lahko zaužijejo do 38 kg na dan.',
-	'fact.wolf': 'Volkovi lahko tečejo s hitrostjo do 60 km/h in v eni noči med iskanjem hrane prepotujejo do 30 km.',
-	'fact.dolphin': 'Delfini spijo z enim odprtim očesom — ena polovica možganov spi, medtem ko druga ostaja na preži.',
+	'fact.panda':
+		'Pande se prehranjujejo z bambusom do 14 ur na dan in ga lahko zaužijejo do 38 kg na dan.',
+	'fact.wolf':
+		'Volkovi lahko tečejo s hitrostjo do 60 km/h in v eni noči med iskanjem hrane prepotujejo do 30 km.',
+	'fact.dolphin':
+		'Delfini spijo z enim odprtim očesom — ena polovica možganov spi, medtem ko druga ostaja na preži.',
 	'fact.parrot': 'Nekatere papige lahko živijo več kot 80 let in se naučijo več kot 100 besed.',
-	'fact.alligator': 'Aligatorji obstajajo že več kot 150 milijonov let in so preživeli celo dinozavre.',
-	'fact.chameleon': 'Kameleoni ne spreminjajo barve le zaradi kamuflaže, temveč tudi za uravnavanje telesne temperature in izražanje razpoloženja.',
+	'fact.alligator':
+		'Aligatorji obstajajo že več kot 150 milijonov let in so preživeli celo dinozavre.',
+	'fact.chameleon':
+		'Kameleoni ne spreminjajo barve le zaradi kamuflaže, temveč tudi za uravnavanje telesne temperature in izražanje razpoloženja.',
 	'fact.giraffe': 'Žirafin jezik je modre barve in lahko meri do 50 cm v dolžino.',
 	'fact.jellyfish': 'Meduze sestavlja 95 % vode in nimajo možganov, srca ali krvi.',
 	'fact.kangaroo': 'Kenguruji ne morejo hoditi vzvratno.',
@@ -51,7 +61,8 @@ export const animals = {
 	'fact.monkey': 'Opice znajo uporabljati orodja, na primer kamne za drobljenje oreščkov.',
 	'fact.panther': 'Črni panter ni samostojna vrsta, temveč leopard ali jaguar z melanizmom.',
 	'fact.peacock': 'Samo samci pavov imajo pisana repna peresa.',
-	'fact.rhino': 'Nosorogov rog je zgrajen iz keratina — enake beljakovine, kot jo najdemo v naših laseh in nohtih.',
+	'fact.rhino':
+		'Nosorogov rog je zgrajen iz keratina — enake beljakovine, kot jo najdemo v naših laseh in nohtih.',
 	'fact.spider': 'Nit pajčevine, ki bi bila enako debela kot človeški las, je močnejša od jekla.',
 	'animal.blue_whale': 'Sinji kit',
 	'animal.deer': 'Jelen',
@@ -65,18 +76,27 @@ export const animals = {
 	'animal.seal': 'Tjuljen',
 	'animal.stork': 'Štorklja',
 	'animal.turtle': 'Želva',
-	'fact.blue_whale': 'Sinji kit je največja znana žival, ki je kdajkoli živela, njegov jezik pa tehta toliko kot cel slon.',
-	'fact.deer': 'Jelenje rogovje odpade in znova zraste vsako leto ter velja za eno najhitreje rastočih tkiv v živalskem kraljestvu.',
-	'fact.falcon': 'Sokol selec je najhitrejša žival na svetu, saj med lovskim strmoglavim letom doseže hitrosti nad 380 km/h (240 mph).',
+	'fact.blue_whale':
+		'Sinji kit je največja znana žival, ki je kdajkoli živela, njegov jezik pa tehta toliko kot cel slon.',
+	'fact.deer':
+		'Jelenje rogovje odpade in znova zraste vsako leto ter velja za eno najhitreje rastočih tkiv v živalskem kraljestvu.',
+	'fact.falcon':
+		'Sokol selec je najhitrejša žival na svetu, saj med lovskim strmoglavim letom doseže hitrosti nad 380 km/h (240 mph).',
 	'fact.frog': 'Žabe vsrkavajo vodo skozi kožo, zato jim vode ni treba piti.',
-	'fact.hippo': 'Povodni konji izločajo rdečkasto, oljnato tekočino, imenovano »krvavi znoj«, ki deluje kot naravna zaščita pred soncem.',
-	'fact.leopard': 'Leopardi so izjemno močni in lahko v krošnje dreves zvlečejo plen, ki je precej težji od njih samih.',
-	'fact.lizard': 'Mnogi kuščarji lahko ob napadu plenilca odvržejo rep, ki jim pozneje znova zraste.',
+	'fact.hippo':
+		'Povodni konji izločajo rdečkasto, oljnato tekočino, imenovano »krvavi znoj«, ki deluje kot naravna zaščita pred soncem.',
+	'fact.leopard':
+		'Leopardi so izjemno močni in lahko v krošnje dreves zvlečejo plen, ki je precej težji od njih samih.',
+	'fact.lizard':
+		'Mnogi kuščarji lahko ob napadu plenilca odvržejo rep, ki jim pozneje znova zraste.',
 	'fact.ostrich': 'Nojevo oko je večje od njegovih celotnih možganov.',
 	'fact.owl': 'Sove lahko zasučejo glavo do 270 stopinj, saj imajo v vratu dodatna vretenca.',
-	'fact.seal': 'Nekateri tjulnji lahko spijo pod vodo in se na kratko predramijo le toliko, da zajamejo zrak, ne da bi se povsem zbudili.',
-	'fact.stork': 'Štorklje nimajo glasilk, zato se sporazumevajo predvsem s trkanjem oziroma klepetanjem s kljunom.',
-	'fact.turtle': 'Želve so ena najstarejših skupin plazilcev na svetu, saj obstajajo že več kot 200 milijonov let.',
+	'fact.seal':
+		'Nekateri tjulnji lahko spijo pod vodo in se na kratko predramijo le toliko, da zajamejo zrak, ne da bi se povsem zbudili.',
+	'fact.stork':
+		'Štorklje nimajo glasilk, zato se sporazumevajo predvsem s trkanjem oziroma klepetanjem s kljunom.',
+	'fact.turtle':
+		'Želve so ena najstarejših skupin plazilcev na svetu, saj obstajajo že več kot 200 milijonov let.',
 	'animal.antelope': 'Antilopa',
 	'animal.armadillo': 'Pasavec',
 	'animal.axolotl': 'Aksolotl',
@@ -136,37 +156,55 @@ export const animals = {
 	'fact.dodo': 'Dodo je bil neleteči ptič, endemit otoka Mavricij, ki je izumrl v 17. stoletju.',
 	'fact.duck': 'Race imajo nepremočljivo perje, ki jih ohranja suhe celo med potapljanjem.',
 	'fact.eagle': 'Orli imajo do osemkrat ostrejši vid kot ljudje.',
-	'fact.flamingo': 'Flamingi so rožnate barve zaradi beta-karotena v svoji prehrani, sestavljeni iz rakcev in alg.',
+	'fact.flamingo':
+		'Flamingi so rožnate barve zaradi beta-karotena v svoji prehrani, sestavljeni iz rakcev in alg.',
 	'fact.fox': 'Lisice si pri lovu pomagajo z zaznavanjem Zemljinega magnetnega polja.',
-	'fact.giant_anteater': 'Veliki mravljinčarji nimajo zob; s svojim dolgim, lepljivim jezikom lahko ulovijo do 30.000 mravelj na dan.',
-	'fact.goose': 'Gosi med letenjem v klinasti formaciji (V) gagajo, da spodbudijo vodilne ptice k ohranjanju hitrosti.',
-	'fact.hamster': 'Hrčki imajo raztegljive lične vrečke, ki segajo vse do ramen, za shranjevanje hrane.',
-	'fact.hawk': 'Kragulji in jastrebi lahko vidijo ultravijolično svetlobo, kar jim pomaga pri sledenju plenu.',
+	'fact.giant_anteater':
+		'Veliki mravljinčarji nimajo zob; s svojim dolgim, lepljivim jezikom lahko ulovijo do 30.000 mravelj na dan.',
+	'fact.goose':
+		'Gosi med letenjem v klinasti formaciji (V) gagajo, da spodbudijo vodilne ptice k ohranjanju hitrosti.',
+	'fact.hamster':
+		'Hrčki imajo raztegljive lične vrečke, ki segajo vse do ramen, za shranjevanje hrane.',
+	'fact.hawk':
+		'Kragulji in jastrebi lahko vidijo ultravijolično svetlobo, kar jim pomaga pri sledenju plenu.',
 	'fact.hedgehog': 'Jež ima na svojem hrbtu med 5.000 in 7.000 bodičastih iglic.',
-	'fact.honey_badger': 'Medojedi imajo izjemno debelo kožo, odporno celo na udarce mačete in čebelje pike.',
+	'fact.honey_badger':
+		'Medojedi imajo izjemno debelo kožo, odporno celo na udarce mačete in čebelje pike.',
 	'fact.horse': 'Konji lahko spijo tako stoje kot leže.',
 	'fact.koala': 'Koale imajo prstne odtise, ki se skorajda ne razlikujejo od človeških.',
-	'fact.mammoth': 'Mamuti so izumrli pred približno 4.000 leti, kar pomeni, da so živeli še v času gradnje Velike piramide v Gazi.',
+	'fact.mammoth':
+		'Mamuti so izumrli pred približno 4.000 leti, kar pomeni, da so živeli še v času gradnje Velike piramide v Gazi.',
 	'fact.manta_ray': 'Mante imajo največje razmerje med maso možganov in telesa med vsemi ribami.',
-	'fact.manul': 'Manuli imajo najdaljšo in najgostejšo dlako med vsemi mačkami, kar jim omogoča preživetje v mrzlem gorskem svetu.',
+	'fact.manul':
+		'Manuli imajo najdaljšo in najgostejšo dlako med vsemi mačkami, kar jim omogoča preživetje v mrzlem gorskem svetu.',
 	'fact.mole': 'Krti lahko v eni uri izkopljejo do 5,5 metra (18 čevljev) rova.',
 	'fact.octopus': 'Hobotnice imajo tri srca in modro kri.',
-	'fact.passenger_pigeon': 'Golob selivol je bil nekoč najštevilčnejša ptica v Severni Ameriki, preden je leta 1914 dokončno izumrl.',
+	'fact.passenger_pigeon':
+		'Golob selivol je bil nekoč najštevilčnejša ptica v Severni Ameriki, preden je leta 1914 dokončno izumrl.',
 	'fact.pelican': 'Pelikanova golšna vreča lahko zadrži več kot 11 litrov (3 galone) vode.',
 	'fact.pig': 'Prašiči so izjemno inteligentni in se lahko naučijo celo igranja videoiger.',
 	'fact.platypus': 'Kljunaš je sesalec, ki leže jajca in izloča mleko skozi pore na koži.',
 	'fact.porcupine': 'Bodičasti prašič ima na telesu okoli 30.000 bodic.',
-	'fact.raccoon': 'Rakovarji imajo izjemno občutljive sprednje tace, ki delujejo podobno kot človeške roke.',
+	'fact.raccoon':
+		'Rakovarji imajo izjemno občutljive sprednje tace, ki delujejo podobno kot človeške roke.',
 	'fact.red_panda': 'Rdeči pande v mrazu uporabljajo svoj košati rep kot toplo odejo.',
-	'fact.shark': 'Morski psi v svojih telesih nimajo nobenih kosti; njihovo okostje je v celoti hrustančno.',
-	'fact.sheep': 'Ovce imajo pravokotne zenice, ki jim omogočajo vidno polje med 320 in 360 stopinjami.',
-	'fact.sifaka': 'Sifake se po odprtem terenu premikajo z značilnim pokončnim bočnim poplesavanjem.',
+	'fact.shark':
+		'Morski psi v svojih telesih nimajo nobenih kosti; njihovo okostje je v celoti hrustančno.',
+	'fact.sheep':
+		'Ovce imajo pravokotne zenice, ki jim omogočajo vidno polje med 320 in 360 stopinjami.',
+	'fact.sifaka':
+		'Sifake se po odprtem terenu premikajo z značilnim pokončnim bočnim poplesavanjem.',
 	'fact.sloth': 'Lenivci se premikajo tako počasi, da jim na kožuhu lahko zrastejo alge.',
-	'fact.snake': 'Kače vohajo z jezikom s pomočjo posebnega organa (Jacobsonovega organa) na nebu ustne votline.',
-	'fact.squirrel': 'Veverice vsako leto posadijo na tisoče novih dreves, ker preprosto pozabijo, kje so zakopale svoje oreščke.',
-	'fact.toucan': 'Tukanov kljun lahko predstavlja kar do polovice celotne površine njegovega telesa.',
+	'fact.snake':
+		'Kače vohajo z jezikom s pomočjo posebnega organa (Jacobsonovega organa) na nebu ustne votline.',
+	'fact.squirrel':
+		'Veverice vsako leto posadijo na tisoče novih dreves, ker preprosto pozabijo, kje so zakopale svoje oreščke.',
+	'fact.toucan':
+		'Tukanov kljun lahko predstavlja kar do polovice celotne površine njegovega telesa.',
 	'fact.walrus': 'Mroži uporabljajo svoje dolge okle za vlečenje težkega telesa iz vode na led.',
-	'fact.weasel': 'Podlasice izvajajo hipnotični »vojni ples«, s katerim zbegajo in uročijo svoj plen.',
-	'fact.yak': 'Jaki imajo izjemno velika pljuča, ki jim omogočajo zadosten vnos kisika na visokih nadmorskih višinah.',
-	'fact.zebra': 'Vsaka zebra ima edinstven vzorec prog, podobno kot ljudje prstne odtise.',
+	'fact.weasel':
+		'Podlasice izvajajo hipnotični »vojni ples«, s katerim zbegajo in uročijo svoj plen.',
+	'fact.yak':
+		'Jaki imajo izjemno velika pljuča, ki jim omogočajo zadosten vnos kisika na visokih nadmorskih višinah.',
+	'fact.zebra': 'Vsaka zebra ima edinstven vzorec prog, podobno kot ljudje prstne odtise.'
 } as const;

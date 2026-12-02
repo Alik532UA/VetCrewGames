@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Tolonglong me makketiw',
-	'account.infoFriends': 'Chiechi pweta repwe tapweerengeni fengen, iwe me ruuwat emon mi namwot eche akkaun. Ewe iten search me avatar repwe ekesiwin mwirin om tolong, lon om profile.',
-	'account.infoSignIn': 'Om tolong lon akkaun mi wor a sukato ewe akkaun — itan, iten search, me chiechian kewe. Ewe choon me rekoot seni ei browser repwe pacholong won; rumw ese wes mi poputaa mwan om tolong esapw kounong lon ewe akkaun.',
-	'account.infoRegister': 'Om makketiw esapw poputaa sefal seni lepoputan. Ke chuen wiseni chok en ewe choon fiti, chiechien om kewe choon me rekoot repwe nom reem — me seni chok ena fansoun a isois lon ewe akkaun, pwe epwe tongeni suk won pwan ekoch noum mwisin.',
-	'account.infoWhy': 'Mettoch meinisin mi tongeni manaman ese pwan namwot akkaun: fiti uruo, fori rumw, me angei choon. Nge ika ina, ewe choon me rekoot repwe nom chok lon ei browser — me repwe morolo fiti an kewe data.',
+	'account.infoFriends':
+		'Chiechi pweta repwe tapweerengeni fengen, iwe me ruuwat emon mi namwot eche akkaun. Ewe iten search me avatar repwe ekesiwin mwirin om tolong, lon om profile.',
+	'account.infoSignIn':
+		'Om tolong lon akkaun mi wor a sukato ewe akkaun — itan, iten search, me chiechian kewe. Ewe choon me rekoot seni ei browser repwe pacholong won; rumw ese wes mi poputaa mwan om tolong esapw kounong lon ewe akkaun.',
+	'account.infoRegister':
+		'Om makketiw esapw poputaa sefal seni lepoputan. Ke chuen wiseni chok en ewe choon fiti, chiechien om kewe choon me rekoot repwe nom reem — me seni chok ena fansoun a isois lon ewe akkaun, pwe epwe tongeni suk won pwan ekoch noum mwisin.',
+	'account.infoWhy':
+		'Mettoch meinisin mi tongeni manaman ese pwan namwot akkaun: fiti uruo, fori rumw, me angei choon. Nge ika ina, ewe choon me rekoot repwe nom chok lon ei browser — me repwe morolo fiti an kewe data.',
 	'account.infoOpen': 'Ifa usun manamanan ewe akkaun',
 	'account.signIn': 'Tolonglong',
 	'account.register': 'Makketiw',
@@ -21,10 +25,13 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Itom lon uruo',
 	'account.gameNameHint': 'Iei usun aramas repwe kuneok — lon ewe rumw me won ewe tetenin choon.',
 	'account.handle': '@handle ren kutta',
-	'account.handleHint': 'Makken Latin mi kukkun, nampa me underscores (_); 3 ngeni 20 makkan. Iei met chiechiom kewe repwe kuneok me ren — itom lon uruo esapw tongeni, pun ese ew chok sokkun.',
+	'account.handleHint':
+		'Makken Latin mi kukkun, nampa me underscores (_); 3 ngeni 20 makkan. Iei met chiechiom kewe repwe kuneok me ren — itom lon uruo esapw tongeni, pun ese ew chok sokkun.',
 	'account.handleTaken': 'Ena iten search a fen wor a angei.',
-	'account.errorNameEmpty': 'Ese wor it lon — iei met aramas repwe nengeni, iwe ese tongeni kosapw makkeey.',
-	'account.errorHandleShape': 'Ewe iten search a fokkun mwochomwoch — epwe unuku me mwen eluu makkan.',
+	'account.errorNameEmpty':
+		'Ese wor it lon — iei met aramas repwe nengeni, iwe ese tongeni kosapw makkeey.',
+	'account.errorHandleShape':
+		'Ewe iten search a fokkun mwochomwoch — epwe unuku me mwen eluu makkan.',
 	'account.avatarColors': 'Unuunun',
 	'account.avatarIcons': 'Sasing',
 	'account.avatarColor.red': 'Parapar',
@@ -91,7 +98,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Kutta fonu',
 	'account.countryNotFound': 'Ese wor met a kuna',
 	'account.privacyTitle': 'Tupweno',
-	'account.privacyHint': 'Ekei pisekin chosi a nom lon chok ewe database: met a kununo ikei a tupweno seni aramas meinisin, esapw chok won ei screen.',
+	'account.privacyHint':
+		'Ekei pisekin chosi a nom lon chok ewe database: met a kununo ikei a tupweno seni aramas meinisin, esapw chok won ei screen.',
 	'account.privacy.search': 'Pwarieito lon kutta',
 	'account.privacy.follow': 'Muti ngeni aramas repwe tapweyei',
 	'account.privacy.board': 'Pwarieito won ewe tetenin choon',
@@ -101,7 +109,8 @@ export const account: Record<string, string> = {
 	'account.boardAll': 'Aramas meinisin',
 	'account.boardFriends': 'Chiechi',
 	'account.boardEmpty': 'Pwasin: ei teten a poputaa seni {score} choon.',
-	'account.boardNoFriends': 'Chiechiom repwe pwarano ikei — chokkewe mi tapweefengen fengen mi fen wor ar choon.',
+	'account.boardNoFriends':
+		'Chiechiom repwe pwarano ikei — chokkewe mi tapweefengen fengen mi fen wor ar choon.',
 	'account.errorNotAllowed': 'Ese mutata — neman ei aramas a kaapi an tetenin tapweey.',
 	'account.securityTitle': 'Password me amomorano',
 	'account.passwordCurrent': 'Password iei',
@@ -110,9 +119,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Password a siwil.',
 	'account.passwordGoogle': 'Ke tolong fiti Google — ese wor password mi kapich iei.',
 	'account.deleteTitle': 'Amomorano akkaun',
-	'account.deleteHint': 'Esapw chike tongeni niwin sefani om amomorano: profile, iten search, tapweefengen, choon me rekoot meinisin repwe mooro.',
+	'account.deleteHint':
+		'Esapw chike tongeni niwin sefani om amomorano: profile, iten search, tapweefengen, choon me rekoot meinisin repwe mooro.',
 	'account.deletePassword': 'Password ren apwunguno',
 	'account.deleteConfirm': 'Ewer, amomorano',
 	'account.deleteCancel': 'Ese mochen',
-	'account.errorPasswordNeeded': 'Mi namwot password ren apwunguno.',
+	'account.errorPasswordNeeded': 'Mi namwot password ren apwunguno.'
 };

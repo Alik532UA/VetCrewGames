@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Log ind eller opret profil',
-	'account.infoFriends': 'Venner betyder, at man følger hinanden, så begge parter skal have en konto. Brugernavn (@handle) og avatar vælges efter login under profilen.',
-	'account.infoSignIn': 'Når du logger ind på en eksisterende konto, åbnes kontoen med dens navn, brugernavn og venner. Score og rekorder fra denne browser overføres dertil; uafsluttede rum påbegyndt før login overføres ikke til kontoen.',
-	'account.infoRegister': 'Oprettelse starter ikke forfra. Du forbliver den samme spiller, og dine opnåede point følger med dig — og gemmes herefter på kontoen, så de også er tilgængelige på dine andre enheder.',
-	'account.infoWhy': 'Alt fungerer uden en konto: spil, oprettelse af rum og scoring af point. Men så gemmes score og rekorder kun i denne browser — og forsvinder sammen med dens browserdata.',
+	'account.infoFriends':
+		'Venner betyder, at man følger hinanden, så begge parter skal have en konto. Brugernavn (@handle) og avatar vælges efter login under profilen.',
+	'account.infoSignIn':
+		'Når du logger ind på en eksisterende konto, åbnes kontoen med dens navn, brugernavn og venner. Score og rekorder fra denne browser overføres dertil; uafsluttede rum påbegyndt før login overføres ikke til kontoen.',
+	'account.infoRegister':
+		'Oprettelse starter ikke forfra. Du forbliver den samme spiller, og dine opnåede point følger med dig — og gemmes herefter på kontoen, så de også er tilgængelige på dine andre enheder.',
+	'account.infoWhy':
+		'Alt fungerer uden en konto: spil, oprettelse af rum og scoring af point. Men så gemmes score og rekorder kun i denne browser — og forsvinder sammen med dens browserdata.',
 	'account.infoOpen': 'Sådan fungerer kontoen',
 	'account.signIn': 'Log ind',
 	'account.register': 'Opret profil',
@@ -21,7 +25,8 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Navn i spillet',
 	'account.gameNameHint': 'Sådan ser andre spillere dig — i rummet og på førertavlen.',
 	'account.handle': '@brugernavn til søgning',
-	'account.handleHint': 'Små latinske bogstaver, tal og understregning; 3 til 20 tegn. Det er dette, dine venner finder dig på — dit navn i spillet er ikke unikt.',
+	'account.handleHint':
+		'Små latinske bogstaver, tal og understregning; 3 til 20 tegn. Det er dette, dine venner finder dig på — dit navn i spillet er ikke unikt.',
 	'account.handleTaken': 'Dette brugernavn er allerede optaget.',
 	'account.errorNameEmpty': 'Navnet er tomt — det er synligt for andre, så det kan ikke udelades.',
 	'account.errorHandleShape': 'Brugernavnet er for kort — mindst 3 tegn.',
@@ -91,7 +96,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Søg efter land',
 	'account.countryNotFound': 'Intet fundet',
 	'account.privacyTitle': 'Privatliv',
-	'account.privacyHint': 'Disse indstillinger styres direkte i databasen: Det, der er slået fra her, skjules for alle og ikke kun på denne skærm.',
+	'account.privacyHint':
+		'Disse indstillinger styres direkte i databasen: Det, der er slået fra her, skjules for alle og ikke kun på denne skærm.',
 	'account.privacy.search': 'Vis mig i søgninger',
 	'account.privacy.follow': 'Tillad andre at følge mig',
 	'account.privacy.board': 'Vis mig på førertavlen',
@@ -110,9 +116,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Adgangskoden er ændret.',
 	'account.passwordGoogle': 'Du logger ind med Google — der er ingen separat adgangskode her.',
 	'account.deleteTitle': 'Slet konto',
-	'account.deleteHint': 'Sletning kan ikke fortrydes: Profil, brugernavn, følgere, score og rekorder slettes permanent.',
+	'account.deleteHint':
+		'Sletning kan ikke fortrydes: Profil, brugernavn, følgere, score og rekorder slettes permanent.',
 	'account.deletePassword': 'Bekræft med adgangskode',
 	'account.deleteConfirm': 'Ja, slet',
 	'account.deleteCancel': 'Annuller',
-	'account.errorPasswordNeeded': 'Der kræves en adgangskode for at bekræfte.',
+	'account.errorPasswordNeeded': 'Der kræves en adgangskode for at bekræfte.'
 };

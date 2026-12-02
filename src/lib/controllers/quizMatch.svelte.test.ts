@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { LocalRoom } from '$lib/net/localRoom';
-import { rosterOf } from '$lib/utils/roster';
-import type { Member, RoomInfo } from '$lib/net/roomTypes';
+import { LocalRoom } from '#lib/net/localRoom.ts';
+import { rosterOf } from '#lib/utils/roster.ts';
+import type { Member, RoomInfo } from '#lib/net/roomTypes.ts';
 import {
 	GAME_FLAG_PREFIX,
 	ONLINE_GAMES,
@@ -26,13 +26,13 @@ import {
 	roundLimitFor,
 	scoreLimitFor,
 	type RoomPace
-} from '$lib/config/quizOnline';
+} from '#lib/config/quizOnline.ts';
 
 /*
  * Налаштування підмінені, як і в решті тестів контролерів: справжній синглтон у
  * конструкторі питає `window.matchMedia`, якого в jsdom немає.
  */
-vi.mock('$lib/services/settings.svelte', () => ({
+vi.mock('#lib/services/settings.svelte.ts', () => ({
 	settings: { addScore: vi.fn(), locale: 'uk' }
 }));
 

@@ -1,4 +1,4 @@
-import type { TranslationKey } from '$lib/i18n/translations/uk';
+import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 import type { Module } from './types';
 
 /**

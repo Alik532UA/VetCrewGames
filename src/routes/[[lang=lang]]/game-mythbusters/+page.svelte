@@ -2,18 +2,18 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { settings } from '$lib/services/settings.svelte';
-	import { MythGameController } from '$lib/controllers/mythGame.svelte';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { MythGameController } from '#lib/controllers/mythGame.svelte.ts';
 	import { page } from '$app/state';
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
-	import { fitToViewport } from '$lib/utils/fitToViewport';
-	import { pinToBottom } from '$lib/utils/pinToBottom';
-	import RoundIndicator from '$lib/components/RoundIndicator.svelte';
-	import MythCard from '$lib/components/MythCard.svelte';
-	import GameOverCard from '$lib/components/GameOverCard.svelte';
-	import ReviewPanel from '$lib/components/ReviewPanel.svelte';
-	import ReviewList from '$lib/components/ReviewList.svelte';
-	import { td } from '$lib/i18n';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import { fitToViewport } from '#lib/utils/fitToViewport.ts';
+	import { pinToBottom } from '#lib/utils/pinToBottom.ts';
+	import RoundIndicator from '#lib/components/RoundIndicator.svelte';
+	import MythCard from '#lib/components/MythCard.svelte';
+	import GameOverCard from '#lib/components/GameOverCard.svelte';
+	import ReviewPanel from '#lib/components/ReviewPanel.svelte';
+	import ReviewList from '#lib/components/ReviewList.svelte';
+	import { td } from '#lib/i18n/index.ts';
 
 	const lang = $derived(languageFromParam(page.params.lang));
 

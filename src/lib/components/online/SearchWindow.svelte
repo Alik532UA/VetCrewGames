@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { Check, CircleQuestionMark, LayoutGrid, Zap } from 'lucide-svelte';
-	import { t, formatFont } from '$lib/i18n';
+	import { t, formatFont } from '#lib/i18n/index.ts';
 	import OnlineWindow from './OnlineWindow.svelte';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
-	import type { SearchPhase } from '$lib/controllers/autoSearch.svelte';
-	import type { OnlineGame } from '$lib/utils/crossGame';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
+	import type { SearchPhase } from '#lib/controllers/autoSearch.svelte.ts';
+	import type { OnlineGame } from '#lib/utils/crossGame.ts';
 
 	/**
 	 * «АВТОМАТИЧНИЙ ПОШУК» — ВІКНО (рішення автора 2026-09-27, 6-A: «кнопка відкриває вікно

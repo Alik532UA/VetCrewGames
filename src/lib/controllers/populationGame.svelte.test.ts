@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { maxSessionPoints, PERFECT_BONUS } from '$lib/config/scoring';
-import type { Animal } from '$lib/config/population-game';
+import { maxSessionPoints, PERFECT_BONUS } from '#lib/config/scoring.ts';
+import type { Animal } from '#lib/config/population-game.ts';
 
 /**
  * Правила дошки до цього не перевірялися нічим: вони жили в `+page.svelte`
@@ -19,7 +19,7 @@ import type { Animal } from '$lib/config/population-game';
  * тоді, коли треба.
  */
 const playerMock = { addScore: vi.fn(), finishGame: vi.fn() };
-vi.mock('$lib/services/playerData.svelte', () => ({ playerData: playerMock }));
+vi.mock('#lib/services/playerData.svelte.ts', () => ({ playerData: playerMock }));
 
 /** Детермінований розклад: інакше тест перевіряв би `Math.random`. */
 const DECK: Animal[] = [
@@ -27,8 +27,8 @@ const DECK: Animal[] = [
 	{ id: 'bee', nameKey: 'animal.bee', population: 200, factKey: 'fact.bee', image: 'bee.webp' },
 	{ id: 'cat', nameKey: 'animal.cat', population: 100, factKey: 'fact.cat', image: 'cat.webp' }
 ];
-vi.mock('$lib/config/population-game', async (importOriginal) => ({
-	...(await importOriginal<typeof import('$lib/config/population-game')>()),
+vi.mock('#lib/config/population-game.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/config/population-game.ts')>()),
 	getRandomAnimals: (count: number) => DECK.slice(0, count)
 }));
 

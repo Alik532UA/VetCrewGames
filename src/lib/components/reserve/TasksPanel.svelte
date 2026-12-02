@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
+	import { t, formatFont } from '#lib/i18n/index.ts';
 	import ContractsBlock from './ContractsBlock.svelte';
-	import type { ReserveCommand, ReserveState } from '$lib/reserve/types';
-	import { RESERVE_BIOMES } from '$lib/reserve/species';
+	import type { ReserveCommand, ReserveState } from '#lib/reserve/types.ts';
+	import { RESERVE_BIOMES } from '#lib/reserve/species.ts';
 
 	/**
 	 * Навчальні цілі — те, що веде новачка за руку перших кілька днів.

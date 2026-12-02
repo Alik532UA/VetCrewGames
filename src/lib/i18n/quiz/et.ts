@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Tavaline',
 	'quiz.pace.slow': 'Aeglane',
 	'quiz.pace.unlimited': 'Piiranguta',
-	'quiz.paceUnlimitedHint': 'Voor kestab seni, kuni kõik on vastanud, kuid kiirem vastus annab rohkem punkte.',
+	'quiz.paceUnlimitedHint':
+		'Voor kestab seni, kuni kõik on vastanud, kuid kiirem vastus annab rohkem punkte.',
 	'quiz.roundUnlimited': 'Ajalise piiranguta, kuid kiirem vastus annab rohkem punkte',
 	'quiz.pause': 'Paus',
 	'quiz.pauseResume': 'Jätka',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Sinu hääl on arvestatud',
 	'quiz.awayKick': 'Eemalda',
 	'quiz.nextRound': 'Järgmine voor',
-	'quiz.waitingLeader': 'Ootame, et mängujuht alustaks uut mängu.',
+	'quiz.waitingLeader': 'Ootame, et mängujuht alustaks uut mängu.'
 } as const;

@@ -1,6 +1,6 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { MediaQuery } from 'svelte/reactivity';
-import { settings } from '$lib/services/settings.svelte';
+import { settings } from '#lib/services/settings.svelte.ts';
 
 /**
  * Хто малює смугу прокрутки і де вона (SCROLLBAR-v8 § 2.1).

@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { Sun, Moon, Snowflake, Leaf, Keyboard, KeyboardOff, CircleUser } from 'lucide-svelte';
 	import { page } from '$app/state';
-	import { t, formatPlain } from '$lib/i18n';
-	import { canFullscreen, fullscreen } from '$lib/services/fullscreen.svelte';
-	import { acceptsShortcut } from '$lib/services/keyboard';
-	import { settings } from '$lib/services/settings.svelte';
-	import { flagSrc } from '$lib/i18n/languages';
-	import { langPath, languageFromParam, routeRestFromId } from '$lib/i18n/routing';
-	import { THEME_OPTIONS, type Theme } from '$lib/config/themes';
+	import { t, formatPlain } from '#lib/i18n/index.ts';
+	import { canFullscreen, fullscreen } from '#lib/services/fullscreen.svelte.ts';
+	import { acceptsShortcut } from '#lib/services/keyboard.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { flagSrc } from '#lib/i18n/languages.ts';
+	import { langPath, languageFromParam, routeRestFromId } from '#lib/i18n/routing.ts';
+	import { THEME_OPTIONS, type Theme } from '#lib/config/themes.ts';
 	import HeaderMenu from './HeaderMenu.svelte';
 	import LanguageModal from './LanguageModal.svelte';
 	import DynamicIcon from './ui/DynamicIcon.svelte';
-	import { playerAvatar } from '$lib/services/playerAvatar.svelte';
-	import { paintAvatar } from '$lib/features/headerAvatar';
+	import { playerAvatar } from '#lib/services/playerAvatar.svelte.ts';
+	import { paintAvatar } from '#lib/features/headerAvatar.ts';
 
 	/**
 	 * Тема й мова — два, що відвідувач міняє в шапці.
@@ -82,7 +82,6 @@
 		winter: Snowflake,
 		'orange-purple': Leaf
 	};
-
 
 	const current = $derived(languageFromParam(page.params.lang));
 	const rest = $derived(routeRestFromId(page.route.id));
@@ -271,11 +270,7 @@
 	</button>
 
 	{#if openMenu === 'lang'}
-		<LanguageModal
-			{current}
-			{rest}
-			onclose={() => (openMenu = null)}
-		/>
+		<LanguageModal {current} {rest} onclose={() => (openMenu = null)} />
 	{/if}
 </div>
 

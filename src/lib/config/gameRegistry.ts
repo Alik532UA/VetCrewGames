@@ -1,6 +1,6 @@
 import { GAME_ID } from './menu-games';
-import type { RouteRest } from '$lib/i18n/routing';
-import type { TranslationKey } from '$lib/i18n/translations/uk';
+import type { RouteRest } from '#lib/i18n/routing.ts';
+import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 export const ALL_GAME_IDS = {
 	...GAME_ID,

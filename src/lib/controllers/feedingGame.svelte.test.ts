@@ -1,9 +1,9 @@
 import { existsSync } from 'node:fs';
-import { PERFECT_BONUS } from '$lib/config/scoring';
+import { PERFECT_BONUS } from '#lib/config/scoring.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { animals } from '$lib/config/population-game';
-import { BIN, correctTarget, feedingSets, foods } from '$lib/config/feeding-game';
-import { uk } from '$lib/i18n/translations/uk';
+import { animals } from '#lib/config/population-game.ts';
+import { BIN, correctTarget, feedingSets, foods } from '#lib/config/feeding-game.ts';
+import { uk } from '#lib/i18n/translations/uk.ts';
 
 /*
  * Рахунок і рекорди живуть у `playerData`, і мокається саме він: доти тут
@@ -12,7 +12,7 @@ import { uk } from '$lib/i18n/translations/uk';
  * тоді, коли треба.
  */
 const playerMock = { addScore: vi.fn(), finishGame: vi.fn() };
-vi.mock('$lib/services/playerData.svelte', () => ({ playerData: playerMock }));
+vi.mock('#lib/services/playerData.svelte.ts', () => ({ playerData: playerMock }));
 
 const { FeedingGameController, feedingReview } = await import('./feedingGame.svelte');
 
@@ -145,7 +145,9 @@ describe('FeedingGameController', () => {
 		game.feed();
 
 		expect(game.history).toHaveLength(2);
-		expect(game.history[0].round.foods.map((food) => food.id)).toEqual(round.foods.map((food) => food.id));
+		expect(game.history[0].round.foods.map((food) => food.id)).toEqual(
+			round.foods.map((food) => food.id)
+		);
 		const view = feedingReview(game.history[0]);
 		expect(view.fed).toBe(true);
 		expect(view.verdicts.map((v) => [v.food.id, v.chosen, v.isCorrect])).toEqual(verdicts);

@@ -2,10 +2,10 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { settings } from '$lib/services/settings.svelte';
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
-	import { QUIZ_GAMES } from '$lib/config/menu-games';
-	import FlatGameMenu from '$lib/components/FlatGameMenu.svelte';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import { QUIZ_GAMES } from '#lib/config/menu-games.ts';
+	import FlatGameMenu from '#lib/components/FlatGameMenu.svelte';
 
 	/**
 	 * П'ять ігор вікторини поодинці, плюс «Випадкова гра».

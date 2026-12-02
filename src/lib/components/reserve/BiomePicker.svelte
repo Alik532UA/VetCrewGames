@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
-	import { settings } from '$lib/services/settings.svelte';
-	import { habitatImage } from '$lib/config/habitat-game';
-	import { enclosurePrice } from '$lib/reserve/prices';
-	import { RESERVE_BIOMES, speciesOfBiome, type ReserveBiome } from '$lib/reserve/species';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { habitatImage } from '#lib/config/habitat-game.ts';
+	import { enclosurePrice } from '#lib/reserve/prices.ts';
+	import { RESERVE_BIOMES, speciesOfBiome, type ReserveBiome } from '#lib/reserve/species.ts';
 
 	/**
 	 * Локації заповідника: чотири картки й нічого більше.

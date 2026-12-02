@@ -13,8 +13,10 @@ export const reserve = {
 	'reserve.origin.official': '합법 구매',
 	'reserve.origin.black-market': '암시장',
 	'reserve.origin.rescue': '구조',
-	'reserve.origin.official.hint': '비싸지만 합법적입니다. 이 동물은 영원히 야생으로 돌아갈 수 없습니다.',
-	'reserve.origin.black-market.hint': '저렴합니다. 누군가 당신을 위해 야생에서 밀렵해 온 개체이기 때문입니다.',
+	'reserve.origin.official.hint':
+		'비싸지만 합법적입니다. 이 동물은 영원히 야생으로 돌아갈 수 없습니다.',
+	'reserve.origin.black-market.hint':
+		'저렴합니다. 누군가 당신을 위해 야생에서 밀렵해 온 개체이기 때문입니다.',
 	'reserve.origin.rescue.hint': '개체 분양비는 들지 않으며, 이송 비용만 지불합니다.',
 	'reserve.staff': '직원',
 	'reserve.staff.vet': '수의사',
@@ -56,10 +58,12 @@ export const reserve = {
 	'reserve.news.hunger': '먹이를 먹지 못한 개체가 있습니다. 사료실에 사료를 구매하세요.',
 	'reserve.news.contractOffered': '후원사 과제가 도착했습니다.',
 	'reserve.news.contractDone': '과제 완료 — 후원금이 예산에 입금되었습니다.',
-	'reserve.news.contractVoid': '후원사가 과제를 취소했습니다: 완료 조건을 더 이상 충족할 수 없습니다.',
+	'reserve.news.contractVoid':
+		'후원사가 과제를 취소했습니다: 완료 조건을 더 이상 충족할 수 없습니다.',
 	'reserve.news.contractMissed': '과제 기한이 만료되었습니다 — 평판이 하락했습니다.',
 	'reserve.news.offerExpired': '기부자가 답변을 기다리지 못하고 떠났습니다.',
-	'reserve.news.collapse': '재단이 파산했습니다: 지구 환경 기여도가 장기간 마이너스 상태를 유지했습니다.',
+	'reserve.news.collapse':
+		'재단이 파산했습니다: 지구 환경 기여도가 장기간 마이너스 상태를 유지했습니다.',
 	'reserve.milestone': '마일스톤 달성! 보호구역이 지구 환경에 더 큰 기여를 해냈습니다.',
 	'reserve.newGame': '다시 시작',
 	'reserve.saveBroken': '세이브 데이터를 불러올 수 없어 새 게임을 시작했습니다.',
@@ -68,7 +72,8 @@ export const reserve = {
 	'reserve.reject.no-money': '자금이 부족합니다.',
 	'reserve.reject.subsidy-mode': '예산 적자 상태에서는 확장 공사를 진행할 수 없습니다.',
 	'reserve.reject.not-healthy': '아직 회복되지 않은 개체입니다.',
-	'reserve.reject.not-releasable': '사육 상태에서 태어난 개체입니다. 야생에서 스스로 생존할 수 없습니다.',
+	'reserve.reject.not-releasable':
+		'사육 상태에서 태어난 개체입니다. 야생에서 스스로 생존할 수 없습니다.',
 	'reserve.reject.too-stressed': '극심한 스트레스 상태여서 방사할 수 없습니다.',
 	'reserve.reject.nobody-to-dismiss': '해고할 직원이 없습니다.',
 	'reserve.reject.no-such-animal': '이미 보호구역에 없는 개체입니다.',
@@ -96,7 +101,8 @@ export const reserve = {
 	'reserve.inReserve': '보호구역 내',
 	'reserve.inReserves': '보호구역 내 개체수',
 	'reserve.inWild': '야생',
-	'reserve.noVetWarning': '수의사가 없습니다. 동물을 수용할 수는 있지만, 재단이 비판을 받게 됩니다.',
+	'reserve.noVetWarning':
+		'수의사가 없습니다. 동물을 수용할 수는 있지만, 재단이 비판을 받게 됩니다.',
 	'reserve.reject.no-such-species': '이 보호구역에서는 수용할 수 없는 종입니다.',
 	'reserve.reject.no-such-enclosure': '먼저 방사장을 건설하세요.',
 	'reserve.reject.enclosure-taken': '이미 사용 중인 방사장입니다.',
@@ -134,7 +140,8 @@ export const reserve = {
 	'reserve.goal.release': '동물을 야생으로 자연 방사하기',
 	'reserve.reject.campaign-done': '오늘은 이미 캠페인을 진행했습니다.',
 	'reserve.campaign': '소셜 미디어 캠페인',
-	'reserve.campaignHint': '보호구역을 대중에게 홍보합니다. 자연에 직접적인 득은 없으나 명성이 상승합니다.',
+	'reserve.campaignHint':
+		'보호구역을 대중에게 홍보합니다. 자연에 직접적인 득은 없으나 명성이 상승합니다.',
 	'reserve.toWin': '목표 달성까지',
 	'reserve.contract.release': '동물 2마리를 야생으로 방사하기',
 	'reserve.contract.heal': '동물 3마리를 치료해 건강 회복시키기',
@@ -203,5 +210,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': '이미 방사장에 설치되어 있습니다.',
 	'reserve.reject.water-nearby': '바로 가까이에 자연 수원이 있어 웅덩이를 팔 필요가 없습니다.',
 	'reserve.reject.bad-amount': '유효하지 않은 사료 수량입니다.',
-	'reserve.noHistory': '아직 변경 내역이 없습니다.',
+	'reserve.noHistory': '아직 변경 내역이 없습니다.'
 } as const;

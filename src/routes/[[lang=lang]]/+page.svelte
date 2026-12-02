@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
 	import { CodeXml, Gamepad2 } from 'lucide-svelte';
-	import UserRoundGroupIcon from '$lib/components/ui/UserRoundGroupIcon.svelte';
-	import DynamicIcon from '$lib/components/ui/DynamicIcon.svelte';
-	import { t, formatFont } from '$lib/i18n';
+	import UserRoundGroupIcon from '#lib/components/ui/UserRoundGroupIcon.svelte';
+	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
+	import { t, formatFont } from '#lib/i18n/index.ts';
 	import { page } from '$app/state';
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
-	import { siblingUrl } from '$lib/siblings';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import { siblingUrl } from '#lib/siblings.ts';
 
 	/**
 	 * Головне меню — ЯК ГРАТИ: «Грати» й «Грати онлайн» (рішення автора 2026-09-26, 1-A).
@@ -79,6 +79,7 @@
 			icon: CodeXml
 		}
 	]);
+	const logoSrc = (logo: string) => asset(logo as Parameters<typeof asset>[0]);
 </script>
 
 <div class="menu-page fill">
@@ -121,7 +122,7 @@
 		{#each links as link (link.key)}
 			<a href={link.href} class="menu-btn menu-btn--link" target="_blank" rel="noopener noreferrer">
 				{#if link.logo}
-					<img class="menu-link__logo" src={asset(link.logo)} alt="" width="96" height="98" />
+					<img class="menu-link__logo" src={logoSrc(link.logo)} alt="" width="96" height="98" />
 				{:else if link.icon}
 					<DynamicIcon icon={link.icon} class="menu-link__icon" />
 				{/if}

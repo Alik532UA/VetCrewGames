@@ -1,7 +1,8 @@
 export const quiz = {
 	'quiz.gamesInRoom': 'Kékéin urumwot non ei rumw',
 	'quiz.gamesLast': 'Epwe wor a mochen ew urumwot epwe chék nóm',
-	'quiz.unknownGame': 'Ei urumwot a feito seni ew foffor mi fóssókun. Asapwetai sefáni ei pekin taropwe.',
+	'quiz.unknownGame':
+		'Ei urumwot a feito seni ew foffor mi fóssókun. Asapwetai sefáni ei pekin taropwe.',
 	'quiz.skipStep': 'Kúnaano',
 	'quiz.roundTimer': 'Atun ei táik',
 	'quiz.revealTimer': 'Tori ei táik mwirin',
@@ -22,13 +23,15 @@ export const quiz = {
 	'quiz.pace.normal': 'Napengeni',
 	'quiz.pace.slow': 'Máng',
 	'quiz.pace.unlimited': 'Ese wor aúkúkún',
-	'quiz.paceUnlimitedHint': 'Ei táik epwe nóm tori meinisin ra pélúweni, nge ika pwe ka mwittir pélúweni epwe napenó óm poing.',
-	'quiz.roundUnlimited': 'Ese wor aúkúkún atun, nge ika pwe ka mwittir pélúweni epwe napenó óm poing',
+	'quiz.paceUnlimitedHint':
+		'Ei táik epwe nóm tori meinisin ra pélúweni, nge ika pwe ka mwittir pélúweni epwe napenó óm poing.',
+	'quiz.roundUnlimited':
+		'Ese wor aúkúkún atun, nge ika pwe ka mwittir pélúweni epwe napenó óm poing',
 	'quiz.pause': 'Kaúkú',
 	'quiz.pauseResume': 'Sopwosopwonó sefán',
 	'quiz.awayGoOn': 'Urumwot ngeni',
 	'quiz.awayVoted': 'A fen kapachelong óm afatafat',
 	'quiz.awayKick': 'Asofóuno',
 	'quiz.nextRound': 'Táik mwirin',
-	'quiz.waitingLeader': 'Witiwiti ewe chómmóngun ne poputáani ew fénúfen urumwot.',
+	'quiz.waitingLeader': 'Witiwiti ewe chómmóngun ne poputáani ew fénúfen urumwot.'
 } as const;

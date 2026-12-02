@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import { cellsOf, worldOf } from '$lib/reserve/grid';
-	import { terrainOf, waterRadius, WORLD_RADIUS } from '$lib/reserve/terrain';
-	import type { ReserveBiome } from '$lib/reserve/species';
-	import type { Enclosure } from '$lib/reserve/types';
+	import { t } from '#lib/i18n/index.ts';
+	import { cellsOf, worldOf } from '#lib/reserve/grid.ts';
+	import { terrainOf, waterRadius, WORLD_RADIUS } from '#lib/reserve/terrain.ts';
+	import type { ReserveBiome } from '#lib/reserve/species.ts';
+	import type { Enclosure } from '#lib/reserve/types.ts';
 	import { MAX_ZOOM, MIN_ZOOM, PAN_FACTOR } from './isoCamera';
 	import type { MapView } from './mapView.svelte';
 

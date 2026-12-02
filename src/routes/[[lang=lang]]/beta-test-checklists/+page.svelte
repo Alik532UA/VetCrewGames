@@ -3,16 +3,16 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { Copy, Check, Trash2 } from 'lucide-svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
-	import { settings } from '$lib/services/settings.svelte';
-	import { logService } from '$lib/services/logService.svelte';
-	import { RULES_VERSION } from '$lib/net/rulesVersion';
-	import { betaProgress } from '$lib/services/betaProgress.svelte';
-	import { buildBetaReport } from '$lib/services/betaReport';
-	import { BETA_TABS, sortedChecks, type Coverage } from '$lib/config/betaChecks';
-	import BetaCheckRow from '$lib/components/beta/BetaCheckRow.svelte';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { logService } from '#lib/services/logService.svelte.ts';
+	import { RULES_VERSION } from '#lib/net/rulesVersion.ts';
+	import { betaProgress } from '#lib/services/betaProgress.svelte.ts';
+	import { buildBetaReport } from '#lib/services/betaReport.ts';
+	import { BETA_TABS, sortedChecks, type Coverage } from '#lib/config/betaChecks.ts';
+	import BetaCheckRow from '#lib/components/beta/BetaCheckRow.svelte';
 
 	/**
 	 * Чеклист бета-тестування — сторінка для тих, хто згодився потикати сайт.
@@ -138,7 +138,7 @@
 	async function checkRules() {
 		if (rulesState === 'checking') return;
 		rulesState = 'checking';
-		const { checkLiveRules } = await import('$lib/net/rulesLive');
+		const { checkLiveRules } = await import('#lib/net/rulesLive.ts');
 		const result = await checkLiveRules();
 		rulesStamp = result.stamp;
 		rulesState = result.state;

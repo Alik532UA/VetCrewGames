@@ -1,10 +1,10 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { on } from 'svelte/events';
-import { storage } from '$lib/services/storage';
-import type { TranslationKey } from '$lib/i18n/translations/uk';
-import { LANGUAGES, type Language, textDirection } from '$lib/i18n/routing';
+import { storage } from '#lib/services/storage.ts';
+import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
+import { LANGUAGES, type Language, textDirection } from '#lib/i18n/routing.ts';
 
-import { THEMES, type Theme } from '$lib/config/themes';
+import { THEMES, type Theme } from '#lib/config/themes.ts';
 
 // Тип і перелік тем живуть у конфігу: там же, де пункти меню, — див. themes.ts.
 export type { Theme };
@@ -250,7 +250,6 @@ class Settings {
 		this.previewedTheme = theme;
 		document.documentElement.setAttribute('data-theme', theme ?? this.theme);
 	}
-
 
 	/**
 	 * Мова, яку диктує АДРЕСА. У сховище не пишеться: сегмент шляху — це запит

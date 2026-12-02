@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { t, formatFont } from '$lib/i18n';
-	import YouTag from '$lib/components/ui/YouTag.svelte';
-	import Flag from '$lib/components/ui/Flag.svelte';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
-	import GameDialog from '$lib/components/ui/GameDialog.svelte';
-	import type { CrossGameLinks } from '$lib/utils/crossGame';
-	import type { PairsMatch } from '$lib/controllers/pairsMatch.svelte';
+	import { t, formatFont } from '#lib/i18n/index.ts';
+	import YouTag from '#lib/components/ui/YouTag.svelte';
+	import Flag from '#lib/components/ui/Flag.svelte';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
+	import GameDialog from '#lib/components/ui/GameDialog.svelte';
+	import type { CrossGameLinks } from '#lib/utils/crossGame.ts';
+	import type { PairsMatch } from '#lib/controllers/pairsMatch.svelte.ts';
 
 	/**
 	 * ПІДСУМОК СПІЛЬНОЇ «ЗНАЙДИ ПАРУ» — вікном поверх карток (прохання автора 2026-09-28).

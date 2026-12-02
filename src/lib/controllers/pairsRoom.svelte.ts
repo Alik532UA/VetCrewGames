@@ -1,7 +1,7 @@
-import { playerData } from '$lib/services/playerData.svelte';
-import { PAIRS_DRAW_POINTS, PAIRS_WIN_POINTS } from '$lib/config/scoring';
-import { isCompactScreen, roomLayoutFor } from '$lib/config/memory-game';
-import { PAIRS_RULES_VERSION } from '$lib/config/roomRules';
+import { playerData } from '#lib/services/playerData.svelte.ts';
+import { PAIRS_DRAW_POINTS, PAIRS_WIN_POINTS } from '#lib/config/scoring.ts';
+import { isCompactScreen, roomLayoutFor } from '#lib/config/memory-game.ts';
+import { PAIRS_RULES_VERSION } from '#lib/config/roomRules.ts';
 import { PairsMatch, PEEK_MS } from './pairsMatch.svelte';
 import { PAIRS_PLAYERS, newPairsRoom } from './newRoom';
 import type { RoomGame } from './roomGame';

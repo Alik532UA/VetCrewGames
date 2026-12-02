@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/svelte';
 import { createRawSnippet } from 'svelte';
-import type { Member } from '$lib/net/roomTypes';
+import type { Member } from '#lib/net/roomTypes.ts';
 
 /**
  * РІВНІ БАЛИ ДІЛЯТЬ МІСЦЕ — на таблі, а не лише у функції (прохання автора
@@ -13,7 +13,7 @@ import type { Member } from '$lib/net/roomTypes';
  * заголовок чи дії фіналу — червоніє «фінал».
  */
 
-vi.mock('$lib/services/settings.svelte', () => ({
+vi.mock('#lib/services/settings.svelte.ts', () => ({
 	settings: { locale: 'uk', font: 'default' }
 }));
 

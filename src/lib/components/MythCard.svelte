@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { fade, slide, fly } from 'svelte/transition';
-	import { flyAndSlide, motionMs } from '$lib/utils/transitions';
-	import { t, td, formatFont } from '$lib/i18n';
+	import { flyAndSlide, motionMs } from '#lib/utils/transitions.ts';
+	import { t, td, formatFont } from '#lib/i18n/index.ts';
 	import { CheckCircle2, XCircle } from 'lucide-svelte';
-	import { revealScroll } from '$lib/utils/revealScroll';
-	import { fitCaption } from '$lib/utils/fitCaption';
-	import type { ActiveQuestion } from '$lib/controllers/mythGame.svelte';
+	import { revealScroll } from '#lib/utils/revealScroll.ts';
+	import { fitCaption } from '#lib/utils/fitCaption.ts';
+	import type { ActiveQuestion } from '#lib/controllers/mythGame.svelte.ts';
 
 	/**
 	 * Картка одного питання «Правда чи міф»: тварина, твердження, дві відповіді й

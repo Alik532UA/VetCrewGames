@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { t, formatFont } from '$lib/i18n';
+	import { t, formatFont } from '#lib/i18n/index.ts';
 	import { Home, RotateCcw } from 'lucide-svelte';
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
-	import '$lib/styles/global.css';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import '#lib/styles/global.css';
 </script>
 
 <div class="error-page">

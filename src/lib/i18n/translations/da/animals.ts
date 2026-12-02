@@ -26,33 +26,47 @@ export const animals = {
 	'animal.peacock': 'Påfugl',
 	'animal.rhino': 'Næsehorn',
 	'animal.spider': 'Edderkop',
-	'fact.chicken': 'Der findes flere tamhøns på jorden end nogen anden fugleart. Der er cirka 4 høns for hvert menneske.',
+	'fact.chicken':
+		'Der findes flere tamhøns på jorden end nogen anden fugleart. Der er cirka 4 høns for hvert menneske.',
 	'fact.cow': 'Køer danner tætte venskaber og bliver stressede, når de adskilles.',
-	'fact.dog': 'Hunde kan forstå op mod 250 ord og fagter, og deres intelligens svarer til et toårigt barns.',
+	'fact.dog':
+		'Hunde kan forstå op mod 250 ord og fagter, og deres intelligens svarer til et toårigt barns.',
 	'fact.cat': 'Katte sover 70 % af deres liv — det svarer til cirka 13–16 timer i døgnet.',
 	'fact.rat': 'Rotter ler, når de bliver kildret, og kan udtrykke glæde gennem ultralyd.',
 	'fact.sparrow': 'Spurve har levet side om side med mennesker i over 10.000 år.',
-	'fact.ant': 'Den samlede biomasse af alle myrer på jorden svarer omtrent til den samlede masse af alle mennesker.',
-	'fact.elephant': 'Elefanter er de eneste pattedyr, der ikke kan hoppe, men de kan svømme over store afstande.',
-	'fact.tiger': 'En tigers striber er unikke, ligesom menneskets fingeraftryk — ikke to mønstre er ens.',
-	'fact.penguin': 'Kejserpingviner kan dykke ned til en dybde på 500 meter og holde vejret i 20 minutter.',
+	'fact.ant':
+		'Den samlede biomasse af alle myrer på jorden svarer omtrent til den samlede masse af alle mennesker.',
+	'fact.elephant':
+		'Elefanter er de eneste pattedyr, der ikke kan hoppe, men de kan svømme over store afstande.',
+	'fact.tiger':
+		'En tigers striber er unikke, ligesom menneskets fingeraftryk — ikke to mønstre er ens.',
+	'fact.penguin':
+		'Kejserpingviner kan dykke ned til en dybde på 500 meter og holde vejret i 20 minutter.',
 	'fact.bee': 'En enkelt arbejdsbi producerer kun 1/12 teskefuld honning i løbet af hele sit liv.',
-	'fact.panda': 'Pandaer æder bambus i op til 14 timer om dagen og kan indtage op til 38 kg i døgnet.',
-	'fact.wolf': 'Ulve kan løbe op til 60 km/t og tilbagelægge 30 km på en enkelt nat på jagt efter bytte.',
-	'fact.dolphin': 'Delfiner sover med det ene øje åbent — den ene hjernehalvdel sover, mens den anden holder vagt.',
+	'fact.panda':
+		'Pandaer æder bambus i op til 14 timer om dagen og kan indtage op til 38 kg i døgnet.',
+	'fact.wolf':
+		'Ulve kan løbe op til 60 km/t og tilbagelægge 30 km på en enkelt nat på jagt efter bytte.',
+	'fact.dolphin':
+		'Delfiner sover med det ene øje åbent — den ene hjernehalvdel sover, mens den anden holder vagt.',
 	'fact.parrot': 'Nogle papegøjer kan blive over 80 år gamle og lære over 100 ord.',
-	'fact.alligator': 'Alligatorer har eksisteret i over 150 millioner år og overlevede endda dinosaurerne.',
-	'fact.chameleon': 'Kamæleoner skifter ikke kun farve for at camouflere sig, men også for at regulere kropstemperaturen og signalere sindsstemning.',
+	'fact.alligator':
+		'Alligatorer har eksisteret i over 150 millioner år og overlevede endda dinosaurerne.',
+	'fact.chameleon':
+		'Kamæleoner skifter ikke kun farve for at camouflere sig, men også for at regulere kropstemperaturen og signalere sindsstemning.',
 	'fact.giraffe': 'En girafs tunge er blåsort og kan blive op til 50 cm lang.',
 	'fact.jellyfish': 'Gopler består af 95 % vand og har hverken hjerne, hjerte eller blod.',
 	'fact.kangaroo': 'Kænguruer er fysiologisk ude af stand til at gå baglæns.',
 	'fact.lemur': 'Madagaskar er det eneste sted i verden, hvor lemurer lever vildt i naturen.',
 	'fact.lion': 'Et løvebrøl er så kraftigt, at det kan høres på helt op til 8 kilometers afstand.',
 	'fact.monkey': 'Aber kan anvende redskaber, såsom sten, til at knække nødder.',
-	'fact.panther': 'En sort panter er ikke en selvstændig art, men en leopard eller jaguar med melanisme.',
+	'fact.panther':
+		'En sort panter er ikke en selvstændig art, men en leopard eller jaguar med melanisme.',
 	'fact.peacock': 'Kun påfuglehannerne (påfuglehan) udvikler de prægtige, farvestrålende halefjer.',
-	'fact.rhino': 'Et næsehorns horn består af keratin — det samme protein, som menneskehår og -negle er opbygget af.',
-	'fact.spider': 'En edderkoppesilketråd med samme tykkelse som et menneskehår har en højere trækstyrke end stål.',
+	'fact.rhino':
+		'Et næsehorns horn består af keratin — det samme protein, som menneskehår og -negle er opbygget af.',
+	'fact.spider':
+		'En edderkoppesilketråd med samme tykkelse som et menneskehår har en højere trækstyrke end stål.',
 	'animal.blue_whale': 'Blåhval',
 	'animal.deer': 'Hjort',
 	'animal.falcon': 'Falk',
@@ -65,18 +79,29 @@ export const animals = {
 	'animal.seal': 'Sæl',
 	'animal.stork': 'Stork',
 	'animal.turtle': 'Skildpadde',
-	'fact.blue_whale': 'Blåhvalen er det største dyr, der nogensinde har levet, og dens tunge vejer lige så meget som en hel elefant.',
-	'fact.deer': 'Hjortens gevir fældes og udvokser på ny hvert år, hvilket gør det til et af de hurtigst voksende væv i dyreriget.',
-	'fact.falcon': 'Vandrefalken er verdens hurtigste dyr og opnår hastigheder på over 380 km/t (240 mph) under sine styrtdyk.',
-	'fact.frog': 'Frøer optager vand gennem huden, og behøver derfor aldrig at drikke vand gennem munden.',
-	'fact.hippo': 'Flodheste udskiller et rødligt, fedtrigt sekret, ofte kaldet "blodsved", som fungerer som en naturlig solcreme og antiseptikum.',
-	'fact.leopard': 'Leoparder er enormt stærke og er i stand til at slæbe byttedyr, der er betydeligt tungere end dem selv, højt op i træerne.',
-	'fact.lizard': 'Mange firben og øgler kan kaste halen (autotomi) for at undslippe rovdyr, hvorefter en ny hale vokser ud.',
+	'fact.blue_whale':
+		'Blåhvalen er det største dyr, der nogensinde har levet, og dens tunge vejer lige så meget som en hel elefant.',
+	'fact.deer':
+		'Hjortens gevir fældes og udvokser på ny hvert år, hvilket gør det til et af de hurtigst voksende væv i dyreriget.',
+	'fact.falcon':
+		'Vandrefalken er verdens hurtigste dyr og opnår hastigheder på over 380 km/t (240 mph) under sine styrtdyk.',
+	'fact.frog':
+		'Frøer optager vand gennem huden, og behøver derfor aldrig at drikke vand gennem munden.',
+	'fact.hippo':
+		'Flodheste udskiller et rødligt, fedtrigt sekret, ofte kaldet "blodsved", som fungerer som en naturlig solcreme og antiseptikum.',
+	'fact.leopard':
+		'Leoparder er enormt stærke og er i stand til at slæbe byttedyr, der er betydeligt tungere end dem selv, højt op i træerne.',
+	'fact.lizard':
+		'Mange firben og øgler kan kaste halen (autotomi) for at undslippe rovdyr, hvorefter en ny hale vokser ud.',
 	'fact.ostrich': 'Strudsens øje er større end dens samlede hjerne.',
-	'fact.owl': 'Ugler kan dreje hovedet op til 270 grader, fordi de har ekstra halshvirvler og tilpassede blodkar.',
-	'fact.seal': 'Visse sæler kan sove under vandet og stiger kun kortvarigt op til overfladen for at trække vejret uden at vågne helt.',
-	'fact.stork': 'Storke mangler et stemmeorgan (syrinx) og kommunikerer derfor primært ved at knebre med næbbet.',
-	'fact.turtle': 'Skildpadder udgør en af klodens ældste krybdyrgrupper med fossile spor, der rækker over 200 millioner år tilbage.',
+	'fact.owl':
+		'Ugler kan dreje hovedet op til 270 grader, fordi de har ekstra halshvirvler og tilpassede blodkar.',
+	'fact.seal':
+		'Visse sæler kan sove under vandet og stiger kun kortvarigt op til overfladen for at trække vejret uden at vågne helt.',
+	'fact.stork':
+		'Storke mangler et stemmeorgan (syrinx) og kommunikerer derfor primært ved at knebre med næbbet.',
+	'fact.turtle':
+		'Skildpadder udgør en af klodens ældste krybdyrgrupper med fossile spor, der rækker over 200 millioner år tilbage.',
 	'animal.antelope': 'Antilope',
 	'animal.armadillo': 'Bæltedyr',
 	'animal.axolotl': 'Axolotl',
@@ -102,7 +127,7 @@ export const animals = {
 	'animal.koala': 'Koala',
 	'animal.mammoth': 'Mammut',
 	'animal.manta_ray': 'Djævlerokke',
-	'animal.manul': 'Pallas\' kat (manul)',
+	'animal.manul': "Pallas' kat (manul)",
 	'animal.mole': 'Muldvarp',
 	'animal.octopus': 'Blæksprutte',
 	'animal.passenger_pigeon': 'Vandredue',
@@ -133,25 +158,33 @@ export const animals = {
 	'fact.camel': 'Kameler lagrer fedt, ikke vand, i deres pukler.',
 	'fact.capybara': 'Kapivarer er verdens største nulevende gnavere.',
 	'fact.crow': 'Kragefugle kan huske menneskeansigter og bære nag.',
-	'fact.dodo': 'Drontefuglen (dodoen) var en ikke-flyvende fugl, der var endemisk for øen Mauritius, og som uddøde i det 17. århundrede.',
+	'fact.dodo':
+		'Drontefuglen (dodoen) var en ikke-flyvende fugl, der var endemisk for øen Mauritius, og som uddøde i det 17. århundrede.',
 	'fact.duck': 'Ænder har vandtætte fjer, der holder dem tørre, selv når de dykker.',
 	'fact.eagle': 'Ørne har et syn, der er op til otte gange skarpere end menneskers.',
 	'fact.flamingo': 'Flamingoer er lyserøde på grund af betacaroten i deres føde af rejer og alger.',
 	'fact.fox': 'Ræve bruger Jordens magnetfelt som hjælp, når de jager.',
-	'fact.giant_anteater': 'Kæmpemyreslugere har ingen tænder og bruger deres lange, klistrede tunge til at fange op til 30.000 myrer om dagen.',
-	'fact.goose': 'Gæs skræpper, når de flyver i V-formation, for at opmuntre dem forrest til at holde farten.',
-	'fact.hamster': 'Hamstere har udvidelige kindposer, der kan strække sig helt til skuldrene for at opbevare føde.',
+	'fact.giant_anteater':
+		'Kæmpemyreslugere har ingen tænder og bruger deres lange, klistrede tunge til at fange op til 30.000 myrer om dagen.',
+	'fact.goose':
+		'Gæs skræpper, når de flyver i V-formation, for at opmuntre dem forrest til at holde farten.',
+	'fact.hamster':
+		'Hamstere har udvidelige kindposer, der kan strække sig helt til skuldrene for at opbevare føde.',
 	'fact.hawk': 'Høge kan se ultraviolet lys, hvilket hjælper dem med at spore byttedyr.',
 	'fact.hedgehog': 'Et pindsvin har mellem 5.000 og 7.000 pigge på ryggen.',
-	'fact.honey_badger': 'Honninggrævlinger har en bemærkelsesværdigt tyk hud, der er modstandsdygtig over for machetehug og bistik.',
+	'fact.honey_badger':
+		'Honninggrævlinger har en bemærkelsesværdigt tyk hud, der er modstandsdygtig over for machetehug og bistik.',
 	'fact.horse': 'Heste kan sove både stående og liggende.',
 	'fact.koala': 'Koalaer har fingeraftryk, der næsten ikke kan skelnes fra menneskers.',
-	'fact.mammoth': 'Mammutter uddøde for omkring 4.000 år siden, hvilket betyder, at de levede samtidig med, at Den Store Pyramide i Giza blev bygget.',
+	'fact.mammoth':
+		'Mammutter uddøde for omkring 4.000 år siden, hvilket betyder, at de levede samtidig med, at Den Store Pyramide i Giza blev bygget.',
 	'fact.manta_ray': 'Djævlerokker har det største hjerne-til-kropsmasseforhold blandt alle fisk.',
-	'fact.manul': 'Manulen har den længste og tykkeste pels af alle kattedyr for at kunne overleve i kolde bjergegne.',
+	'fact.manul':
+		'Manulen har den længste og tykkeste pels af alle kattedyr for at kunne overleve i kolde bjergegne.',
 	'fact.mole': 'Muldvarpe kan grave op til 5,5 meter tunnel i timen.',
 	'fact.octopus': 'Blæksprutter har tre hjerter og blåt blod.',
-	'fact.passenger_pigeon': 'Vandreduen var engang Nordamerikas mest talrige fugl, før den uddøde i 1914.',
+	'fact.passenger_pigeon':
+		'Vandreduen var engang Nordamerikas mest talrige fugl, før den uddøde i 1914.',
 	'fact.pelican': 'En pelikans strubesæk kan rumme over 11 liter vand.',
 	'fact.pig': 'Grise er yderst intelligente og kan lære at spille videospil.',
 	'fact.platypus': 'Næbdyret er et pattedyr, der lægger æg og udskiller mælk gennem huden.',
@@ -160,13 +193,18 @@ export const animals = {
 	'fact.red_panda': 'Røde pandaer bruger deres buskede haler som tæpper i kulden.',
 	'fact.shark': 'Hajer har slet ingen knogler i kroppen; deres skelet består udelukkende af brusk.',
 	'fact.sheep': 'Får har rektangulære pupiller, der giver dem et synsfelt på 320 til 360 grader.',
-	'fact.sifaka': 'Sifakaer bevæger sig hen over åbent terræn ved at udføre en opretstående, sidelæns dans.',
+	'fact.sifaka':
+		'Sifakaer bevæger sig hen over åbent terræn ved at udføre en opretstående, sidelæns dans.',
 	'fact.sloth': 'Dovendyr bevæger sig så langsomt, at der kan gro alger i deres pels.',
 	'fact.snake': 'Slanger lugter med tungen ved hjælp af et særligt organ i ganen.',
-	'fact.squirrel': 'Egern planter tusindvis af nye træer hvert år, fordi de glemmer, hvor de har gemt deres nødder.',
+	'fact.squirrel':
+		'Egern planter tusindvis af nye træer hvert år, fordi de glemmer, hvor de har gemt deres nødder.',
 	'fact.toucan': 'En tukans næb kan udgøre op til halvdelen af dens samlede kropsoverfladeareal.',
-	'fact.walrus': 'Hvalrosser bruger deres lange stødtænder til at trække deres massive kroppe op af vandet og op på isen.',
-	'fact.weasel': 'Brude udfører en hypnotisk »krigsdans« for at forvirre og tryllebinde deres bytte.',
-	'fact.yak': 'Yakokser har usædvanligt store lunger, så de kan optage tilstrækkeligt ilt i store højder.',
-	'fact.zebra': 'Hver enkelt zebra har et unikt stribemønster, ligesom menneskets fingeraftryk.',
+	'fact.walrus':
+		'Hvalrosser bruger deres lange stødtænder til at trække deres massive kroppe op af vandet og op på isen.',
+	'fact.weasel':
+		'Brude udfører en hypnotisk »krigsdans« for at forvirre og tryllebinde deres bytte.',
+	'fact.yak':
+		'Yakokser har usædvanligt store lunger, så de kan optage tilstrækkeligt ilt i store højder.',
+	'fact.zebra': 'Hver enkelt zebra har et unikt stribemønster, ligesom menneskets fingeraftryk.'
 } as const;

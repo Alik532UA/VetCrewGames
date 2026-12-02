@@ -1,4 +1,4 @@
-import { seededRandom } from '$lib/utils/seededRandom';
+import { seededRandom } from '#lib/utils/seededRandom.ts';
 import type { ReserveState } from './types';
 
 /**

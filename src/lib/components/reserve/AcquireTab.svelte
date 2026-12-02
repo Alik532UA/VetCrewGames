@@ -1,8 +1,13 @@
 <script lang="ts">
-	import { t, formatFont } from '$lib/i18n';
+	import { t, formatFont } from '#lib/i18n/index.ts';
 	import OriginChoice from './OriginChoice.svelte';
-	import { comfortOf, speciesById, speciesOfBiome, type ReserveBiome } from '$lib/reserve/species';
-	import type { Enclosure, ReserveCommand } from '$lib/reserve/types';
+	import {
+		comfortOf,
+		speciesById,
+		speciesOfBiome,
+		type ReserveBiome
+	} from '#lib/reserve/species.ts';
+	import type { Enclosure, ReserveCommand } from '#lib/reserve/types.ts';
 
 	/**
 	 * Прийом тварини: кого, куди й яким каналом.

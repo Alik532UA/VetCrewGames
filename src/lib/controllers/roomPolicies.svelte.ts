@@ -1,9 +1,9 @@
 import { untrack } from 'svelte';
-import { settings } from '$lib/services/settings.svelte';
-import { logService } from '$lib/services/logService.svelte';
-import { awardOnce } from '$lib/services/onlineAwards';
-import { COUNTDOWN_MS } from '$lib/config/roomLife';
-import { leadCandidates } from '$lib/utils/roster';
+import { settings } from '#lib/services/settings.svelte.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
+import { awardOnce } from '#lib/services/onlineAwards.ts';
+import { COUNTDOWN_MS } from '#lib/config/roomLife.ts';
+import { leadCandidates } from '#lib/utils/roster.ts';
 import { toast } from './toast.svelte';
 import { roomAvatarOf, takeRoomAvatar } from './roomAvatar';
 import type { RoomMatch, RoomSession } from './roomSession.svelte';

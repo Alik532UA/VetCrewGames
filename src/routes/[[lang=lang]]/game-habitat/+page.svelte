@@ -2,10 +2,10 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
-	import { settings } from '$lib/services/settings.svelte';
-	import { fitToViewport } from '$lib/utils/fitToViewport';
-	import HabitatModeSelect from '$lib/components/HabitatModeSelect.svelte';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { fitToViewport } from '#lib/utils/fitToViewport.ts';
+	import HabitatModeSelect from '#lib/components/HabitatModeSelect.svelte';
 
 	/**
 	 * Вибір підрежиму — тепер окрема сторінка, а не стан усередині гри.

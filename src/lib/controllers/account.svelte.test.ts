@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { AccountState, Profile } from '$lib/net/account';
-import type { Friend } from '$lib/net/follows';
-import type { Leader } from '$lib/net/leaders';
+import type { AccountState, Profile } from '#lib/net/account.ts';
+import type { Friend } from '#lib/net/follows.ts';
+import type { Leader } from '#lib/net/leaders.ts';
 
 /**
  * Контролер акаунта — БЕЗ Firebase і без мережі.
@@ -11,7 +11,7 @@ import type { Leader } from '$lib/net/leaders';
  * Взірець ізоляції транспорту в проєкті вже є: `net/roomTypes.ts` — інтерфейс,
  * `net/localRoom.ts` — реалізація в памʼяті, і матч приймає транспорт
  * аргументом конструктора. Акаунт улаштований інакше: `Account` імпортує
- * `$lib/net/account`, `$lib/net/follows` і `$lib/net/firebase` статично й
+ * `#lib/net/account`, `$lib/net/follows` і `$lib/net/firebase` статично й
  * НАЗВАМИ ФУНКЦІЙ — одинадцять вільних функцій, жодного інтерфейсу й жодного
  * місця, куди можна було б передати іншу реалізацію. Тобто підмінити транспорт
  * без правки самого контролера тут неможливо, і переписувати мережевий шар
@@ -135,19 +135,19 @@ const erase = {
 	deleteAccount: vi.fn<(password?: string) => Promise<void>>(async () => {})
 };
 
-vi.mock('$lib/net/erase', () => erase);
-vi.mock('$lib/net/privacy', () => privacyNet);
-vi.mock('$lib/net/leaders', () => board);
-vi.mock('$lib/net/firebase', () => ({ connect }));
+vi.mock('#lib/net/erase.ts', () => erase);
+vi.mock('#lib/net/privacy.ts', () => privacyNet);
+vi.mock('#lib/net/leaders.ts', () => board);
+vi.mock('#lib/net/firebase.ts', () => ({ connect }));
 /*
  * Прапорець «цей браузер входив в акаунт» — підставний, бо саме з нього
  * контролер бере ПОЧАТКОВИЙ стан, ще до будь-якої мережі.
  */
-vi.mock('$lib/services/accountFlag', () => ({ hasAccount: () => flagged }));
-vi.mock('$lib/net/account', () => net);
-vi.mock('$lib/net/follows', () => follows);
-vi.mock('$lib/services/playerSync', () => play);
-vi.mock('$lib/controllers/reserve.svelte', () => ({ reserve }));
+vi.mock('#lib/services/accountFlag.ts', () => ({ hasAccount: () => flagged }));
+vi.mock('#lib/net/account.ts', () => net);
+vi.mock('#lib/net/follows.ts', () => follows);
+vi.mock('#lib/services/playerSync.ts', () => play);
+vi.mock('#lib/controllers/reserve.svelte.ts', () => ({ reserve }));
 
 const { Account } = await import('./account.svelte');
 

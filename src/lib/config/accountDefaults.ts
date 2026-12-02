@@ -1,4 +1,4 @@
-import { pickOne } from '$lib/utils/seededRandom';
+import { pickOne } from '#lib/utils/seededRandom.ts';
 import { CREW_ANIMALS, crewNameKey, type Translate } from './crewNames';
 
 /**

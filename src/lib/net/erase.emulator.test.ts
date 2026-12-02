@@ -19,8 +19,8 @@ import { as, closeAll, peek, signedIn, type Connection } from './emulatorSession
  * включно з половинами підписок у ЧУЖИХ вузлах.
  */
 
-vi.mock('$lib/net/firebase', async () => {
-	const { currentConnection } = await import('$lib/net/emulatorSession');
+vi.mock('#lib/net/firebase.ts', async () => {
+	const { currentConnection } = await import('#lib/net/emulatorSession.ts');
 	return {
 		connect: currentConnection,
 		forget: () => {},

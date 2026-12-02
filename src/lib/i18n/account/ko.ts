@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': '로그인 또는 회원가입',
-	'account.infoFriends': '친구는 서로를 팔로우하는 상태를 의미하므로 양쪽 모두 계정이 필요합니다. 핸들과 아바타는 로그인 후 프로필에서 설정할 수 있습니다.',
-	'account.infoSignIn': '기존 계정으로 로그인하면 해당 계정의 이름, 핸들, 친구 목록이 열립니다. 현재 브라우저의 점수와 기록이 계정에 통합되며, 로그인 전에 시작한 미완료 방은 계정으로 이전되지 않습니다.',
-	'account.infoRegister': '회원가입을 해도 처음부터 다시 시작되지 않습니다. 플레이어 정보와 획득한 점수가 그대로 유지되며, 이후 계정에 안전하게 저장되어 다른 기기에서도 이어서 플레이할 수 있습니다.',
-	'account.infoWhy': '계정 없이도 플레이, 방 생성, 점수 획득 등 모든 기능을 이용할 수 있습니다. 단, 이 경우 점수와 기록은 현재 브라우저에만 저장되며, 브라우저 데이터 삭제 시 함께 사라집니다.',
+	'account.infoFriends':
+		'친구는 서로를 팔로우하는 상태를 의미하므로 양쪽 모두 계정이 필요합니다. 핸들과 아바타는 로그인 후 프로필에서 설정할 수 있습니다.',
+	'account.infoSignIn':
+		'기존 계정으로 로그인하면 해당 계정의 이름, 핸들, 친구 목록이 열립니다. 현재 브라우저의 점수와 기록이 계정에 통합되며, 로그인 전에 시작한 미완료 방은 계정으로 이전되지 않습니다.',
+	'account.infoRegister':
+		'회원가입을 해도 처음부터 다시 시작되지 않습니다. 플레이어 정보와 획득한 점수가 그대로 유지되며, 이후 계정에 안전하게 저장되어 다른 기기에서도 이어서 플레이할 수 있습니다.',
+	'account.infoWhy':
+		'계정 없이도 플레이, 방 생성, 점수 획득 등 모든 기능을 이용할 수 있습니다. 단, 이 경우 점수와 기록은 현재 브라우저에만 저장되며, 브라우저 데이터 삭제 시 함께 사라집니다.',
 	'account.infoOpen': '계정 작동 방식',
 	'account.signIn': '로그인',
 	'account.register': '회원가입',
@@ -21,9 +25,11 @@ export const account: Record<string, string> = {
 	'account.gameName': '게임 내 닉네임',
 	'account.gameNameHint': '방과 순위표에서 다른 사용자들에게 표시되는 이름입니다.',
 	'account.handle': '검색용 @핸들',
-	'account.handleHint': '영문 소문자, 숫자, 밑줄(_)을 사용해 3~20자로 입력하세요. 게임 내 닉네임은 중복될 수 있으므로, 친구들이 회원님을 검색할 때 이 고유 핸들을 사용합니다.',
+	'account.handleHint':
+		'영문 소문자, 숫자, 밑줄(_)을 사용해 3~20자로 입력하세요. 게임 내 닉네임은 중복될 수 있으므로, 친구들이 회원님을 검색할 때 이 고유 핸들을 사용합니다.',
 	'account.handleTaken': '이미 사용 중인 핸들입니다.',
-	'account.errorNameEmpty': '닉네임이 입력되지 않았습니다. 다른 사용자에게 표시되는 이름이므로 필수 항목입니다.',
+	'account.errorNameEmpty':
+		'닉네임이 입력되지 않았습니다. 다른 사용자에게 표시되는 이름이므로 필수 항목입니다.',
 	'account.errorHandleShape': '핸들이 너무 짧습니다. 최소 3자 이상이어야 합니다.',
 	'account.avatarColors': '색상',
 	'account.avatarIcons': '아이콘',
@@ -91,7 +97,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': '국가 검색',
 	'account.countryNotFound': '검색 결과가 없습니다',
 	'account.privacyTitle': '개인정보 보호',
-	'account.privacyHint': '이 설정은 데이터베이스에 직접 반영됩니다. 비활성화된 항목은 이 화면뿐만 아니라 모든 사용자에게 비공개 처리됩니다.',
+	'account.privacyHint':
+		'이 설정은 데이터베이스에 직접 반영됩니다. 비활성화된 항목은 이 화면뿐만 아니라 모든 사용자에게 비공개 처리됩니다.',
 	'account.privacy.search': '검색 결과에 내 계정 표시',
 	'account.privacy.follow': '다른 사용자의 팔로우 허용',
 	'account.privacy.board': '순위표에 내 계정 표시',
@@ -108,11 +115,13 @@ export const account: Record<string, string> = {
 	'account.passwordNew': '새 비밀번호',
 	'account.passwordChange': '비밀번호 변경',
 	'account.passwordChanged': '비밀번호가 변경되었습니다.',
-	'account.passwordGoogle': 'Google 계정으로 로그인 중입니다 — 별도의 비밀번호가 존재하지 않습니다.',
+	'account.passwordGoogle':
+		'Google 계정으로 로그인 중입니다 — 별도의 비밀번호가 존재하지 않습니다.',
 	'account.deleteTitle': '계정 삭제',
-	'account.deleteHint': '계정 삭제는 되돌릴 수 없습니다. 프로필, 핸들, 팔로우 목록, 점수 및 모든 기록이 영구적으로 삭제됩니다.',
+	'account.deleteHint':
+		'계정 삭제는 되돌릴 수 없습니다. 프로필, 핸들, 팔로우 목록, 점수 및 모든 기록이 영구적으로 삭제됩니다.',
 	'account.deletePassword': '확인용 비밀번호',
 	'account.deleteConfirm': '예, 삭제합니다',
 	'account.deleteCancel': '취소',
-	'account.errorPasswordNeeded': '확인을 위해 비밀번호를 입력해야 합니다.',
+	'account.errorPasswordNeeded': '확인을 위해 비밀번호를 입력해야 합니다.'
 };

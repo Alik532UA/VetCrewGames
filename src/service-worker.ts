@@ -2,8 +2,10 @@
 /// <reference no-default-lib="true"/>
 /// <reference lib="esnext" />
 /// <reference lib="webworker" />
-import { base, build, files, prerendered, version } from '$service-worker';
-import { createWorker } from '$lib/pwa/cache';
+import { assets, immutable, prerendered } from '$app/manifest';
+import { version } from '$app/env';
+import { resolve } from '$app/paths';
+import { createWorker } from '#lib/pwa/cache.ts';
 
 /**
  * SERVICE WORKER — лише проводка подій. Уся логіка й причини — у `lib/pwa/cache.ts`.
@@ -24,8 +26,13 @@ import { createWorker } from '$lib/pwa/cache';
  */
 const sw = self as unknown as ServiceWorkerGlobalScope;
 
+const root = resolve('/').replace(/\/$/, '');
+const build = immutable.map((f) => `${root}/${f.path}`);
+const files = assets.map((f) => `${root}/${f.path}`);
+const prerenderedPaths = prerendered.map((f) => `${root}${f.path}`);
+
 const worker = createWorker(
-	{ base, version, build, files, prerendered },
+	{ base: root, version, build, files, prerendered: prerenderedPaths },
 	{ caches, fetch: (input, init) => fetch(input, init) }
 );
 

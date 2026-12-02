@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Mail } from 'lucide-svelte';
-	import { formatFont } from '$lib/i18n';
+	import { formatFont } from '#lib/i18n/index.ts';
 
 	/**
 	 * Поле пошти зі значком і підписом, що спливає.

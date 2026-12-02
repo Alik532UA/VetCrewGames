@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
-	import { td } from '$lib/i18n/index';
-	import type { Animal } from '$lib/config/population-game';
+	import { td } from '#lib/i18n/index.ts';
+	import type { Animal } from '#lib/config/population-game.ts';
 
 	/**
 	 * Підказка на порожньому місці: мініатюри тварин, які ще не розставлені.

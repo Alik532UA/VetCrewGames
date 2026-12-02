@@ -1,20 +1,20 @@
 <script lang="ts">
-	import { fitToViewport } from '$lib/utils/fitToViewport';
+	import { fitToViewport } from '#lib/utils/fitToViewport.ts';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page, updated } from '$app/state';
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
-	import { settings } from '$lib/services/settings.svelte';
-	import { PlayerIdentity } from '$lib/controllers/playerIdentity.svelte';
-	import { LobbyFeed } from '$lib/controllers/lobbyFeed.svelte';
-	import { OnlineHubState } from '$lib/controllers/onlineHub.svelte';
-	import { liveProbe } from '$lib/controllers/diagnose';
-	import { isOnlineGame, onlineRoute, type OnlineGame } from '$lib/utils/crossGame';
-	import OnlineHub from '$lib/components/online/OnlineHub.svelte';
-	import SearchWindow from '$lib/components/online/SearchWindow.svelte';
-	import CreateWindow from '$lib/components/online/CreateWindow.svelte';
-	import JoinWindow from '$lib/components/online/JoinWindow.svelte';
-	import RoomList from '$lib/components/pairs/RoomList.svelte';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { PlayerIdentity } from '#lib/controllers/playerIdentity.svelte.ts';
+	import { LobbyFeed } from '#lib/controllers/lobbyFeed.svelte.ts';
+	import { OnlineHubState } from '#lib/controllers/onlineHub.svelte.ts';
+	import { liveProbe } from '#lib/controllers/diagnose.ts';
+	import { isOnlineGame, onlineRoute, type OnlineGame } from '#lib/utils/crossGame.ts';
+	import OnlineHub from '#lib/components/online/OnlineHub.svelte';
+	import SearchWindow from '#lib/components/online/SearchWindow.svelte';
+	import CreateWindow from '#lib/components/online/CreateWindow.svelte';
+	import JoinWindow from '#lib/components/online/JoinWindow.svelte';
+	import RoomList from '#lib/components/pairs/RoomList.svelte';
 
 	/**
 	 * «ГРАТИ ОНЛАЙН» — хаб обох спільних ігор (рішення автора 2026-09-26).

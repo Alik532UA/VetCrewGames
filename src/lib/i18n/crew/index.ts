@@ -1,4 +1,4 @@
-import type { Translate } from '$lib/config/crewNames';
+import type { Translate } from '#lib/config/crewNames.ts';
 
 /**
  * Словник імен команди — ДОВАНТАЖУЄТЬСЯ, а не лежить у кожному payload.

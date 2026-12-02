@@ -1,12 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PAIRS_RULES_VERSION, QUIZ_RULES_VERSION } from '$lib/config/roomRules';
-import { LocalSeekBoard } from '$lib/net/localSeek';
-import { storage } from '$lib/services/storage';
+import { PAIRS_RULES_VERSION, QUIZ_RULES_VERSION } from '#lib/config/roomRules.ts';
+import { LocalSeekBoard } from '#lib/net/localSeek.ts';
+import { storage } from '#lib/services/storage.ts';
 import { toast } from './toast.svelte';
 import { OnlineHubState, SEARCH_GAMES_KEY, type HubNet, type HubRoutes } from './onlineHub.svelte';
 import type { ProblemProbe } from './diagnose';
-import type { LobbyRoom } from '$lib/net/lobby';
-import type { RoomInfo } from '$lib/net/roomTypes';
+import type { LobbyRoom } from '#lib/net/lobby.ts';
+import type { RoomInfo } from '#lib/net/roomTypes.ts';
 
 /**
  * ХАБ «ГРАТИ ОНЛАЙН» — без мережі й без сторінки (рішення автора 2026-09-26).
@@ -23,7 +23,7 @@ import type { RoomInfo } from '$lib/net/roomTypes';
  */
 
 // Сховище налаштувань читає тему системи, а в jsdom `matchMedia` немає: хабу потрібна лише мова.
-vi.mock('$lib/services/settings.svelte', () => ({ settings: { locale: 'uk' } }));
+vi.mock('#lib/services/settings.svelte', () => ({ settings: { locale: 'uk' } }));
 
 const room = (over: Partial<LobbyRoom> = {}): LobbyRoom => ({
 	code: '42',

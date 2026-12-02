@@ -1,5 +1,5 @@
-import { storage } from '$lib/services/storage';
-import { allBetaChecks, type Vote } from '$lib/config/betaChecks';
+import { storage } from '#lib/services/storage.ts';
+import { allBetaChecks, type Vote } from '#lib/config/betaChecks.ts';
 
 /**
  * Позначки тестувальника: що він уже перевірив і що з цього вийшло.

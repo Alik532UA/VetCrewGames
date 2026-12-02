@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('$app/paths', () => ({ base: '/VetCrewGames' }));
+vi.mock('$app/paths', () => ({
+	resolve: (p: string) => (p === '/[[lang=lang]]' ? '/VetCrewGames/' : `/VetCrewGames${p}`)
+}));
 
 /**
  * Аварійне скидання: що воно стирає, і що станеться, коли проєкт зміниться.

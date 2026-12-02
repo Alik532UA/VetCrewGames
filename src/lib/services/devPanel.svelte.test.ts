@@ -16,7 +16,7 @@ import { devPanel } from './devPanel.svelte';
 describe('devPanel', () => {
 	afterEach(() => {
 		devPanel.close();
-		vi.doUnmock('$app/environment');
+		vi.doUnmock('$app/env');
 		vi.resetModules();
 	});
 
@@ -37,7 +37,7 @@ describe('devPanel', () => {
 
 	it('у dev-режимі toggle() перемикає туди й назад', async () => {
 		vi.resetModules();
-		vi.doMock('$app/environment', () => ({ browser: true, dev: true }));
+		vi.doMock('$app/env', () => ({ browser: true, dev: true }));
 		const { devPanel: panel } = await import('./devPanel.svelte');
 
 		panel.toggle();

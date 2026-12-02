@@ -13,8 +13,10 @@ export const reserve = {
 	'reserve.origin.official': 'Kaupa löglega',
 	'reserve.origin.black-market': 'Svartur markaður',
 	'reserve.origin.rescue': 'Björgun',
-	'reserve.origin.official.hint': 'Dýrt og löglegt. Þetta dýr getur aldrei snúið aftur út í náttúruna.',
-	'reserve.origin.black-market.hint': 'Ódýrt — vegna þess að einhver veiddi það úr náttúrunni fyrir þig.',
+	'reserve.origin.official.hint':
+		'Dýrt og löglegt. Þetta dýr getur aldrei snúið aftur út í náttúruna.',
+	'reserve.origin.black-market.hint':
+		'Ódýrt — vegna þess að einhver veiddi það úr náttúrunni fyrir þig.',
 	'reserve.origin.rescue.hint': 'Dýrið kostar ekkert; þú greiðir fyrir flutninginn.',
 	'reserve.staff': 'Starfsfólk',
 	'reserve.staff.vet': 'Dýralæknar',
@@ -56,10 +58,12 @@ export const reserve = {
 	'reserve.news.hunger': 'Einhver fór á mis við fóður. Kauptu skammta í búrið.',
 	'reserve.news.contractOffered': 'Verkefni frá bakhjarli hefur birst.',
 	'reserve.news.contractDone': 'Verkefni lokið — verðlaunin eru komin í fjárhagsáætlunina.',
-	'reserve.news.contractVoid': 'Styrktaraðili afturkallaði verkefnið: Skilyrðum þess er ekki lengur unnt að fullnægja.',
+	'reserve.news.contractVoid':
+		'Styrktaraðili afturkallaði verkefnið: Skilyrðum þess er ekki lengur unnt að fullnægja.',
 	'reserve.news.contractMissed': 'Tími verkefnis rann út — orðspor féll.',
 	'reserve.news.offerExpired': 'Bakhjarlarnir biðu ekki eftir svari og fóru.',
-	'reserve.news.collapse': 'Sjóðurinn hefur lokað: Ávinningur fyrir plánetuna var of lengi í mínus.',
+	'reserve.news.collapse':
+		'Sjóðurinn hefur lokað: Ávinningur fyrir plánetuna var of lengi í mínus.',
 	'reserve.milestone': 'Áfanga náð! Friðlandið hefur gert plánetunni enn meira gagn.',
 	'reserve.newGame': 'Byrja upp á nýtt',
 	'reserve.saveBroken': 'Ekki var hægt að lesa vistunina — nýr leikur er hafinn.',
@@ -96,7 +100,8 @@ export const reserve = {
 	'reserve.inReserve': 'Í friðlandinu',
 	'reserve.inReserves': 'Í friðlöndunum',
 	'reserve.inWild': 'Í náttúrunni',
-	'reserve.noVetWarning': 'Enginn dýralæknir er til staðar: tekið verður við dýrinu, en sjóðurinn mun sæta gagnrýni fyrir það.',
+	'reserve.noVetWarning':
+		'Enginn dýralæknir er til staðar: tekið verður við dýrinu, en sjóðurinn mun sæta gagnrýni fyrir það.',
 	'reserve.reject.no-such-species': 'Friðlandið tekur ekki við þessari tegund.',
 	'reserve.reject.no-such-enclosure': 'Byggðu gerði fyrst.',
 	'reserve.reject.enclosure-taken': 'Þetta gerði er þegar setið.',
@@ -134,7 +139,8 @@ export const reserve = {
 	'reserve.goal.release': 'Slepptu dýri aftur út í náttúruna',
 	'reserve.reject.campaign-done': 'Kynningarátak hefur þegar farið fram í dag.',
 	'reserve.campaign': 'Samfélagsmiðlaátak',
-	'reserve.campaignHint': 'Segðu fólki frá friðlandinu. Gerir ekkert fyrir náttúruna, en eykur orðsporið.',
+	'reserve.campaignHint':
+		'Segðu fólki frá friðlandinu. Gerir ekkert fyrir náttúruna, en eykur orðsporið.',
 	'reserve.toWin': 'Til sigurs',
 	'reserve.contract.release': 'Slepptu tveimur dýrum aftur út í náttúruna',
 	'reserve.contract.heal': 'Hlynntu að þremur dýrum til fullrar heilsu',
@@ -203,5 +209,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'Þetta er nú þegar í girðingunni.',
 	'reserve.reject.water-nearby': 'Náttúrulegt vatn er rétt hjá — óþarfi að grafa.',
 	'reserve.reject.bad-amount': 'Þetta er ekki gilt fóðurmagn.',
-	'reserve.noHistory': 'Engar breytingar enn.',
+	'reserve.noHistory': 'Engar breytingar enn.'
 } as const;

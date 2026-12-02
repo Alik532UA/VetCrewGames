@@ -1,8 +1,8 @@
-import { loadAccountText } from '$lib/i18n/account';
-import { languageFromParam } from '$lib/i18n/routing';
+import { loadAccountText } from '#lib/i18n/account/index.ts';
+import { languageFromParam } from '#lib/i18n/routing.ts';
 import type { PageLoad } from './$types';
 
-export { languageEntries as entries } from '$lib/i18n/entries';
+export { languageEntries as entries } from '#lib/i18n/entries.ts';
 
 /**
  * Словник сторінки приїжджає РАЗОМ ЗІ СТОРІНКОЮ, а не після неї.

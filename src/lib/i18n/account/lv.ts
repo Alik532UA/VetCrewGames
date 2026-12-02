@@ -1,9 +1,13 @@
 export const account: Record<string, string> = {
 	'account.signInTitle': 'Pieslēgties vai reģistrēties',
-	'account.infoFriends': 'Draugi nozīmē savstarpēju sekošanu, tādēļ abām pusēm ir nepieciešams konts. Lietotājvārds un avatars tiek iestatīti profilā pēc pieslēgšanās.',
-	'account.infoSignIn': 'Pieslēdzoties esošam kontam, tiek atvērts šis konts — tā vārds, lietotājvārds un draugi. Rezultāts un rekordi no šīs pārlūkprogrammas tiek pievienoti tam; nepabeigtās istabas, kas sāktas pirms pieslēgšanās, netiek pārceltas uz kontu.',
-	'account.infoRegister': 'Reģistrēšanās nesāk visu no jauna. Tu paliec tas pats spēlētājs, un iegūtie punkti paliek pie tevis — turpmāk tie tiek saglabāti kontā un būs pieejami arī citās tavās ierīcēs.',
-	'account.infoWhy': 'Viss darbojas arī bez konta: spēlēšana, istabu izveide, punktu gūšana. Taču tādā gadījumā rezultāti un rekordi glabājas tikai šajā pārlūkprogrammā — un zudīs līdz ar tās datiem.',
+	'account.infoFriends':
+		'Draugi nozīmē savstarpēju sekošanu, tādēļ abām pusēm ir nepieciešams konts. Lietotājvārds un avatars tiek iestatīti profilā pēc pieslēgšanās.',
+	'account.infoSignIn':
+		'Pieslēdzoties esošam kontam, tiek atvērts šis konts — tā vārds, lietotājvārds un draugi. Rezultāts un rekordi no šīs pārlūkprogrammas tiek pievienoti tam; nepabeigtās istabas, kas sāktas pirms pieslēgšanās, netiek pārceltas uz kontu.',
+	'account.infoRegister':
+		'Reģistrēšanās nesāk visu no jauna. Tu paliec tas pats spēlētājs, un iegūtie punkti paliek pie tevis — turpmāk tie tiek saglabāti kontā un būs pieejami arī citās tavās ierīcēs.',
+	'account.infoWhy':
+		'Viss darbojas arī bez konta: spēlēšana, istabu izveide, punktu gūšana. Taču tādā gadījumā rezultāti un rekordi glabājas tikai šajā pārlūkprogrammā — un zudīs līdz ar tās datiem.',
 	'account.infoOpen': 'Kā darbojas konts',
 	'account.signIn': 'Pieslēgties',
 	'account.register': 'Reģistrēties',
@@ -21,7 +25,8 @@ export const account: Record<string, string> = {
 	'account.gameName': 'Vārds spēlē',
 	'account.gameNameHint': 'Tā tevi redz citi — istabā un līderu sarakstā.',
 	'account.handle': '@segvārds meklēšanai',
-	'account.handleHint': 'Mazie latīņu alfabēta burti, cipari un pasvītras; no 3 līdz 20 rakstzīmēm. Pēc šī tevi atrod draugi — vārds spēlē nederēs, jo tas nav unikāls.',
+	'account.handleHint':
+		'Mazie latīņu alfabēta burti, cipari un pasvītras; no 3 līdz 20 rakstzīmēm. Pēc šī tevi atrod draugi — vārds spēlē nederēs, jo tas nav unikāls.',
 	'account.handleTaken': 'Šis segvārds jau ir aizņemts.',
 	'account.errorNameEmpty': 'Vārds nav ievadīts — citi to redz, tāpēc to nevar atstāt tukšu.',
 	'account.errorHandleShape': 'Segvārds ir pārāk īss — vismaz trīs rakstzīmes.',
@@ -70,7 +75,8 @@ export const account: Record<string, string> = {
 	'account.passwordShow': 'Rādīt paroli',
 	'account.passwordHide': 'Slēpt paroli',
 	'account.capsLock': 'Ieslēgts Caps Lock',
-	'account.checkLayout': 'Pārbaudi tastatūras izkārtojumu — ievadītas rakstzīmes ārpus latīņu alfabēta',
+	'account.checkLayout':
+		'Pārbaudi tastatūras izkārtojumu — ievadītas rakstzīmes ārpus latīņu alfabēta',
 	'account.forgotPassword': 'Atiestatīt paroli',
 	'account.resetTitle': 'Paroles atiestatīšana',
 	'account.resetHint': 'Ievadi e-pastu, ar kuru konts ir reģistrēts.',
@@ -91,7 +97,8 @@ export const account: Record<string, string> = {
 	'account.countrySearch': 'Meklēt valsti',
 	'account.countryNotFound': 'Nekas netika atrasts',
 	'account.privacyTitle': 'Privātums',
-	'account.privacyHint': 'Šos slēdžus pārvalda pati datubāze: tas, kas šeit ir izslēgts, ir paslēpts no visiem, ne tikai šajā ekrānā.',
+	'account.privacyHint':
+		'Šos slēdžus pārvalda pati datubāze: tas, kas šeit ir izslēgts, ir paslēpts no visiem, ne tikai šajā ekrānā.',
 	'account.privacy.search': 'Rādīt mani meklēšanā',
 	'account.privacy.follow': 'Ļaut citiem man sekot',
 	'account.privacy.board': 'Rādīt mani līderu sarakstā',
@@ -110,9 +117,10 @@ export const account: Record<string, string> = {
 	'account.passwordChanged': 'Parole nomainīta.',
 	'account.passwordGoogle': 'Tu pieslēdzies ar Google — atsevišķas paroles šeit nav.',
 	'account.deleteTitle': 'Dzēst kontu',
-	'account.deleteHint': 'Dzēšana ir neatgriezeniska: profils, segvārds, sekotāji, rezultāts un rekordi tiks dzēsti.',
+	'account.deleteHint':
+		'Dzēšana ir neatgriezeniska: profils, segvārds, sekotāji, rezultāts un rekordi tiks dzēsti.',
 	'account.deletePassword': 'Parole apstiprināšanai',
 	'account.deleteConfirm': 'Jā, dzēst',
 	'account.deleteCancel': 'Atcelt',
-	'account.errorPasswordNeeded': 'Apstiprināšanai ir nepieciešama parole.',
+	'account.errorPasswordNeeded': 'Apstiprināšanai ir nepieciešama parole.'
 };

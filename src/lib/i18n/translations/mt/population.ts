@@ -8,11 +8,11 @@ export const population = {
 	'population.check': 'Iċċekkja',
 	'population.nextRound': 'Li jmiss',
 	'population.dropHere': 'Qiegħed hawn',
-	'population.yourAnimals': 'Iġbed il-karti għal ġol-postijiet ta\' fuq!',
+	'population.yourAnimals': "Iġbed il-karti għal ġol-postijiet ta' fuq!",
 	'population.population': 'Popolazzjoni',
 	'population.fact': 'Fatt interessanti',
 	'unit.billion': 'biljun',
 	'unit.million': 'miljun',
 	'unit.trillion': 'triljun',
-	'unit.thousand': 'elf',
+	'unit.thousand': 'elf'
 } as const;

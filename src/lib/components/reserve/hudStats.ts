@@ -1,6 +1,6 @@
-import { nextMilestone } from '$lib/reserve/milestones';
-import type { MetricSet } from '$lib/reserve/types';
-import type { TranslationKey } from '$lib/i18n/translations/uk';
+import { nextMilestone } from '#lib/reserve/milestones.ts';
+import type { MetricSet } from '#lib/reserve/types.ts';
+import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 
 /**
  * Шість плашок шапки: що в кожній написано й чи є в неї історія.

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { t } from '$lib/i18n';
-	import type { Food } from '$lib/config/feeding-game';
-	import type { TranslationKey } from '$lib/i18n/translations/uk';
-	import { touchDrag } from '$lib/utils/touchDrag';
+	import { t } from '#lib/i18n/index.ts';
+	import type { Food } from '#lib/config/feeding-game.ts';
+	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
+	import { touchDrag } from '#lib/utils/touchDrag.ts';
 
 	/**
 	 * Страва, яку вже поклали в зону.
@@ -116,5 +116,4 @@
 		object-fit: cover;
 		border-radius: calc(var(--radius-sm) - 2px);
 	}
-
 </style>

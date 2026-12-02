@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { focusTrap } from '$lib/utils/focusTrap';
-	import { logService, type LogLevel } from '$lib/services/logService.svelte';
-	import { liveReport } from '$lib/services/reportCopy';
-	import { t } from '$lib/i18n';
+	import { focusTrap } from '#lib/utils/focusTrap.ts';
+	import { logService, type LogLevel } from '#lib/services/logService.svelte.ts';
+	import { liveReport } from '#lib/services/reportCopy.ts';
+	import { t } from '#lib/i18n/index.ts';
 	import { Bug, Check, Copy, Trash2, X } from 'lucide-svelte';
 	import { onDestroy } from 'svelte';
 	import ErrorLogItem from './ErrorLogItem.svelte';

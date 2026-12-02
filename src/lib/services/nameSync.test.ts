@@ -26,8 +26,8 @@ const refreshProfile = vi.fn<() => Promise<void>>(async () => {});
 
 vi.mock('./accountFlag', () => ({ hasAccount: () => flagged }));
 vi.mock('./logService.svelte', () => ({ logService: { warn: vi.fn(), error: vi.fn() } }));
-vi.mock('$lib/net/firebase', () => ({ connect: async () => ({ uid: 'uid-me' }) }));
-vi.mock('$lib/net/account', () => ({ readProfile, saveName }));
+vi.mock('#lib/net/firebase', () => ({ connect: async () => ({ uid: 'uid-me' }) }));
+vi.mock('#lib/net/account.ts', () => ({ readProfile, saveName }));
 vi.mock('./playerSync', () => ({ refreshProfile }));
 
 /** Свіжий модуль на кожен випадок: кеш профілю живе в модульній змінній. */

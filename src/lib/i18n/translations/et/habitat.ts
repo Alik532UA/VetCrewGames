@@ -30,10 +30,16 @@ export const habitat = {
 	'habitat.biome.tundra': 'Tundra',
 	'habitat.biome.ocean': 'Ookean',
 	'habitat.biome.freshwater': 'Magevesi',
-	'habitat.lion.note': 'Aasia ei ole siin viga: Lääne-Indias Giri metsas elab endiselt mõnisada aasia lõvi. See on kõik, mis on säilinud kunagi Kreekast Indiani ulatunud populatsioonist.',
-	'habitat.camel.note': 'Ka Austraalias leidub kaameleid — sadu tuhandeid metsistunud dromedere. Nad toodi 19. sajandil transpordiks ja lasti hiljem lahti; nad ei ole seal pärismaine liik.',
-	'habitat.bison.note': 'Need on kaks eri liiki: ameerika piison ja euroopa piison ehk pürg. Pürg päästeti loomaaedadesse alles jäänud kaheteistkümnest isendist ning asustati tagasi Poola ja Valgevene metsadesse.',
-	'habitat.lemur.note': 'Leemurid elavad looduses ainult Madagaskaril, Aafrika ranniku lähedal asuval saarel, ja mitte kuskil mujal. Selliseid liike nimetatakse endeemideks.',
-	'habitat.penguin.note': 'Mitte kõik pingviinid ei ela jää keskel: galápagose pingviin elab ekvaatoril ja aafrika pingviin Lõuna-Aafrika soojadel randadel. Neid ühendab lõunapoolkera, mitte külm kliima.',
-	'habitat.raccoon.note': 'Pesukarud elavad küll Euroopas, kuid nad on siia sisse toodud: 1930. aastatel põgenes Saksamaa karusloomafarmidest mõni isend ja praeguseks on neid sadu tuhandeid. Euroopa loodusele on nad võõrliik.',
+	'habitat.lion.note':
+		'Aasia ei ole siin viga: Lääne-Indias Giri metsas elab endiselt mõnisada aasia lõvi. See on kõik, mis on säilinud kunagi Kreekast Indiani ulatunud populatsioonist.',
+	'habitat.camel.note':
+		'Ka Austraalias leidub kaameleid — sadu tuhandeid metsistunud dromedere. Nad toodi 19. sajandil transpordiks ja lasti hiljem lahti; nad ei ole seal pärismaine liik.',
+	'habitat.bison.note':
+		'Need on kaks eri liiki: ameerika piison ja euroopa piison ehk pürg. Pürg päästeti loomaaedadesse alles jäänud kaheteistkümnest isendist ning asustati tagasi Poola ja Valgevene metsadesse.',
+	'habitat.lemur.note':
+		'Leemurid elavad looduses ainult Madagaskaril, Aafrika ranniku lähedal asuval saarel, ja mitte kuskil mujal. Selliseid liike nimetatakse endeemideks.',
+	'habitat.penguin.note':
+		'Mitte kõik pingviinid ei ela jää keskel: galápagose pingviin elab ekvaatoril ja aafrika pingviin Lõuna-Aafrika soojadel randadel. Neid ühendab lõunapoolkera, mitte külm kliima.',
+	'habitat.raccoon.note':
+		'Pesukarud elavad küll Euroopas, kuid nad on siia sisse toodud: 1930. aastatel põgenes Saksamaa karusloomafarmidest mõni isend ja praeguseks on neid sadu tuhandeid. Euroopa loodusele on nad võõrliik.'
 } as const;

@@ -1,9 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { flushSync } from 'svelte';
-import { LocalRoom } from '$lib/net/localRoom';
-import { rosterOf } from '$lib/utils/roster';
-import type { Member, RoomInfo } from '$lib/net/roomTypes';
-import { gamesToConfig, ONLINE_GAMES, quizConfig } from '$lib/config/quizOnline';
+import { LocalRoom } from '#lib/net/localRoom.ts';
+import { rosterOf } from '#lib/utils/roster.ts';
+import type { Member, RoomInfo } from '#lib/net/roomTypes.ts';
+import { gamesToConfig, ONLINE_GAMES, quizConfig } from '#lib/config/quizOnline.ts';
 
 /**
  * ВІКТОРИНА ДЛЯ СЕСІЇ — адаптер, стан чекання й реакції, що доти жили в маршруті
@@ -16,17 +16,17 @@ import { gamesToConfig, ONLINE_GAMES, quizConfig } from '$lib/config/quizOnline'
  */
 
 const playerData = { awardQuizMatch: vi.fn() };
-vi.mock('$lib/services/playerData.svelte', () => ({ playerData }));
-vi.mock('$lib/services/settings.svelte', () => ({ settings: { addScore: vi.fn(), locale: 'uk' } }));
-vi.mock('$lib/services/logService.svelte', () => ({
+vi.mock('#lib/services/playerData.svelte.ts', () => ({ playerData }));
+vi.mock('#lib/services/settings.svelte', () => ({ settings: { addScore: vi.fn(), locale: 'uk' } }));
+vi.mock('#lib/services/logService.svelte.ts', () => ({
 	logService: { info: vi.fn(), warn: vi.fn(), error: vi.fn() }
 }));
 
 const { QuizMatch } = await import('./quizMatch.svelte');
 const { QuizRoomState, QUIZ_MIN_PLAYERS, LATE_ANNOUNCE_MS } = await import('./quizRoom.svelte');
-const { AWAY_HOLD_DELAY_MS } = await import('$lib/utils/awayWait');
-const { QUIZ_RULES_VERSION } = await import('$lib/config/roomRules');
-const { logService } = await import('$lib/services/logService.svelte');
+const { AWAY_HOLD_DELAY_MS } = await import('#lib/utils/awayWait.ts');
+const { QUIZ_RULES_VERSION } = await import('#lib/config/roomRules.ts');
+const { logService } = await import('#lib/services/logService.svelte.ts');
 
 type Match = InstanceType<typeof QuizMatch>;
 

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/svelte';
-import type { Member } from '$lib/net/roomTypes';
+import type { Member } from '#lib/net/roomTypes.ts';
 
 /**
  * СМУГА ГРАВЦІВ ПІД ЧАС РАУНДУ (прохання автора 2026-09-29): свою плитку видно за розміром —
@@ -15,7 +15,7 @@ import type { Member } from '$lib/net/roomTypes';
  * без зменшення чужих — «вага рядка»; зменшувати глядачеві — «глядач».
  */
 
-vi.mock('$lib/services/settings.svelte', () => ({
+vi.mock('#lib/services/settings.svelte.ts', () => ({
 	settings: { locale: 'uk', font: 'default' }
 }));
 

@@ -13,7 +13,8 @@ export const reserve = {
 	'reserve.origin.official': 'Osta laillisesti',
 	'reserve.origin.black-market': 'Pimeät markkinat',
 	'reserve.origin.rescue': 'Pelastettu',
-	'reserve.origin.official.hint': 'Kallista ja laillista. Tätä yksilöä ei voi koskaan palauttaa luontoon.',
+	'reserve.origin.official.hint':
+		'Kallista ja laillista. Tätä yksilöä ei voi koskaan palauttaa luontoon.',
 	'reserve.origin.black-market.hint': 'Halpaa — koska joku pyydysti sen luonnosta sinua varten.',
 	'reserve.origin.rescue.hint': 'Eläin ei maksa mitään; maksat vain kuljetuksesta.',
 	'reserve.staff': 'Henkilökunta',
@@ -59,8 +60,10 @@ export const reserve = {
 	'reserve.news.contractVoid': 'Tukija peruutti tehtävän: sen ehtoa ei voida enää täyttää.',
 	'reserve.news.contractMissed': 'Tehtävän määräaika umpeutui — maine laski.',
 	'reserve.news.offerExpired': 'Lahjoittajat eivät jääneet odottamaan vastausta, vaan poistuivat.',
-	'reserve.news.collapse': 'Säätiö on kaatunut: maapallolle tuotettu hyöty pysyi miinuksella liian pitkään.',
-	'reserve.milestone': 'Virstanpylväs saavutettu! Suojelualue on tuottanut planeetalle yhä enemmän hyvää.',
+	'reserve.news.collapse':
+		'Säätiö on kaatunut: maapallolle tuotettu hyöty pysyi miinuksella liian pitkään.',
+	'reserve.milestone':
+		'Virstanpylväs saavutettu! Suojelualue on tuottanut planeetalle yhä enemmän hyvää.',
 	'reserve.newGame': 'Aloita alusta',
 	'reserve.saveBroken': 'Tallennustiedostoa ei voitu lukea — uusi peli on aloitettu.',
 	'reserve.saveFuture': 'Tallennus on peräisin pelin uudemmasta versiosta. Lataa sivu uudelleen.',
@@ -96,7 +99,8 @@ export const reserve = {
 	'reserve.inReserve': 'Suojelualueella',
 	'reserve.inReserves': 'Suojelualueilla',
 	'reserve.inWild': 'Luonnossa',
-	'reserve.noVetWarning': 'Eläinlääkäriä ei ole: eläin otetaan vastaan, mutta säätiötä arvostellaan siitä.',
+	'reserve.noVetWarning':
+		'Eläinlääkäriä ei ole: eläin otetaan vastaan, mutta säätiötä arvostellaan siitä.',
 	'reserve.reject.no-such-species': 'Suojelualue ei ota vastaan tätä lajia.',
 	'reserve.reject.no-such-enclosure': 'Rakenna ensin aitaus.',
 	'reserve.reject.enclosure-taken': 'Tämä aitaus on jo varattu.',
@@ -134,7 +138,8 @@ export const reserve = {
 	'reserve.goal.release': 'Palauta eläin luontoon',
 	'reserve.reject.campaign-done': 'Tänään on jo järjestetty kampanja.',
 	'reserve.campaign': 'Somekampanja',
-	'reserve.campaignHint': 'Kerro ihmisille suojelualueesta. Ei hyötyä luonnolle, mutta plussaa maineelle.',
+	'reserve.campaignHint':
+		'Kerro ihmisille suojelualueesta. Ei hyötyä luonnolle, mutta plussaa maineelle.',
 	'reserve.toWin': 'Voittoon',
 	'reserve.contract.release': 'Palauta kaksi eläintä luontoon',
 	'reserve.contract.heal': 'Hoida kolme eläintä terveeksi',
@@ -203,5 +208,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'Tämä on jo aitauksessa.',
 	'reserve.reject.water-nearby': 'Luonnonvettä on aivan vieressä — kaivamista ei tarvita.',
 	'reserve.reject.bad-amount': 'Tämä ei ole kelvollinen rehumäärä.',
-	'reserve.noHistory': 'Ei vielä muutoksia.',
+	'reserve.noHistory': 'Ei vielä muutoksia.'
 } as const;

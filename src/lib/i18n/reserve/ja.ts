@@ -14,7 +14,8 @@ export const reserve = {
 	'reserve.origin.black-market': '闇市場',
 	'reserve.origin.rescue': 'レスキュー・保護',
 	'reserve.origin.official.hint': '高額ですが合法です。この個体は野生復帰させることはできません。',
-	'reserve.origin.black-market.hint': '安価ですが、何者かがあなたのために野生から捕獲・密猟した個体です。',
+	'reserve.origin.black-market.hint':
+		'安価ですが、何者かがあなたのために野生から捕獲・密猟した個体です。',
 	'reserve.origin.rescue.hint': '動物自体は無料ですが、移送費が必要です。',
 	'reserve.staff': 'スタッフ',
 	'reserve.staff.vet': '獣医',
@@ -56,15 +57,19 @@ export const reserve = {
 	'reserve.news.hunger': '餌が行き渡らなかった動物がいます。食糧庫に飼料を購入してください。',
 	'reserve.news.contractOffered': '寄付者からの依頼が届きました。',
 	'reserve.news.contractDone': '依頼達成。報酬が予算に加算されました。',
-	'reserve.news.contractVoid': 'スポンサーが依頼を取り下げました。達成条件を満たすことができなくなりました。',
+	'reserve.news.contractVoid':
+		'スポンサーが依頼を取り下げました。達成条件を満たすことができなくなりました。',
 	'reserve.news.contractMissed': '依頼の期限が切れました。評判が低下しました。',
 	'reserve.news.offerExpired': '寄付者は返事を待たずに立ち去りました。',
-	'reserve.news.collapse': '基金が破綻しました。地球環境への貢献度が長期にわたりマイナスのままでした。',
+	'reserve.news.collapse':
+		'基金が破綻しました。地球環境への貢献度が長期にわたりマイナスのままでした。',
 	'reserve.milestone': 'マイルストーン達成！保護区が地球環境へさらに大きく貢献しました。',
 	'reserve.newGame': '最初からやり直す',
 	'reserve.saveBroken': 'セーブデータを読み込めませんでした。新しいゲームを開始します。',
-	'reserve.saveFuture': 'このセーブデータはより新しいゲームバージョンのものです。ページを再読み込みしてください。',
-	'reserve.saveFailed': 'ゲームを保存できません。ブラウザによってストレージアクセスがブロックされています。',
+	'reserve.saveFuture':
+		'このセーブデータはより新しいゲームバージョンのものです。ページを再読み込みしてください。',
+	'reserve.saveFailed':
+		'ゲームを保存できません。ブラウザによってストレージアクセスがブロックされています。',
 	'reserve.reject.no-money': '資金が不足しています。',
 	'reserve.reject.subsidy-mode': '財政が赤字の間は拡張できません。',
 	'reserve.reject.not-healthy': 'この動物はまだ十分に回復していません。',
@@ -96,7 +101,8 @@ export const reserve = {
 	'reserve.inReserve': '保護区内',
 	'reserve.inReserves': '各保護区内',
 	'reserve.inWild': '野生下',
-	'reserve.noVetWarning': '獣医師がいません。動物を受け入れることは可能ですが、保護基金への批判は避けられません。',
+	'reserve.noVetWarning':
+		'獣医師がいません。動物を受け入れることは可能ですが、保護基金への批判は避けられません。',
 	'reserve.reject.no-such-species': 'この保護区ではこの動物種を受け入れていません。',
 	'reserve.reject.no-such-enclosure': 'まずは飼育エリアを建設してください。',
 	'reserve.reject.enclosure-taken': 'この飼育エリアはすでに使用中です。',
@@ -134,7 +140,8 @@ export const reserve = {
 	'reserve.goal.release': '動物を野生へ返す',
 	'reserve.reject.campaign-done': '本日はすでにキャンペーンを実施済みです。',
 	'reserve.campaign': 'SNSキャンペーン',
-	'reserve.campaignHint': '保護区の活動を広めましょう。自然への直接的影響はありませんが、名声が向上します。',
+	'reserve.campaignHint':
+		'保護区の活動を広めましょう。自然への直接的影響はありませんが、名声が向上します。',
 	'reserve.toWin': '勝利条件へ',
 	'reserve.contract.release': '動物を2頭野生へ返す',
 	'reserve.contract.heal': '動物を3頭治療して回復させる',
@@ -203,5 +210,5 @@ export const reserve = {
 	'reserve.reject.already-equipped': 'この設備はすでに飼育エリア内に設置されています。',
 	'reserve.reject.water-nearby': 'すぐ近くに自然の水場があるため、池を掘る必要はありません。',
 	'reserve.reject.bad-amount': '有効なエサの量ではありません。',
-	'reserve.noHistory': '履歴はまだありません。',
+	'reserve.noHistory': '履歴はまだありません。'
 } as const;

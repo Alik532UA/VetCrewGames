@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Standard',
 	'quiz.pace.slow': 'Lent',
 	'quiz.pace.unlimited': 'Fără limită',
-	'quiz.paceUnlimitedHint': 'Runda durează până răspunde toată lumea, dar un răspuns mai rapid aduce mai multe puncte.',
+	'quiz.paceUnlimitedHint':
+		'Runda durează până răspunde toată lumea, dar un răspuns mai rapid aduce mai multe puncte.',
 	'quiz.roundUnlimited': 'Fără limită de timp, dar un răspuns mai rapid aduce mai multe puncte',
 	'quiz.pause': 'Pauză',
 	'quiz.pauseResume': 'Reia',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Votul tău a fost înregistrat',
 	'quiz.awayKick': 'Elimină',
 	'quiz.nextRound': 'Runda următoare',
-	'quiz.waitingLeader': 'Se așteaptă ca gazda să înceapă un joc nou.',
+	'quiz.waitingLeader': 'Se așteaptă ca gazda să înceapă un joc nou.'
 } as const;

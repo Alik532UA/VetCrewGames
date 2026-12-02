@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Caighdeánach',
 	'quiz.pace.slow': 'Mall',
 	'quiz.pace.unlimited': 'Gan teorainn',
-	'quiz.paceUnlimitedHint': 'Maireann an babhta go dtí go bhfreagraíonn gach duine, ach faightear níos mó pointí as freagra níos sciobtha.',
+	'quiz.paceUnlimitedHint':
+		'Maireann an babhta go dtí go bhfreagraíonn gach duine, ach faightear níos mó pointí as freagra níos sciobtha.',
 	'quiz.roundUnlimited': 'Gan teorainn ama, ach faightear níos mó pointí as freagra níos sciobtha',
 	'quiz.pause': 'Sos',
 	'quiz.pauseResume': 'Atosaigh',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Áirítear do vóta',
 	'quiz.awayKick': 'Bain',
 	'quiz.nextRound': 'An chéad bhabhta eile',
-	'quiz.waitingLeader': 'Ag fanacht ar an óstach cluiche nua a thosú.',
+	'quiz.waitingLeader': 'Ag fanacht ar an óstach cluiche nua a thosú.'
 } as const;

@@ -30,10 +30,16 @@ export const habitat = {
 	'habitat.biome.tundra': 'tundra',
 	'habitat.biome.ocean': 'océano',
 	'habitat.biome.freshwater': 'agua dulce',
-	'habitat.lion.note': 'Asia no se equivoca: unos cientos de leones asiáticos todavía viven en el bosque de Gir, en el oeste de la India. Eso es todo lo que queda de una población que alguna vez se extendió desde Grecia hasta la India.',
-	'habitat.camel.note': 'Australia también tiene camellos: cientos de miles de dromedarios salvajes. Fueron traídos durante el siglo XIX para su transporte y luego liberados; no son nativos allí.',
-	'habitat.bison.note': 'Se trata de dos especies diferentes: el bisonte americano y el bisonte europeo. El sabio fue salvado de los doce animales abandonados en los zoológicos y devuelto a los bosques de Polonia y Bielorrusia.',
-	'habitat.lemur.note': 'Los lémures viven sólo en Madagascar, una isla frente a África, y en ningún otro lugar de la naturaleza. Especies como esta se llaman endémicas.',
-	'habitat.penguin.note': 'No todos los pingüinos viven entre el hielo: el pingüino de Galápagos vive en el ecuador y el pingüino africano en las cálidas costas de Sudáfrica. Lo que comparten es el hemisferio sur, no el frío.',
-	'habitat.raccoon.note': 'Los mapaches viven en Europa, pero fueron introducidos: algunos escaparon de granjas peleteras en Alemania en la década de 1930, y ahora hay cientos de miles. Para la naturaleza europea son una especie exótica.',
+	'habitat.lion.note':
+		'Asia no se equivoca: unos cientos de leones asiáticos todavía viven en el bosque de Gir, en el oeste de la India. Eso es todo lo que queda de una población que alguna vez se extendió desde Grecia hasta la India.',
+	'habitat.camel.note':
+		'Australia también tiene camellos: cientos de miles de dromedarios salvajes. Fueron traídos durante el siglo XIX para su transporte y luego liberados; no son nativos allí.',
+	'habitat.bison.note':
+		'Se trata de dos especies diferentes: el bisonte americano y el bisonte europeo. El sabio fue salvado de los doce animales abandonados en los zoológicos y devuelto a los bosques de Polonia y Bielorrusia.',
+	'habitat.lemur.note':
+		'Los lémures viven sólo en Madagascar, una isla frente a África, y en ningún otro lugar de la naturaleza. Especies como esta se llaman endémicas.',
+	'habitat.penguin.note':
+		'No todos los pingüinos viven entre el hielo: el pingüino de Galápagos vive en el ecuador y el pingüino africano en las cálidas costas de Sudáfrica. Lo que comparten es el hemisferio sur, no el frío.',
+	'habitat.raccoon.note':
+		'Los mapaches viven en Europa, pero fueron introducidos: algunos escaparon de granjas peleteras en Alemania en la década de 1930, y ahora hay cientos de miles. Para la naturaleza europea son una especie exótica.'
 } as const;

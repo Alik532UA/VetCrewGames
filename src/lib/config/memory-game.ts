@@ -1,6 +1,6 @@
-import { isCompactScreen as compactScreen } from '$lib/utils/screen';
+import { isCompactScreen as compactScreen } from '#lib/utils/screen.ts';
 import { animals, type Animal } from './population-game';
-import { seededRandom, shuffle } from '$lib/utils/seededRandom';
+import { seededRandom, shuffle } from '#lib/utils/seededRandom.ts';
 
 /**
  * Дані гри «Знайди пару»: колода з парних карток тварин.
@@ -75,7 +75,7 @@ export const COMPACT_LAYOUT: MemoryLayout = { pairs: MEMORY_PAIRS_COMPACT, cols:
 export const WIDE_LAYOUT: MemoryLayout = { pairs: MEMORY_PAIRS, cols: 7 };
 
 /** Телефон — менший бік екрана вужчий за 560px (`utils/screen.ts`). */
-export { isCompactScreen } from '$lib/utils/screen';
+export { isCompactScreen } from '#lib/utils/screen.ts';
 
 /**
  * Розкладка КІМНАТИ «Знайди пару»: одна сітка на всіх, і телефон — її мірило

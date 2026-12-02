@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { formatFont } from '$lib/i18n';
-	import PasswordInput from '$lib/components/ui/PasswordInput.svelte';
+	import { formatFont } from '#lib/i18n/index.ts';
+	import PasswordInput from '#lib/components/ui/PasswordInput.svelte';
 
 	/**
 	 * ПАРОЛЬ І ВИДАЛЕННЯ АКАУНТА — дві незворотні дії, і обидві під підтвердженням.

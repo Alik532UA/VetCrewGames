@@ -2,17 +2,17 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
-	import { langPath, languageFromParam } from '$lib/i18n/routing';
-	import { settings } from '$lib/services/settings.svelte';
-	import { FamilyGameController, familyReview } from '$lib/controllers/familyGame.svelte';
-	import { fitToViewport } from '$lib/utils/fitToViewport';
-	import { pinToBottom } from '$lib/utils/pinToBottom';
-	import RoundIndicator from '$lib/components/RoundIndicator.svelte';
-	import GameOverCard from '$lib/components/GameOverCard.svelte';
-	import FamilyBoard from '$lib/components/FamilyBoard.svelte';
-	import ReviewPanel from '$lib/components/ReviewPanel.svelte';
-	import ReviewList from '$lib/components/ReviewList.svelte';
-	import { td } from '$lib/i18n';
+	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import { settings } from '#lib/services/settings.svelte.ts';
+	import { FamilyGameController, familyReview } from '#lib/controllers/familyGame.svelte.ts';
+	import { fitToViewport } from '#lib/utils/fitToViewport.ts';
+	import { pinToBottom } from '#lib/utils/pinToBottom.ts';
+	import RoundIndicator from '#lib/components/RoundIndicator.svelte';
+	import GameOverCard from '#lib/components/GameOverCard.svelte';
+	import FamilyBoard from '#lib/components/FamilyBoard.svelte';
+	import ReviewPanel from '#lib/components/ReviewPanel.svelte';
+	import ReviewList from '#lib/components/ReviewList.svelte';
+	import { td } from '#lib/i18n/index.ts';
 
 	// Правила — у контролері; тут лише показ і кліки (SVELTE-CORE-v8 § 3.1).
 	const game = new FamilyGameController();
@@ -114,8 +114,6 @@
 		width: 100%;
 	}
 
-
-
 	/*
 	 * Чотири в ряд, щойно є ширина. Два ряди по 380px не лишали місця
 	 * поясненню: на 1280×800 сторінка була 931px при 748 доступних, і це ще
@@ -131,30 +129,9 @@
 			max-width: var(--measure-family-wide);
 		}
 
-
 		/* Текст лишається вузьким: рядок на 980px не читається. */
 	}
 
-
 	@media (hover: hover) {
 	}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </style>

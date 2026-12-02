@@ -22,7 +22,8 @@ export const quiz = {
 	'quiz.pace.normal': 'Κανονικό',
 	'quiz.pace.slow': 'Αργό',
 	'quiz.pace.unlimited': 'Χωρίς όριο',
-	'quiz.paceUnlimitedHint': 'Ο γύρος διαρκεί μέχρι να απαντήσουν όλοι, αλλά η ταχύτερη απάντηση δίνει περισσότερους πόντους.',
+	'quiz.paceUnlimitedHint':
+		'Ο γύρος διαρκεί μέχρι να απαντήσουν όλοι, αλλά η ταχύτερη απάντηση δίνει περισσότερους πόντους.',
 	'quiz.roundUnlimited': 'Χωρίς χρονικό όριο, αλλά η ταχύτερη απάντηση δίνει περισσότερους πόντους',
 	'quiz.pause': 'Παύση',
 	'quiz.pauseResume': 'Συνέχιση',
@@ -30,5 +31,5 @@ export const quiz = {
 	'quiz.awayVoted': 'Η ψήφος σας καταμετρήθηκε',
 	'quiz.awayKick': 'Απομάκρυνση',
 	'quiz.nextRound': 'Επόμενος γύρος',
-	'quiz.waitingLeader': 'Αναμονή για τον οικοδεσπότη να ξεκινήσει νέο παιχνίδι.',
+	'quiz.waitingLeader': 'Αναμονή για τον οικοδεσπότη να ξεκινήσει νέο παιχνίδι.'
 } as const;

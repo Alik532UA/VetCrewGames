@@ -1,15 +1,15 @@
 <script lang="ts">
 	import { slide } from 'svelte/transition';
-	import { t, td, formatFont, formatPopulation } from '$lib/i18n/index';
-	import type { PopulationView, Place } from '$lib/controllers/populationGame.svelte';
-	import type { Animal } from '$lib/config/population-game';
+	import { t, td, formatFont, formatPopulation } from '#lib/i18n/index.ts';
+	import type { PopulationView, Place } from '#lib/controllers/populationGame.svelte.ts';
+	import type { Animal } from '#lib/config/population-game.ts';
 	import { Check, X } from 'lucide-svelte';
-	import { createCrossfade, motionMs } from '$lib/utils/transitions';
-	import { parkDraggedCard } from '$lib/utils/parkDraggedCard';
-	import { revealScroll } from '$lib/utils/revealScroll';
-	import { fitLabel } from '$lib/utils/fitLabel';
-	import MiniGhostGrid from '$lib/components/MiniGhostGrid.svelte';
-	import PopulationResults from '$lib/components/PopulationResults.svelte';
+	import { createCrossfade, motionMs } from '#lib/utils/transitions.ts';
+	import { parkDraggedCard } from '#lib/utils/parkDraggedCard.ts';
+	import { revealScroll } from '#lib/utils/revealScroll.ts';
+	import { fitLabel } from '#lib/utils/fitLabel.ts';
+	import MiniGhostGrid from '#lib/components/MiniGhostGrid.svelte';
+	import PopulationResults from '#lib/components/PopulationResults.svelte';
 	import { onMount } from 'svelte';
 
 	/**

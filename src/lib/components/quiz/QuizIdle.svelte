@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { formatFont } from '$lib/i18n';
-	import type { IdleView } from '$lib/utils/idleWait';
-	import Avatar from '$lib/components/ui/Avatar.svelte';
+	import { formatFont } from '#lib/i18n/index.ts';
+	import type { IdleView } from '#lib/utils/idleWait.ts';
+	import Avatar from '#lib/components/ui/Avatar.svelte';
 	import QuizAway from './QuizAway.svelte';
 
 	/**
