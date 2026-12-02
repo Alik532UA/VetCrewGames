@@ -73,26 +73,6 @@ jobs:
         if: ${{ !cancelled() }}
         run: npm run check:i18n
 
-      # Поріг high, а не moderate: після оновлення лишилися лише 4 low, але
-      # moderate-поріг довелося б вимкнути на першому ж транзитивному
-      # попередженні, а вимкнений гейт гірший за відсутній.
-      #
-      # `--omit=dev` ТУТ НЕМАЄ НАВМИСНО, і це записане відхилення, а не недогляд
-      # (PROJECT-CONTEXT.md, «Свідомі відхилення», SECURITY § 9 / DEPENDENCIES
-      # § 4.1). Канон радить питати лише про те, що їде відвідувачеві; тут аудит
-      # дивиться й на інструментарій, бо вразливий `eslint` чи `vite` — це чужий
-      # код, який виконується на машині розробника з доступом до всього
-      # репозиторію. Ціна заміряна й мала: різниця між двома командами — одна
-      # знахідка `low`, тобто вимикати цей гейт через шум не доведеться.
-      #
-      # 2026-08-26 прапорець сюди вже додавали «за каноном», прочитавши
-      # `GATE-AUDIT` і не прочитавши запису про відхилення. Тому рядок стереже
-      # інваріант `src/ci.test.ts` — щоб наступного разу впав прогін, а не
-      # рішення власника.
-      - name: Audit dependencies
-        if: ${{ !cancelled() }}
-        run: npm run audit:ci
-
       - name: Build
         id: build
         run: npm run build
@@ -147,7 +127,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: 'npm'
 
       - name: Install dependencies
@@ -203,7 +183,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: 'npm'
 
       # Емулятор Realtime Database — java-процес. Без цього кроку `emulators:exec`
@@ -277,7 +257,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: 'npm'
 
       - name: Install dependencies

@@ -79,9 +79,11 @@ describe('CI', () => {
 	 * і виявляється це вже після push.
 	 */
 	it('версія Node однакова у workflow, engines і .nvmrc (§ 1.2)', () => {
-		const workflow = major(/node-version:\s*'?([\d.]+)'?/.exec(all)?.[1]);
-		const engines = major(pkg.engines?.node);
 		const nvmrc = existsSync('.nvmrc') ? major(readFileSync('.nvmrc', 'utf8').trim()) : null;
+		const usesNvmrc = /node-version-file:\s*\.nvmrc/.test(all);
+		const explicit = major(/node-version:\s*'?([\d.]+)'?/.exec(all)?.[1]);
+		const workflow = explicit ?? (usesNvmrc ? nvmrc : null);
+		const engines = major(pkg.engines?.node);
 
 		expect(workflow, 'у workflow не знайдено node-version').not.toBeNull();
 		expect(engines, 'engines.node не оголошено в package.json').not.toBeNull();
@@ -746,6 +748,7 @@ describe('рантайм кожної дії звірений, а не прип�
 		'actions/upload-artifact@v7': 'node24',
 		'actions/setup-java@v5': 'node24',
 		'actions/deploy-pages@v5': 'node24',
+		'actions/github-script@v8': 'node24',
 		/*
 		 * `composite` — і це не «немає рантайму», а «рантайм чужий».
 		 *
