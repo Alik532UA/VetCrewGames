@@ -53,6 +53,8 @@ const SRC = join(ROOT, 'src');
  */
 const ENTRY_FILES = new Set([
 	'src/app.d.ts',
+	'src/env.ts',
+	'src/params.ts',
 	'src/hooks.client.ts',
 	'src/hooks.server.ts',
 	'src/hooks.ts',

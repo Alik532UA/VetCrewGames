@@ -82,6 +82,7 @@ describe('реєстрація воркера', () => {
 		await vi.waitFor(() => expect(register).toHaveBeenCalledOnce());
 		expect(register).toHaveBeenCalledWith('/service-worker.js', {
 			scope: '/',
+			type: 'module',
 			updateViaCache: 'none'
 		});
 	});

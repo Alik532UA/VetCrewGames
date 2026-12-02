@@ -62,6 +62,7 @@ async function register(hooks: PwaHooks) {
 	try {
 		registration = await navigator.serviceWorker.register(`${scope}service-worker.js`, {
 			scope,
+			type: 'module',
 			updateViaCache: 'none'
 		});
 	} catch (error) {
