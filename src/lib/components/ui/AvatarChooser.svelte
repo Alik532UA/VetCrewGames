@@ -51,9 +51,11 @@
 		scope: string;
 		/** Пари, які тримають інші в кімнаті (пара → імʼя), — їх не вибрати. */
 		taken?: ReadonlyMap<string, string>;
+		/** Компактний вигляд у рядку гравця (просто аватарка-кнопка без рамки 44×44). */
+		inline?: boolean;
 	}
 
-	let { value, onpick, scope, taken }: Props = $props();
+	let { value, onpick, scope, taken, inline = false }: Props = $props();
 
 	let open = $state(false);
 	let dict = $state<Record<string, string> | null>(null);
@@ -113,7 +115,9 @@
 <div class="chooser">
 	<button
 		type="button"
-		class="chooser__toggle btn-secondary"
+		class:chooser__toggle={!inline}
+		class:btn-secondary={!inline}
+		class:chooser__inline={inline}
 		bind:this={toggle}
 		aria-haspopup="dialog"
 		aria-expanded={open}
@@ -122,7 +126,7 @@
 		onclick={show}
 		data-testid="{scope}-toggle-btn"
 	>
-		<Avatar avatar={value} size={30} showDefault />
+		<Avatar avatar={value} size={inline ? 24 : 30} showDefault />
 	</button>
 	<dialog
 		bind:this={dialog}
@@ -174,6 +178,18 @@
 		justify-content: center;
 		padding: 0;
 		border-radius: var(--radius-sm);
+	}
+
+	.chooser__inline {
+		flex-shrink: 0;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		padding: 0;
+		border: none;
+		background: transparent;
+		border-radius: var(--radius-sm);
+		cursor: pointer;
 	}
 
 	/*

@@ -7,6 +7,7 @@
 	import GameDialog from '#lib/components/ui/GameDialog.svelte';
 	import type { CrossGameLinks } from '#lib/utils/crossGame.ts';
 	import type { PairsMatch } from '#lib/controllers/pairsMatch.svelte.ts';
+	import { fitLobbyScale } from '#lib/utils/fitLobbyScale.ts';
 
 	/**
 	 * ПІДСУМОК СПІЛЬНОЇ «ЗНАЙДИ ПАРУ» — вікном поверх карток (прохання автора 2026-09-28).
@@ -101,6 +102,7 @@
 			class="result text-panel fill fill-window"
 			role="status"
 			data-testid="pairs-result-panel"
+			use:fitLobbyScale
 		>
 			<!--
 				ЯК партія скінчилася — окремим рядком, і він тут не для повноти. «Перемога: Аня 4:2»
@@ -116,9 +118,7 @@
 			-->
 			<b class="result__title" data-testid="pairs-result-text">
 				{#if winner}
-					{@html formatFont(t('pairs.won'))}: {winner.name}{#if winner.uid === me}
-						<YouTag />
-					{/if}
+					{@html formatFont(t('pairs.won'))}: {winner.name}{#if winner.uid === me}{' '}<YouTag />{/if}
 				{:else}
 					{@html formatFont(t('pairs.draw'))}
 				{/if}
@@ -228,28 +228,30 @@
 
 <style>
 	.result {
+		--lobby-scale: 1;
+		--lobby-cta-scale: 1;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: var(--space-md);
-		padding: var(--space-lg);
+		gap: calc(var(--space-md) * var(--lobby-scale, 1));
+		padding: calc(var(--space-lg) * var(--lobby-scale, 1));
 		overflow-y: auto;
 		text-align: center;
 	}
 
 	.result__title {
-		font-size: var(--font-size-2xl);
+		font-size: calc(var(--font-size-2xl) * min(var(--lobby-scale, 1), 1.2));
 	}
 
 	.result__hint {
-		font-size: var(--font-size-sm);
+		font-size: calc(var(--font-size-sm) * var(--lobby-scale, 1));
 		opacity: 0.75;
 	}
 
 	.result__players {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-sm);
+		gap: calc(var(--space-sm) * var(--lobby-scale, 1));
 		width: min(100%, calc(var(--fill-u) * 24));
 		margin: 0;
 		padding: 0;
@@ -262,9 +264,10 @@
 		display: flex;
 		align-items: center;
 		gap: var(--space-xs);
-		padding: var(--space-xs) var(--space-sm);
+		padding: calc(var(--space-xs) * var(--lobby-scale, 1)) calc(var(--space-sm) * var(--lobby-scale, 1));
 		border-radius: var(--radius-sm);
 		background: var(--color-bg-card);
+		font-size: calc(var(--font-size-md) * min(var(--lobby-scale, 1), 1.15));
 		text-align: left;
 	}
 
@@ -276,15 +279,16 @@
 
 	.result__name {
 		flex: 1;
-		overflow-wrap: anywhere;
+		overflow-wrap: break-word;
 	}
 
 	.result__score {
-		font-size: var(--font-size-lg);
+		font-size: calc(var(--font-size-lg) * var(--lobby-scale, 1));
 	}
 
 	/* Ходи — одним числом під гравцями: це про партію, а не про когось із них. */
 	.result__moves {
+		font-size: calc(var(--font-size-md) * var(--lobby-scale, 1));
 		font-variant-numeric: tabular-nums;
 	}
 
@@ -296,7 +300,7 @@
 	.result__actions {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-sm);
+		gap: calc(var(--space-sm) * var(--lobby-scale, 1));
 		width: min(100%, calc(var(--fill-u) * 24));
 	}
 
@@ -310,16 +314,19 @@
 		align-items: center;
 		justify-content: center;
 		box-sizing: border-box;
-		min-height: max(44px, calc(var(--fill-u) * 2.75));
+		min-height: calc(max(44px, calc(var(--fill-u) * 2.75)) * var(--lobby-scale, 1));
 		padding: 0 var(--space-md);
 		border-radius: var(--radius-sm);
 		font: inherit;
+		font-size: calc(var(--font-size-md) * var(--lobby-scale, 1));
 		text-align: center;
 		text-decoration: none;
 	}
 
 	.result__actions > .btn-primary {
-		font-size: var(--font-size-lg);
+		max-width: none;
+		min-height: calc(max(48px, calc(var(--fill-u) * 3)) * var(--lobby-cta-scale, 1));
+		font-size: calc(var(--font-size-lg) * var(--lobby-cta-scale, 1));
 		font-weight: var(--font-weight-bold);
 	}
 
@@ -361,20 +368,16 @@
 	@container (max-width: 599px) {
 		.result {
 			width: 100%;
-			height: 100%;
 			max-height: 100%;
-			justify-content: space-between;
-			padding: var(--space-md);
+			padding: calc(var(--space-md) * var(--lobby-scale, 1));
 		}
 
 		.result__players {
-			flex: 1;
-			justify-content: center;
 			width: 100%;
 		}
 
 		.result__player {
-			padding: var(--space-sm) var(--space-md);
+			padding: calc(var(--space-sm) * var(--lobby-scale, 1)) calc(var(--space-md) * var(--lobby-scale, 1));
 		}
 
 		.result__actions {

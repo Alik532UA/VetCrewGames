@@ -1,16 +1,17 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { CheckCircle2, Clock, Timer, Users } from 'lucide-svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 	import type { Member, Role } from '#lib/net/roomTypes.ts';
 	import SegmentedChoice from '#lib/components/ui/SegmentedChoice.svelte';
 	import YouTag from '#lib/components/ui/YouTag.svelte';
+	import LobbyBanner from './LobbyBanner.svelte';
 	import LobbyInvite from './LobbyInvite.svelte';
 	import Flag from '#lib/components/ui/Flag.svelte';
 	import Avatar from '#lib/components/ui/Avatar.svelte';
 	import AvatarChooser from '#lib/components/ui/AvatarChooser.svelte';
 	import { takenAvatars } from '#lib/utils/roomAvatars.ts';
+	import { fitLobbyScale } from '#lib/utils/fitLobbyScale.ts';
 
 	/**
 	 * Лобі кімнати: код, склад, роль і кнопка «почати».
@@ -153,6 +154,8 @@
 	/** Моя плитка в кімнаті й пари, які тримають інші (з іменами власників). */
 	const myAvatar = $derived(members.find((member) => member.uid === me)?.avatar ?? '');
 	const taken = $derived(takenAvatars(members, me));
+
+	let mobileQrOpen = $state(false);
 </script>
 
 <!--
@@ -164,38 +167,18 @@
 	не бачить. Контейнером не може бути сама `.lobby`: запит дивиться на предка, а
 	ширина `.lobby` — рівно те, що він вирішує.
 -->
-<div class="lobby-shell">
+<div class="lobby-shell" use:fitLobbyScale>
 	<!--
 		СТАТУС КІМНАТИ — НА САМОМУ ВЕРХУ, ПОМІТНИЙ БАНЕР.
 		Прохання автора: "Партія чекає, доки лідер натисне «Почати партію»." повинна бути
 		зверху і в три рази крупніше!
 	-->
-	<div class="lobby__banner" role="status" data-testid="pairs-lobby-status-text">
-		<span class="lobby__banner-icon" aria-hidden="true">
-			{#if countdownLeft !== null}
-				<Timer size={32} />
-			{:else if statusKey === 'pairs.needPlayers'}
-				<Users size={32} />
-			{:else if statusKey === 'pairs.startWhenReady'}
-				<CheckCircle2 size={32} />
-			{:else}
-				<Clock size={32} />
-			{/if}
-		</span>
-		<div class="lobby__banner-content">
-			{#if statusKey === null}
-				<span class="lobby__banner-lead">{@html formatFont(t('pairs.startingIn'))}</span>
-				<b class="lobby__seconds">{countdownLeft}{@html formatFont(t('pairs.seconds'))}</b>
-			{:else}
-				<span class="lobby__banner-lead">{@html formatFont(t(statusKey))}</span>
-			{/if}
-		</div>
-	</div>
+	<LobbyBanner {statusKey} {countdownLeft} {mobileQrOpen} {onStart} />
 
 	<div class="lobby" class:lobby--settings={settings !== undefined}>
 		<!-- ── 1. ЗАПРОСИТИ (код, посилання, QR) ──────────────────────────────────── -->
 		<div class="lobby__col-invite">
-			<LobbyInvite {code} {joinUrl} />
+			<LobbyInvite {code} {joinUrl} bind:qrOpen={mobileQrOpen} />
 		</div>
 
 		<!-- ── 2. ХТО ТУТ І СТАРТ ────────────────────────────────────────────────── -->
@@ -223,57 +206,36 @@
 					>
 						<span class="lobby__who">
 							<Flag code={member.country} />
-							<Avatar avatar={member.avatar} />
+							{#if member.uid === me && onAvatar}
+								<AvatarChooser value={myAvatar} {taken} onpick={onAvatar} scope="lobby-avatar" inline />
+							{:else}
+								<Avatar avatar={member.avatar} />
+							{/if}
 							<span class="lobby__name">{member.name}</span>
 							{#if member.uid === me}<YouTag />{/if}
 						</span>
-						<span class="lobby__role">
-							{@html formatFont(
-								t(member.role === 'player' ? 'pairs.rolePlayer' : 'pairs.roleSpectator')
-							)}
-						</span>
+						{#if member.uid === me}
+							<button
+								type="button"
+								class="lobby__role lobby__role--btn"
+								onclick={() => onRole(myRole === 'player' ? 'spectator' : 'player')}
+								title={t('pairs.myRole')}
+								data-testid="pairs-role-toggle-btn"
+							>
+								{@html formatFont(
+									t(member.role === 'player' ? 'pairs.rolePlayer' : 'pairs.roleSpectator')
+								)}
+							</button>
+						{:else}
+							<span class="lobby__role">
+								{@html formatFont(
+									t(member.role === 'player' ? 'pairs.rolePlayer' : 'pairs.roleSpectator')
+								)}
+							</span>
+						{/if}
 					</li>
 				{/each}
 			</ul>
-
-			<!--
-				АВАТАРКА — ПІД СКЛАДОМ, поруч із роллю: це теж «як мене видно», і теж моє.
-
-				Не в самому рядку складу: рядок — це підпис і роль праворуч, а вибір
-				відкривається окремим вікном (`AvatarChooser`). Тут пропонуються лише ВІЛЬНІ пари:
-				зайняті видно, але не натиснути, і підпис каже, чия пара (рішення автора
-				2026-09-26 — «лише не зайняті іншими»).
-			-->
-			{#if onAvatar}
-				<div class="lobby__avatar">
-					<span class="lobby__avatar-label">{@html formatFont(t('pairs.myAvatar'))}</span>
-					<AvatarChooser value={myAvatar} {taken} onpick={onAvatar} scope="lobby-avatar" />
-				</div>
-			{/if}
-
-			<!--
-				РОЛЬ — ТОЙ САМИЙ СЕГМЕНТОВАНИЙ ВИБІР, що й режим початку партії.
-
-				Доти це були два чіпи з `aria-pressed`, і автор сказав про них точно: «не
-				зрозуміло, яка позиція вибрана». Причина в тому, що чіп-перемикач має лише
-				одну відмінність між станами — колір тла, — і поруч стоять два таких чіпи,
-				тобто око бачить дві кнопки, а не один вибір із двох.
-
-				Сегментована панель показує саме вибір: спільна рамка каже «це одне поле», а
-				залитий сегмент — «ось поточне значення». Заразом зникають два дефекти чіпів:
-				нативні радіокнопки дають групі керування з клавіатури стрілками, а вибране
-				значення читається скрінрідером як стан радіо, а не як натиснута кнопка.
-			-->
-			<SegmentedChoice
-				legend={t('pairs.myRole')}
-				scope="pairs-role"
-				value={myRole}
-				onchange={(id) => onRole(id as Role)}
-				options={[
-					{ id: 'player', label: t('pairs.rolePlayer') },
-					{ id: 'spectator', label: t('pairs.roleSpectator') }
-				]}
-			/>
 
 			<!-- ── РЕЖИМ ПОЧАТКУ ПАРТІЇ ── -->
 			{#if amHost}
@@ -325,8 +287,20 @@
 	 */
 	.lobby-shell {
 		container-type: inline-size;
+		--lobby-scale: 1;
+		--lobby-cta-scale: 1;
 		width: 100%;
 		padding-inline: var(--space-md);
+		padding-bottom: var(--space-sm);
+	}
+
+	.lobby-shell :global(.seg__legend) {
+		font-size: calc(var(--font-size-sm) * var(--lobby-scale, 1));
+	}
+
+	.lobby-shell :global(.seg-item) {
+		min-height: calc(36px * var(--lobby-scale, 1));
+		font-size: calc(clamp(0.8rem, 3.4vw, var(--font-size-md)) * var(--lobby-scale, 1));
 	}
 
 	/*
@@ -340,7 +314,7 @@
 	.lobby {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-md);
+		gap: calc(var(--space-md) * var(--lobby-scale, 1));
 		width: 100%;
 		max-width: 26rem;
 		margin-inline: auto;
@@ -395,6 +369,10 @@
 		.lobby__panel--settings {
 			grid-area: settings;
 		}
+
+		.lobby__start {
+			position: static;
+		}
 	}
 
 	/*
@@ -421,43 +399,6 @@
 		}
 	}
 
-	/* Банер статусу — на самому верху, великий і помітний (вимога A: 1.35rem, акцентна рамка). */
-	.lobby__banner {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: var(--space-sm);
-		padding: var(--space-sm) var(--space-md);
-		border-radius: var(--radius-md);
-		border: 2px solid var(--color-accent);
-		background: color-mix(in srgb, var(--color-bg-panel), var(--color-accent) 12%);
-		color: var(--color-text-on-panel);
-		box-shadow: var(--shadow-card);
-		text-align: center;
-		max-width: 46rem;
-		margin-inline: auto;
-		margin-bottom: var(--space-md);
-	}
-
-	.lobby__banner-icon {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		flex-shrink: 0;
-		color: var(--color-accent);
-	}
-	.lobby__banner-content {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: center;
-		gap: var(--space-xs);
-	}
-	.lobby__banner-lead {
-		font-size: clamp(1.15rem, 3.5cqi, 1.35rem);
-		font-weight: var(--font-weight-bold);
-		line-height: 1.3;
-	}
 	.lobby__col-invite {
 		display: flex;
 		flex-direction: column;
@@ -476,8 +417,8 @@
 	.lobby__panel {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-sm);
-		padding: var(--space-md);
+		gap: calc(var(--space-sm) * var(--lobby-scale, 1));
+		padding: calc(var(--space-md) * var(--lobby-scale, 1));
 		border-radius: var(--radius-md);
 		background: var(--color-bg-panel);
 		color: var(--color-text-on-panel);
@@ -485,31 +426,19 @@
 	}
 
 	/*
-	 * Число рівної ширини: без `tabular-nums` рядок сіпається на кожній секунді,
-	 * бо «5» і «1» у пропорційному шрифті різної ширини — а сіпається він рівно
-	 * тоді, коли на нього дивляться.
-	 *
-	 * АКЦЕНТ — ТЛОМ, а не кольором тексту. Тут стояло `color: var(--color-accent)`,
-	 * і в обох світлих темах відлік був майже невидимий: #ffb327 на тлі плашки
-	 * (`--color-bg-surface`) дає 1.46:1 у light-green і 1.58:1 у winter, а на тлі
-	 * панелі — 1.20:1 в обох, при потрібних 4.5. Пара акцент +
-	 * `--color-text-on-accent` — та сама, що в кнопки «Почати партію», тобто вже
-	 * підібрана в кожній темі окремо (7.38–7.82:1).
-	 */
-	.lobby__seconds {
-		padding: 0 var(--space-xs);
-		border-radius: var(--radius-sm);
-		background: var(--color-accent);
-		color: var(--color-text-on-accent);
-		font-variant-numeric: tabular-nums;
-	}
-
-	/*
 	 * Кнопка на всю панель, як «Створити кімнату» у формі входу: глобальна стеля
 	 * `.btn-primary` у 320px у стовпці на 500 лишала б її біля лівого краю.
+	 * На вузькому мобільному екрані закріплена внизу (`sticky`), щоб не обрізалась;
+	 * коли є вільне місце, росте на 50% більше за інші елементи (`--lobby-cta-scale`).
 	 */
 	.lobby__start {
 		max-width: none;
+		min-height: calc(52px * var(--lobby-cta-scale, 1));
+		padding: calc(var(--space-md) * var(--lobby-cta-scale, 1));
+		font-size: calc(var(--font-size-lg) * var(--lobby-cta-scale, 1));
+		position: sticky;
+		bottom: max(var(--space-xs), env(safe-area-inset-bottom));
+		z-index: 10;
 	}
 
 	/*
@@ -542,9 +471,10 @@
 	.lobby__member {
 		display: flex;
 		align-items: center;
-		gap: var(--space-sm);
-		min-height: 44px;
-		padding: var(--space-xs) var(--space-sm);
+		gap: var(--space-xs);
+		min-height: calc(44px * var(--lobby-scale, 1));
+		padding: calc(var(--space-xs) * var(--lobby-scale, 1)) calc(var(--space-sm) * var(--lobby-scale, 1));
+		font-size: calc(var(--font-size-sm) * min(var(--lobby-scale, 1), 1.12));
 		color: var(--color-text-on-panel);
 	}
 
@@ -560,6 +490,7 @@
 
 	/* Довге імʼя стискається, а не розпирає рядок і не виштовхує роль за край. */
 	.lobby__who {
+		flex: 1;
 		display: flex;
 		align-items: center;
 		gap: 6px;
@@ -567,16 +498,13 @@
 	}
 
 	/*
-	 * Імʼя ПЕРЕНОСИТЬСЯ, а не обрізається трикрапкою — і тут це інакше, ніж у
-	 * переліку кімнат, навмисно. Там праворуч кнопка «Зайти», і рядок мусить
-	 * лишатися одним; тут праворуч коротке «Гравець», а сам склад — це відповідь на
-	 * «хто вже зайшов». На 320px «Рожевий Фламі…» цієї відповіді не дає.
-	 * `anywhere` — для імені одним словом на всі 48 символів: інакше воно
-	 * розпирало б рядок за край екрана.
+	 * Імʼя ПЕРЕНОСИТЬСЯ по словах (`break-word`), а не рве короткі слова посередині
+	 * (`anywhere` розривав «Спритна» на «Спритн / а»); наддовге слово без пробілів
+	 * усе одно перенесеться, не вилазячи за край.
 	 */
 	.lobby__name {
 		min-width: 0;
-		overflow-wrap: anywhere;
+		overflow-wrap: break-word;
 	}
 
 	/*
@@ -589,33 +517,23 @@
 	.lobby__role {
 		margin-left: auto;
 		flex-shrink: 0;
-		font-size: var(--font-size-xs);
+		font-size: calc(var(--font-size-xs) * var(--lobby-scale, 1));
 	}
 
-	/*
-	 * ТУТ БІЛЬШЕ НЕМА `.lobby__roles`, `.chip`, `.chip--on`, `.lobby__hint` І
-	 * `.lobby__invite`.
-	 *
-	 * Чіпи ролі стали `SegmentedChoice` — той самий елемент, що й режим початку
-	 * партії, тож і стилі тепер там, в одному місці. Три підказки зійшлися в один
-	 * `.lobby__status`. Плашка під QR стала частиною панелі запрошення
-	 * (`.lobby__panel--invite`) разом із кодом.
-	 *
-	 * Правило без жодного носія читається як «десь у розмітці ще є такий елемент»,
-	 * і саме на цьому в проєкті вже одного разу лишилася мертва копія компонента.
-	 * Компілятор Svelte про це попереджає — попередження тут гейт, а не шум.
-	 */
-
-	/* Підпис і плитка в ряд; на вузькій панелі плитка переноситься під підпис. */
-	.lobby__avatar {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-sm);
+	.lobby__role--btn {
+		border: 1px solid color-mix(in srgb, var(--color-text-on-panel), transparent 72%);
+		border-radius: var(--radius-sm);
+		background: color-mix(in srgb, var(--color-text-on-panel), transparent 90%);
+		color: inherit;
+		font: inherit;
+		font-size: calc(var(--font-size-xs) * var(--lobby-scale, 1));
+		padding: 4px 8px;
+		cursor: pointer;
 	}
 
-	.lobby__avatar-label {
-		font-size: var(--font-size-sm);
-		color: var(--color-text-on-panel);
+	@media (hover: hover) {
+		.lobby__role--btn:hover {
+			background: color-mix(in srgb, var(--color-text-on-panel), transparent 88%);
+		}
 	}
 </style>

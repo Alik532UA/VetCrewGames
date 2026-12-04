@@ -1,11 +1,9 @@
 <script lang="ts">
-	import { Check, Copy } from 'lucide-svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import { logService } from '#lib/services/logService.svelte.ts';
 
 	/**
 	 * QR-код на кімнату: навів камеру — зайшов.
-	 * Також надає кнопку копіювання посилання, щоб зайти можна було в один клік.
 	 */
 	interface Props {
 		/** Повне посилання на кімнату. Порожнє — не малюємо нічого. */
@@ -16,21 +14,6 @@
 
 	/** Розмір матриці й шлях її темних модулів. `null` — ще не порахували. */
 	let matrix = $state<{ size: number; path: string } | null>(null);
-	let copied = $state(false);
-	let copiedTimeout: ReturnType<typeof setTimeout> | undefined;
-
-	async function copyUrl() {
-		try {
-			await navigator.clipboard.writeText(url);
-			copied = true;
-			clearTimeout(copiedTimeout);
-			copiedTimeout = setTimeout(() => {
-				copied = false;
-			}, 2500);
-		} catch (error) {
-			logService.warn('ui', 'clipboard copy denied', { reason: String(error) });
-		}
-	}
 
 	/**
 	 * Тиха зона — ЧОТИРИ модулі, як вимагає стандарт.
@@ -116,20 +99,6 @@
 			<path d={matrix.path} fill="#000000" />
 		</svg>
 		<span class="qr__hint">{@html formatFont(t('pairs.qrHint'))}</span>
-		<button
-			type="button"
-			class="btn-secondary qr__copy-btn"
-			onclick={copyUrl}
-			data-testid="room-qr-copy-btn"
-		>
-			{#if copied}
-				<Check size={18} aria-hidden="true" />
-				<span>{@html formatFont(t('pairs.linkCopied'))}</span>
-			{:else}
-				<Copy size={18} aria-hidden="true" />
-				<span>{@html formatFont(t('pairs.copyLink'))}</span>
-			{/if}
-		</button>
 	</div>
 {/if}
 
@@ -165,19 +134,5 @@
 	.qr__hint {
 		font-size: var(--font-size-xs);
 		text-align: center;
-	}
-
-	.qr__copy-btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: var(--space-xs);
-		min-height: 40px;
-		width: 100%;
-		padding: 0 var(--space-md);
-		border-radius: var(--radius-sm);
-		font: inherit;
-		font-size: var(--font-size-sm);
-		cursor: pointer;
 	}
 </style>

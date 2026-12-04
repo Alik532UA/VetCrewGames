@@ -895,15 +895,15 @@ img {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	/* 44px — власний стандарт сенсорної цілі (ACCESSIBILITY-v8 § 8). */
-	min-height: 44px;
+	/* Адаптивна висота: на великих екранах 44px, на малих телефонах стискається до 30px (−30%). */
+	min-height: clamp(30px, 4.6svh, 44px);
 	padding: 0 var(--space-xs);
 	border: none;
 	border-radius: var(--radius-sm);
 	background: transparent;
 	color: var(--color-text-on-panel);
 	font: inherit;
-	font-size: clamp(0.7rem, 3vw, var(--font-size-sm));
+	font-size: clamp(0.8rem, 3.4vw, var(--font-size-md));
 	white-space: nowrap;
 	text-align: center;
 	cursor: pointer;

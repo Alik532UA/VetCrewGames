@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Expand, Shrink } from 'lucide-svelte';
+	import { Expand, Shrink } from '@lucide/svelte';
 	import { settings } from '#lib/services/settings.svelte.ts';
 	import {
 		buttonAction,
@@ -394,6 +394,9 @@
 	@media (max-width: 768px) {
 		.game-title {
 			font-size: var(--font-size-sm);
+		}
+		.global-score {
+			display: none;
 		}
 		.game-header {
 			padding: var(--space-xs) var(--space-sm);

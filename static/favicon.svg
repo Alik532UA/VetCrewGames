@@ -1,24 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
-  <circle cx="45" cy="100" r="25" fill="#795548"/>
-  <circle cx="50" cy="100" r="15" fill="#FFCCBC"/>
-  
-  <circle cx="155" cy="100" r="25" fill="#795548"/>
-  <circle cx="150" cy="100" r="15" fill="#FFCCBC"/>
-  
-  <circle cx="100" cy="100" r="60" fill="#795548"/>
-  
-  <circle cx="80" cy="90" r="25" fill="#FFCCBC"/>
-  <circle cx="120" cy="90" r="25" fill="#FFCCBC"/>
-  
-  <ellipse cx="100" cy="120" rx="40" ry="30" fill="#FFCCBC"/>
-  
-  <circle cx="80" cy="90" r="6" fill="#3E2723"/>
-  <circle cx="120" cy="90" r="6" fill="#3E2723"/>
-  
-  <circle cx="78" cy="88" r="2" fill="#FFFFFF"/>
-  <circle cx="118" cy="88" r="2" fill="#FFFFFF"/>
-  
-  <ellipse cx="100" cy="115" rx="6" ry="4" fill="#3E2723"/>
-  
-  <path d="M 85 130 Q 100 145 115 130" stroke="#3E2723" stroke-width="3" fill="none" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Vet Crew Games">
+	<title>Vet Crew Games</title>
+	<circle cx="256" cy="256" r="240" fill="#598F3A" />
+	<path d="M166 168 H346 C390 168 418 208 412 264 L400 344 C396 372 372 388 346 388 C326 388 314 376 300 352 Q294 336 278 336 H234 Q218 336 212 352 C198 376 186 388 166 388 C140 388 116 372 112 344 L100 264 C94 208 122 168 166 168 Z" fill="#FFB327" />
+	<rect x="175" y="214" width="22" height="70" rx="8" fill="#598F3A" />
+	<rect x="151" y="238" width="70" height="22" rx="8" fill="#598F3A" />
+	<circle cx="344" cy="232" r="17" fill="#598F3A" />
+	<circle cx="306" cy="268" r="17" fill="#598F3A" />
 </svg>

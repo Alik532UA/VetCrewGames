@@ -116,7 +116,7 @@
 
 	.seg__legend {
 		padding: 0;
-		margin-bottom: var(--space-xs);
+		margin-bottom: clamp(2px, 0.5svh, var(--space-xs));
 		font-size: var(--font-size-sm);
 		color: var(--color-text-on-panel);
 	}

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Check, Copy, QrCode } from 'lucide-svelte';
+	import { Check, Copy, QrCode } from '@lucide/svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import { logService } from '#lib/services/logService.svelte.ts';
 	import RoomQr from './RoomQr.svelte';
@@ -7,11 +7,11 @@
 	interface Props {
 		code: string;
 		joinUrl: string;
+		qrOpen?: boolean;
 	}
 
-	let { code, joinUrl }: Props = $props();
+	let { code, joinUrl, qrOpen = $bindable(false) }: Props = $props();
 
-	let showMobileQr = $state(false);
 	let linkCopied = $state(false);
 	let copyTimer: ReturnType<typeof setTimeout> | undefined;
 
@@ -54,17 +54,17 @@
 			<button
 				type="button"
 				class="btn-secondary invite-panel__btn invite-panel__qr-toggle"
-				onclick={() => (showMobileQr = !showMobileQr)}
-				aria-expanded={showMobileQr}
+				onclick={() => (qrOpen = !qrOpen)}
+				aria-expanded={qrOpen}
 				data-testid="pairs-toggle-qr-btn"
 			>
 				<QrCode size={18} aria-hidden="true" />
-				<span>{@html formatFont(t(showMobileQr ? 'pairs.hideQr' : 'pairs.showQr'))}</span>
+				<span>{@html formatFont(t(qrOpen ? 'pairs.hideQr' : 'pairs.showQr'))}</span>
 			</button>
 		</div>
 	</div>
 
-	<div class="invite-panel__qr-wrap" class:invite-panel__qr-wrap--open={showMobileQr}>
+	<div class="invite-panel__qr-wrap" class:invite-panel__qr-wrap--open={qrOpen}>
 		<RoomQr url={joinUrl} />
 	</div>
 </section>
@@ -73,8 +73,8 @@
 	.invite-panel {
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-sm);
-		padding: var(--space-md);
+		gap: calc(var(--space-sm) * var(--lobby-scale, 1));
+		padding: calc(var(--space-md) * var(--lobby-scale, 1));
 		border-radius: var(--radius-md);
 		background: var(--color-bg-panel);
 		color: var(--color-text-on-panel);
@@ -92,11 +92,12 @@
 	.invite-panel__code {
 		margin: 0;
 		text-align: center;
+		font-size: calc(var(--font-size-md) * var(--lobby-scale, 1));
 		color: var(--color-text-on-panel);
 	}
 
 	.invite-panel__value {
-		font-size: var(--font-size-xl);
+		font-size: calc(var(--font-size-xl) * var(--lobby-scale, 1));
 		letter-spacing: 0.25em;
 		font-variant-numeric: tabular-nums;
 	}
@@ -113,11 +114,12 @@
 		align-items: center;
 		justify-content: center;
 		gap: var(--space-xs);
-		min-height: 44px;
+		min-height: calc(44px * var(--lobby-scale, 1));
 		width: 100%;
 		padding: 0 var(--space-md);
 		border-radius: var(--radius-sm);
 		font: inherit;
+		font-size: calc(var(--font-size-md) * var(--lobby-scale, 1));
 		font-weight: var(--font-weight-bold);
 		cursor: pointer;
 	}
