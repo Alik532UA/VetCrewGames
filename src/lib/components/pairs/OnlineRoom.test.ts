@@ -264,3 +264,22 @@ describe('кнопки підсумку «Знайди пару»', () => {
 		expect(view.queryByText('Чекаємо, доки лідер почне.')).toBeNull();
 	});
 });
+
+describe('резервування місця під таймер ходу перед першим ходом', () => {
+	it('перед першим ходом таймер не показується, але слот .deck-above і .deck-stack--above вже є', () => {
+		const room = new LocalRoom(info(), members());
+		const host = new PairsMatch(HOST, room.transport());
+		host.listen();
+
+		const view = render(OnlineRoom, {
+			props: { match: host, me: HOST, online: [HOST, GUEST], cross, turnLeftMs: null }
+		});
+
+		expect(view.queryByTestId('pairs-turn-progress')).toBeNull();
+		const stack = view.container.querySelector('.deck-stack');
+		expect(stack?.classList.contains('deck-stack--above')).toBe(true);
+		const slot = view.container.querySelector('.deck-above');
+		expect(slot).not.toBeNull();
+		expect(slot?.children.length).toBe(0);
+	});
+});

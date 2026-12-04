@@ -36,17 +36,27 @@
 		testId: string;
 		/** Над дошкою, рівно в її ширину: смуга часу ходу онлайн. */
 		above?: Snippet;
+		/**
+		 * Тримати місце висотою в смугу `above`, навіть коли самого `above` ще немає
+		 * (перед першим ходом онлайн-партії): інакше поява таймера зсуває колоду вниз.
+		 */
+		reserveAbove?: boolean;
 		children: Snippet;
 	}
 
-	let { cols, count, testId, above, children }: Props = $props();
+	let { cols, count, testId, above, reserveAbove = false, children }: Props = $props();
 
 	const rows = $derived(Math.max(1, Math.ceil(count / cols)));
+	const hasAboveSlot = $derived(above !== undefined || reserveAbove);
 </script>
 
 <div class="deck-box" style:--cols={cols} style:--rows={rows}>
-	<div class="deck-stack" class:deck-stack--above={above !== undefined}>
-		{#if above}{@render above()}{/if}
+	<div class="deck-stack" class:deck-stack--above={hasAboveSlot}>
+		{#if hasAboveSlot}
+			<div class="deck-above">
+				{#if above}{@render above()}{/if}
+			</div>
+		{/if}
 		<div class="deck" data-testid={testId}>
 			{@render children()}
 		</div>
@@ -88,6 +98,14 @@
 	.deck-stack--above {
 		/* Смуга часу `ui/TimerBar` — 6px заввишки, плюс проміжок стека. */
 		--above: calc(6px + var(--space-sm));
+	}
+
+	.deck-above {
+		display: flex;
+		align-items: center;
+		width: 100%;
+		height: 6px;
+		flex-shrink: 0;
 	}
 
 	.deck {

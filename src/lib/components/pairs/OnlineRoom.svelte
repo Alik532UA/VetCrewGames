@@ -274,6 +274,7 @@
 		count={match.game.slots.length}
 		testId="pairs-deck-container"
 		above={turnLeftMs !== null ? timer : undefined}
+		reserveAbove={!match.over}
 	>
 		{#each match.game.slots as slot, index (slot.card.id)}
 			<MemoryCard
