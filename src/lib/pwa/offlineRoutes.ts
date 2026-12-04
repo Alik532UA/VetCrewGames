@@ -1,8 +1,8 @@
 const LANGUAGE_HOME = /^[a-z]{2,3}(?:-[a-z]{2})?\/$/;
 const EXCLUDED_SEGMENTS = /(?:^|\/)(?:online|account|beta-test-checklists)(?:\/|$)/;
 
-export function planOfflineRoutes(base: string, prerendered: readonly string[]) {
-	const prefix = `${base}/`;
+export function planOfflineRoutes(rootPath: string, prerendered: readonly string[]) {
+	const prefix = `${rootPath}/`;
 	const starts = [
 		prefix,
 		...prerendered.filter((path) => {
