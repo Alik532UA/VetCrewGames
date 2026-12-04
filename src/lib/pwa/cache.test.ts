@@ -91,7 +91,7 @@ class MemoryCaches {
 type Route = () => Response | Promise<Response>;
 
 /** Підставна мережа: `routes` за шляхом; без маршруту — 404; `offline` — обрив. */
-function setup(routes: Record<string, Route> = {}) {
+function setup(routes: Record<string, Route> = {}, releaseOverrides: Partial<Release> = {}) {
 	const caches = new MemoryCaches();
 	const calls: { url: string; init?: RequestInit }[] = [];
 	const net = { offline: false };
@@ -102,7 +102,7 @@ function setup(routes: Record<string, Route> = {}) {
 		return routes[path]?.() ?? new Response('нема', { status: 404 });
 	};
 	const later: Promise<unknown>[] = [];
-	const worker = createWorker(release, {
+	const worker = createWorker({ ...release, ...releaseOverrides }, {
 		caches: caches as unknown as CacheStorage,
 		fetch,
 		timeoutMs: 20
@@ -298,6 +298,33 @@ describe('встановлення', () => {
 		expect(await cache.match(`${BASE}/quiz/`)).toBeUndefined();
 		expect(await cache.match(`${BASE}/en/game-family/`)).toBeUndefined();
 		expect(await cache.match(`${BASE}/fonts/shantell-sans-regular.woff2`)).toBeUndefined();
+	});
+
+	it('обмежує паралельні запити під час прекешування великої кількості маршрутів', async () => {
+		const pages = Array.from({ length: 14 }, (_, index) => `${BASE}/game-${index}/`);
+		let active = 0;
+		let peak = 0;
+		const pageRoutes = Object.fromEntries(
+			pages.map((path) => [
+				path,
+				async () => {
+					active++;
+					peak = Math.max(peak, active);
+					await new Promise((resolve) => setTimeout(resolve, 5));
+					active--;
+					return new Response('offline route');
+				}
+			])
+		);
+		const { worker, caches } = setup(
+			{ ...routes, ...pageRoutes },
+			{ prerendered: [`${BASE}/`, `${BASE}/en/`, ...pages] }
+		);
+
+		await worker.install();
+
+		expect(peak).toBe(6);
+		for (const path of pages) expect(await current(caches).match(path)).toBeDefined();
 	});
 
 	it('стартові й пререндерені сторінки питає в сервера, а не в HTTP-кешу', async () => {

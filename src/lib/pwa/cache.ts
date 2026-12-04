@@ -42,6 +42,7 @@ const NEVER_CACHED = [
 
 /** Статика, що потрібна вже першому кадру офлайн, — кладеться під час встановлення. */
 const SHELL_FILE = /^\/(fonts\/|icons\/|images\/background\/|favicon\.svg$|manifest\.webmanifest$)/;
+const PRECACHE_BATCH_SIZE = 6;
 
 /** Що з `<head>` стартової сторінки потрібно, щоб вона піднялася без мережі. */
 const ASSET_REL = /\brel="(?:modulepreload|stylesheet|preload|icon|apple-touch-icon|manifest)"/;
@@ -99,6 +100,15 @@ export function createWorker(release: Release, env: WorkerEnv) {
 		if (langRoots.has(first)) return false;
 		return !/(?:^|\/)(?:online|account|beta-test-checklists)(?:\/|$)/.test(rel);
 	};
+
+	async function settleInBatches<T>(
+		items: readonly T[],
+		run: (item: T) => Promise<unknown>
+	): Promise<void> {
+		for (let offset = 0; offset < items.length; offset += PRECACHE_BATCH_SIZE) {
+			await Promise.allSettled(items.slice(offset, offset + PRECACHE_BATCH_SIZE).map(run));
+		}
+	}
 
 	function kindOf(request: WorkerRequest, origin: string): Kind {
 		if (request.method !== 'GET' || request.headers.has('range')) return 'pass';
@@ -211,18 +221,10 @@ export function createWorker(release: Release, env: WorkerEnv) {
 		for (const path of new Set(paths)) {
 			if (!(await cache.match(path))) missing.push(path);
 		}
-		const settled = await Promise.allSettled(
-			missing.map(async (path) => {
-				const response = await env.fetch(path, { credentials: 'same-origin' });
-				if (response.ok && !response.redirected) return [path, response] as const;
-				return null;
-			})
-		);
-		for (const result of settled) {
-			if (result.status === 'fulfilled' && result.value) {
-				await cache.put(result.value[0], result.value[1]);
-			}
-		}
+		await settleInBatches(missing, async (path) => {
+			const response = await env.fetch(path, { credentials: 'same-origin' });
+			if (response.ok && !response.redirected) await cache.put(path, response);
+		});
 	}
 
 	/**
@@ -265,17 +267,15 @@ export function createWorker(release: Release, env: WorkerEnv) {
 			(path) => !startSet.has(path) && isOfflineGameRoute(path)
 		);
 		const pageAssets = new Set<string>();
-		await Promise.allSettled(
-			extraPages.map(async (page) => {
-				if (await cache.match(page)) return;
-				const response = await env.fetch(page, { cache: 'no-cache', credentials: 'same-origin' });
-				if (!response.ok || response.redirected) return;
-				for (const asset of linkedAssets(await response.clone().text(), page)) {
-					pageAssets.add(asset);
-				}
-				await cache.put(page, response);
-			})
-		);
+		await settleInBatches(extraPages, async (page) => {
+			if (await cache.match(page)) return;
+			const response = await env.fetch(page, { cache: 'no-cache', credentials: 'same-origin' });
+			if (!response.ok || response.redirected) return;
+			for (const asset of linkedAssets(await response.clone().text(), page)) {
+				pageAssets.add(asset);
+			}
+			await cache.put(page, response);
+		});
 		await cacheBestEffort(cache, [...optionalShell, ...pageAssets]);
 	}
 
