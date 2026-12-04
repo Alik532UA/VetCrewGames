@@ -139,14 +139,14 @@
 							вгадати.
 						-->
 						<span class="rooms__host">
-							{@html formatFont(t('pairs.resume'))}
+							<span>{@html formatFont(t('pairs.resume'))}</span>
 							<span class="rooms__code">#{room.code}</span>
 						</span>
 						<span class="rooms__players">
 							{#if GAME_NAME[room.gameId]}
 								<span class="rooms__game">{@html formatFont(t(GAME_NAME[room.gameId]))}</span>
 							{/if}
-							{@html formatFont(t('pairs.resumeHint'))}
+							<span class="rooms__status">{@html formatFont(t('pairs.resumeHint'))}</span>
 						</span>
 					</span>
 					<!--
@@ -155,27 +155,29 @@
 						оновлюється сам, і тикати таймером заради кнопки, що зникла б на очах, —
 						розряджений акумулятор і нічого більше.
 					-->
-					{#if onClose && room.amHost && room.life === 'idle'}
+					<span class="rooms__actions">
+						{#if onClose && room.amHost && room.life === 'idle'}
+							<button
+								type="button"
+								class="rooms__close btn-secondary"
+								onclick={() => onClose(room.code, room.gameId)}
+								aria-label="{t('pairs.closeRoom')}: {room.code}"
+								data-testid="online-resume-{room.code}-close-btn"
+							>
+								{@html formatFont(t('pairs.closeRoom'))}
+							</button>
+						{/if}
 						<button
 							type="button"
-							class="rooms__close btn-secondary"
-							onclick={() => onClose(room.code, room.gameId)}
-							aria-label="{t('pairs.closeRoom')}: {room.code}"
-							data-testid="online-resume-{room.code}-close-btn"
+							class="rooms__enter btn-accent"
+							onclick={() => onEnter(room.code, room.gameId)}
+							aria-disabled={busy}
+							aria-label="{t('pairs.resume')}: {room.code}"
+							data-testid="online-resume-{room.code}-btn"
 						>
-							{@html formatFont(t('pairs.closeRoom'))}
+							{@html formatFont(t('pairs.resumeOne'))}
 						</button>
-					{/if}
-					<button
-						type="button"
-						class="rooms__enter btn-accent"
-						onclick={() => onEnter(room.code, room.gameId)}
-						aria-disabled={busy}
-						aria-label="{t('pairs.resume')}: {room.code}"
-						data-testid="online-resume-{room.code}-btn"
-					>
-						{@html formatFont(t('pairs.resumeOne'))}
-					</button>
+					</span>
 				</li>
 			{/each}
 		</ul>
@@ -186,10 +188,12 @@
 			{@html formatFont(t('pairs.roomsUnavailable'))}
 		</p>
 	{:else if rooms.length === 0}
-		<p class="rooms__empty" data-testid="online-rooms-empty-hint">
-			{@html formatFont(t('pairs.noRooms'))}
-		</p>
-		<p class="rooms__hint">{@html formatFont(t('pairs.noRoomsHint'))}</p>
+		<div class="rooms__empty-state">
+			<p class="rooms__empty" data-testid="online-rooms-empty-hint">
+				{@html formatFont(t('pairs.noRooms'))}
+			</p>
+			<p class="rooms__hint">{@html formatFont(t('pairs.noRoomsHint'))}</p>
+		</div>
 	{:else}
 		<!--
 			ДВІ ГРУПИ, а не інший порядок в одному списку.
@@ -204,38 +208,44 @@
 			кнопку. Прапор стоїть ПЕРЕД імʼям: рядки скануються очима зліва, і прапор
 			видно з одного погляду, а імʼя треба прочитати.
 		-->
+		{#snippet roomRow(room: LobbyRoom)}
+			<li class="rooms__item" data-testid="online-room-{room.code}-item">
+				<span class="rooms__who">
+					<span class="rooms__host">
+						<Flag code={room.hostCountry} />
+						<Avatar avatar={room.hostAvatar} />
+						{room.hostName}
+					</span>
+					<span class="rooms__players">
+						{#if GAME_NAME[room.gameId]}
+							<span class="rooms__game" data-testid="online-room-{room.code}-game-text">
+								{@html formatFont(t(GAME_NAME[room.gameId]))}
+							</span>
+						{/if}
+						<span class="rooms__count">
+							<Users size={14} aria-hidden="true" />
+							{@html formatFont(t('pairs.players'))}: {room.players}
+						</span>
+					</span>
+				</span>
+				<button
+					type="button"
+					class="rooms__enter btn-secondary"
+					onclick={() => onEnter(room.code, room.gameId)}
+					aria-disabled={busy}
+					aria-label="{t('pairs.enter')}: {room.hostName}"
+					data-testid="online-room-{room.code}-btn"
+				>
+					{@html formatFont(t('pairs.enter'))}
+				</button>
+			</li>
+		{/snippet}
+
 		{#if friendly.length > 0}
 			<h3 class="rooms__group">{@html formatFont(t('pairs.friendsRooms'))}</h3>
 			<ul class="rooms__list" data-testid="online-friend-rooms-list">
 				{#each friendly as room (room.code)}
-					<li class="rooms__item" data-testid="online-room-{room.code}-item">
-						<span class="rooms__who">
-							<span class="rooms__host">
-								<Flag code={room.hostCountry} />
-								<Avatar avatar={room.hostAvatar} />
-								{room.hostName}
-							</span>
-							<span class="rooms__players">
-								{#if GAME_NAME[room.gameId]}
-									<span class="rooms__game" data-testid="online-room-{room.code}-game-text">
-										{@html formatFont(t(GAME_NAME[room.gameId]))}
-									</span>
-								{/if}
-								<Users size={14} aria-hidden="true" />
-								{@html formatFont(t('pairs.players'))}: {room.players}
-							</span>
-						</span>
-						<button
-							type="button"
-							class="rooms__enter btn-secondary"
-							onclick={() => onEnter(room.code, room.gameId)}
-							aria-disabled={busy}
-							aria-label="{t('pairs.enter')}: {room.hostName}"
-							data-testid="online-room-{room.code}-btn"
-						>
-							{@html formatFont(t('pairs.enter'))}
-						</button>
-					</li>
+					{@render roomRow(room)}
 				{/each}
 			</ul>
 		{/if}
@@ -243,34 +253,7 @@
 		{#if others.length > 0}
 			<ul class="rooms__list" data-testid="online-rooms-list">
 				{#each others as room (room.code)}
-					<li class="rooms__item" data-testid="online-room-{room.code}-item">
-						<span class="rooms__who">
-							<span class="rooms__host">
-								<Flag code={room.hostCountry} />
-								<Avatar avatar={room.hostAvatar} />
-								{room.hostName}
-							</span>
-							<span class="rooms__players">
-								{#if GAME_NAME[room.gameId]}
-									<span class="rooms__game" data-testid="online-room-{room.code}-game-text">
-										{@html formatFont(t(GAME_NAME[room.gameId]))}
-									</span>
-								{/if}
-								<Users size={14} aria-hidden="true" />
-								{@html formatFont(t('pairs.players'))}: {room.players}
-							</span>
-						</span>
-						<button
-							type="button"
-							class="rooms__enter btn-secondary"
-							onclick={() => onEnter(room.code, room.gameId)}
-							aria-disabled={busy}
-							aria-label="{t('pairs.enter')}: {room.hostName}"
-							data-testid="online-room-{room.code}-btn"
-						>
-							{@html formatFont(t('pairs.enter'))}
-						</button>
-					</li>
+					{@render roomRow(room)}
 				{/each}
 			</ul>
 		{/if}
@@ -284,24 +267,34 @@
 </section>
 
 <style>
-	/* Код — тим самим кеглем, що підпис, але тихішим кольором: він потрібен для
-	   розрізнення, а не для читання вголос. */
+	/* Код — тим самим кольором панелі (для контрасту >4.5:1 у всіх темах), але звичайним накресленням,
+	   щоб не сперечатися із заголовком. */
 	.rooms__code {
+		font-weight: var(--font-weight-normal);
 		font-variant-numeric: tabular-nums;
-		color: var(--color-text-muted);
+		color: var(--color-text-on-panel);
 	}
 
 	/*
-	 * «Закрити» навмисно тихіша за «Вернутися»: це дія на випадок «я туди більше
+	 * «Закрити» навмисно тихіша за «Повернутися»: це дія на випадок «я туди більше
 	 * не піду», і вона не мусить конкурувати з тією, по яку сюди прийшли.
 	 */
 	.rooms__close {
 		flex-shrink: 0;
-		min-height: 44px;
+		min-height: max(44px, calc(var(--fill-u) * 2.5));
 		padding: 0 var(--space-sm);
 		border-radius: var(--radius-sm);
 		font: inherit;
 		font-size: var(--font-size-sm);
+	}
+
+	.rooms__actions {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: var(--space-xs);
+		flex-shrink: 0;
 	}
 
 	.rooms {
@@ -338,6 +331,16 @@
 		margin: 0;
 		font-size: var(--font-size-xs);
 		color: var(--color-text-on-panel);
+	}
+
+	.rooms__empty-state {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-xs);
+	}
+
+	.rooms__list--resume + .rooms__empty-state {
+		margin-top: var(--space-xs);
 	}
 
 	.rooms__empty {
@@ -378,7 +381,7 @@
 		justify-content: space-between;
 		gap: var(--space-sm);
 		min-height: 44px;
-		padding: var(--space-xs) var(--space-sm);
+		padding: var(--space-sm) calc(var(--fill-u) * 0.75);
 		border-radius: var(--radius-sm);
 		background: color-mix(in srgb, var(--color-text-on-panel), transparent 92%);
 		color: var(--color-text-on-panel);
@@ -387,7 +390,9 @@
 	.rooms__who {
 		display: flex;
 		flex-direction: column;
+		gap: 4px;
 		/* Довге імʼя стискається, а не розпирає рядок і не виштовхує кнопку. */
+		flex: 1;
 		min-width: 0;
 	}
 
@@ -397,30 +402,57 @@
 		gap: 6px;
 		font-weight: var(--font-weight-bold);
 		font-size: var(--font-size-sm);
+		line-height: 1.25;
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
 	}
 
-	.rooms__players {
-		display: flex;
-		align-items: center;
-		gap: 4px;
-		font-size: var(--font-size-xs);
-		font-variant-numeric: tabular-nums;
+	.rooms__item--resume .rooms__host {
+		flex-wrap: wrap;
+		overflow: visible;
+		white-space: normal;
 	}
 
-	/* Підпис гри — тим самим кеглем, що кількість гравців, але жирніше: за ним вибирають. */
+	.rooms__players {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px 8px;
+		font-size: var(--font-size-xs);
+		font-variant-numeric: tabular-nums;
+		line-height: 1.35;
+	}
+
+	/* Назва гри — компактна пігулка (за взірцем `PlayerBadge`), щоб не зливалася з текстом статусу. */
 	.rooms__game {
+		display: inline-flex;
+		align-items: center;
+		padding: 1px 8px;
+		border-radius: var(--radius-sm);
+		background: color-mix(in srgb, var(--color-text-on-panel), transparent 90%);
+		border: 1px solid color-mix(in srgb, var(--color-text-on-panel), transparent 74%);
 		font-weight: var(--font-weight-bold);
+		line-height: 1.35;
 		/* «Знайди пару» — одна назва: у вузькому стовпці вона не мусить ламатися по слову. */
 		white-space: nowrap;
+	}
+
+	.rooms__count {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		white-space: nowrap;
+	}
+
+	.rooms__status {
+		line-height: 1.35;
 	}
 
 	/* «Зайти» — кнопкою (`.btn-secondary`), своя ж партія — акцентом (`.btn-accent`). */
 	.rooms__enter {
 		flex-shrink: 0;
-		min-height: 36px;
+		min-height: max(44px, calc(var(--fill-u) * 2.5));
 		padding: 0 var(--space-md);
 		border-radius: var(--radius-sm);
 		font: inherit;
