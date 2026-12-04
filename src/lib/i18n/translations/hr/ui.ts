@@ -66,6 +66,8 @@ export const ui = {
 	'room.playPairs': 'Igraj „Pronađi par”',
 	'room.playQuiz': 'Igraj „Kviz”',
 	'room.goNext': 'Prijeđi u novu sobu',
+	'room.nextPairs': 'Domaćin je otvorio novu sobu za igru „Pronađi par“.',
+	'room.nextQuiz': 'Domaćin je otvorio novu sobu za igru „Kviz“.',
 	'pairs.actionFailed': 'Poslužitelj je odbio ovu radnju.',
 	'pairs.youLead': 'Domaćin je napustio sobu — vi sada vodite igru.',
 	'pairs.createRoom': 'Stvori sobu',

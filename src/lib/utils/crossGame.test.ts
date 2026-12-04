@@ -47,8 +47,10 @@ describe('переїзд у другу гру', () => {
 
 		expect(fromPairs.create, '«Знайди пару» веде не у вікторину').toContain('/quiz/online/');
 		expect(fromPairs.createLabel, 'підпис не називає гру, у яку йдуть').toBe('room.playQuiz');
+		expect(fromPairs.nextHint, 'пояснення переїзду не називає вікторину').toBe('room.nextQuiz');
 		expect(fromQuiz.create, 'вікторина веде не в «Знайди пару»').toContain('/pairs/online/');
 		expect(fromQuiz.createLabel).toBe('room.playPairs');
+		expect(fromQuiz.nextHint, 'пояснення переїзду не називає «Знайди пару»').toBe('room.nextPairs');
 	});
 
 	it('код старої кімнати їде в адресу й наслідує публічність кімнати', () => {
@@ -110,6 +112,7 @@ describe('обвʼязка переїзду', () => {
 			'src/lib/components/quiz/QuizRoom.svelte'
 		]) {
 			const source = read(file);
+			expect(source, `${file}: немає пояснення переїзду`).toContain('data-testid="room-next-hint"');
 			expect(source, `${file}: немає кнопки «перейти»`).toContain('data-testid="room-next-link"');
 			expect(source, `${file}: немає кнопки «зіграти в іншу»`).toContain(
 				'data-testid="room-other-game-link"'

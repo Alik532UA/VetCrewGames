@@ -67,6 +67,8 @@ export const ui = {
 	'room.playPairs': 'Imir “Aimsigh Péire”',
 	'room.playQuiz': 'Imir “Tráth na gCeist”',
 	'room.goNext': 'Téigh go dtí an seomra nua',
+	'room.nextPairs': 'D’oscail an t-óstach seomra nua do “Aimsigh Péire”.',
+	'room.nextQuiz': 'D’oscail an t-óstach seomra nua do “Tráth na gCeist”.',
 	'pairs.actionFailed': 'Dhiúltaigh an freastalaí don ghníomh seo.',
 	'pairs.youLead': "D'imigh an t-óstach — tá tú i gceannas ar an gcluiche anois.",
 	'pairs.createRoom': 'Cruthaigh seomra',

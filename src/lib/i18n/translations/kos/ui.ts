@@ -65,6 +65,8 @@ export const ui = {
 	'room.playPairs': 'Sritacl “Suk ewe Pwichinnikkin”',
 	'room.playQuiz': 'Sritacl “Kwesin”',
 	'room.goNext': 'Fahsr nuhke sritacl se fahsrrot',
+	'room.nextPairs': 'Mwet kol ac ikuclye sritacl se fahsrrot ke “Suk ewe Pwichinnikkin”.',
+	'room.nextQuiz': 'Mwet kol ac ikuclye sritacl se fahsrrot ke “Kwesin”.',
 	'pairs.actionFailed': 'Tiac kuh in orekmwo',
 	'pairs.youLead': 'A towu ewe chón wisen amwóchu — en chék kopwe emmweni ewe sritacl iei.',
 	'pairs.createRoom': 'Oraclah room',

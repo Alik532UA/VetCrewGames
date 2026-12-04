@@ -66,6 +66,8 @@ export const ui = {
 	'room.playPairs': 'Pelaa ”Etsi pari”',
 	'room.playQuiz': 'Pelaa ”Tietovisa”',
 	'room.goNext': 'Siirry uuteen huoneeseen',
+	'room.nextPairs': 'Isäntä avasi uuden huoneen pelille ”Etsi pari”.',
+	'room.nextQuiz': 'Isäntä avasi uuden huoneen pelille ”Tietovisa”.',
 	'pairs.actionFailed': 'Palvelin hylkäsi tämän toiminnon.',
 	'pairs.youLead': 'Ylläpitäjä poistui — sinä johdat peliä nyt.',
 	'pairs.createRoom': 'Luo huone',

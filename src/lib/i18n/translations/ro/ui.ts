@@ -66,6 +66,8 @@ export const ui = {
 	'room.playPairs': 'Joacă „Găsește perechea”',
 	'room.playQuiz': 'Joacă „Quiz”',
 	'room.goNext': 'Mergi în camera nouă',
+	'room.nextPairs': 'Gazda a deschis o cameră nouă pentru „Găsește perechea”.',
+	'room.nextQuiz': 'Gazda a deschis o cameră nouă pentru „Quiz”.',
 	'pairs.actionFailed': 'Serverul a respins această acțiune.',
 	'pairs.youLead': 'Gazda a părăsit jocul — acum conduci tu partida.',
 	'pairs.createRoom': 'Creează o cameră',

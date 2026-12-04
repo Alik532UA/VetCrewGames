@@ -66,6 +66,8 @@ export const ui = {
 	'room.playPairs': 'Luaj “Gjej çiftin”',
 	'room.playQuiz': 'Luaj “Kuiz”',
 	'room.goNext': 'Shko te dhoma e re',
+	'room.nextPairs': 'Nikoqiri hapi një dhomë të re për “Gjej çiftin”.',
+	'room.nextQuiz': 'Nikoqiri hapi një dhomë të re për “Kuiz”.',
 	'pairs.actionFailed': 'Serveri e refuzoi këtë veprim.',
 	'pairs.youLead': 'Pritësi u largua — tani ju po e drejtoni lojën.',
 	'pairs.createRoom': 'Krijo një dhomë',

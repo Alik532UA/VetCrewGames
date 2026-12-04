@@ -228,6 +228,9 @@
 				пішов би з партії, яку ще не закрито.
 			-->
 			{#if cross.next}
+				<p class="room__next-hint" data-testid="room-next-hint">
+					{@html formatFont(t(cross.nextHint))}
+				</p>
 				<a href={cross.next} class="btn-primary" data-testid="room-next-link">
 					{@html formatFont(t('room.goNext'))}
 				</a>
@@ -424,6 +427,16 @@
 		font: inherit;
 		text-decoration: none;
 		cursor: pointer;
+	}
+
+	.room__next-hint {
+		flex-basis: 100%;
+		width: 100%;
+		margin: 0;
+		text-align: center;
+		font-size: var(--font-size-sm);
+		line-height: 1.35;
+		color: var(--color-text);
 	}
 
 	/* Дії фіналу до запису кінця партії: на місці, але ще не приймають натиску. */

@@ -64,6 +64,8 @@ export const ui = {
 	'room.playPairs': '「ペアを探そう」を遊ぶ',
 	'room.playQuiz': '「クイズ」を遊ぶ',
 	'room.goNext': '新しいルームへ移動',
+	'room.nextPairs': 'ホストが「ペアを探そう」の新しいルームを開きました。',
+	'room.nextQuiz': 'ホストが「クイズ」の新しいルームを開きました。',
 	'pairs.actionFailed': 'サーバーによってこの操作が拒否されました。',
 	'pairs.youLead': 'ホストが退出しました — あなたが進行役になります。',
 	'pairs.createRoom': 'ルーム作成',

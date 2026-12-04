@@ -65,6 +65,8 @@ export const ui = {
 	'room.playPairs': 'Mwekid “Rapahki ewe Pwichinnikkin”',
 	'room.playQuiz': 'Mwekid “Kisin Kalelapak”',
 	'room.goNext': 'Kohla nan mwadong en mwuhr',
+	'room.nextPairs': 'Kaun en mwadong ritingada mwadong kapw ohng “Rapahki ewe Pwichinnikkin”.',
+	'room.nextQuiz': 'Kaun en mwadong ritingada mwadong kapw ohng “Kisin Kalelapak”.',
 	'pairs.actionFailed': 'Sohte kak doadoahk',
 	'pairs.youLead': 'A towu ewe chón wisen amwóchu — en chék kopwe emmweni ewe mwekid iei.',
 	'pairs.createRoom': 'Wiahda rumw',

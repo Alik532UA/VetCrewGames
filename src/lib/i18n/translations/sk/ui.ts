@@ -66,6 +66,8 @@ export const ui = {
 	'room.playPairs': 'Hrať „Nájdi pár“',
 	'room.playQuiz': 'Hrať „Kvíz“',
 	'room.goNext': 'Prejsť do novej miestnosti',
+	'room.nextPairs': 'Hostiteľ otvoril novú miestnosť pre hru „Nájdi pár“.',
+	'room.nextQuiz': 'Hostiteľ otvoril novú miestnosť pre hru „Kvíz“.',
 	'pairs.actionFailed': 'Server túto akciu odmietol.',
 	'pairs.youLead': 'Hostiteľ odišiel — hru teraz vediete vy.',
 	'pairs.createRoom': 'Vytvoriť miestnosť',

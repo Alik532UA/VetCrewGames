@@ -75,6 +75,8 @@ export const ui = {
 	'room.playPairs': 'Play “Find a Pair”',
 	'room.playQuiz': 'Play “Quiz”',
 	'room.goNext': 'Go to the new room',
+	'room.nextPairs': 'The host opened a new room for “Find a Pair”.',
+	'room.nextQuiz': 'The host opened a new room for “Quiz”.',
 	'pairs.actionFailed': 'The server refused this action.',
 	'pairs.youLead': 'The host left — you are leading the game now.',
 	'pairs.createRoom': 'Create a room',

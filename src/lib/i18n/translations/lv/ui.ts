@@ -66,6 +66,8 @@ export const ui = {
 	'room.playPairs': 'Spēlēt „Atrodi pāri”',
 	'room.playQuiz': 'Spēlēt „Viktorīnu”',
 	'room.goNext': 'Doties uz jauno istabu',
+	'room.nextPairs': 'Saimnieks atvēra jaunu istabu spēlei „Atrodi pāri“.',
+	'room.nextQuiz': 'Saimnieks atvēra jaunu istabu spēlei „Viktorīna“.',
 	'pairs.actionFailed': 'Serveris noraidīja šo darbību.',
 	'pairs.youLead': 'Istabas veidotājs izgāja — tagad spēli vadi tu.',
 	'pairs.createRoom': 'Izveidot istabu',

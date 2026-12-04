@@ -61,6 +61,8 @@ export const ui = {
 	'room.playPairs': 'שחק ב״מצא זוג״',
 	'room.playQuiz': 'שחק ב״חידון״',
 	'room.goNext': 'מעבר לחדר החדש',
+	'room.nextPairs': 'המארח פתח חדר חדש למשחק ״מצא זוג״.',
+	'room.nextQuiz': 'המארח פתח חדר חדש למשחק ״חידון״.',
 	'pairs.actionFailed': 'השרת דחה פעולה זו.',
 	'pairs.youLead': 'המארח עזב — כעת אתה מוביל את המשחק.',
 	'pairs.createRoom': 'יצירת חדר',

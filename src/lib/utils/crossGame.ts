@@ -56,6 +56,12 @@ const INVITE: Record<OnlineGame, TranslationKey> = {
 	quiz: 'room.playQuiz'
 };
 
+/** Пояснення над кнопкою «Перейти в нову кімнату» — у яку гру господар відкрив кімнату. */
+const NEXT_HINT: Record<OnlineGame, TranslationKey> = {
+	pairs: 'room.nextPairs',
+	quiz: 'room.nextQuiz'
+};
+
 export interface CrossGameLinks {
 	/** Куда йде ГОСПОДАР, щоб створити кімнату іншої гри. */
 	create: string;
@@ -63,6 +69,8 @@ export interface CrossGameLinks {
 	createLabel: TranslationKey;
 	/** Куда йдуть ВСІ, коли переїзд оголошено. `null` — ще нікуди. */
 	next: string | null;
+	/** Пояснення, хто й для якої гри створив нову кімнату. */
+	nextHint: TranslationKey;
 	/**
 	 * ГОЛОВНЕ МЕНЮ. У фіналі це й «закрити кімнату» для господаря (прохання автора 2026-09-29:
 	 * «Головне меню — це те саме, що Закрити кімнату»), тож адреса їде разом із переїздом.
@@ -99,6 +107,7 @@ export function crossGameLinks(
 		 * треба, бо все про себе вона сказала в попередній кімнаті хвилину тому.
 		 */
 		next: nextCode ? `${pagePath}?room=${encodeURIComponent(nextCode)}&move=1` : null,
+		nextHint: NEXT_HINT[other],
 		menu: langPath(lang)
 	};
 }

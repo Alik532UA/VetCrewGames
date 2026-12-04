@@ -65,6 +65,8 @@ export const ui = {
 	'room.playPairs': 'Žaisti „Rask porą“',
 	'room.playQuiz': 'Žaisti „Viktoriną“',
 	'room.goNext': 'Eiti į naują kambarį',
+	'room.nextPairs': 'Šeimininkas atidarė naują kambarį žaidimui „Rask porą“.',
+	'room.nextQuiz': 'Šeimininkas atidarė naują kambarį žaidimui „Viktorina“.',
 	'pairs.actionFailed': 'Serveris atmetė šį veiksmą.',
 	'pairs.youLead': 'Kambario šeimininkas išėjo – dabar žaidimą vedate jūs.',
 	'pairs.createRoom': 'Sukurti kambarį',

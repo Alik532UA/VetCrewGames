@@ -66,6 +66,8 @@ export const ui = {
 	'room.playPairs': "Mo'oruf “Gay ewe Pwichinnikkin”",
 	'room.playQuiz': "Mo'oruf “Fithik e Thin”",
 	'room.goNext': 'Yan ko sritacl ni migid',
+	'room.nextPairs': 'Be gaen e tabinaw ko sritacl ni migid nibay ko “Gay ewe Pwichinnikkin”.',
+	'room.nextQuiz': 'Be gaen e tabinaw ko sritacl ni migid nibay ko “Fithik e Thin”.',
 	'pairs.actionFailed': 'Dabiyib e maruwel',
 	'pairs.youLead': "A towu ewe chón wisen amwóchu — en chék kopwe emmweni ewe mo'oruf iei.",
 	'pairs.createRoom': 'Ngongliy rum',

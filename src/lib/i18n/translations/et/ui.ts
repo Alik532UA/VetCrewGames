@@ -65,6 +65,8 @@ export const ui = {
 	'room.playPairs': 'Mängi „Leia paar”',
 	'room.playQuiz': 'Mängi „Viktoriin”',
 	'room.goNext': 'Mine uude tuppa',
+	'room.nextPairs': 'Mängujuht avas uue toa mängule „Leia paar“.',
+	'room.nextQuiz': 'Mängujuht avas uue toa mängule „Viktoriin“.',
 	'pairs.actionFailed': 'Server lükkas selle toimingu tagasi.',
 	'pairs.youLead': 'Mängujuht lahkus — nüüd juhid mängu sina.',
 	'pairs.createRoom': 'Loo tuba',

@@ -65,6 +65,8 @@ export const ui = {
 	'room.playPairs': 'Spila „Finndu par“',
 	'room.playQuiz': 'Spila „Spurningaleik“',
 	'room.goNext': 'Fara í nýja herbergið',
+	'room.nextPairs': 'Gestgjafinn opnaði nýtt herbergi fyrir „Finndu par“.',
+	'room.nextQuiz': 'Gestgjafinn opnaði nýtt herbergi fyrir „Spurningaleikur“.',
 	'pairs.actionFailed': 'Þjónninn hafnaði þessari aðgerð.',
 	'pairs.youLead': 'Stjórnandinn fór — þú stýrir leiknum núna.',
 	'pairs.createRoom': 'Búa til herbergi',

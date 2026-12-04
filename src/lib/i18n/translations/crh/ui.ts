@@ -64,6 +64,8 @@ export const ui = {
 	'room.playPairs': '«Çiftini tap» oyna',
 	'room.playQuiz': '«Viktorina» oyna',
 	'room.goNext': 'Yañı odağa keç',
+	'room.nextPairs': 'Oda saibi «Çiftini tap» oyunu içün yañı oda açtı.',
+	'room.nextQuiz': 'Oda saibi «Viktorina» oyunu içün yañı oda açtı.',
 	'pairs.actionFailed': 'Server bu ameliyatnı red etti.',
 	'pairs.youLead': 'Meydan saibi ketti — endi oyunnı siz idare etesiñiz.',
 	'pairs.createRoom': 'Oda yarat',

@@ -66,6 +66,8 @@ export const ui = {
 	'room.playPairs': 'Juga a «Busca les parelles»',
 	'room.playQuiz': 'Juga al «Quiz»',
 	'room.goNext': 'Ves a la nova sala',
+	'room.nextPairs': 'L’amfitrió ha obert una nova sala per a «Busca les parelles».',
+	'room.nextQuiz': 'L’amfitrió ha obert una nova sala per al «Quiz».',
 	'pairs.actionFailed': 'El servidor ha rebutjat aquesta acció.',
 	'pairs.youLead': "L'amfitrió ha marxat — ara dirigeixes la partida tu.",
 	'pairs.createRoom': 'Crea una sala',

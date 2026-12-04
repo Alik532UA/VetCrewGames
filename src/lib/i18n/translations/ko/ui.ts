@@ -63,6 +63,8 @@ export const ui = {
 	'room.playPairs': '“짝 맞추기” 플레이',
 	'room.playQuiz': '“퀴즈” 플레이',
 	'room.goNext': '새 방으로 이동',
+	'room.nextPairs': '호스트가 “짝 맞추기” 새 방을 열었습니다.',
+	'room.nextQuiz': '호스트가 “퀴즈” 새 방을 열었습니다.',
 	'pairs.actionFailed': '서버에서 작업을 거부했습니다.',
 	'pairs.youLead': '방장이 퇴장했습니다. 이제 회원님이 게임을 진행합니다.',
 	'pairs.createRoom': '방 만들기',

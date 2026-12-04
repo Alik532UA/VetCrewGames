@@ -66,6 +66,8 @@ export const ui = {
 	'room.playPairs': 'Juega "Encuentra un par"',
 	'room.playQuiz': 'Jugar "Prueba"',
 	'room.goNext': 'Ir a la nueva sala',
+	'room.nextPairs': 'El anfitrión abrió una nueva sala para «Encuentra un par».',
+	'room.nextQuiz': 'El anfitrión abrió una nueva sala para «Cuestionario».',
 	'pairs.actionFailed': 'El servidor rechazó esta acción.',
 	'pairs.youLead': 'El anfitrión se fue; ahora estás liderando el juego.',
 	'pairs.createRoom': 'crear una habitación',

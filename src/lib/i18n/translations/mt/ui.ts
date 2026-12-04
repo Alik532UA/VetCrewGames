@@ -65,6 +65,8 @@ export const ui = {
 	'room.playPairs': 'Ilgħab “Sib Par”',
 	'room.playQuiz': 'Ilgħab “Kwizz”',
 	'room.goNext': 'Mur fil-kamra l-ġdida',
+	'room.nextPairs': 'L-ospitant fetaħ kamra ġdida għal “Sib Par”.',
+	'room.nextQuiz': 'L-ospitant fetaħ kamra ġdida għal “Kwizz”.',
 	'pairs.actionFailed': 'Is-server irrifjuta din l-azzjoni.',
 	'pairs.youLead': 'Il-mexxej tal-kamra telaq — issa qed tmexxi l-logħba int.',
 	'pairs.createRoom': 'Oħloq kamra',

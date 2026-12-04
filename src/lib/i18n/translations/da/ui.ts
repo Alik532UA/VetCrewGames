@@ -65,6 +65,8 @@ export const ui = {
 	'room.playPairs': 'Spil “Find et par”',
 	'room.playQuiz': 'Spil “Quiz”',
 	'room.goNext': 'Gå til det nye rum',
+	'room.nextPairs': 'Værten har åbnet et nyt rum til “Find et par”.',
+	'room.nextQuiz': 'Værten har åbnet et nyt rum til “Quiz”.',
 	'pairs.actionFailed': 'Serveren afviste denne handling.',
 	'pairs.youLead': 'Værten forlod spillet – du leder spillet nu.',
 	'pairs.createRoom': 'Opret et rum',

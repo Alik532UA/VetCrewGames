@@ -66,6 +66,8 @@ export const ui = {
 	'room.playPairs': 'Kákkáik “Kútte ewe Pwichinnikkin”',
 	'room.playQuiz': 'Kákkáik “Kapas Eis”',
 	'room.goNext': 'Feino ngeni ewe minaen rumw',
+	'room.nextPairs': 'Ewe sou-epin a suuki eew minaen rumw fan iten “Kútte ewe Pwichinnikkin”.',
+	'room.nextQuiz': 'Ewe sou-epin a suuki eew minaen rumw fan iten “Kapas Eis”.',
 	'pairs.actionFailed': 'Ewe server ese múttir mutatá ei mwékút.',
 	'pairs.youLead': 'A towu ewe chón wisen amwóchu — en chék kopwe emmweni ewe kákkáik iei.',
 	'pairs.createRoom': 'Féérú ewe rumw',

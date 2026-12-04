@@ -66,6 +66,8 @@ export const ui = {
 	'room.playPairs': 'Chwarae “Ffeindio Pâr”',
 	'room.playQuiz': 'Chwarae “Cwis”',
 	'room.goNext': "Mynd i'r ystafell newydd",
+	'room.nextPairs': 'Mae’r gwesteiwr wedi agor ystafell newydd ar gyfer “Ffeindio Pâr”.',
+	'room.nextQuiz': 'Mae’r gwesteiwr wedi agor ystafell newydd ar gyfer “Cwis”.',
 	'pairs.actionFailed': 'Gwrthododd y gweinydd y weithred hon.',
 	'pairs.youLead': "Gadawodd y gwesteiwr — chi sy'n arwain y gêm nawr.",
 	'pairs.createRoom': 'Creu ystafell',

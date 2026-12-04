@@ -65,6 +65,8 @@ export const ui = {
 	'room.playPairs': '“Eşini Bul” Oyna',
 	'room.playQuiz': '“Bilgi Yarışması” Oyna',
 	'room.goNext': 'Yeni odaya geç',
+	'room.nextPairs': 'Oda sahibi “Eşini Bul” için yeni bir oda açtı.',
+	'room.nextQuiz': 'Oda sahibi “Bilgi Yarışması” için yeni bir oda açtı.',
 	'pairs.actionFailed': 'Sunucu bu işlemi reddetti.',
 	'pairs.youLead': 'Oda sahibi ayrıldı — oyunu artık siz yönetiyorsunuz.',
 	'pairs.createRoom': 'Oda oluştur',

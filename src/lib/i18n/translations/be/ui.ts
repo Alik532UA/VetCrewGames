@@ -63,6 +63,8 @@ export const ui = {
 	'room.playPairs': 'Гуляць у гульню Match Match',
 	'room.playQuiz': 'Гуляць у віктарыну',
 	'room.goNext': 'Ідзіце ў новы пакой',
+	'room.nextPairs': 'Гаспадар адкрыў новы пакой для гульні «Знайдзіце пару».',
+	'room.nextQuiz': 'Гаспадар адкрыў новы пакой для гульні «Віктарына».',
 	'pairs.actionFailed': 'Сервер не дазволіў гэта дзеянне.',
 	'pairs.youLead': 'Гаспадар выйшаў - цяпер вы кіруеце партыяй.',
 	'pairs.createRoom': 'Стварыце пакой',

@@ -188,6 +188,9 @@
 					Господар створює кімнату іншої гри, решта переходить за оголошеним кодом.
 				-->
 				{#if cross.next}
+					<p class="result__next-hint" data-testid="room-next-hint">
+						{@html formatFont(t(cross.nextHint))}
+					</p>
 					<a href={cross.next} class="btn-primary" data-testid="room-next-link">
 						{@html formatFont(t('room.goNext'))}
 					</a>
@@ -334,6 +337,15 @@
 		font-size: calc(var(--font-size-md) * var(--lobby-scale, 1));
 		text-align: center;
 		text-decoration: none;
+	}
+
+	.result__actions > .result__next-hint {
+		min-height: 0;
+		margin: 0;
+		padding: 0;
+		font-size: calc(var(--font-size-sm) * var(--lobby-scale, 1));
+		line-height: 1.35;
+		color: var(--color-text);
 	}
 
 	.result__actions > .btn-primary {

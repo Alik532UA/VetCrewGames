@@ -66,6 +66,8 @@ export const ui = {
 	'room.playPairs': 'Hrát „Najdi dvojici“',
 	'room.playQuiz': 'Hrát „Kvíz“',
 	'room.goNext': 'Přejít do nové místnosti',
+	'room.nextPairs': 'Hostitel otevřel novou místnost pro hru „Najdi dvojici“.',
+	'room.nextQuiz': 'Hostitel otevřel novou místnost pro hru „Kvíz“.',
 	'pairs.actionFailed': 'Server tuto akci zamítl.',
 	'pairs.youLead': 'Zakladatel odešel – nyní vedete hru vy.',
 	'pairs.createRoom': 'Vytvořit místnost',

@@ -64,6 +64,8 @@ export const ui = {
 	'room.playPairs': 'Zagraj w mecz',
 	'room.playQuiz': 'Zagraj w quiz',
 	'room.goNext': 'Idź do nowego pokoju',
+	'room.nextPairs': 'Gospodarz otworzył nowy pokój do gry „Znajdź parę”.',
+	'room.nextQuiz': 'Gospodarz otworzył nowy pokój do gry „Quiz”.',
 	'pairs.actionFailed': 'Serwer nie pozwolił na tę akcję.',
 	'pairs.youLead': 'Mistrz odpadł – teraz ty prowadzisz imprezę.',
 	'pairs.createRoom': 'Utwórz pokój',

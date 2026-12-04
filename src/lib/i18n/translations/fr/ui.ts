@@ -66,6 +66,8 @@ export const ui = {
 	'room.playPairs': 'Jouer à « Trouve la paire »',
 	'room.playQuiz': 'Jouer au « Quiz »',
 	'room.goNext': 'Rejoindre le nouveau salon',
+	'room.nextPairs': 'L’hôte a ouvert un nouveau salon pour « Trouve la paire ».',
+	'room.nextQuiz': 'L’hôte a ouvert un nouveau salon pour « Quiz ».',
 	'pairs.actionFailed': 'Le serveur a refusé cette action.',
 	'pairs.youLead': "L'hôte a quitté la partie — vous prenez la tête du salon.",
 	'pairs.createRoom': 'Créer un salon',
