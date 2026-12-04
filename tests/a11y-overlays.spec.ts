@@ -90,7 +90,7 @@ const OVERLAY_KNOWN: Record<string, readonly string[]> = {
 	 * прибрало б рядок зі звіту й додало зайву зупинку Tab усередині накладки,
 	 * тобто зробило б гірше рівно тим, задля кого правило існує.
 	 */
-	'pairs-country-select': ['scrollable-region-focusable'],
+	'pairs-country-select': [],
 	'pairs-avatar-toggle-btn': [],
 	// Вікно кнопки «на весь екран» (2026-09-29): `<dialog>` на платформі, монтується на натиск.
 	'header-fullscreen-btn': []
@@ -100,8 +100,8 @@ const OVERLAY_BASELINE: Record<string, number> = {
 	'header-theme-btn': 0,
 	'header-locale-btn': 0,
 	'auth-info-btn': 0,
-	// Один вузол — контейнер прокрутки списку країн. Причина вище.
-	'pairs-country-select': 1,
+	// Список країн тепер проходить без порушень.
+	'pairs-country-select': 0,
 	'pairs-avatar-toggle-btn': 0,
 	'header-fullscreen-btn': 0
 };

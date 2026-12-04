@@ -89,7 +89,7 @@ export const A11Y_KNOWN: Record<string, readonly string[]> = {
 	 * поруч лежить перетягування пальцем, де тиха помилка спливе не в тесті, а в
 	 * людини на телефоні.
 	 */
-	'game-population': ['nested-interactive', 'target-size'],
+	'game-population': ['nested-interactive'],
 	reserve: [],
 	play: [],
 	'quiz/play': [],
@@ -108,8 +108,8 @@ export const A11Y_BASELINE: Record<string, number> = {
 	'game-habitat': 0,
 	'game-memory': 0,
 	'game-mythbusters': 0,
-	// Три картки-джерела × два правила (`nested-interactive` і `target-size`).
-	'game-population': 6,
+	// Три картки-джерела × `nested-interactive`.
+	'game-population': 3,
 	reserve: 0,
 	play: 0,
 	'quiz/play': 0,

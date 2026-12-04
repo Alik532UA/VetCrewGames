@@ -42,12 +42,14 @@ const VISITOR: Record<string, string> = {
 
 type IconNode = [string, Record<string, string>][];
 
-/** Вузли значка з його ж файлу в `lucide-svelte` (`const iconNode = [...]` — рядок JSON). */
+/** Вузли значка з його ж файлу в `@lucide/svelte` (`export const __iconData = {...}`). */
 function iconNode(name: string): IconNode | null {
 	try {
-		const source = readFileSync(`node_modules/lucide-svelte/dist/icons/${name}.svelte`, 'utf8');
-		const literal = source.match(/const iconNode = (\[.*\]);/)?.[1];
-		return literal ? (JSON.parse(literal) as IconNode) : null;
+		const source = readFileSync(`node_modules/@lucide/svelte/dist/icons/${name}.svelte`, 'utf8');
+		const literal = source.match(/export const __iconData = (\{.*\});/)?.[1];
+		if (!literal) return null;
+		const parsed = JSON.parse(literal) as { node?: IconNode };
+		return Array.isArray(parsed.node) ? parsed.node : null;
 	} catch {
 		return null;
 	}

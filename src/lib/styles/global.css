@@ -895,8 +895,8 @@ img {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	/* Адаптивна висота: на великих екранах 44px, на малих телефонах стискається до 30px (−30%). */
-	min-height: clamp(30px, 4.6svh, 44px);
+	/* 44px — власний стандарт сенсорної цілі (ACCESSIBILITY-v8 § 8). */
+	min-height: 44px;
 	padding: 0 var(--space-xs);
 	border: none;
 	border-radius: var(--radius-sm);
