@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Users } from 'lucide-svelte';
+	import { Users } from '@lucide/svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import type { LobbyRoom } from '#lib/net/lobby.ts';
 	import type { ResumeRoom } from '#lib/controllers/lobbyFeed.svelte.ts';

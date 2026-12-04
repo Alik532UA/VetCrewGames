@@ -2,7 +2,7 @@
 	import { fade, slide, fly } from 'svelte/transition';
 	import { flyAndSlide, motionMs } from '#lib/utils/transitions.ts';
 	import { t, td, formatFont } from '#lib/i18n/index.ts';
-	import { CheckCircle2, XCircle } from 'lucide-svelte';
+	import { CheckCircle2, XCircle } from '@lucide/svelte';
 	import { revealScroll } from '#lib/utils/revealScroll.ts';
 	import { fitCaption } from '#lib/utils/fitCaption.ts';
 	import type { ActiveQuestion } from '#lib/controllers/mythGame.svelte.ts';

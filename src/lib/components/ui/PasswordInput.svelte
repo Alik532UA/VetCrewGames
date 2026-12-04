@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Lock, Eye, EyeOff, AlertCircle } from 'lucide-svelte';
+	import { Lock, Eye, EyeOff, AlertCircle } from '@lucide/svelte';
 	import { formatFont } from '#lib/i18n/index.ts';
 
 	/**

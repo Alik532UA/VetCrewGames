@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CirclePlus, LogIn, Zap } from 'lucide-svelte';
+	import { CirclePlus, LogIn, Zap } from '@lucide/svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import IdentityRow from '#lib/components/pairs/IdentityRow.svelte';
 	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';

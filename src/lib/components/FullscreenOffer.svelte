@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
-	import { CircleAlert, Grid2X2Plus, MonitorDown, type Share, X } from 'lucide-svelte';
+	import { CircleAlert, Grid2X2Plus, MonitorDown, type Share, X } from '@lucide/svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import { loadInstallText } from '#lib/i18n/install/index.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';

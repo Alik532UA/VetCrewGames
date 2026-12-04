@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { install as uk } from '#lib/i18n/install/uk.ts';
-import { Expand } from 'lucide-svelte';
+import { Expand } from '@lucide/svelte';
 
 /**
  * ВІКНО КНОПКИ «НА ВЕСЬ ЕКРАН» (прохання автора 2026-09-29).

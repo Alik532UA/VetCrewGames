@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { Gamepad2 } from 'lucide-svelte';
+	import { Gamepad2 } from '@lucide/svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { t, formatFont } from '#lib/i18n/index.ts';

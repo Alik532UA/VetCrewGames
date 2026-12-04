@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
-	import { ChevronDown, X } from 'lucide-svelte';
+	import { ChevronDown, X } from '@lucide/svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import { countryLabel } from '#lib/config/countries.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';

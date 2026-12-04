@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { dev } from '$app/env';
-	import { CircleQuestionMark, LayoutGrid, TreePine } from 'lucide-svelte';
+	import { CircleQuestionMark, LayoutGrid, TreePine } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';

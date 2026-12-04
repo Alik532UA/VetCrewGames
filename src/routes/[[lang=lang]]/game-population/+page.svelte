@@ -4,7 +4,7 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { fade } from 'svelte/transition';
-	import { RotateCcw } from 'lucide-svelte';
+	import { RotateCcw } from '@lucide/svelte';
 	import { t, td, formatFont } from '#lib/i18n/index.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';
 	import {

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { PawPrint } from 'lucide-svelte';
+	import { PawPrint } from '@lucide/svelte';
 	import { t, td, formatPlain } from '#lib/i18n/index.ts';
 	import type { MemorySlot } from '#lib/controllers/memoryGame.svelte.ts';
 

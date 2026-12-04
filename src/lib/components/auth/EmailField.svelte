@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Mail } from 'lucide-svelte';
+	import { Mail } from '@lucide/svelte';
 	import { formatFont } from '#lib/i18n/index.ts';
 
 	/**

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CheckCircle2, Copy } from 'lucide-svelte';
+	import { CheckCircle2, Copy } from '@lucide/svelte';
 	import { browser, dev } from '$app/env';
 	import { page } from '$app/state';
 	import { onDestroy } from 'svelte';

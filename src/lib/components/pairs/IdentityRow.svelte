@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Dices } from 'lucide-svelte';
+	import { Dices } from '@lucide/svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import InputTools from '#lib/components/ui/InputTools.svelte';
 	import CountryPicker from '#lib/components/ui/CountryPicker.svelte';

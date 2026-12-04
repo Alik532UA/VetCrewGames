@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Bug, Copy, EyeOff, Trash2 } from 'lucide-svelte';
+	import { Bug, Copy, EyeOff, Trash2 } from '@lucide/svelte';
 
 	interface Props {
 		errorCount: number;

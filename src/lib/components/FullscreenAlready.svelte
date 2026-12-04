@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { formatFont } from '#lib/i18n/index.ts';
-	import type { Share } from 'lucide-svelte';
+	import type { Share } from '@lucide/svelte';
 	import DynamicIcon from './ui/DynamicIcon.svelte';
 
 	interface Props {

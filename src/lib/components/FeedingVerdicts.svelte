@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { AlertTriangle, Check, X } from 'lucide-svelte';
+	import { AlertTriangle, Check, X } from '@lucide/svelte';
 	import { td, formatFont, t } from '#lib/i18n/index.ts';
 	import { BIN, type Target } from '#lib/config/feeding-game.ts';
 	import type { FeedingVerdict } from '#lib/controllers/feedingGame.svelte.ts';

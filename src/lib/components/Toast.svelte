@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CheckCircle2, AlertCircle, AlertTriangle, Info, X } from 'lucide-svelte';
+	import { CheckCircle2, AlertCircle, AlertTriangle, Info, X } from '@lucide/svelte';
 	import { fly, fade } from 'svelte/transition';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { toast } from '#lib/controllers/toast.svelte.ts';

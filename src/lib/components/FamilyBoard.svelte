@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { fade, fly, slide } from 'svelte/transition';
-	import { CheckCircle2, XCircle } from 'lucide-svelte';
+	import { CheckCircle2, XCircle } from '@lucide/svelte';
 	import { t, td, formatFont } from '#lib/i18n/index.ts';
 	import type { FamilyView } from '#lib/controllers/familyGame.svelte.ts';
 	import { revealScroll } from '#lib/utils/revealScroll.ts';

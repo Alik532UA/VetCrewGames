@@ -19,7 +19,7 @@
 		Turtle,
 		User,
 		Worm
-	} from 'lucide-svelte';
+	} from '@lucide/svelte';
 	import { hasAvatar, parseAvatar, type AvatarIcon } from '#lib/config/avatars.ts';
 	import DynamicIcon from './DynamicIcon.svelte';
 

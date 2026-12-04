@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ClipboardPaste, Copy, Eraser } from 'lucide-svelte';
+	import { ClipboardPaste, Copy, Eraser } from '@lucide/svelte';
 	import { browser } from '$app/env';
 	import { t } from '#lib/i18n/index.ts';
 	import { toast } from '#lib/controllers/toast.svelte.ts';

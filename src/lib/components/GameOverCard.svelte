@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { RotateCcw, Home } from 'lucide-svelte';
+	import { RotateCcw, Home } from '@lucide/svelte';
 	import { fade } from 'svelte/transition';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import { langPath, type Language } from '#lib/i18n/routing.ts';

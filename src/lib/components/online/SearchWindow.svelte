@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Check, CircleQuestionMark, LayoutGrid, Zap } from 'lucide-svelte';
+	import { Check, CircleQuestionMark, LayoutGrid, Zap } from '@lucide/svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import OnlineWindow from './OnlineWindow.svelte';
 	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';

@@ -157,7 +157,7 @@ describe('гідрація: компонент, вибраний під час �
 	it('сканер бачить змінний тег і не плутає його з імпортом чи коментарем', () => {
 		const source = [
 			'<script lang="ts">',
-			"\timport { Sun } from 'lucide-svelte';",
+			"\timport { Sun } from '@lucide/svelte';",
 			// Оголошений пакет, а не шлях: гейти залежностей і досяжності читають і рядки тестів.
 			"\timport Row, { type Item } from 'svelte';",
 			'</script>',

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowLeft, House } from 'lucide-svelte';
+	import { ArrowLeft, House } from '@lucide/svelte';
 	import { fade } from 'svelte/transition';
 	import { page } from '$app/state';
 	import { t } from '#lib/i18n/index.ts';

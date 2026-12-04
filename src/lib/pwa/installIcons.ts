@@ -9,7 +9,7 @@ import {
 	Share,
 	Smartphone,
 	SquarePlus
-} from 'lucide-svelte';
+} from '@lucide/svelte';
 import type { StepIcon } from './installGuide';
 
 /**

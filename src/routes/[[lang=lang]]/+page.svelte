@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
-	import { CodeXml, Gamepad2 } from 'lucide-svelte';
+	import { CodeXml, Gamepad2 } from '@lucide/svelte';
 	import UserRoundGroupIcon from '#lib/components/ui/UserRoundGroupIcon.svelte';
 	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';

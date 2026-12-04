@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Delete, LogIn } from 'lucide-svelte';
+	import { Delete, LogIn } from '@lucide/svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import InputTools from '#lib/components/ui/InputTools.svelte';
 	import OnlineWindow from './OnlineWindow.svelte';

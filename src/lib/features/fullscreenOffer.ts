@@ -1,4 +1,4 @@
-import type { Sun } from 'lucide-svelte';
+import type { Sun } from '@lucide/svelte';
 import { settings } from '#lib/services/settings.svelte.ts';
 
 /**

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Check, X } from 'lucide-svelte';
+	import { Check, X } from '@lucide/svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import { habitatImage, type HabitatMode } from '#lib/config/habitat-game.ts';
 	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';

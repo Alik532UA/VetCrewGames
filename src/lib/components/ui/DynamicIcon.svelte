@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { IconProps, Sun } from 'lucide-svelte';
+	import type { IconProps, Sun } from '@lucide/svelte';
 	import { hydrated } from '#lib/services/hydration.svelte.ts';
 
 	/**

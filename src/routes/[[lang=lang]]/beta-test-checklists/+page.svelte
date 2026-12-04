@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { Copy, Check, Trash2 } from 'lucide-svelte';
+	import { Copy, Check, Trash2 } from '@lucide/svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';

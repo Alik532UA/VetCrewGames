@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { CircleQuestionMark, Globe, LayoutGrid, Lock } from 'lucide-svelte';
+	import { CircleQuestionMark, Globe, LayoutGrid, Lock } from '@lucide/svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import OnlineWindow from './OnlineWindow.svelte';
 	import type { OnlineGame } from '#lib/utils/crossGame.ts';

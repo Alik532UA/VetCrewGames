@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Sun, Moon, Snowflake, Leaf, Keyboard, KeyboardOff, CircleUser } from 'lucide-svelte';
+	import { Sun, Moon, Snowflake, Leaf, Keyboard, KeyboardOff, CircleUser } from '@lucide/svelte';
 	import { page } from '$app/state';
 	import { t, formatPlain } from '#lib/i18n/index.ts';
 	import { canFullscreen, fullscreen } from '#lib/services/fullscreen.svelte.ts';

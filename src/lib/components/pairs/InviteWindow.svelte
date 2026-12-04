@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { LogIn } from 'lucide-svelte';
+	import { LogIn } from '@lucide/svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import IdentityRow from './IdentityRow.svelte';
 

@@ -3,7 +3,7 @@
 	import { t, td, formatFont, formatPopulation } from '#lib/i18n/index.ts';
 	import type { PopulationView, Place } from '#lib/controllers/populationGame.svelte.ts';
 	import type { Animal } from '#lib/config/population-game.ts';
-	import { Check, X } from 'lucide-svelte';
+	import { Check, X } from '@lucide/svelte';
 	import { createCrossfade, motionMs } from '#lib/utils/transitions.ts';
 	import { parkDraggedCard } from '#lib/utils/parkDraggedCard.ts';
 	import { revealScroll } from '#lib/utils/revealScroll.ts';
