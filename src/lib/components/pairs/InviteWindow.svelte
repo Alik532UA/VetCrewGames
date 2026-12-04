@@ -54,12 +54,14 @@
 			<span class="invite__code-label">{@html formatFont(t('pairs.roomCode'))}:</span>
 			<b class="invite__code" data-testid="room-invite-code-value">{code}</b>
 		</div>
-		<p class="invite__hint">{@html formatFont(t('pairs.inviteHint'))}</p>
 	</div>
 
 	<div class="invite__body">
 		<div class="invite__card">
 			<IdentityRow bind:name bind:country {avatar} {onAvatar} {onRandomName} {taken} />
+			<p class="invite__hint" data-testid="room-invite-hint-text">
+				{@html formatFont(t('pairs.inviteHint'))}
+			</p>
 		</div>
 
 		{#if mineTaken}
@@ -99,12 +101,11 @@
 	.invite {
 		display: flex;
 		flex-direction: column;
-		justify-content: space-between;
-		gap: clamp(var(--space-xs), 1.5dvh, var(--space-md));
+		justify-content: center;
+		gap: clamp(var(--space-sm), 2dvh, var(--space-lg));
 		width: min(calc(100vw - 16px), 36rem);
-		height: min(calc(100dvh - var(--fill-u) * 3.25 - 20px), 48rem);
 		max-height: calc(100dvh - var(--fill-u) * 3.25 - 20px);
-		padding: clamp(var(--space-sm), 3vw, var(--space-lg));
+		padding: clamp(var(--space-md), 3vw, var(--space-lg));
 		margin: auto;
 		border-radius: var(--radius-md);
 		background: var(--color-bg-panel);
@@ -160,9 +161,8 @@
 
 	.invite__hint {
 		margin: 0;
-		font-size: clamp(0.85rem, 2.8vw, 1.05rem);
-		color: var(--color-text-on-panel);
-		opacity: 0.9;
+		font-size: var(--font-size-xs);
+		color: var(--color-text);
 		text-align: center;
 		line-height: 1.35;
 	}
@@ -176,6 +176,9 @@
 	}
 
 	.invite__card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-sm);
 		padding: clamp(var(--space-sm), 2.5vw, var(--space-md));
 		border-radius: var(--radius-md);
 		background: color-mix(in srgb, var(--color-bg-card), transparent 15%);
@@ -192,17 +195,15 @@
 	}
 
 	/*
-	 * ВЕЛИКА КНОПКА «ЗАЙТИ» — патерн меню/хабу (.menu-tile), де іконка над текстом.
-	 * Заповнює доступний простір картки без порожнечі (95% заповнення вікна).
+	 * ВЕЛИКА КНОПКА «ЗАЙТИ» — патерн меню/хабу (.menu-tile), де іконка над текстом,
+	 * без розтягування в порожній прямокутник на весь залишок екрана.
 	 */
 	.invite__actions {
 		display: flex;
 		flex-direction: column;
 		gap: var(--space-sm);
 		width: 100%;
-		flex: 1 1 auto;
-		justify-content: flex-end;
-		min-height: 0;
+		flex-shrink: 0;
 	}
 
 	.invite__join {
@@ -213,9 +214,8 @@
 		gap: var(--space-xs);
 		width: 100%;
 		max-width: none;
-		flex: 1 1 auto;
-		min-height: clamp(84px, 14dvh, 150px);
-		padding: clamp(var(--space-sm), 2dvh, var(--space-lg)) var(--space-md);
+		min-height: clamp(76px, 12dvh, 112px);
+		padding: var(--space-md);
 		border-radius: var(--radius-lg);
 		font: inherit;
 		cursor: pointer;

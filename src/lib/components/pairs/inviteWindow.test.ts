@@ -66,4 +66,12 @@ describe('вікно «вас запросили»', () => {
 
 		expect(screen.queryByTestId('room-invite-avatar-taken-text')).toBeNull();
 	});
+
+	it('підказка про видимість профілю лежить у картці разом із полем імені, а не під кодом', () => {
+		mounted('dog:red');
+
+		const hint = screen.getByTestId('room-invite-hint-text');
+		const input = screen.getByTestId('pairs-name-input');
+		expect(hint.closest('.invite__card')).toBe(input.closest('.invite__card'));
+	});
 });
