@@ -111,6 +111,7 @@ export const ui = {
 	'pairs.away': 'χωρίς σύνδεση',
 	'pairs.awayTitle': 'Αναμονή παίκτη',
 	'pairs.awayDesc': 'Χάθηκε η σύνδεση με τον παίκτη — το παιχνίδι είναι σε παύση, ίσως επιστρέψει.',
+	'pairs.playerReturned': 'Ο παίκτης {name} επέστρεψε στο παιχνίδι.',
 	'pairs.continueWithout': 'Συνέχεια χωρίς τον παίκτη',
 	'pairs.yieldIn': 'Μπορείτε να πάρετε τη σειρά σας σε',
 	'pairs.endMatch': 'Τερματισμός παιχνιδιού',

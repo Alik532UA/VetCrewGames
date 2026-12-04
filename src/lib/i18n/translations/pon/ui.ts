@@ -109,6 +109,7 @@ export const ui = {
 	'pairs.away': 'Sounmwadong solahr pohn screen',
 	'pairs.awayTitle': 'Nihninkihdi soun mwekid',
 	'pairs.awayDesc': 'Soun mwekid pahn soh — mwekid uhdi pwe e pahn kak pwurala.',
+	'pairs.playerReturned': 'Sounmwadong {name} pwurala reh mwekid.',
 	'pairs.continueWithout': 'Pil pweida sohte soun mwekid',
 	'pairs.yieldIn': 'Mweidala nan {time}',
 	'pairs.endMatch': 'Imwisekla mwadong',

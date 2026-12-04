@@ -119,6 +119,7 @@ export const ui = {
 	'pairs.away': 'no connection',
 	'pairs.awayTitle': 'Waiting for player',
 	'pairs.awayDesc': 'The player lost connection — the game is paused in case they return.',
+	'pairs.playerReturned': 'Player {name} is back in the game.',
 	'pairs.continueWithout': 'Continue without player',
 	'pairs.yieldIn': 'You can take the turn in',
 	'pairs.endMatch': 'End the game',

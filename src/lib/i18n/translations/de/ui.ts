@@ -121,6 +121,7 @@ export const ui = {
 	'pairs.away': 'keine Verbindung',
 	'pairs.awayTitle': 'Warten auf den Spieler',
 	'pairs.awayDesc': 'Verbindung zum Spieler unterbrochen — das Spiel ist pausiert, vielleicht kehrt er zurück.',
+	'pairs.playerReturned': 'Spieler {name} ist zurück im Spiel.',
 	'pairs.continueWithout': 'Ohne Spieler weiterspielen',
 	'pairs.yieldIn': 'Zug übernehmen in',
 	'pairs.endMatch': 'Partie beenden',

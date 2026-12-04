@@ -109,6 +109,7 @@ export const ui = {
 	'pairs.away': 'nėra ryšio',
 	'pairs.awayTitle': 'Laukiama žaidėjo',
 	'pairs.awayDesc': 'Ryšys su žaidėju nutrūko — žaidimas pristabdytas, galbūt jis sugrįš.',
+	'pairs.playerReturned': 'Žaidėjas {name} grįžo į žaidimą.',
 	'pairs.continueWithout': 'Tęsti be žaidėjo',
 	'pairs.yieldIn': 'Galėsite perimti ėjimą po',
 	'pairs.endMatch': 'Baigti žaidimą',

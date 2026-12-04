@@ -4,9 +4,11 @@ import { isCompactScreen, roomLayoutFor } from '#lib/config/memory-game.ts';
 import { PAIRS_RULES_VERSION } from '#lib/config/roomRules.ts';
 import { PairsMatch, PEEK_MS } from './pairsMatch.svelte';
 import { PAIRS_PLAYERS, newPairsRoom } from './newRoom';
+import type { Member } from '#lib/net/roomTypes.ts';
 import type { RoomGame } from './roomGame';
 import { awayStamps, settledPresence } from '#lib/utils/awayWait.ts';
 import { PairsHold, pairsWaitView, type PairsWaitView } from '#lib/utils/pairsWait.ts';
+import { toast } from './toast.svelte';
 
 /**
  * «ЗНАЙДИ ПАРУ» ДЛЯ СЕСІЇ КІМНАТИ — рівно те, чим вона відрізняється від вікторини.
@@ -123,6 +125,7 @@ export class PairsRoomState {
 	settled = $state<string[]>([]);
 	#reported: string[] = [];
 	#hold = new PairsHold();
+	#waitingActor: Member | null = null;
 	#host: PairsHost | null = null;
 	readonly game: RoomGame<PairsMatch>;
 
@@ -139,6 +142,7 @@ export class PairsRoomState {
 				this.settled = [];
 				this.#reported = [];
 				this.#hold.reset();
+				this.#waitingActor = null;
 				return base.createMatch(me, transport);
 			},
 			onPresence: (match, uids, now) => {
@@ -179,10 +183,26 @@ export class PairsRoomState {
 			const match = host.match;
 			if (!match) {
 				this.#hold.reset();
+				this.#waitingActor = null;
 				return;
 			}
 			const now = host.clock ?? 0;
-			const released = this.#hold.follow(now, this.wait.waiting, match.turnSeq, match.turnHeldMs);
+			const wait = this.wait;
+			if (wait.waiting && wait.awayActor) {
+				this.#waitingActor = wait.awayActor;
+			} else if (this.#waitingActor) {
+				const returned = this.#waitingActor;
+				this.#waitingActor = null;
+				if (
+					!match.over &&
+					match.status === 'playing' &&
+					!match.left.includes(returned.uid) &&
+					this.settled.includes(returned.uid)
+				) {
+					toast.success('pairs.playerReturned', 4000, undefined, { name: returned.name });
+				}
+			}
+			const released = this.#hold.follow(now, wait.waiting, match.turnSeq, match.turnHeldMs);
 			if (released) void match.holdTurn(released.round, released.ms);
 		});
 	}

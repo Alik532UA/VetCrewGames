@@ -109,6 +109,7 @@ export const ui = {
 	'pairs.away': 'engin tenging',
 	'pairs.awayTitle': 'Beðið eftir leikmanni',
 	'pairs.awayDesc': 'Samband við leikmann rofnaði — leikurinn er í bið ef hann kemur aftur.',
+	'pairs.playerReturned': 'Leikmaðurinn {name} er kominn aftur í leikinn.',
 	'pairs.continueWithout': 'Halda áfram án leikmanns',
 	'pairs.yieldIn': 'Þú getur gert leik eftir',
 	'pairs.endMatch': 'Ljúka leik',

@@ -104,6 +104,7 @@ export const ui = {
 	'pairs.away': 'אין חיבור',
 	'pairs.awayTitle': 'ממתינים לשחקן',
 	'pairs.awayDesc': 'החיבור לשחקן אבד — המשחק מושהה למקרה שיחזור.',
+	'pairs.playerReturned': 'השחקן {name} חזר למשחק.',
 	'pairs.continueWithout': 'המשך ללא השחקן',
 	'pairs.yieldIn': 'תוכל לקחת את התור בעוד',
 	'pairs.endMatch': 'לסיים את המשחק',

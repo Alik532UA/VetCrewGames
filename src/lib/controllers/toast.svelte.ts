@@ -31,6 +31,8 @@ export interface ToastMessage {
 	messageKey?: TranslationKey;
 	/** Готовий текст — для рядків із лінивих словників. */
 	message?: string;
+	/** Підстановки тексту від людини (екрануються через `formatUserText` при показі). */
+	params?: Record<string, string>;
 	action?: ToastAction;
 	/** Скільки живе. Те саме число йде і в таймер, і в анімацію смужки. */
 	duration: number;
@@ -129,6 +131,31 @@ const PROBLEM: Record<
 	emulator: { key: 'problem.emulator', type: 'warn', reload: false, report: false }
 };
 
+export interface ToastSegment {
+	text: string;
+	user: boolean;
+}
+
+/**
+ * Розділити текст тоста на статичні частини словника й підстановки від користувача:
+ * перші йдуть через `formatFont`, другі — через `formatUserText` з екрануванням HTML.
+ */
+export function toastSegments(text: string, params?: Record<string, string>): ToastSegment[] {
+	if (!params) return [{ text, user: false }];
+	const parts: ToastSegment[] = [];
+	let cursor = 0;
+	for (const match of text.matchAll(/\{(\w+)\}/g)) {
+		const key = match[1];
+		if (!(key in params)) continue;
+		const index = match.index ?? 0;
+		if (index > cursor) parts.push({ text: text.slice(cursor, index), user: false });
+		parts.push({ text: params[key], user: true });
+		cursor = index + match[0].length;
+	}
+	if (cursor < text.length) parts.push({ text: text.slice(cursor), user: false });
+	return parts.length > 0 ? parts : [{ text, user: false }];
+}
+
 class ToastState {
 	messages = $state<ToastMessage[]>([]);
 	#nextId = 0;
@@ -160,8 +187,14 @@ class ToastState {
 		this.#arm(info);
 	}
 
-	add(type: ToastType, messageKey: TranslationKey, duration: number, action?: ToastAction) {
-		this.#push({ type, messageKey, action, duration });
+	add(
+		type: ToastType,
+		messageKey: TranslationKey,
+		duration: number,
+		action?: ToastAction,
+		params?: Record<string, string>
+	) {
+		this.#push({ type, messageKey, params, action, duration });
 	}
 
 	/**
@@ -226,11 +259,21 @@ class ToastState {
 	}
 
 	// Тривалості за ERROR-HANDLING: info 3s, warn 5s, error 7s; success 4s.
-	success(key: TranslationKey, duration = 4000, action?: ToastAction) {
-		this.add('success', key, duration, action);
+	success(
+		key: TranslationKey,
+		duration = 4000,
+		action?: ToastAction,
+		params?: Record<string, string>
+	) {
+		this.add('success', key, duration, action, params);
 	}
-	info(key: TranslationKey, duration = 3000, action?: ToastAction) {
-		this.add('info', key, duration, action);
+	info(
+		key: TranslationKey,
+		duration = 3000,
+		action?: ToastAction,
+		params?: Record<string, string>
+	) {
+		this.add('info', key, duration, action, params);
 	}
 	warn(key: TranslationKey, duration = 5000, action?: ToastAction) {
 		this.add('warn', key, duration, action);

@@ -19,7 +19,12 @@ vi.mock('#lib/services/playerData.svelte.ts', () => ({ playerData }));
 vi.mock('#lib/services/settings.svelte.ts', () => ({ settings: { addScore: vi.fn() } }));
 
 const { PairsMatch, PEEK_MS } = await import('./pairsMatch.svelte');
-const { PAIRS_PLAYERS, attachPairsPolicies, pairsGame } = await import('./pairsRoom.svelte');
+const { PAIRS_PLAYERS, PairsRoomState, attachPairsPolicies, pairsGame } = await import(
+	'./pairsRoom.svelte'
+);
+const { AWAY_HOLD_DELAY_MS } = await import('#lib/utils/awayWait.ts');
+const { AWAY_WAIT_MS } = await import('./turnLimit');
+const { toast, toastSegments } = await import('./toast.svelte');
 const { PAIRS_RULES_VERSION } = await import('#lib/config/roomRules.ts');
 
 const HOST = 'uid-host';
@@ -164,5 +169,66 @@ describe('сітка на старті', () => {
 	it('присутності ще немає — рахуються всі учасники', () => {
 		const members = [member('a'), member('b', true)];
 		expect(game.startConfig?.(members, [])).toEqual({ pairs: 10, cols: 4 });
+	});
+});
+
+describe('сповіщення про повернення зниклого гравця (PairsRoomState)', () => {
+	it('коли зниклий гравець повертається в гру, показує тост із його іменем', () => {
+		const state = new PairsRoomState(beam(), () => 0.5);
+		const room = new LocalRoom(info({ startedAt: 1_000 }), members());
+		const guest = state.game.createMatch(GUEST, room.transport());
+		const off = guest.listen();
+		const host = $state({
+			match: guest as InstanceType<typeof PairsMatch> | null,
+			me: GUEST,
+			clock: 2_000
+		});
+		cleanup = $effect.root(() => state.attach(host, beam()));
+
+		state.game.onPresence?.(guest, [GUEST], 2_000);
+		host.clock = 2_000 + AWAY_HOLD_DELAY_MS + 100;
+		flushSync();
+		expect(state.wait.waiting).toBe(true);
+
+		state.game.onPresence?.(guest, [GUEST, HOST], host.clock + 500);
+		host.clock += 500;
+		flushSync();
+		expect(state.wait.waiting).toBe(false);
+
+		const notice = toast.messages.find((m) => m.messageKey === 'pairs.playerReturned');
+		expect(notice?.params).toEqual({ name: 'Господар' });
+		expect(toastSegments('Гравець {name} повернувся у гру.', notice?.params)).toEqual([
+			{ text: 'Гравець ', user: false },
+			{ text: 'Господар', user: true },
+			{ text: ' повернувся у гру.', user: false }
+		]);
+		if (notice) toast.remove(notice.id);
+		off();
+	});
+
+	it('якщо гру продовжили без зниклого гравця, сповіщення про повернення не показується', async () => {
+		const before = toast.messages.length;
+		const state = new PairsRoomState(beam(), () => 0.5);
+		const room = new LocalRoom(info({ startedAt: 1_000 }), members());
+		const guest = state.game.createMatch(GUEST, room.transport());
+		const off = guest.listen();
+		const host = $state({
+			match: guest as InstanceType<typeof PairsMatch> | null,
+			me: GUEST,
+			clock: 2_000
+		});
+		cleanup = $effect.root(() => state.attach(host, beam()));
+
+		state.game.onPresence?.(guest, [GUEST], 2_000);
+		host.clock = 2_000 + AWAY_HOLD_DELAY_MS + 100;
+		flushSync();
+		expect(state.wait.waiting).toBe(true);
+
+		await guest.dropPlayer(HOST, 2_000 + AWAY_WAIT_MS + 500);
+		flushSync();
+		expect(toast.messages.slice(before).some((m) => m.messageKey === 'pairs.playerReturned')).toBe(
+			false
+		);
+		off();
 	});
 });

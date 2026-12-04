@@ -110,6 +110,7 @@ export const ui = {
 	'pairs.away': 'bez spojenia',
 	'pairs.awayTitle': 'Čakáme na hráča',
 	'pairs.awayDesc': 'Spojenie s hráčom sa prerušilo — hra je pozastavená, možno sa vráti.',
+	'pairs.playerReturned': 'Hráč {name} sa vrátil do hry.',
 	'pairs.continueWithout': 'Pokračovať bez hráča',
 	'pairs.yieldIn': 'Ťah môžete prevziať o',
 	'pairs.endMatch': 'Ukončiť hru',

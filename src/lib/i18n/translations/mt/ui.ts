@@ -109,6 +109,7 @@ export const ui = {
 	'pairs.away': 'l-ebda konnessjoni',
 	'pairs.awayTitle': 'Nistennew lill-plejer',
 	'pairs.awayDesc': 'Il-konnessjoni mal-plejer intilfet — il-logħba tinsab fuq pawża f’każ li jirritorna.',
+	'pairs.playerReturned': 'Il-plejer {name} reġa’ lura fil-logħba.',
 	'pairs.continueWithout': 'Kompli mingħajr il-plejer',
 	'pairs.yieldIn': "Tista' tieħu d-dawra fi",
 	'pairs.endMatch': 'Temm il-logħba',

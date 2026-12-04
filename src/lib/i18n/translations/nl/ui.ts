@@ -120,6 +120,7 @@ export const ui = {
 	'pairs.away': 'geen verbinding',
 	'pairs.awayTitle': 'Wachten op speler',
 	'pairs.awayDesc': 'De speler is de verbinding kwijtgeraakt — het spel is gepauzeerd voor het geval hij terugkomt.',
+	'pairs.playerReturned': 'Speler {name} is terug in het spel.',
 	'pairs.continueWithout': 'Doorgaan zonder speler',
 	'pairs.yieldIn': 'Zet overnemen kan over',
 	'pairs.endMatch': 'Spel beëindigen',

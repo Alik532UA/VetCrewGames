@@ -109,6 +109,7 @@ export const ui = {
 	'pairs.away': 'bağlantı yoq',
 	'pairs.awayTitle': 'Oyuncını bekleyik',
 	'pairs.awayDesc': 'Oyuncı ile bağ üzüldi — oyun toqtatıldı, belki o qaytıp kelir.',
+	'pairs.playerReturned': 'Oyuncı {name} oyunga qaytıp keldi.',
 	'pairs.continueWithout': 'Oyuncısız devam et',
 	'pairs.yieldIn': 'Nevbetni mında ala bilersiñiz:',
 	'pairs.endMatch': 'Oyunnı bitir',

@@ -110,6 +110,7 @@ export const ui = {
 	'pairs.away': 'nema veze',
 	'pairs.awayTitle': 'Čekamo igrača',
 	'pairs.awayDesc': 'Veza s igračem je prekinuta — igra je pauzirana, možda se vrati.',
+	'pairs.playerReturned': 'Igrač {name} se vratio u igru.',
 	'pairs.continueWithout': 'Nastavi bez igrača',
 	'pairs.yieldIn': 'Možete preuzeti potez za',
 	'pairs.endMatch': 'Završi igru',

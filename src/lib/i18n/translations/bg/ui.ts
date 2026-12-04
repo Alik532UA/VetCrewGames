@@ -109,6 +109,7 @@ export const ui = {
 	'pairs.away': 'няма връзка',
 	'pairs.awayTitle': 'Изчакваме играча',
 	'pairs.awayDesc': 'Връзката с играча прекъсна — играта е на пауза, може би ще се върне.',
+	'pairs.playerReturned': 'Играчът {name} се върна в играта.',
 	'pairs.continueWithout': 'Продължи без играча',
 	'pairs.yieldIn': 'Можете да поемете реда след',
 	'pairs.endMatch': 'Край на играта',

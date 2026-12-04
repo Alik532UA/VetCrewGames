@@ -112,6 +112,7 @@ export const ui = {
 	'pairs.away': 'gan cheangal',
 	'pairs.awayTitle': 'Ag fanacht leis an imreoir',
 	'pairs.awayDesc': 'Chaill an t-imreoir an nasc — tá an cluiche ar sos ar eagla go bhfillfidh sé.',
+	'pairs.playerReturned': 'Tá an t-imreoir {name} ar ais sa chluiche.',
 	'pairs.continueWithout': 'Lean ar aghaidh gan an imreoir',
 	'pairs.yieldIn': 'Is féidir leat an bheart a ghlacadh i gceann',
 	'pairs.endMatch': 'Cuir deireadh leis an gcluiche',

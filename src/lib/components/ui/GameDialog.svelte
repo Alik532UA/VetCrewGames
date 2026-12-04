@@ -1,5 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { fade } from 'svelte/transition';
+	import { motionMs } from '#lib/utils/transitions.ts';
 
 	/**
 	 * ПІДКЛАДКА ВІКНА ПОВЕРХ ГРИ — одна на всі онлайн-вікна: «Чекаємо» й «Задовго думає» у
@@ -15,18 +17,30 @@
 		children: Snippet;
 		/** `data-testid` підкладки. */
 		testId: string;
+		/** Плавна поява і зникнення підкладки (потрібно для `PairsAway`, без впливу на решту діалогів). */
+		animate?: boolean;
 	}
 
-	let { children, testId }: Props = $props();
+	let { children, testId, animate = false }: Props = $props();
 </script>
 
 <!--
 	`aria-modal` НЕ ставиться: вікно нічого не забирає у фокус силою. Роль — у самого вікна
 	(`role="status"`): читалка мусить оголосити появу, а не вимагати дії.
 -->
-<div class="game-dialog" data-testid={testId}>
-	{@render children()}
-</div>
+{#if animate}
+	<div
+		class="game-dialog"
+		data-testid={testId}
+		transition:fade|global={{ duration: motionMs(220) }}
+	>
+		{@render children()}
+	</div>
+{:else}
+	<div class="game-dialog" data-testid={testId}>
+		{@render children()}
+	</div>
+{/if}
 
 <style>
 	.game-dialog {

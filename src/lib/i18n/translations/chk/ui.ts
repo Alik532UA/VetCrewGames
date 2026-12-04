@@ -112,6 +112,7 @@ export const ui = {
 	'pairs.away': 'Ese wor chuungaw',
 	'pairs.awayTitle': 'Nómweti ewe chon kákkáik',
 	'pairs.awayDesc': 'Ewe chon kákkáik ese chúún — ewe mwékút a kouno, emén epwe liwin.',
+	'pairs.playerReturned': 'Ewe chon kákkáik {name} a liwiniti ewe kákkáik.',
 	'pairs.continueWithout': 'Sopweei ewe kákkáik ese wor i',
 	'pairs.yieldIn': 'Ka tongeni angei ewe afangan non',
 	'pairs.endMatch': 'Asopwano ewe mwuun',

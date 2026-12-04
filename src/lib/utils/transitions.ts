@@ -52,7 +52,10 @@ export function flyAndSlide(
  * `animation-duration` їх не зупиняє: тому `Toast` і `QuizReveal` питали `MediaQuery` самі.
  * Тут — те саме одним викликом для решти переходів, щоб ніхто не забув.
  */
-const reducedMotion = new MediaQuery('(prefers-reduced-motion: reduce)');
+const reducedMotion =
+	typeof window !== 'undefined' && typeof window.matchMedia !== 'function'
+		? { current: false }
+		: new MediaQuery('(prefers-reduced-motion: reduce)');
 export const motionMs = (ms: number): number => (reducedMotion.current ? 0 : ms);
 
 /**

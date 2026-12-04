@@ -107,6 +107,7 @@ export const ui = {
 	'pairs.away': 'сувязі няма',
 	'pairs.awayTitle': 'Чакаем гульца',
 	'pairs.awayDesc': 'Сувязь з гульцом знікла — партыя на паўзе, магчыма, ён вернецца.',
+	'pairs.playerReturned': 'Гулец {name} вярнуўся ў гульню.',
 	'pairs.continueWithout': 'Працягнуць гульню без гульца',
 	'pairs.yieldIn': 'Вы можаце заняць чаргу',
 	'pairs.endMatch': 'Скончыць гульню',

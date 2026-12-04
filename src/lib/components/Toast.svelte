@@ -2,8 +2,8 @@
 	import { CheckCircle2, AlertCircle, AlertTriangle, Info, X } from '@lucide/svelte';
 	import { fly, fade } from 'svelte/transition';
 	import { MediaQuery } from 'svelte/reactivity';
-	import { toast } from '#lib/controllers/toast.svelte.ts';
-	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { toast, toastSegments, type ToastMessage } from '#lib/controllers/toast.svelte.ts';
+	import { t, formatFont, formatUserText } from '#lib/i18n/index.ts';
 
 	/**
 	 * Показ тостів. Один екземпляр на весь сайт, у кореневому layout.
@@ -13,6 +13,7 @@
 	 * пауза вмикається: миша й фокус, кожна на вхід і на вихід.
 	 */
 	const reduceMotion = new MediaQuery('(prefers-reduced-motion: reduce)');
+	const rawText = (m: ToastMessage) => (m.messageKey ? t(m.messageKey) : (m.message ?? ''));
 </script>
 
 <div class="toasts" data-testid="toast-notifications-container">
@@ -53,7 +54,9 @@
 						тримає лінивий словник (`toast.say`). `formatFont` однаково потрібен
 						обом — кирилична «і» інакше доїде чужим шрифтом.
 					-->
-					{@html formatFont(message.messageKey ? t(message.messageKey) : (message.message ?? ''))}
+					{#each toastSegments(rawText(message), message.params) as part, i (i)}
+						{#if part.user}{@html formatUserText(part.text)}{:else}{@html formatFont(part.text)}{/if}
+					{/each}
 				</p>
 				{#if message.action}
 					<button

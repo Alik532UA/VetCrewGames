@@ -111,6 +111,7 @@ export const ui = {
 	'pairs.away': 'nuk ka lidhje',
 	'pairs.awayTitle': 'Duke pritur lojtarin',
 	'pairs.awayDesc': 'Lidhja me lojtarin u shkëput — loja është në pauzë, ndoshta do të kthehet.',
+	'pairs.playerReturned': 'Lojtari {name} u kthye në lojë.',
 	'pairs.continueWithout': 'Vazhdo pa lojtarin',
 	'pairs.yieldIn': 'Mund ta merrni radhën pas',
 	'pairs.endMatch': 'Përfundo lojën',

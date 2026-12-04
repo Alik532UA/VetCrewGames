@@ -130,6 +130,7 @@ export const ui = {
 	'pairs.away': 'немає звʼязку',
 	'pairs.awayTitle': 'Очікуємо гравця',
 	'pairs.awayDesc': 'Зник звʼязок із гравцем — партія на паузі, можливо, гравець повернеться.',
+	'pairs.playerReturned': 'Гравець {name} повернувся у гру.',
 	'pairs.continueWithout': 'Продовжити гру без гравця',
 	'pairs.yieldIn': 'Забрати хід можна за',
 	'pairs.endMatch': 'Завершити партію',

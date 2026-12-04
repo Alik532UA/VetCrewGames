@@ -111,6 +111,7 @@ export const ui = {
 	'pairs.away': 'sense connexió',
 	'pairs.awayTitle': 'Esperant el jugador',
 	'pairs.awayDesc': 'S’ha perdut la connexió amb el jugador — la partida és en pausa, potser tornarà.',
+	'pairs.playerReturned': 'El jugador {name} ha tornat a la partida.',
 	'pairs.continueWithout': 'Continua sense el jugador',
 	'pairs.yieldIn': "Pots passar el torn d'aquí a",
 	'pairs.endMatch': 'Acaba la partida',

@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { scale } from 'svelte/transition';
 	import { t, formatFont } from '#lib/i18n/index.ts';
+	import { motionMs } from '#lib/utils/transitions.ts';
 	import type { Member } from '#lib/net/roomTypes.ts';
 	import Flag from '#lib/components/ui/Flag.svelte';
 	import Avatar from '#lib/components/ui/Avatar.svelte';
@@ -32,8 +34,13 @@
 	}: Props = $props();
 </script>
 
-<GameDialog testId="pairs-away-backdrop">
-	<section class="away text-panel fill fill-window" role="status" data-testid="pairs-away-panel">
+<GameDialog testId="pairs-away-backdrop" animate>
+	<section
+		class="away text-panel fill fill-window"
+		role="status"
+		data-testid="pairs-away-panel"
+		transition:scale|global={{ start: 0.96, duration: motionMs(220) }}
+	>
 		<h2 class="away__title">{@html formatFont(t('pairs.awayTitle'))}</h2>
 
 		<div class="away__who" data-testid="pairs-away-{member.uid}-item">

@@ -111,6 +111,7 @@ export const ui = {
 	'pairs.away': 'dim cysylltiad',
 	'pairs.awayTitle': 'Yn aros am y chwaraewr',
 	'pairs.awayDesc': 'Mae’r cysylltiad â’r chwaraewr wedi colli — mae’r gêm wedi’i hoedi, efallai y bydd yn dychwelyd.',
+	'pairs.playerReturned': 'Mae’r chwaraewr {name} yn ôl yn y gêm.',
 	'pairs.continueWithout': 'Parhau heb y chwaraewr',
 	'pairs.yieldIn': 'Gallwch gymryd eich tro ymhen',
 	'pairs.endMatch': 'Gorffen y gêm',

@@ -110,6 +110,7 @@ export const ui = {
 	'pairs.away': 'Mwet sritacl e dariy u screen',
 	'pairs.awayTitle': 'Ngael ko bee ni sritacl',
 	'pairs.awayDesc': 'Ke mʼay e sritacl ko bee ni sritacl — ba ngal ko sritacl ni be suw.',
+	'pairs.playerReturned': 'Mwet sritacl {name} be suw ko sritacl.',
 	'pairs.continueWithout': 'Mʼay e sritacl nibay ko dabun',
 	'pairs.yieldIn': 'Mweid u lan {time}',
 	'pairs.endMatch': 'Musnag e sritacl',

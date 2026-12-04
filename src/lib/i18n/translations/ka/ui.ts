@@ -109,6 +109,7 @@ export const ui = {
 	'pairs.away': 'კავშირი არ არის',
 	'pairs.awayTitle': 'ველოდებით მოთამაშეს',
 	'pairs.awayDesc': 'მოთამაშესთან კავშირი გაწყდა — თამაში დაპაუზებულია, შესაძლოა დაბრუნდეს.',
+	'pairs.playerReturned': 'მოთამაშე {name} თამაშში დაბრუნდა.',
 	'pairs.continueWithout': 'გაგრძელება მოთამაშის გარეშე',
 	'pairs.yieldIn': 'სვლის გაკეთებას შეძლებთ:',
 	'pairs.endMatch': 'თამაშის დასრულება',

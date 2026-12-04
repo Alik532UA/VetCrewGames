@@ -108,6 +108,7 @@ export const ui = {
 	'pairs.away': '未接続',
 	'pairs.awayTitle': 'プレイヤーを待っています',
 	'pairs.awayDesc': 'プレイヤーとの接続が切れました — 戻ってくる場合に備えてゲームを一時停止しています。',
+	'pairs.playerReturned': 'プレイヤー「{name}」がゲームに戻りました。',
 	'pairs.continueWithout': 'このプレイヤーなしで続行',
 	'pairs.yieldIn': 'ターン交代可能まであと',
 	'pairs.endMatch': 'ゲームを終了する',

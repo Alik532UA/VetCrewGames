@@ -109,6 +109,7 @@ export const ui = {
 	'pairs.away': 'bağlantı yok',
 	'pairs.awayTitle': 'Oyuncu bekleniyor',
 	'pairs.awayDesc': 'Oyuncunun bağlantısı koptu — geri dönmesi ihtimaline karşı oyun duraklatıldı.',
+	'pairs.playerReturned': 'Oyuncu {name} oyuna geri döndü.',
 	'pairs.continueWithout': 'Oyuncu olmadan devam et',
 	'pairs.yieldIn': 'Sırayı devredebileceğiniz süre:',
 	'pairs.endMatch': 'Oyunu bitir',

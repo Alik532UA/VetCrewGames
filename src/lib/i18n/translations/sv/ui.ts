@@ -109,6 +109,7 @@ export const ui = {
 	'pairs.away': 'ingen anslutning',
 	'pairs.awayTitle': 'Väntar på spelare',
 	'pairs.awayDesc': 'Spelaren tappade anslutningen — spelet är pausat ifall spelaren kommer tillbaka.',
+	'pairs.playerReturned': 'Spelaren {name} är tillbaka i spelet.',
 	'pairs.continueWithout': 'Fortsätt utan spelaren',
 	'pairs.yieldIn': 'Du kan ta över turen om',
 	'pairs.endMatch': 'Avsluta spelet',

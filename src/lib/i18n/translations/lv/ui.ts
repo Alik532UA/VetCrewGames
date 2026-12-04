@@ -110,6 +110,7 @@ export const ui = {
 	'pairs.away': 'nav savienojuma',
 	'pairs.awayTitle': 'Gaidām spēlētāju',
 	'pairs.awayDesc': 'Savienojums ar spēlētāju pārtrūka — spēle ir pauzē, iespējams, viņš atgriezīsies.',
+	'pairs.playerReturned': 'Spēlētājs {name} ir atgriezies spēlē.',
 	'pairs.continueWithout': 'Turpināt bez spēlētāja',
 	'pairs.yieldIn': 'Gājienu varēsiet pārņemt pēc',
 	'pairs.endMatch': 'Pabeigt spēli',

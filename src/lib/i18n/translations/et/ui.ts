@@ -109,6 +109,7 @@ export const ui = {
 	'pairs.away': 'ühendus puudub',
 	'pairs.awayTitle': 'Mängija ootamine',
 	'pairs.awayDesc': 'Ühendus mängijaga katkes — mäng on pausil, ehk tuleb ta tagasi.',
+	'pairs.playerReturned': 'Mängija {name} on mängus tagasi.',
 	'pairs.continueWithout': 'Jätka ilma mängijata',
 	'pairs.yieldIn': 'Saad käigu üle võtta:',
 	'pairs.endMatch': 'Lõpeta mäng',

@@ -111,6 +111,7 @@ export const ui = {
 	'pairs.away': 'fără conexiune',
 	'pairs.awayTitle': 'Așteptăm jucătorul',
 	'pairs.awayDesc': 'Jucătorul a pierdut conexiunea — jocul este pus pe pauză în caz că revine.',
+	'pairs.playerReturned': 'Jucătorul {name} a revenit în joc.',
 	'pairs.continueWithout': 'Continuă fără jucător',
 	'pairs.yieldIn': 'Poți prelua rândul în',
 	'pairs.endMatch': 'Încheie jocul',

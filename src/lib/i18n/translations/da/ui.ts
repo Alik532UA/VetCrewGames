@@ -109,6 +109,7 @@ export const ui = {
 	'pairs.away': 'ingen forbindelse',
 	'pairs.awayTitle': 'Venter på spilleren',
 	'pairs.awayDesc': 'Forbindelsen til spilleren blev afbrudt — spillet er sat på pause, måske vender spilleren tilbage.',
+	'pairs.playerReturned': 'Spilleren {name} er tilbage i spillet.',
 	'pairs.continueWithout': 'Fortsæt uden spilleren',
 	'pairs.yieldIn': 'Du kan overtage turen om',
 	'pairs.endMatch': 'Afslut spillet',

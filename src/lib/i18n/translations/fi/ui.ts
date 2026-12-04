@@ -110,6 +110,7 @@ export const ui = {
 	'pairs.away': 'ei yhteyttä',
 	'pairs.awayTitle': 'Odotetaan pelaajaa',
 	'pairs.awayDesc': 'Yhteys pelaajaan katkesi — peli on tauolla siltä varalta, että hän palaa.',
+	'pairs.playerReturned': 'Pelaaja {name} palasi peliin.',
 	'pairs.continueWithout': 'Jatka ilman pelaajaa',
 	'pairs.yieldIn': 'Voit ottaa vuoron ajassa',
 	'pairs.endMatch': 'Päätä peli',
