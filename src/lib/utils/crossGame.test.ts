@@ -112,12 +112,18 @@ describe('обвʼязка переїзду', () => {
 			'src/lib/components/quiz/QuizRoom.svelte'
 		]) {
 			const source = read(file);
-			expect(source, `${file}: немає пояснення переїзду`).toContain('data-testid="room-next-hint"');
 			expect(source, `${file}: немає кнопки «перейти»`).toContain('data-testid="room-next-link"');
 			expect(source, `${file}: немає кнопки «зіграти в іншу»`).toContain(
 				'data-testid="room-other-game-link"'
 			);
 		}
+		expect(read('src/lib/components/pairs/PairsResult.svelte')).toContain(
+			'data-testid="room-next-hint"'
+		);
+		expect(read('src/lib/components/quiz/QuizReveal.svelte')).toContain(
+			'data-testid="room-next-hint"'
+		);
+		expect(read('src/lib/components/quiz/QuizRoom.svelte')).toContain('nextHint=');
 	});
 
 	it('оголошення переїзду стоїть на ОБОХ сторінках', () => {

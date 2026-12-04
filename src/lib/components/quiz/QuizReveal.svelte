@@ -111,6 +111,8 @@
 		title?: string;
 		/** Дії під табло — лише у фіналі: реванш, закрити кімнату, меню. */
 		actions?: Snippet;
+		/** Пояснення переїзду в нову кімнату — прямо над кнопками фіналу. */
+		nextHint?: string;
 		/** Рядок під діями фіналу — гостеві: на кого чекаємо. Всередині панелі, тож на тлі. */
 		note?: string;
 		/** Ідентифікатор панелі: фінал — `quiz-over-panel`, як і доти. */
@@ -139,6 +141,7 @@
 		limitMs = 0,
 		title,
 		actions,
+		nextHint,
 		note,
 		testId = 'quiz-reveal-panel',
 		followed = false
@@ -350,6 +353,9 @@
 		<RoundIndicator current={rounds.length + 1} total={roundsTotal} results={rounds} />
 	{/if}
 
+	{#if nextHint}
+		<p class="reveal__next-hint" data-testid="room-next-hint">{@html formatFont(nextHint)}</p>
+	{/if}
 	{#if actions}
 		<div class="reveal__actions">{@render actions()}</div>
 	{/if}
@@ -523,6 +529,14 @@
 		justify-content: center;
 		gap: var(--space-sm);
 		width: 100%;
+	}
+
+	.reveal__next-hint {
+		margin: 0;
+		text-align: center;
+		font-size: var(--font-size-sm);
+		line-height: 1.35;
+		color: var(--color-text);
 	}
 
 	.reveal__note {
