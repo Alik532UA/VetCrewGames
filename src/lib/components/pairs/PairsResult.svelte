@@ -121,7 +121,7 @@
 			-->
 			<b class="result__title" data-testid="pairs-result-text">
 				{#if winner}
-					{@html formatFont(t('pairs.won'))}: {winner.name}{#if winner.uid === me}{' '}<YouTag />{/if}
+					{@html formatFont(t('pairs.won'))}: {winner.name}{#if winner.uid === me} <YouTag />{/if}
 				{:else}
 					{@html formatFont(t('pairs.draw'))}
 				{/if}

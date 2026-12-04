@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { IconProps, Sun } from '@lucide/svelte';
+	import type { LucideProps, Sun } from '@lucide/svelte';
 	import { hydrated } from '#lib/services/hydration.svelte.ts';
 
 	/**
@@ -36,10 +36,10 @@
 	 *
 	 * Звіряє кожен значок кожної сторінки з його ж `iconNode` e2e `tests/icon-hydration.spec.ts`.
 	 */
-	interface Props extends IconProps {
+	type Props = LucideProps & {
 		/** Будь-який значок lucide: усі вони оголошені однаково, тож тип одного — тип кожного. */
 		icon: typeof Sun;
-	}
+	};
 
 	let { icon: Icon, ...rest }: Props = $props();
 </script>

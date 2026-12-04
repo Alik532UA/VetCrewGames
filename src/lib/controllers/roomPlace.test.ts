@@ -118,12 +118,17 @@ describe('адреса кімнати', () => {
 	});
 
 	it('памʼятає `?from` після входу й повертає назад у попередню кімнату з `move=1`', async () => {
-		const navigate = vi.fn(async () => {});
+		const navigate = vi.fn(async (_url: URL, _opts: { reset: boolean; replace?: boolean }) => {});
 		let href = 'https://x.test/quiz/online/?from=55&create=everyone';
-		const door = roomPlace(() => new URL(href), async (next, opts) => {
-			href = next.href;
-			await navigate(next, opts);
-		}, true, ROUTES);
+		const door = roomPlace(
+			() => new URL(href),
+			async (next, opts) => {
+				href = next.href;
+				await navigate(next, opts);
+			},
+			true,
+			ROUTES
+		);
 
 		await door.remember('88');
 		expect(door.fromRoom?.()).toBe('55');
