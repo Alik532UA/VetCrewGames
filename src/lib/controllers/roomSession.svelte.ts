@@ -13,7 +13,7 @@ import { entryRefusal, newcomerRole } from '#lib/utils/roomEntry.ts';
 import { diagnose, logFailure, type ProblemProbe } from './diagnose';
 import { playersOf } from '#lib/utils/roster.ts';
 import { attachRoomPolicies } from './roomPolicies.svelte';
-import { hostClose, hostRematch, hostStart } from './roomHost';
+import { hostBack, hostClose, hostLeave, hostRematch, hostStart } from './roomHost';
 import { ReloadAdvice } from './reloadAdvice.svelte';
 
 export type { RoomGame, RoomMatch, RoomPlace } from './roomGame';
@@ -436,6 +436,10 @@ export class RoomSession<M extends RoomMatch> {
 	start = (auto = false): Promise<void> => hostStart(this, auto);
 	/** Закрити кімнату ЯВНОЮ дією (`hostClose`); `to` — куди піти після (головне меню). */
 	close = (to?: string): Promise<void> => hostClose(this, to);
+	/** Явно вийти з кімнати (`hostLeave`), прибравши свій рядок складу. */
+	leave = (to?: string): Promise<void> => hostLeave(this, to);
+	/** Крок «Назад» із шапки або переїзду (`hostBack`). */
+	back = (): Promise<void> => hostBack(this);
 	/** Реванш — з тими, хто на звʼязку зараз, і лише коли їх досить (`hostRematch`). */
 	rematch = (): Promise<void> => hostRematch(this);
 	switchAutoStart = (on: boolean) => this.hostAction((transport) => transport.setAutoStart(on));

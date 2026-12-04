@@ -51,10 +51,12 @@ describe('переїзд у другу гру', () => {
 		expect(fromQuiz.createLabel).toBe('room.playPairs');
 	});
 
-	it('код старої кімнати їде в адресу', () => {
+	it('код старої кімнати їде в адресу й наслідує публічність кімнати', () => {
 		// Без нього нова кімната не знає, кому сказати про себе, — і решта гравців
 		// нічого не побачить.
 		expect(crossGameLinks('uk', 'pairs', 'ab', null).create).toContain('?from=ab');
+		expect(crossGameLinks('uk', 'pairs', 'ab', null, true).create).toContain('create=everyone');
+		expect(crossGameLinks('uk', 'pairs', 'ab', null, false).create).toContain('create=friends');
 	});
 
 	it('кімнати ще немає — посилання без `from`', () => {

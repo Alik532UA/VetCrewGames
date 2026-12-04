@@ -254,14 +254,20 @@ function watchHost<M extends RoomMatch>(session: RoomSession<M>): void {
 		const here = leadCandidates(match.players, match.members, match.status, match.roster).filter(
 			(player) => session.online.includes(player.uid)
 		);
-		const patience = match.over ? OVER_LEAD_AFTER_MS : LEAD_AFTER_MS;
+		const hostInMembers = match.members.some((member) => member.uid === match.hostUid);
+		const patience = !hostInMembers ? 0 : match.over ? OVER_LEAD_AFTER_MS : LEAD_AFTER_MS;
 		// З присутніх правило не пустить нікого — сказати про це, а не стояти мовчки.
 		strand(session, here.length === 0 && session.connected && clock - goneSince >= patience);
 		const rank = here.findIndex((player) => player.uid === session.me);
 		if (rank < 0 || taking || clock < retryAt) return;
-		if (clock - goneSince < patience * (rank + 1)) return;
+		const waitMs = !hostInMembers
+			? rank === 0
+				? 0
+				: LEAD_AFTER_MS * rank
+			: patience * (rank + 1);
+		if (clock - goneSince < waitMs) return;
 		taking = true;
-		retryAt = clock + patience;
+		retryAt = clock + (hostInMembers ? patience : LEAD_AFTER_MS);
 		void match
 			.takeLead()
 			.then((taken) => {

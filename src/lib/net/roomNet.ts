@@ -35,6 +35,8 @@ export interface RoomNet {
 	peekMembers(code: string): Promise<Member[] | null>;
 	roomTransport(code: string): Promise<RoomTransport>;
 	closeRoom(code: string): Promise<void>;
+	/** Явний вихід учасника з кімнати (`members/{uid}` + власний індекс). */
+	leaveRoom?(code: string): Promise<void>;
 	/** Хто я в базі — `uid` сесії. */
 	me(): Promise<string>;
 	trackPresence(code: string): Promise<() => void>;
@@ -55,6 +57,7 @@ export const liveNet: RoomNet = {
 	peekMembers: async (code) => (await import('./rtdbRoom')).peekMembers(code),
 	roomTransport: async (code) => (await import('./rtdbRoom')).roomTransport(code),
 	closeRoom: async (code) => (await import('./rtdbRoom')).closeRoom(code),
+	leaveRoom: async (code) => (await import('./leave')).leaveRoom(code),
 	me: async () => (await (await import('./firebase')).connect()).uid,
 	trackPresence: async (code) => (await import('./presence')).trackPresence(code),
 	watchPresence: async (code, onChange) =>

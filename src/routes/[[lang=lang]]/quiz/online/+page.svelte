@@ -1,12 +1,11 @@
 <script lang="ts">
-	import { withoutRoom } from '#lib/utils/roomUrl.ts';
 	import { fitToViewport } from '#lib/utils/fitToViewport.ts';
 	import { pinToBottom } from '#lib/utils/pinToBottom.ts';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { browser, dev } from '$app/env';
 	import { page, updated } from '$app/state';
-	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import { languageFromParam } from '#lib/i18n/routing.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';
 	import { PlayerIdentity } from '#lib/controllers/playerIdentity.svelte.ts';
 	import { LobbyFeed } from '#lib/controllers/lobbyFeed.svelte.ts';
@@ -118,13 +117,7 @@
 		 * «НАЗАД» РОБИТЬ ОДИН КРОК: у кімнаті — зняти `?room` (адреса тут джерело
 		 * правди, і сесія сама розбере кімнату, а двері поведуть на хаб), без кімнати — на хаб.
 		 */
-		const release = settings.claimHeader(
-			'menu.quiz',
-			() =>
-				void goto(session.code === '' ? langPath(lang, 'online') : withoutRoom(page.url), {
-					reset: false
-				})
-		);
+		const release = settings.claimHeader('menu.quiz', () => void session.back());
 		void player.loadCountry();
 		void invite.check();
 
@@ -186,7 +179,7 @@
 				session.isPrivate = isPrivate;
 				void session.enter('create');
 			}}
-			onBack={() => void session.place.hub()}
+			onBack={() => void session.back()}
 		/>
 	{:else if !match}
 		<!-- Двері без кімнати: створюємо ту, яку попросили, або йдемо на хаб (`roomPolicies`). -->
@@ -224,7 +217,7 @@
 			{text}
 			{match}
 			me={session.me}
-			cross={crossGameLinks(lang, 'quiz', session.code, match?.nextCode ?? null)}
+			cross={crossGameLinks(lang, 'quiz', session.code, match?.nextCode ?? null, match?.listed ?? true)}
 			amHost={session.amHost}
 			clock={session.clock}
 			{wait}
@@ -237,6 +230,7 @@
 			onanswer={answer}
 			onRematch={session.canRematch ? session.rematch : undefined}
 			onClose={(to) => session.close(to)}
+			onLeave={(to) => session.leave(to)}
 			onPlayNext={session.myRole === 'spectator' ? () => session.setRole('player') : undefined}
 			onkick={session.kick}
 		/>

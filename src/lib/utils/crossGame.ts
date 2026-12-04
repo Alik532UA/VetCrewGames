@@ -80,7 +80,8 @@ export function crossGameLinks(
 	lang: Language,
 	game: OnlineGame,
 	code: string,
-	nextCode: string | null
+	nextCode: string | null,
+	listed = true
 ): CrossGameLinks {
 	const other = OTHER[game];
 	/*
@@ -89,8 +90,9 @@ export function crossGameLinks(
 	 * готовий шлях сторінки з `langPath`.
 	 */
 	const pagePath = langPath(lang, `${other}/online`);
+	const visibility = listed ? 'everyone' : 'friends';
 	return {
-		create: code ? `${pagePath}?from=${encodeURIComponent(code)}` : pagePath,
+		create: code ? `${pagePath}?from=${encodeURIComponent(code)}&create=${visibility}` : pagePath,
 		createLabel: INVITE[other],
 		/*
 		 * `move=1` — «це група переїжджає»: вікна «вас запросили» (`RoomInvite`) їй не
@@ -117,4 +119,11 @@ export async function announceFrom(url: URL, code: string): Promise<void> {
 	if (!from) return;
 	const { announceNext } = await import('#lib/net/rtdbRoom.ts');
 	await announceNext(from, code);
+}
+
+/** Прибрати вказівник переїзду зі старої кімнати, коли господар повернувся назад. */
+export async function clearFrom(fromCode: string): Promise<void> {
+	if (!fromCode) return;
+	const { announceNext } = await import('#lib/net/rtdbRoom.ts');
+	await announceNext(fromCode, null);
 }

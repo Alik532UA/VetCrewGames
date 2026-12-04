@@ -647,7 +647,7 @@ export async function roomTransport(code: string): Promise<RoomTransport> {
  * він заповнював форму. Не кидає, бо переїзд — зручність: партія, яка щойно
  * скінчилася, не повинна ламатися через невдалий запис довідки.
  */
-export async function announceNext(code: string, nextCode: string): Promise<void> {
+export async function announceNext(code: string, nextCode: string | null): Promise<void> {
 	try {
 		const { db } = await connect();
 		const { ref, set } = await import('firebase/database');

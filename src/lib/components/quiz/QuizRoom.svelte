@@ -3,7 +3,7 @@
 	import { slide } from 'svelte/transition';
 	import { motionMs } from '#lib/utils/transitions.ts';
 	import type { QuizMatch } from '#lib/controllers/quizMatch.svelte.ts';
-	import { Pause } from 'lucide-svelte';
+	import { Pause } from '@lucide/svelte';
 	import type { WaitView } from '#lib/utils/awayWait.ts';
 	import type { IdleView } from '#lib/utils/idleWait.ts';
 	import QuizScores from './QuizScores.svelte';
@@ -77,6 +77,8 @@
 		onRematch?: () => void;
 		/** Закрити кімнату й піти туди (`to`) — у фіналі це «Головне меню» господаря. */
 		onClose: (to?: string) => void;
+		/** Вийти з кімнати й піти в меню («Головне меню» гостя). */
+		onLeave?: (to?: string) => void;
 		/** Я дивився — і хочу грати наступну. `undefined` — я вже гравець. */
 		onPlayNext?: () => void;
 		/** Адреси переїзду в другу гру. Будує їх сторінка, бо це навігація. */
@@ -101,6 +103,7 @@
 		onanswer,
 		onRematch,
 		onClose,
+		onLeave,
 		onPlayNext,
 		onkick,
 		cross
@@ -163,7 +166,13 @@
 		{text}
 		title={t('common.gameOver')}
 		testId="quiz-over-panel"
-		note={amHost ? (onRematch ? undefined : t('pairs.needPlayers')) : text('quiz.waitingLeader')}
+		note={cross.next
+			? undefined
+			: amHost
+				? onRematch
+					? undefined
+					: t('pairs.needPlayers')
+				: text('quiz.waitingLeader')}
 		players={match.players}
 		scores={match.scores}
 		gains={match.roundGains}
@@ -244,7 +253,17 @@
 					{@html formatFont(t('common.mainMenu'))}
 				</button>
 			{:else}
-				<a href={cross.menu} class="chip" data-testid="quiz-main-menu-link">
+				<a
+					href={cross.menu}
+					class="chip"
+					onclick={(e) => {
+						if (onLeave) {
+							e.preventDefault();
+							onLeave(cross.menu);
+						}
+					}}
+					data-testid="quiz-main-menu-link"
+				>
 					{@html formatFont(t('common.mainMenu'))}
 				</a>
 			{/if}

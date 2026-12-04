@@ -38,6 +38,8 @@
 		onRematch?: () => void;
 		/** Закрити кімнату й піти туди (`to`) — «Головне меню» господаря. Лише господар. */
 		onClose?: (to?: string) => void;
+		/** Вийти з кімнати й піти в меню («Головне меню» гостя). */
+		onLeave?: (to?: string) => void;
 		/** Я дивився — і хочу грати наступну. `undefined` — я вже гравець. */
 		onPlayNext?: () => void;
 		/** Чи я господар: лише він створює кімнату іншої гри. */
@@ -46,7 +48,8 @@
 		cross: CrossGameLinks;
 	}
 
-	let { match, me, onRematch, onClose, onPlayNext, amHost = false, cross }: Props = $props();
+	let { match, me, onRematch, onClose, onLeave, onPlayNext, amHost = false, cross }: Props =
+		$props();
 
 	/** Скільки пар зібрав кожен: рахунок живе в правилах, не в кімнаті. */
 	const scoreOf = (uid: string) => match.game.players.find((p) => p.id === uid)?.score ?? 0;
@@ -163,11 +166,11 @@
 					>
 						{@html formatFont(t('pairs.rematch'))}
 					</button>
-				{:else if onClose}
+				{:else if !cross.next && onClose}
 					<span class="result__hint" data-testid="pairs-need-players-text">
 						{@html formatFont(t('pairs.needPlayers'))}
 					</span>
-				{:else}
+				{:else if !cross.next}
 					<span class="result__hint">{@html formatFont(t('pairs.waitingHost'))}</span>
 				{/if}
 				{#if onPlayNext}
@@ -208,7 +211,17 @@
 						{@html formatFont(t('common.mainMenu'))}
 					</button>
 				{:else}
-					<a href={cross.menu} class="btn-secondary" data-testid="pairs-main-menu-link">
+					<a
+						href={cross.menu}
+						class="btn-secondary"
+						onclick={(e) => {
+							if (onLeave) {
+								e.preventDefault();
+								onLeave(cross.menu);
+							}
+						}}
+						data-testid="pairs-main-menu-link"
+					>
 						{@html formatFont(t('common.mainMenu'))}
 					</a>
 				{/if}

@@ -1,11 +1,10 @@
 <script lang="ts">
-	import { withoutRoom } from '#lib/utils/roomUrl.ts';
 	import { fitToViewport } from '#lib/utils/fitToViewport.ts';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { browser } from '$app/env';
 	import { page, updated } from '$app/state';
-	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
+	import { languageFromParam } from '#lib/i18n/routing.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';
 	import { PlayerIdentity } from '#lib/controllers/playerIdentity.svelte.ts';
 	import { LobbyFeed } from '#lib/controllers/lobbyFeed.svelte.ts';
@@ -116,13 +115,7 @@
 		 * «Назад» робить ОДИН крок: у кімнаті знімає `?room` (далі двері ведуть на хаб), без
 		 * кімнати — на хаб.
 		 */
-		const release = settings.claimHeader(
-			'memory.title',
-			() =>
-				void goto(session.code === '' ? langPath(lang, 'online') : withoutRoom(page.url), {
-					reset: false
-				})
-		);
+		const release = settings.claimHeader('memory.title', () => void session.back());
 		// Прапор питається РІВНО ОДИН РАЗ: запит іде до сторонньої служби з IP.
 		void player.loadCountry();
 		// Код в адресі означає «я вже був у цій кімнаті» — повертаємося самі.
@@ -179,7 +172,7 @@
 				session.isPrivate = isPrivate;
 				void session.enter('create');
 			}}
-			onBack={() => void session.place.hub()}
+			onBack={() => void session.back()}
 		/>
 	{:else if !match}
 		<!-- Двері без кімнати: створюємо ту, яку попросили, або йдемо на хаб (`roomPolicies`). -->
@@ -207,9 +200,10 @@
 			me={session.me}
 			online={session.online}
 			amHost={session.amHost}
-			cross={crossGameLinks(lang, 'pairs', session.code, match?.nextCode ?? null)}
+			cross={crossGameLinks(lang, 'pairs', session.code, match?.nextCode ?? null, match?.listed ?? true)}
 			onRematch={session.canRematch ? session.rematch : undefined}
 			onClose={session.amHost ? (to) => session.close(to) : undefined}
+			onLeave={(to) => session.leave(to)}
 			onPlayNext={session.myRole === 'spectator' ? () => session.setRole('player') : undefined}
 			onYield={canTakeTurn ? () => stallAction('yield') : undefined}
 			onEnd={canTakeTurn ? () => stallAction('end') : undefined}

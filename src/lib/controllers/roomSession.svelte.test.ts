@@ -90,6 +90,7 @@ function fakeNet(room: LocalRoom, peek: RoomInfo | null, me: string) {
 		peekMembers: vi.fn(async () => [] as Member[]),
 		roomTransport: vi.fn(async () => room.transport()),
 		closeRoom: vi.fn(async () => {}),
+		leaveRoom: vi.fn(async () => {}),
 		me: vi.fn(async () => me),
 		trackPresence: vi.fn(async () => () => {}),
 		watchPresence: vi.fn(async (_code: string, onChange: (uids: string[]) => void) => {
@@ -119,9 +120,10 @@ function stubs({
 	create = null,
 	from = false,
 	room = ''
-}: { create?: boolean | null; from?: boolean; room?: string } = {}) {
+}: { create?: boolean | null; from?: boolean | string; room?: string } = {}) {
 	let url = room;
 	let creating = create;
+	let fromCode = typeof from === 'string' ? from : '';
 	const place = {
 		urlRoom: () => url,
 		moved: () => false,
@@ -133,8 +135,14 @@ function stubs({
 			url = '';
 		}),
 		announce: vi.fn(async () => {}),
+		clearAnnounce: vi.fn(async () => {}),
+		fromRoom: () => fromCode,
+		returnTo: vi.fn(async (_gameId: string, code: string) => {
+			url = code;
+			fromCode = '';
+		}),
 		creating: () => creating,
-		choosing: () => from && creating === null,
+		choosing: () => Boolean(from) && creating === null,
 		hub: vi.fn(async () => {}),
 		recreate: vi.fn(async (isPrivate: boolean) => {
 			url = '';
@@ -1768,5 +1776,63 @@ describe('дубль старту', () => {
 
 		expect(toast.error).not.toHaveBeenCalled();
 		expect(session.autoHalted).toBe(false);
+	});
+});
+
+describe('явний вихід, миттєва передача хоста й «Назад» після переїзду', () => {
+	it('якщо господар явно вийшов зі складу — другий гравець підхоплює ведення миттєво', async () => {
+		const started = roomInfo({ status: 'playing', roster: rosterOf(members()) });
+		const room = new LocalRoom(started, members());
+		const { session, setOnline } = sessionFor(room, started, GUEST);
+		session.joinCode = '42';
+		await session.enter('join');
+		await settle();
+		const takeLead = vi.spyOn(session.match!, 'takeLead').mockResolvedValue(true);
+		session.match!.endedBy = GUEST;
+
+		// Господар прибрав свій рядок (leaveRoom) і зник із присутності.
+		room.setMembers([members()[1]]);
+		setOnline([GUEST]);
+		session.clock = 1_000_000;
+		flushSync();
+
+		expect(takeLead).toHaveBeenCalledTimes(1);
+	});
+
+	it('вихід із кімнати через `leave` прибирає свій рядок, а самотній господар закриває кімнату', async () => {
+		const room = new LocalRoom(roomInfo({ status: 'over' }), members());
+		const { session, net, place } = sessionFor(room, roomInfo({ status: 'over' }), GUEST);
+		session.joinCode = '42';
+		await session.enter('join');
+		await settle();
+
+		await session.leave('/menu/');
+		expect(net.leaveRoom).toHaveBeenCalledWith('42');
+		expect(place.exit).toHaveBeenCalledWith('/menu/');
+
+		const solo = new LocalRoom(roomInfo({ status: 'lobby' }), [members()[0]]);
+		const soloHost = sessionFor(solo, roomInfo({ status: 'lobby' }), HOST);
+		soloHost.session.joinCode = '42';
+		await soloHost.session.enter('join');
+		await settle();
+
+		await soloHost.session.leave();
+		expect(soloHost.net.closeRoom).toHaveBeenCalledWith('42');
+	});
+
+	it('«Назад» у новому порожньому лобі після переїзду закриває нову кімнату й повертає в стару', async () => {
+		const room = new LocalRoom(roomInfo({ gameId: 'quiz', status: 'lobby' }), [members()[0]]);
+		const { session, net, place } = sessionFor(room, roomInfo({ gameId: 'pairs' }), HOST, quizGame, {
+			from: '55',
+			create: false
+		});
+		await settle();
+		await settle();
+		expect(session.code).toBe('42');
+
+		await session.back();
+		expect(place.clearAnnounce).toHaveBeenCalledWith('55');
+		expect(net.closeRoom).toHaveBeenCalledWith('42');
+		expect(place.returnTo).toHaveBeenCalledWith('pairs', '55');
 	});
 });

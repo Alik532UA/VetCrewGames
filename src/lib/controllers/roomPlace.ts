@@ -1,5 +1,5 @@
 import { withRoom, withoutRoom } from '#lib/utils/roomUrl.ts';
-import { announceFrom } from '#lib/utils/crossGame.ts';
+import { announceFrom, clearFrom } from '#lib/utils/crossGame.ts';
 import type { RoomPlace } from './roomGame';
 
 /** Крок в історії — `goto` із `$app/navigation`, переданий сторінкою. */
@@ -53,6 +53,7 @@ export function roomPlace(
 	 * не відомо, тож ціль одна на обидва.
 	 */
 	let leavingTo: string | null = null;
+	let movedFrom = '';
 	return {
 		urlRoom: () => param('room') ?? '',
 		moved: () => param('move') === '1',
@@ -61,6 +62,8 @@ export function roomPlace(
 			// Адреса з наміром (`?create`, `?from`) свою справу зробила — ЗАМІНОЮ: «назад» із
 			// кімнати не мусить вертати на неї, бо двері створили б ще одну кімнату.
 			const current = currentUrl();
+			const from = current.searchParams.get('from');
+			if (from) movedFrom = from;
 			const intent = current.searchParams.has('create') || current.searchParams.has('from');
 			await navigate(withRoom(current, code), intent ? replace : step);
 		},
@@ -71,6 +74,20 @@ export function roomPlace(
 				: navigate(withoutRoom(currentUrl()), step);
 		},
 		announce: (code) => announceFrom(currentUrl(), code),
+		clearAnnounce: (fromCode) => clearFrom(fromCode),
+		fromRoom: () => param('from') ?? movedFrom,
+		returnTo: async (gameId, code) => {
+			movedFrom = '';
+			const path = routes.game(gameId);
+			if (path === null) {
+				await navigate(new URL(routes.hub(), currentUrl()), replace);
+				return;
+			}
+			const next = new URL(path, currentUrl());
+			next.searchParams.set('room', code);
+			next.searchParams.set('move', '1');
+			await navigate(next, replace);
+		},
 		creating: () => {
 			const wanted = param('create');
 			return wanted === 'friends' ? true : wanted === 'everyone' ? false : null;

@@ -241,13 +241,26 @@ describe('кнопки підсумку «Знайди пару»', () => {
 		expect(onClose, 'закриває кімнату й веде в меню').toHaveBeenCalledWith(cross.menu);
 	});
 
-	it('гість іде в меню посиланням', async () => {
+	it('гість іде в меню посиланням і при кліку викликає onLeave', async () => {
 		const host = await finished();
+		const onLeave = vi.fn();
 		const view = render(OnlineRoom, {
-			props: { match: host, me: GUEST, online: [HOST, GUEST], cross }
+			props: { match: host, me: GUEST, online: [HOST, GUEST], cross, onLeave }
 		});
 		const link = view.getByTestId('pairs-main-menu-link');
 		expect(link.getAttribute('href')).toBe(cross.menu);
 		expect(view.queryByTestId('pairs-close-btn')).toBeNull();
+		link.click();
+		expect(onLeave).toHaveBeenCalledWith(cross.menu);
+	});
+
+	it('коли оголошено переїзд, гість не бачить суперечливого «Чекаємо, доки лідер почне.»', async () => {
+		const host = await finished();
+		const movedCross = crossGameLinks('uk', 'pairs', '42', '88');
+		const view = render(OnlineRoom, {
+			props: { match: host, me: GUEST, online: [HOST, GUEST], cross: movedCross }
+		});
+		expect(view.queryByTestId('room-next-link')).not.toBeNull();
+		expect(view.queryByText('Чекаємо, доки лідер почне.')).toBeNull();
 	});
 });

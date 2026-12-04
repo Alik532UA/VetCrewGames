@@ -27,6 +27,8 @@
 		onRematch?: () => void;
 		/** Закрити кімнату назовсім. Так само лише господар. */
 		onClose?: (to?: string) => void;
+		/** Вийти з кімнати й піти в меню («Головне меню» гостя). */
+		onLeave?: (to?: string) => void;
 		/**
 		 * Я дивився — і хочу грати наступну. `undefined` — я вже гравець. Без цього
 		 * глядач дограної партії лишався глядачем назавжди (аудит 2026-09-25).
@@ -79,6 +81,7 @@
 		online,
 		onRematch,
 		onClose,
+		onLeave,
 		onPlayNext,
 		onYield,
 		onEnd,
@@ -179,7 +182,7 @@
 		друга сова», — і вікно можна сховати, щоб роздивитися їх.
 	-->
 	{#if match.over}
-		<PairsResult {match} {me} {onRematch} {onClose} {onPlayNext} {amHost} {cross} />
+		<PairsResult {match} {me} {onRematch} {onClose} {onLeave} {onPlayNext} {amHost} {cross} />
 	{/if}
 
 	<!--

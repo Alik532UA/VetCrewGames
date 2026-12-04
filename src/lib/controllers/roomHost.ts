@@ -84,3 +84,77 @@ export async function hostRematch<M extends RoomMatch>(session: RoomSession<M>):
 		)
 	);
 }
+
+/**
+ * ЯВНИЙ ВИХІД ІЗ КІМНАТИ (кнопка «Головне меню» для гостя або «Назад» у лобі/фіналі).
+ *
+ * Прибирає свій рядок `members/{uid}`, щоб у кімнаті не лишалося привидів, а якщо
+ * пішов господар — решта гравців одразу підхоплює ведення (`watchHost`). Якщо
+ * господар лишався в кімнаті один — закриває порожню кімнату цілком.
+ */
+export async function hostLeave<M extends RoomMatch>(
+	session: RoomSession<M>,
+	to?: string
+): Promise<void> {
+	const code = session.code;
+	if (code && session.match) {
+		try {
+			if (session.amHost && session.match.members.length <= 1) {
+				session.lobby.unpublish();
+				await session.net.closeRoom(code);
+			} else {
+				await session.net.leaveRoom?.(code);
+			}
+		} catch {
+			// Навігація назад або в меню не має блокуватися помилкою мережі.
+		}
+	}
+	session.exitToGate();
+	await session.place.exit(to);
+}
+
+/**
+ * КРОК «НАЗАД» (кнопка в шапці або на екрані вибору при переїзді).
+ *
+ * Якщо господар щойно перейшов сюди з іншої кімнати (`?from`), і нова кімната ще
+ * в лобі без інших учасників — прибирає `nextCode` у старій кімнаті, закриває
+ * порожню нову й повертає господаря назад у стару кімнату. Посеред активної партії
+ * лишає рядок для можливого повернення; у лобі чи після партії — виходить чисто.
+ */
+export async function hostBack<M extends RoomMatch>(session: RoomSession<M>): Promise<void> {
+	const from = session.place.fromRoom?.() ?? '';
+	if (session.code === '') {
+		if (from) {
+			const prev = await session.net.peekRoom(from).catch(() => null);
+			if (prev && session.place.returnTo) {
+				await session.place.returnTo(prev.gameId, from);
+				return;
+			}
+		}
+		await session.place.hub();
+		return;
+	}
+	if (
+		from &&
+		session.match?.status === 'lobby' &&
+		session.amHost &&
+		(session.match.members.length ?? 0) <= 1
+	) {
+		const prev = await session.net.peekRoom(from).catch(() => null);
+		await session.place.clearAnnounce?.(from);
+		session.lobby.unpublish();
+		await session.net.closeRoom(session.code).catch(() => {});
+		session.exitToGate();
+		if (prev && session.place.returnTo) {
+			await session.place.returnTo(prev.gameId, from);
+			return;
+		}
+		await session.place.hub();
+		return;
+	}
+	if (session.match?.status === 'playing') {
+		await session.place.exit();
+		return;
+	}
+	await hostLeave(session);
+}

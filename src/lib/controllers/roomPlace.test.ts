@@ -116,4 +116,26 @@ describe('адреса кімнати', () => {
 		expect(next.searchParams.get('move'), 'людина вже вирішила зайти').toBe('1');
 		expect(door.elsewhere('chess', '42')).toBe(false);
 	});
+
+	it('памʼятає `?from` після входу й повертає назад у попередню кімнату з `move=1`', async () => {
+		const navigate = vi.fn(async () => {});
+		let href = 'https://x.test/quiz/online/?from=55&create=everyone';
+		const door = roomPlace(() => new URL(href), async (next, opts) => {
+			href = next.href;
+			await navigate(next, opts);
+		}, true, ROUTES);
+
+		await door.remember('88');
+		expect(door.fromRoom?.()).toBe('55');
+
+		await door.returnTo?.('pairs', '55');
+		const [, [returned, returnOpts]] = navigate.mock.calls as unknown as [
+			URL,
+			{ replace?: boolean }
+		][];
+		expect(returned.pathname).toBe('/pairs/online/');
+		expect(returned.searchParams.get('room')).toBe('55');
+		expect(returned.searchParams.get('move')).toBe('1');
+		expect(returnOpts.replace).toBe(true);
+	});
 });

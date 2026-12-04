@@ -225,4 +225,34 @@ describe('кнопки фіналу', () => {
 		expect(link.getAttribute('href')).toBe(crossGameLinks('uk', 'quiz', '42', null).menu);
 		stop();
 	});
+
+	it('коли переїзд оголошено, гість у вікторині не бачить напису очікування лідера', async () => {
+		const { host, stop, clock } = await lastTable();
+		const moved = crossGameLinks('uk', 'quiz', '42', '88');
+		render(QuizRoom, {
+			props: {
+				text: (key: string) => key,
+				match: host,
+				me: GUEST,
+				amHost: false,
+				clock,
+				wait: calm,
+				onPause: vi.fn(),
+				onResume: vi.fn(),
+				goOn: [],
+				onGoOn: vi.fn(),
+				idle: { show: false, idle: [], voted: 0, needed: 1, iVoted: false },
+				onNoWait: vi.fn(),
+				onanswer: vi.fn(),
+				onClose: vi.fn(),
+				onkick: vi.fn(),
+				cross: moved
+			}
+		});
+		await host.startRound(QUIZ_ROUNDS);
+		flushSync();
+		expect(screen.queryByTestId('room-next-link')).not.toBeNull();
+		expect(screen.queryByText('quiz.waitingLeader')).toBeNull();
+		stop();
+	});
 });
