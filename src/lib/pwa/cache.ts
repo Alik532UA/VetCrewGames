@@ -41,7 +41,7 @@ const NEVER_CACHED = [
 ];
 
 /** Статика, що потрібна вже першому кадру офлайн, — кладеться під час встановлення. */
-const SHELL_FILE = /^\/(fonts\/|icons\/|favicon\.svg$|manifest\.webmanifest$)/;
+const SHELL_FILE = /^\/(fonts\/|icons\/|images\/background\/|favicon\.svg$|manifest\.webmanifest$)/;
 
 /** Що з `<head>` стартової сторінки потрібно, щоб вона піднялася без мережі. */
 const ASSET_REL = /\brel="(?:modulepreload|stylesheet|preload|icon|apple-touch-icon|manifest)"/;

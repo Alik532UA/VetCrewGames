@@ -390,6 +390,12 @@ describe('текст на підкладці', () => {
 				if (/display\s*:\s*none/.test(m[2])) {
 					guilty.push(`${file}: ${selector} — display: none гасить фото теми`);
 				}
+				if (/background-attachment\s*:\s*fixed/.test(m[2])) {
+					guilty.push(`${file}: ${selector} — background-attachment: fixed ламає фон в iOS WebKit`);
+				}
+				if (/z-index\s*:\s*-1\b/.test(m[2])) {
+					guilty.push(`${file}: ${selector} — z-index: -1 може сховати фото під тлом html в WebKit`);
+				}
 			}
 		}
 		expect(guilty, guilty.join('\n')).toEqual([]);

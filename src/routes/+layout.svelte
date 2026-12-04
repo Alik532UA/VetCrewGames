@@ -476,7 +476,6 @@
 
 <style>
 	:global(body) {
-		overflow-x: hidden;
 		margin: 0;
 	}
 
@@ -485,6 +484,7 @@
 		flex-direction: column;
 		height: 100dvh;
 		width: 100%;
+		overflow-x: hidden;
 		box-sizing: border-box;
 	}
 
@@ -508,6 +508,7 @@
 		position: absolute;
 		top: 0;
 		left: 0;
+		z-index: 1;
 		overflow-y: auto;
 	}
 </style>
