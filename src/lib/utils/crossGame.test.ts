@@ -37,8 +37,53 @@ vi.mock('$app/paths', () => ({
 	asset: (path: string) => path
 }));
 
-const { crossGameLinks } = await import('./crossGame');
+const announceNext = vi.fn(async (_from: string, _next: string | null) => {});
+vi.mock('#lib/net/rtdbRoom.ts', () => ({ announceNext }));
+
+const { announceFrom, clearFrom, crossGameLinks, isOnlineGame, onlineRoute, onlineRoutes } =
+	await import('./crossGame');
 const { langPath } = await import('#lib/i18n/routing.ts');
+
+describe('маршрути онлайн-ігор', () => {
+	it('розпізнає лише підтримувані ігри й бере поточну мову для обох адрес', () => {
+		let lang: 'uk' | 'en' = 'uk';
+		const routes = onlineRoutes(() => lang);
+
+		expect(isOnlineGame('pairs')).toBe(true);
+		expect(isOnlineGame('quiz')).toBe(true);
+		expect(isOnlineGame('other')).toBe(false);
+		expect(onlineRoute('pairs')).toBe('pairs/online');
+		expect(onlineRoute('quiz')).toBe('quiz/online');
+		expect(routes.game('pairs')).toBe(langPath('uk', 'pairs/online'));
+		expect(routes.game('unknown')).toBeNull();
+		expect(routes.hub()).toBe(langPath('uk', 'online'));
+
+		lang = 'en';
+		expect(routes.game('quiz')).toBe(langPath('en', 'quiz/online'));
+		expect(routes.hub()).toBe(langPath('en', 'online'));
+	});
+
+	it('оголошує й прибирає переїзд лише за наявності коду старої кімнати', async () => {
+		announceNext.mockClear();
+
+		await announceFrom(new URL('https://x.test/quiz/online/'), 'new');
+		await clearFrom('');
+		expect(announceNext).not.toHaveBeenCalled();
+
+		await announceFrom(new URL('https://x.test/quiz/online/?from=old'), 'new');
+		await clearFrom('old');
+		expect(announceNext).toHaveBeenNthCalledWith(1, 'old', 'new');
+		expect(announceNext).toHaveBeenNthCalledWith(2, 'old', null);
+	});
+
+	it('не приховує помилку запису оголошення переїзду', async () => {
+		announceNext.mockRejectedValueOnce(new Error('offline'));
+
+		await expect(announceFrom(new URL('https://x.test/quiz/online/?from=old'), 'new')).rejects.toThrow(
+			'offline'
+		);
+	});
+});
 
 describe('переїзд у другу гру', () => {
 	it('кожна гра веде в ДРУГУ, і підпис називає саме її', () => {

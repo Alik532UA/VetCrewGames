@@ -1861,6 +1861,107 @@ describe('явний вихід, миттєва передача хоста й �
 		expect(place.hub).toHaveBeenCalled();
 	});
 
+	it('з адреси вибору повертається в попередню кімнату', async () => {
+		const room = new LocalRoom(roomInfo(), members());
+		const { session, net, place } = sessionFor(
+			room,
+			roomInfo({ gameId: 'pairs' }),
+			HOST,
+			pairsGame,
+			{ from: '55' }
+		);
+
+		await session.back();
+
+		expect(net.peekRoom).toHaveBeenCalledWith('55');
+		expect(place.returnTo).toHaveBeenCalledWith('pairs', '55');
+	});
+
+	it('зі сторінки без кімнати й наміру повернення веде на хаб', async () => {
+		const room = new LocalRoom(roomInfo(), members());
+		const { session, net, place } = sessionFor(room, null, HOST);
+
+		await session.back();
+
+		expect(place.hub).toHaveBeenCalled();
+		expect(net.peekRoom).not.toHaveBeenCalled();
+	});
+
+	it('якщо сторінка не підтримує повернення, крок «Назад» веде на хаб', async () => {
+		const room = new LocalRoom(roomInfo(), members());
+		const { session, net, place } = sessionFor(room, null, HOST, pairsGame, { from: '55' });
+		Object.assign(place, { fromRoom: undefined });
+
+		await session.back();
+
+		expect(place.hub).toHaveBeenCalled();
+		expect(net.peekRoom).not.toHaveBeenCalled();
+	});
+
+	it('якщо попередньої кімнати вже немає, з адреси вибору веде на хаб', async () => {
+		const room = new LocalRoom(roomInfo(), members());
+		const { session, net, place } = sessionFor(room, null, HOST, pairsGame, { from: '55' });
+
+		await session.back();
+
+		expect(net.peekRoom).toHaveBeenCalledWith('55');
+		expect(place.hub).toHaveBeenCalled();
+		expect(place.returnTo).not.toHaveBeenCalled();
+	});
+
+	it('під час активної партії повертається до форми, не прибираючи рядок учасника', async () => {
+		const started = roomInfo({ status: 'playing', roster: rosterOf(members()) });
+		const room = new LocalRoom(started, members());
+		const { session, net, place } = sessionFor(room, started, GUEST);
+		session.joinCode = '42';
+		await session.enter('join');
+		await settle();
+
+		await session.back();
+
+		expect(place.exit).toHaveBeenCalledWith();
+		expect(net.leaveRoom).not.toHaveBeenCalled();
+	});
+
+	it('із звичайного лобі кнопка «Назад» виконує явний вихід учасника', async () => {
+		const info = roomInfo();
+		const room = new LocalRoom(info, members());
+		const { session, net, place } = sessionFor(room, info, GUEST);
+		session.joinCode = '42';
+		await session.enter('join');
+		await settle();
+
+		await session.back();
+
+		expect(net.leaveRoom).toHaveBeenCalledWith('42');
+		expect(place.exit).toHaveBeenCalledWith(undefined);
+	});
+
+	it('вихід без завантаженої кімнати не робить мережевих запитів', async () => {
+		const room = new LocalRoom(roomInfo(), members());
+		const { session, net, place } = sessionFor(room, null, GUEST);
+
+		await session.leave();
+
+		expect(net.leaveRoom).not.toHaveBeenCalled();
+		expect(net.closeRoom).not.toHaveBeenCalled();
+		expect(place.exit).toHaveBeenCalledWith(undefined);
+	});
+
+	it('господар виходить із кімнати з іншими гравцями, не закриваючи її', async () => {
+		const info = roomInfo({ status: 'over' });
+		const room = new LocalRoom(info, members());
+		const { session, net } = sessionFor(room, info, HOST);
+		session.joinCode = '42';
+		await session.enter('join');
+		await settle();
+
+		await session.leave();
+
+		expect(net.leaveRoom).toHaveBeenCalledWith('42');
+		expect(net.closeRoom).not.toHaveBeenCalled();
+	});
+
 	it('«Назад» у новому порожньому лобі після переїзду закриває нову кімнату й повертає в стару', async () => {
 		const room = new LocalRoom(roomInfo({ gameId: 'quiz', status: 'lobby' }), [members()[0]]);
 		const { session, net, place } = sessionFor(room, roomInfo({ gameId: 'pairs' }), HOST, quizGame, {

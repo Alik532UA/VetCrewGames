@@ -61,7 +61,7 @@ export async function hostBack<M extends RoomMatch>(session: RoomSession<M>): Pr
 		from &&
 		session.match?.status === 'lobby' &&
 		session.amHost &&
-		(session.match.members.length ?? 0) <= 1
+		session.match.members.length <= 1
 	) {
 		const prev = await peekReturnRoom(session, from);
 		await session.place.clearAnnounce?.(from);
