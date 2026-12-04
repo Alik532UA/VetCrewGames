@@ -1,4 +1,5 @@
 import { rosterOf } from '#lib/utils/roster.ts';
+import { logService } from '#lib/services/logService.svelte.ts';
 import { toast } from './toast.svelte';
 import type { RoomMatch, RoomSession } from './roomSession.svelte';
 
@@ -85,6 +86,18 @@ export async function hostRematch<M extends RoomMatch>(session: RoomSession<M>):
 	);
 }
 
+async function peekReturnRoom<M extends RoomMatch>(
+	session: RoomSession<M>,
+	code: string
+): Promise<Awaited<ReturnType<RoomSession<M>['net']['peekRoom']>> | null> {
+	try {
+		return await session.net.peekRoom(code);
+	} catch (error) {
+		logService.warn('network', 'previous room not checked', { code, reason: String(error) });
+		return null;
+	}
+}
+
 /**
  * ЯВНИЙ ВИХІД ІЗ КІМНАТИ (кнопка «Головне меню» для гостя або «Назад» у лобі/фіналі).
  *
@@ -105,7 +118,11 @@ export async function hostLeave<M extends RoomMatch>(
 			} else {
 				await session.net.leaveRoom?.(code);
 			}
-		} catch {
+		} catch (error) {
+			logService.warn('network', 'room exit did not reach server', {
+				code,
+				reason: String(error)
+			});
 			// Навігація назад або в меню не має блокуватися помилкою мережі.
 		}
 	}
@@ -125,7 +142,7 @@ export async function hostBack<M extends RoomMatch>(session: RoomSession<M>): Pr
 	const from = session.place.fromRoom?.() ?? '';
 	if (session.code === '') {
 		if (from) {
-			const prev = await session.net.peekRoom(from).catch(() => null);
+			const prev = await peekReturnRoom(session, from);
 			if (prev && session.place.returnTo) {
 				await session.place.returnTo(prev.gameId, from);
 				return;
@@ -140,10 +157,17 @@ export async function hostBack<M extends RoomMatch>(session: RoomSession<M>): Pr
 		session.amHost &&
 		(session.match.members.length ?? 0) <= 1
 	) {
-		const prev = await session.net.peekRoom(from).catch(() => null);
+		const prev = await peekReturnRoom(session, from);
 		await session.place.clearAnnounce?.(from);
 		session.lobby.unpublish();
-		await session.net.closeRoom(session.code).catch(() => {});
+		try {
+			await session.net.closeRoom(session.code);
+		} catch (error) {
+			logService.warn('network', 'temporary room not closed', {
+				code: session.code,
+				reason: String(error)
+			});
+		}
 		session.exitToGate();
 		if (prev && session.place.returnTo) {
 			await session.place.returnTo(prev.gameId, from);

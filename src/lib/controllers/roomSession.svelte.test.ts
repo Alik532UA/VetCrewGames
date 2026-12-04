@@ -1820,6 +1820,47 @@ describe('явний вихід, миттєва передача хоста й �
 		expect(soloHost.net.closeRoom).toHaveBeenCalledWith('42');
 	});
 
+	it('записує помилку невдалого виходу, але не блокує навігацію', async () => {
+		const room = new LocalRoom(roomInfo({ status: 'over' }), members());
+		const { session, net, place } = sessionFor(room, roomInfo({ status: 'over' }), GUEST);
+		session.joinCode = '42';
+		await session.enter('join');
+		await settle();
+		net.leaveRoom.mockRejectedValueOnce(new Error('offline'));
+
+		await session.leave('/menu/');
+
+		expect(logService.warn).toHaveBeenCalledWith('network', 'room exit did not reach server', {
+			code: '42',
+			reason: 'Error: offline'
+		});
+		expect(place.exit).toHaveBeenCalledWith('/menu/');
+	});
+
+	it('логує збої пошуку попередньої та закриття нової кімнати й повертає на хаб', async () => {
+		const room = new LocalRoom(roomInfo({ gameId: 'quiz', status: 'lobby' }), [members()[0]]);
+		const { session, net, place } = sessionFor(room, roomInfo({ gameId: 'pairs' }), HOST, quizGame, {
+			from: '55',
+			create: false
+		});
+		await settle();
+		await settle();
+		net.peekRoom.mockRejectedValueOnce(new Error('offline'));
+		net.closeRoom.mockRejectedValueOnce(new Error('permission_denied'));
+
+		await session.back();
+
+		expect(logService.warn).toHaveBeenCalledWith('network', 'previous room not checked', {
+			code: '55',
+			reason: 'Error: offline'
+		});
+		expect(logService.warn).toHaveBeenCalledWith('network', 'temporary room not closed', {
+			code: '42',
+			reason: 'Error: permission_denied'
+		});
+		expect(place.hub).toHaveBeenCalled();
+	});
+
 	it('«Назад» у новому порожньому лобі після переїзду закриває нову кімнату й повертає в стару', async () => {
 		const room = new LocalRoom(roomInfo({ gameId: 'quiz', status: 'lobby' }), [members()[0]]);
 		const { session, net, place } = sessionFor(room, roomInfo({ gameId: 'pairs' }), HOST, quizGame, {
