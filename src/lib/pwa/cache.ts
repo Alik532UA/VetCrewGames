@@ -87,6 +87,18 @@ export function createWorker(release: Release, env: WorkerEnv) {
 		`${root}/`,
 		...release.prerendered.filter((path) => new RegExp(`^${root}/[a-z]{2}/$`).test(path))
 	];
+	const langRoots = new Set(
+		release.prerendered
+			.filter((path) => new RegExp(`^${root}/[a-z]{2,3}(?:-[a-z]{2})?/$`).test(path))
+			.map((path) => path.slice(root.length + 1, -1))
+	);
+	const isOfflineGameRoute = (path: string) => {
+		const rel = path.slice(root.length + 1);
+		if (!rel) return false;
+		const first = rel.split('/')[0];
+		if (langRoots.has(first)) return false;
+		return !/(?:^|\/)(?:online|account|beta-test-checklists)(?:\/|$)/.test(rel);
+	};
 
 	function kindOf(request: WorkerRequest, origin: string): Kind {
 		if (request.method !== 'GET' || request.headers.has('range')) return 'pass';
@@ -191,33 +203,80 @@ export function createWorker(release: Release, env: WorkerEnv) {
 	}
 
 	/**
-	 * Встановлення: стартові сторінки й усе, що їм потрібно, щоб піднятися офлайн.
-	 *
-	 * Або ціле, або ніяк: якщо щось не завантажилось, встановлення падає, і браузер повторює
-	 * його пізніше, а тим часом працює попередній воркер — мережею він віддає ту саму нову
-	 * версію. Половинчастий кеш дав би сторінку, що офлайн падає на першому ж скрипті.
+	 * Зберігає лише непорожні локальні файли, яких ще немає в кеші.
+	 * Окремі помилки не зривають встановлення, щоб тимчасовий збій не блокував SW.
+	 */
+	async function cacheBestEffort(cache: Cache, paths: Iterable<string>): Promise<void> {
+		const missing: string[] = [];
+		for (const path of new Set(paths)) {
+			if (!(await cache.match(path))) missing.push(path);
+		}
+		const settled = await Promise.allSettled(
+			missing.map(async (path) => {
+				const response = await env.fetch(path, { credentials: 'same-origin' });
+				if (response.ok && !response.redirected) return [path, response] as const;
+				return null;
+			})
+		);
+		for (const result of settled) {
+			if (result.status === 'fulfilled' && result.value) {
+				await cache.put(result.value[0], result.value[1]);
+			}
+		}
+	}
+
+	/**
+	 * Встановлення: стартові сторінки й критичні модулі — атомарно, а додаткова
+	 * оболонка та інші пререндерені маршрути — best-effort (`Promise.allSettled`),
+	 * щоб тимчасовий збій одного файлу не затримував оновлення воркера й офлайн-кеш.
 	 */
 	async function install(): Promise<void> {
 		const cache = await env.caches.open(name);
 		await carryOver(cache);
-		const shell = new Set([...files].filter((path) => SHELL_FILE.test(path.slice(root.length))));
-		shell.add(`${root}/_app/env.js`);
-		for (const start of starts) {
-			const response = await env.fetch(start, { cache: 'no-cache', credentials: 'same-origin' });
-			if (!response.ok) throw new Error(`стартова сторінка ${start}: ${response.status}`);
-			for (const path of linkedAssets(await response.clone().text(), start)) shell.add(path);
+		const startSet = new Set(starts);
+		const critical = new Set<string>([`${root}/_app/env.js`]);
+		const startResponses = await Promise.all(
+			starts.map(async (start) => {
+				const response = await env.fetch(start, {
+					cache: 'no-cache',
+					credentials: 'same-origin'
+				});
+				if (!response.ok) throw new Error(`стартова сторінка ${start}: ${response.status}`);
+				return [start, response] as const;
+			})
+		);
+		for (const [start, response] of startResponses) {
+			for (const path of linkedAssets(await response.clone().text(), start)) critical.add(path);
 			await cache.put(start, response);
 		}
-		const missing: string[] = [];
-		for (const path of shell) if (!(await cache.match(path))) missing.push(path);
+		const missingCritical: string[] = [];
+		for (const path of critical) if (!(await cache.match(path))) missingCritical.push(path);
 		const loaded = await Promise.all(
-			missing.map(async (path) => {
+			missingCritical.map(async (path) => {
 				const response = await env.fetch(path, { credentials: 'same-origin' });
 				if (!response.ok) throw new Error(`${path}: ${response.status}`);
 				return [path, response] as const;
 			})
 		);
 		for (const [path, response] of loaded) await cache.put(path, response);
+
+		const optionalShell = [...files].filter((path) => SHELL_FILE.test(path.slice(root.length)));
+		const extraPages = release.prerendered.filter(
+			(path) => !startSet.has(path) && isOfflineGameRoute(path)
+		);
+		const pageAssets = new Set<string>();
+		await Promise.allSettled(
+			extraPages.map(async (page) => {
+				if (await cache.match(page)) return;
+				const response = await env.fetch(page, { cache: 'no-cache', credentials: 'same-origin' });
+				if (!response.ok || response.redirected) return;
+				for (const asset of linkedAssets(await response.clone().text(), page)) {
+					pageAssets.add(asset);
+				}
+				await cache.put(page, response);
+			})
+		);
+		await cacheBestEffort(cache, [...optionalShell, ...pageAssets]);
 	}
 
 	/** Активація: кеші попередніх збірок — ЛИШЕ свої, за префіксом. */

@@ -29,7 +29,7 @@ const sw = self as unknown as ServiceWorkerGlobalScope;
 const root = resolve('/').replace(/\/$/, '');
 const build = immutable.map((f) => `${root}/${f.path}`);
 const files = assets.map((f) => `${root}/${f.path}`);
-const prerenderedPaths = prerendered.map((f) => `${root}${f.path}`);
+const prerenderedPaths = prerendered.map((f) => `${root}/${f.path}`);
 
 const worker = createWorker(
 	{ base: root, version, build, files, prerendered: prerenderedPaths },

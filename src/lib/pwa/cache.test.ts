@@ -28,7 +28,7 @@ const release: Release = {
 		`${BASE}/_app/version.json`,
 		`${BASE}/manifest.webmanifest`
 	],
-	prerendered: [`${BASE}/`, `${BASE}/en/`, `${BASE}/game-family/`, `${BASE}/en/game-family/`]
+	prerendered: [`${BASE}/`, `${BASE}/en/`, `${BASE}/game-family/`, `${BASE}/quiz/`, `${BASE}/en/game-family/`]
 };
 
 /**
@@ -279,11 +279,37 @@ describe('встановлення', () => {
 		);
 	});
 
-	it('стартові сторінки питає в сервера, а не в HTTP-кешу', async () => {
+	it('прекешує інші пререндерені маршрути і не зриває встановлення через окремий збій', async () => {
+		const gameAsset = `${BASE}/_app/immutable/chunks/game.C.js`;
+		const { worker, caches } = setup({
+			...routes,
+			[`${BASE}/fonts/shantell-sans-regular.woff2`]: () => new Response('', { status: 500 }),
+			[`${BASE}/game-family/`]: html(
+				`<script>import("${gameAsset}")</script>`
+			),
+			[`${BASE}/quiz/`]: () => new Response('', { status: 503 }),
+			[`${BASE}/en/game-family/`]: html('<p>en</p>'),
+			[gameAsset]: () => new Response('game-js')
+		});
+		await worker.install();
+		const cache = current(caches);
+		expect(await cache.match(`${BASE}/game-family/`)).toBeDefined();
+		expect(await cache.match(gameAsset)).toBeDefined();
+		expect(await cache.match(`${BASE}/quiz/`)).toBeUndefined();
+		expect(await cache.match(`${BASE}/en/game-family/`)).toBeUndefined();
+		expect(await cache.match(`${BASE}/fonts/shantell-sans-regular.woff2`)).toBeUndefined();
+	});
+
+	it('стартові й пререндерені сторінки питає в сервера, а не в HTTP-кешу', async () => {
 		const { worker, calls } = setup(routes);
 		await worker.install();
-		const starts = calls.filter((call) => call.url.endsWith('/'));
-		expect(starts.map((call) => call.init?.cache)).toEqual(['no-cache', 'no-cache']);
+		const pages = calls.filter((call) => call.url.endsWith('/'));
+		expect(pages.map((call) => call.init?.cache)).toEqual([
+			'no-cache',
+			'no-cache',
+			'no-cache',
+			'no-cache'
+		]);
 	});
 
 	it('незмінене з попередньої збірки переносить без мережі', async () => {

@@ -42,7 +42,7 @@ test('воркер реєструється в межах /VetCrewGames/ і бе
 	for (const name of state.caches) expect(name).toMatch(/^vetcrewgames_sw_/);
 });
 
-test('без мережі відкривається головна й сторінка, де вже були, а нова — веде на головну', async ({
+test('без мережі відкриваються головна, відвідані й прекешовані ігрові сторінки, а невідома — веде на головну', async ({
 	page,
 	context
 }) => {
@@ -62,6 +62,13 @@ test('без мережі відкривається головна й стор�
 		expect(new URL(page.url()).pathname).toBe('/VetCrewGames/play/');
 
 		await page.goto('/VetCrewGames/game-family/');
+		await expect(page.locator('main')).toBeVisible();
+		expect(
+			new URL(page.url()).pathname,
+			'прекешована сторінка гри має відкриватися офлайн навіть без попереднього візиту'
+		).toBe('/VetCrewGames/game-family/');
+
+		await page.goto('/VetCrewGames/unknown-offline-route/');
 		await expect(page.locator('main')).toBeVisible();
 		expect(new URL(page.url()).pathname, 'сторінку без копії мусить вести на головну').toBe(HOME);
 
