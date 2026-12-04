@@ -87,6 +87,19 @@ export function createWorker(release: Release, env: WorkerEnv) {
 	const files = new Set(release.files);
 	const { starts, isOfflineGameRoute } = planOfflineRoutes(root, release.prerendered);
 
+	async function mapInBatches<T, R>(
+		items: readonly T[],
+		run: (item: T) => Promise<R>
+	): Promise<R[]> {
+		const results: R[] = [];
+		for (let offset = 0; offset < items.length; offset += PRECACHE_BATCH_SIZE) {
+			results.push(
+				...(await Promise.all(items.slice(offset, offset + PRECACHE_BATCH_SIZE).map(run)))
+			);
+		}
+		return results;
+	}
+
 	async function settleInBatches<T>(
 		items: readonly T[],
 		run: (item: T) => Promise<unknown>
@@ -223,29 +236,25 @@ export function createWorker(release: Release, env: WorkerEnv) {
 		await carryOver(cache);
 		const startSet = new Set(starts);
 		const critical = new Set<string>([`${root}/_app/env.js`]);
-		const startResponses = await Promise.all(
-			starts.map(async (start) => {
-				const response = await env.fetch(start, {
-					cache: 'no-cache',
-					credentials: 'same-origin'
-				});
-				if (!response.ok) throw new Error(`стартова сторінка ${start}: ${response.status}`);
-				return [start, response] as const;
-			})
-		);
+		const startResponses = await mapInBatches(starts, async (start) => {
+			const response = await env.fetch(start, {
+				cache: 'no-cache',
+				credentials: 'same-origin'
+			});
+			if (!response.ok) throw new Error(`стартова сторінка ${start}: ${response.status}`);
+			return [start, response] as const;
+		});
 		for (const [start, response] of startResponses) {
 			for (const path of linkedAssets(await response.clone().text(), start)) critical.add(path);
 			await cache.put(start, response);
 		}
 		const missingCritical: string[] = [];
 		for (const path of critical) if (!(await cache.match(path))) missingCritical.push(path);
-		const loaded = await Promise.all(
-			missingCritical.map(async (path) => {
-				const response = await env.fetch(path, { credentials: 'same-origin' });
-				if (!response.ok) throw new Error(`${path}: ${response.status}`);
-				return [path, response] as const;
-			})
-		);
+		const loaded = await mapInBatches(missingCritical, async (path) => {
+			const response = await env.fetch(path, { credentials: 'same-origin' });
+			if (!response.ok) throw new Error(`${path}: ${response.status}`);
+			return [path, response] as const;
+		});
 		for (const [path, response] of loaded) await cache.put(path, response);
 
 		const optionalShell = [...files].filter((path) => SHELL_FILE.test(path.slice(root.length)));

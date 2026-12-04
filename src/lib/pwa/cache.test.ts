@@ -347,6 +347,45 @@ describe('встановлення', () => {
 		for (const path of pages) expect(await current(caches).match(path)).toBeDefined();
 	});
 
+	it('обмежує паралельні запити і для стартових сторінок, і для критичних ресурсів', async () => {
+		const starts = Array.from(
+			{ length: 14 },
+			(_, index) => `${BASE}/a${String.fromCharCode(97 + index)}/`
+		);
+		const assets = Array.from(
+			{ length: 12 },
+			(_, index) => `${BASE}/_app/immutable/chunks/critical-${index}.js`
+		);
+		const active = { starts: 0, assets: 0 };
+		const peak = { starts: 0, assets: 0 };
+		const tracked =
+			(group: keyof typeof active, response: Route): Route =>
+			async () => {
+				active[group]++;
+				peak[group] = Math.max(peak[group], active[group]);
+				try {
+					await new Promise((resolve) => setTimeout(resolve, 5));
+					return await response();
+				} finally {
+					active[group]--;
+				}
+			};
+		const startHtml = html(
+			assets.map((path) => `<link href="${path}" rel="modulepreload">`).join('')
+		);
+		const routes = Object.fromEntries(
+			[`${BASE}/`, ...starts].map((path) => [path, tracked('starts', startHtml)])
+		);
+		for (const path of assets) routes[path] = tracked('assets', () => new Response('asset'));
+		routes[`${BASE}/_app/env.js`] = tracked('assets', () => new Response('env'));
+
+		const { worker } = setup(routes, { prerendered: [`${BASE}/`, ...starts] });
+		await worker.install();
+
+		expect(peak.starts).toBe(6);
+		expect(peak.assets).toBe(6);
+	});
+
 	it('стартові й пререндерені сторінки питає в сервера, а не в HTTP-кешу', async () => {
 		const { worker, calls } = setup(routes);
 		await worker.install();
