@@ -407,7 +407,9 @@
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: center;
-		gap: var(--space-sm);
+		/* Плюс 4px по краях — щоб обводка активного гравця (`outline` + `offset` = 3px) не різалася й не тулилася до сусіда. */
+		gap: calc(var(--space-sm) + var(--space-xs));
+		padding: 4px;
 		font-variant-numeric: tabular-nums;
 	}
 
@@ -497,7 +499,7 @@
 		.scores-list {
 			flex-wrap: nowrap;
 			justify-content: safe center;
-			gap: var(--space-xs);
+			gap: calc(var(--space-sm) + var(--space-xs));
 		}
 
 		.board__player {
