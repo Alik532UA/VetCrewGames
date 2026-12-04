@@ -1,3 +1,5 @@
+import { planOfflineRoutes } from './offlineRoutes';
+
 /**
  * ОФЛАЙН І ОНОВЛЕННЯ — логіка service worker, винесена з `src/service-worker.ts`, щоб її
  * перевіряв тест без браузера: `caches`, `fetch` і фонова робота приходять параметром.
@@ -83,24 +85,7 @@ export function createWorker(release: Release, env: WorkerEnv) {
 	const name = cacheName(release.version);
 	const build = new Set(release.build);
 	const files = new Set(release.files);
-	const languageHome = new RegExp(`^${root}/[a-z]{2,3}(?:-[a-z]{2})?/$`);
-	/** Стартові сторінки: корінь і домівка кожної мови (`/en/`, `/de/`…). */
-	const starts = [
-		`${root}/`,
-		...release.prerendered.filter((path) => languageHome.test(path))
-	];
-	const langRoots = new Set(
-		release.prerendered
-			.filter((path) => languageHome.test(path))
-			.map((path) => path.slice(root.length + 1, -1))
-	);
-	const isOfflineGameRoute = (path: string) => {
-		const rel = path.slice(root.length + 1);
-		if (!rel) return false;
-		const first = rel.split('/')[0];
-		if (langRoots.has(first)) return false;
-		return !/(?:^|\/)(?:online|account|beta-test-checklists)(?:\/|$)/.test(rel);
-	};
+	const { starts, isOfflineGameRoute } = planOfflineRoutes(root, release.prerendered);
 
 	async function settleInBatches<T>(
 		items: readonly T[],
