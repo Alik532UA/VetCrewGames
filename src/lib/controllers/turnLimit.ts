@@ -26,6 +26,9 @@ import type { Move } from '#lib/net/roomTypes.ts';
  */
 export const TURN_LIMIT_MS = 90_000;
 
+/** Скільки чекаємо у вікні паузи, перш ніж відкрити дії без зниклого гравця. */
+export const AWAY_WAIT_MS = 10_000;
+
 export interface TurnState {
 	/** Хто зараз ходить. `undefined` — партія не почалася або скінчилася. */
 	actorId: string | undefined;
@@ -37,6 +40,8 @@ export interface TurnState {
 	 * означає «межі ще немає».
 	 */
 	turnSince: number | null;
+	/** Скільки часу ця черга вже стояла на паузі (`hold`), у мс. */
+	holdMs?: number;
 }
 
 /**
@@ -58,7 +63,7 @@ function mayYield(uid: string, state: TurnState): boolean {
 export function yieldReadyAt(uid: string, state: TurnState): number | null {
 	if (state.turnSince === null) return null;
 	if (!mayYield(uid, state)) return null;
-	return state.turnSince + TURN_LIMIT_MS;
+	return state.turnSince + TURN_LIMIT_MS + (state.holdMs ?? 0);
 }
 
 /**
@@ -85,5 +90,16 @@ export function yieldReadyAt(uid: string, state: TurnState): number | null {
 export function isStallActionLegal(move: Move, state: TurnState): boolean {
 	if (!mayYield(move.by, state)) return false;
 	if (state.turnSince === null || move.at === undefined) return false;
-	return move.at - state.turnSince >= TURN_LIMIT_MS;
+	return move.at - state.turnSince >= TURN_LIMIT_MS + (state.holdMs ?? 0);
+}
+
+/**
+ * Чи законна дія без зниклого гравця (`drop` або дострокове `end` із вікна паузи):
+ * для неї межа коротша (`AWAY_WAIT_MS`), щоб не чекати півтори хвилини, коли
+ * суперник уже втратив звʼязок.
+ */
+export function isAwayActionLegal(move: Move, state: TurnState): boolean {
+	if (!mayYield(move.by, state)) return false;
+	if (state.turnSince === null || move.at === undefined) return false;
+	return move.at - state.turnSince >= AWAY_WAIT_MS;
 }

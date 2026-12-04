@@ -11,7 +11,7 @@ const addScore = vi.fn();
 vi.mock('#lib/services/settings.svelte.ts', () => ({ settings: { addScore } }));
 
 const { PairsMatch, PEEK_MS } = await import('./pairsMatch.svelte');
-const { TURN_LIMIT_MS } = await import('./turnLimit');
+const { AWAY_WAIT_MS, TURN_LIMIT_MS } = await import('./turnLimit');
 const { logService } = await import('#lib/services/logService.svelte.ts');
 
 /**
@@ -1440,6 +1440,57 @@ describe('журнал лобі', () => {
 
 		expect(said.mock.calls.map((call) => call[1])).not.toContain('pairs board re-dealt');
 		expect(guest.applied).toBe(0);
+		stop();
+	});
+});
+
+describe('пауза черги (hold) та дії при зниклому гравці (drop / away end)', () => {
+	it('`holdTurn` подовжує межу поточної черги однаково на обох пристроях і скидається на наступному ході', async () => {
+		const { room, host, guest, stop } = table();
+		const startedAt = room.tick(0);
+		expect(host.turnSeq).toBe(0);
+		expect(host.turnEndsAt).toBe(startedAt + TURN_LIMIT_MS);
+
+		await guest.holdTurn(0, 12_000);
+		expect(host.turnHeldMs).toBe(12_000);
+		expect(guest.turnHeldMs).toBe(12_000);
+		expect(host.turnEndsAt).toBe(startedAt + TURN_LIMIT_MS + 12_000);
+		expect(guest.yieldReadyAt).toBe(startedAt + TURN_LIMIT_MS + 12_000);
+
+		const actor = host.actor?.id === HOST ? host : guest;
+		const [a] = findPair(actor);
+		await actor.flip(a);
+		expect(host.turnHeldMs).toBe(0);
+		expect(host.turnSeq).toBeGreaterThan(0);
+		stop();
+	});
+
+	it('`dropPlayer` доступний лише через 10 секунд (`AWAY_WAIT_MS`) і переводить чергу на іншого гравця', async () => {
+		const { room, host, guest, stop } = table();
+		expect(host.actor?.id).toBe(HOST);
+
+		await guest.dropPlayer(HOST, room.tick(AWAY_WAIT_MS - 1));
+		expect(host.left).toEqual([]);
+		expect(host.actor?.id).toBe(HOST);
+
+		await guest.dropPlayer(HOST, room.tick(AWAY_WAIT_MS));
+		expect(host.left).toEqual([HOST]);
+		expect(guest.left).toEqual([HOST]);
+		expect(guest.actor?.id).toBe(GUEST);
+		stop();
+	});
+
+	it('`endAwayMatch` через 10 секунд завершує партію достроково з фіксацією `endedBy`', async () => {
+		const { room, host, guest, stop } = table();
+		expect(host.actor?.id).toBe(HOST);
+
+		await guest.endAwayMatch(HOST, room.tick(AWAY_WAIT_MS - 1));
+		expect(host.over).toBe(false);
+
+		await guest.endAwayMatch(HOST, room.tick(AWAY_WAIT_MS));
+		expect(host.over).toBe(true);
+		expect(guest.over).toBe(true);
+		expect(host.endedBy).toBe(GUEST);
 		stop();
 	});
 });

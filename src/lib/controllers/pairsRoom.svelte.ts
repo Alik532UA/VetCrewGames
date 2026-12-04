@@ -5,6 +5,8 @@ import { PAIRS_RULES_VERSION } from '#lib/config/roomRules.ts';
 import { PairsMatch, PEEK_MS } from './pairsMatch.svelte';
 import { PAIRS_PLAYERS, newPairsRoom } from './newRoom';
 import type { RoomGame } from './roomGame';
+import { awayStamps, settledPresence } from '#lib/utils/awayWait.ts';
+import { PairsHold, pairsWaitView, type PairsWaitView } from '#lib/utils/pairsWait.ts';
 
 /**
  * «ЗНАЙДИ ПАРУ» ДЛЯ СЕСІЇ КІМНАТИ — рівно те, чим вона відрізняється від вікторини.
@@ -79,9 +81,11 @@ export function pairsGame(
 	};
 }
 
-/** Що реакціям треба від сесії: лише поточний матч. */
+/** Що реакціям треба від сесії: матч, годинник і поточний гравець. */
 export interface PairsHost {
 	readonly match: PairsMatch | null;
+	readonly me?: string;
+	readonly clock?: number;
 }
 
 /**
@@ -108,4 +112,78 @@ export function attachPairsPolicies(host: PairsHost, beam: PairsBeam): void {
 	$effect(() => {
 		if (host.match?.myTurn === false) beam.clear();
 	});
+}
+
+/**
+ * Стан очікування зниклого гравця й облік паузи `hold` для «Знайди пару»,
+ * аналогічний до `QuizRoomState`.
+ */
+export class PairsRoomState {
+	awaySince = $state<Record<string, number>>({});
+	settled = $state<string[]>([]);
+	#reported: string[] = [];
+	#hold = new PairsHold();
+	#host: PairsHost | null = null;
+	readonly game: RoomGame<PairsMatch>;
+
+	constructor(
+		beam: PairsBeam,
+		random: () => number,
+		layout: () => { pairs: number; cols: number } = () => roomLayoutFor(isCompactScreen())
+	) {
+		const base = pairsGame(beam, random, layout);
+		this.game = {
+			...base,
+			createMatch: (me, transport) => {
+				this.awaySince = {};
+				this.settled = [];
+				this.#reported = [];
+				this.#hold.reset();
+				return base.createMatch(me, transport);
+			},
+			onPresence: (match, uids, now) => {
+				this.#reported = [...uids];
+				this.awaySince = awayStamps(match.players, uids, this.awaySince, now);
+				this.settled = settledPresence(uids, this.awaySince, now);
+			}
+		};
+	}
+
+	get wait(): PairsWaitView {
+		const host = this.#host;
+		return pairsWaitView(
+			host?.match ?? null,
+			this.settled,
+			this.awaySince,
+			host?.clock ?? 0,
+			host?.me ?? ''
+		);
+	}
+
+	heldNow(now: number, turnSeq: number): number | null {
+		return this.#hold.heldNow(now, turnSeq);
+	}
+
+	attach(host: PairsHost, beam: PairsBeam): void {
+		this.#host = host;
+		attachPairsPolicies(host, beam);
+
+		$effect(() => {
+			const match = host.match;
+			if (!match) return;
+			const next = settledPresence(this.#reported, this.awaySince, host.clock ?? 0);
+			if (next.join() !== this.settled.join()) this.settled = next;
+		});
+
+		$effect(() => {
+			const match = host.match;
+			if (!match) {
+				this.#hold.reset();
+				return;
+			}
+			const now = host.clock ?? 0;
+			const released = this.#hold.follow(now, this.wait.waiting, match.turnSeq, match.turnHeldMs);
+			if (released) void match.holdTurn(released.round, released.ms);
+		});
+	}
 }

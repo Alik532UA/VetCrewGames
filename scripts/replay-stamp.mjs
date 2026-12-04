@@ -87,6 +87,7 @@ export const GAMES = {
 			'src/lib/controllers/pairsMatch.svelte.ts',
 			'src/lib/controllers/turnLimit.ts',
 			'src/lib/controllers/memoryGame.svelte.ts',
+			'src/lib/utils/pairsReplay.ts',
 			// Колода й розкладка кімнати (`buildDeck`, `roomLayoutOf`).
 			'src/lib/config/memory-game.ts',
 			...SHARED

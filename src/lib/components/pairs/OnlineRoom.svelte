@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { WifiOff } from '@lucide/svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import MemoryCard from '#lib/components/MemoryCard.svelte';
 	import MemoryDeck from '#lib/components/MemoryDeck.svelte';
@@ -217,11 +218,12 @@
 						поява пілюлі — саме та зміна, яку скрінрідер читає (регіон, створений
 						РАЗОМ із вмістом, не оголошує нічого).
 					-->
+					{@const isAway = !online.includes(player.uid) || match.left.includes(player.uid)}
 					<span
 						class="board__player text-panel"
 						class:board__player--turn={player.uid === match.actor?.id}
 						class:board__player--other={tileScale(player.uid) !== 1}
-						class:board__player--away={!online.includes(player.uid)}
+						class:board__player--away={isAway}
 						role="status"
 						data-testid="pairs-player-{player.uid}-status"
 					>
@@ -234,8 +236,11 @@
 							«недоступно», хоч людина могла просто зайти в тунель. Тепер причина
 							написана, а стиль лишається підказкою, а не єдиним джерелом.
 						-->
-						{#if !online.includes(player.uid)}
+						{#if isAway}
 							<PlayerBadge tone="away">{@html formatFont(t('pairs.away'))}</PlayerBadge>
+							<span class="board__away-icon" aria-hidden="true">
+								<WifiOff size={12} />
+							</span>
 						{/if}
 						<Flag code={match.members.find((m) => m.uid === player.uid)?.country} />
 						<Avatar avatar={match.members.find((m) => m.uid === player.uid)?.avatar} />
@@ -454,7 +459,14 @@
 	 * Звʼязок обірвався. Не «вийшов»: людина могла просто зайти в тунель.
 	 */
 	.board__player--away {
-		opacity: 0.75;
+		opacity: 0.55;
+	}
+
+	/* На широкому екрані статус показує бейдж «немає звʼязку», на телефоні — цей значок. */
+	.board__away-icon {
+		display: none;
+		align-items: center;
+		flex-shrink: 0;
 	}
 
 	.board__moves {
@@ -517,6 +529,10 @@
 		.board__score-val {
 			font-size: calc(var(--a) * 0.75 * var(--k));
 			font-weight: var(--font-weight-bold);
+		}
+
+		.board__away-icon {
+			display: inline-flex;
 		}
 
 		.board__moves {

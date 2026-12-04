@@ -4,9 +4,29 @@ import { MemoryGameController, type MemoryPlayer } from './memoryGame.svelte';
 import type { Member, Move, RoomSnapshot, RoomTransport } from '#lib/net/roomTypes.ts';
 import { partyOf } from '#lib/utils/roster.ts';
 import { roomLayoutOf } from '#lib/config/memory-game.ts';
-import { isStallActionLegal, TURN_LIMIT_MS, yieldReadyAt, type TurnState } from './turnLimit';
+import {
+	AWAY_WAIT_MS,
+	isStallActionLegal,
+	TURN_LIMIT_MS,
+	yieldReadyAt,
+	type TurnState
+} from './turnLimit';
 import { takeLead } from './takeLead';
 import { logService } from '#lib/services/logService.svelte.ts';
+import {
+	applyHoldMove,
+	dealKey,
+	dropTarget,
+	findRewritten,
+	isEndMoveLegal,
+	memoryPlayersOf,
+	moveSignature,
+	REAL_CLOCK,
+	skipLeftTurns,
+	type PeekClock
+} from '#lib/utils/pairsReplay.ts';
+
+export type { PeekClock };
 
 /**
  * Скільки невдала пара лишається на екрані, перш ніж перегорнутися.
@@ -16,40 +36,6 @@ import { logService } from '#lib/services/logService.svelte.ts';
  * розходження виглядало б як мигання.
  */
 export const PEEK_MS = 1200;
-
-/**
- * Годинник для витримки — щоб її можна було перевірити тестом.
- *
- * Контролер часу не тримає ніде більше: межа очікування приходить аргументом
- * саме тому, що перевірка з справжнім `setTimeout` або чекає реальні секунди,
- * або зеленіє випадково. Тут же затримка потрібна СПРАВЖНЯ (це показ на екрані),
- * тож замість «часу аргументом» — підставний годинник.
- */
-export interface PeekClock {
-	now(): number;
-	/** Викликати через `ms`. Повертає скасування. */
-	after(ms: number, run: () => void): () => void;
-}
-
-/**
- * Що робить хід ходом: хто, що й чим. Номер — це позиція в журналі.
- *
- * ЧАСУ ТУТ НЕМАЄ, і це не спрощення. Власний хід приїжджає двічі: спершу з часом,
- * який SDK оцінив сам, тоді із серверним. Коли час входив у підпис, КОЖЕН
- * власний хід виглядав як відкат і писав у журнал «board re-dealt» — справжній
- * відкат тонув у шумі й витісняв з останніх ста рядків «звʼязок зник» і «зміну
- * господаря» (аудит 2026-09-25). Час звіряється окремо (`#rewritten`).
- */
-const signature = (move: Move): string =>
-	`${move.by}|${move.type}|${JSON.stringify(move.payload ?? null)}`;
-
-const REAL_CLOCK: PeekClock = {
-	now: () => Date.now(),
-	after: (ms, run) => {
-		const id = setTimeout(run, ms);
-		return () => clearTimeout(id);
-	}
-};
 
 /**
  * Спільна партія «Знайди пару»: журнал ходів → правила гри.
@@ -97,6 +83,10 @@ export class PairsMatch extends RoomEnvelopeState {
 	 * почалася або кімнату створила збірка, старша за це поле.
 	 */
 	turnSince = $state<number | null>(null);
+	/** Номер ходу (`seq`), на якому почалася поточна черга (`0` — старт партії). */
+	turnSeq = $state(0);
+	/** Скільки мс поточна черга простояла на паузі (`hold`). */
+	turnHeldMs = $state(0);
 
 	/**
 	 * Хто завершив партію, не дограючи. `null` — партія йде або дограна до кінця.
@@ -300,7 +290,8 @@ export class PairsMatch extends RoomEnvelopeState {
 		return {
 			actorId: this.actor?.id,
 			playerIds: this.players.map((player) => player.uid),
-			turnSince: this.turnSince
+			turnSince: this.turnSince,
+			holdMs: this.turnHeldMs
 		};
 	}
 
@@ -323,7 +314,7 @@ export class PairsMatch extends RoomEnvelopeState {
 	 */
 	get turnEndsAt(): number | null {
 		if (this.turnSince === null || this.over || this.status !== 'playing') return null;
-		return this.turnSince + TURN_LIMIT_MS;
+		return this.turnSince + TURN_LIMIT_MS + this.turnHeldMs;
 	}
 
 	/** Скільки часу дано одному ходові — знаменник смуги на екрані. */
@@ -368,6 +359,33 @@ export class PairsMatch extends RoomEnvelopeState {
 	async endMatch(now: number): Promise<void> {
 		if (!this.canYieldAt(now)) return;
 		await this.#send('end');
+	}
+
+	/** Записати паузу в журнал для поточної черги (`round` = `turnSeq`), щоб час ходу не спливав. */
+	async holdTurn(round: number, ms: number): Promise<void> {
+		if (this.status !== 'playing' || this.over) return;
+		if (round !== this.turnSeq || ms <= this.turnHeldMs) return;
+		if (!this.players.some((player) => player.uid === this.#me) || this.left.includes(this.#me))
+			return;
+		await this.#send('hold', { round, ms: Math.min(Math.round(ms), 86_400_000) });
+	}
+
+	/** Продовжити гру без зниклого гравця (через 10 с паузи): виключити з черги. */
+	dropPlayer(uid: string, now: number): Promise<void> {
+		return this.#sendAway('drop', uid, now);
+	}
+
+	/** Завершити партію з вікна очікування після 10 с, якщо суперник не повернувся. */
+	endAwayMatch(uid: string, now: number): Promise<void> {
+		return this.#sendAway('end', uid, now);
+	}
+
+	async #sendAway(type: 'drop' | 'end', uid: string, now: number): Promise<void> {
+		if (this.over || this.status !== 'playing' || this.actor?.id !== uid || uid === this.#me)
+			return;
+		if (this.left.includes(uid) || this.turnSince === null || now < this.turnSince + AWAY_WAIT_MS)
+			return;
+		await this.#send(type, { uid });
 	}
 
 	/**
@@ -421,14 +439,12 @@ export class PairsMatch extends RoomEnvelopeState {
 		 * партії його вже не змінює.
 		 */
 		this.seed = snapshot.info.seed;
+		const deal = dealKey(snapshot, this.players);
 
-		const deal = JSON.stringify({
-			seed: snapshot.info.seed,
-			config: snapshot.info.config,
-			players: this.players.map((player) => player.uid)
-		});
-
-		const change = deal === this.#dealt ? this.#rewritten(snapshot) : null;
+		const change =
+			deal === this.#dealt
+				? findRewritten(snapshot.moves, this.applied, this.#appliedSigs, this.#appliedAt)
+				: null;
 		// Спільний початок журналу ця дошка вже показала — див. `#shown`.
 		const kept = change?.kept ?? 0;
 		if (deal !== this.#dealt) {
@@ -467,9 +483,15 @@ export class PairsMatch extends RoomEnvelopeState {
 			if (move.type === 'peek' && this.#holdPeek(move.seq === head && move.seq > this.#shown))
 				break;
 			const changed = this.#play(move);
-			if (changed) this.#skipLeft();
+			if (changed)
+				skipLeftTurns(
+					this.left,
+					this.players.length,
+					() => this.game.current?.id,
+					() => this.game.passTurn()
+				);
 			this.applied = move.seq;
-			this.#appliedSigs[move.seq - 1] = signature(move);
+			this.#appliedSigs[move.seq - 1] = moveSignature(move);
 			this.#appliedAt[move.seq - 1] = move.at;
 			/*
 			 * Відлік черги зсуває лише хід, який СПРАВДІ щось змінив.
@@ -480,7 +502,11 @@ export class PairsMatch extends RoomEnvelopeState {
 			 * відлік зсував кожен доданий хід, глядач міг би дописувати сміття раз на
 			 * хвилину — і суперник, чий партнер зник, не забрав би чергу НІКОЛИ.
 			 */
-			if (changed && move.at !== undefined) this.turnSince = move.at;
+			if (changed && move.at !== undefined) {
+				this.turnSince = move.at;
+				this.turnSeq = move.seq;
+				this.turnHeldMs = 0;
+			}
 			/*
 			 * Мить, коли пара стала видною ТУТ. Не «коли її відкрили» — саме коли
 			 * намалювали в цього гравця: від неї й міряється витримка, і саме тому
@@ -490,44 +516,7 @@ export class PairsMatch extends RoomEnvelopeState {
 		}
 	}
 
-	/**
-	 * ЧИ ПЕРЕПИСАНО ВЖЕ ЗАСТОСОВАНЕ — тобто чи дошку треба роздати заново.
-	 *
-	 * Firebase показує СВІЙ запис одразу, ще до відповіді бази. Якщо база його
-	 * відкинула — номер устиг зайняти інший (скажімо, суперник забрав чергу, поки я
-	 * був без звʼязку), — наступний знімок несе на тому самому номері ЧУЖИЙ хід.
-	 * Лічильник `applied` цього не бачив: номер уже «застосований», і чужий хід на
-	 * ньому пропускався назавжди. Два пристрої з однаковим журналом показували різні
-	 * дошки до перезавантаження (аудит 2026-09-23).
-	 *
-	 * Тому застосоване звіряється ПІДПИСОМ. Будь-яка розбіжність — хід змінився,
-	 * зник або сервер поставив інший час — означає «роздати й прокрутити заново»: тим
-	 * самим шляхом, яким входить пізній учасник, тобто вже перевіреним. Але це дві
-	 * РІЗНІ події: `'moves'` — відкат, `'time'` — сервер уточнив оцінку SDK.
-	 * `kept` — скільки ходів на початку журналу лишилися тими самими ходами.
-	 */
-	#rewritten(snapshot: RoomSnapshot): { kind: 'moves' | 'time'; kept: number } | null {
-		if (this.applied === 0) return null;
-		// Масив за номером, а не `Map`: це тимчасова таблиця на один знімок, а не стан.
-		const bySeq: Array<Move | undefined> = [];
-		for (const move of snapshot.moves) if (move.seq <= this.applied) bySeq[move.seq] = move;
-		let retimed = false;
-		for (let seq = 1; seq <= this.applied; seq += 1) {
-			const move = bySeq[seq];
-			if (move === undefined || signature(move) !== this.#appliedSigs[seq - 1]) {
-				return { kind: 'moves', kept: seq - 1 };
-			}
-			retimed ||= move.at !== this.#appliedAt[seq - 1];
-		}
-		return retimed ? { kind: 'time', kept: this.applied } : null;
-	}
-
-	/**
-	 * Чи тримати перегортання ще. `true` — не застосовуємо, спробуємо пізніше.
-	 *
-	 * `atHead` — чи це останній хід журналу. Ні — ми наздоганяємо, і тримати нема
-	 * чого: пара, на яку ніхто вже не дивиться, лише сповільнила б вхід у партію.
-	 */
+	/** Чи тримати перегортання ще. `true` — не застосовуємо, спробуємо пізніше. */
 	#holdPeek(atHead: boolean): boolean {
 		if (!atHead || this.#shownAt === null) return false;
 		const left = PEEK_MS - (this.#clock.now() - this.#shownAt);
@@ -541,68 +530,28 @@ export class PairsMatch extends RoomEnvelopeState {
 		return true;
 	}
 
-	/**
-	 * ЧЕРГА НЕ ЗУПИНЯЄТЬСЯ НА ТОМУ, ХТО ПІШОВ НАЗОВСІМ. Після кожного ходу, що
-	 * щось змінив: промах, «забрати хід» і сам `leave` передають чергу, і вона
-	 * могла б упасти саме на вибулого. Пішли всі, крім одного, — він доходить
-	 * дошку сам; пішли всі — черзі нікуди, і вона лишається де була.
-	 */
-	#skipLeft(): void {
-		if (this.left.length >= this.players.length) return;
-		for (let step = 0; step < this.players.length; step += 1) {
-			const actor = this.game.current?.id;
-			if (actor === undefined || !this.left.includes(actor)) return;
-			this.game.passTurn();
-		}
-	}
-
 	#deal(snapshot: RoomSnapshot): void {
-		const players: MemoryPlayer[] = this.players.map((member) => ({
-			id: member.uid,
-			nameKey: 'memory.you',
-			name: member.name,
-			score: 0,
-			// Очки в загальний рахунок сайту йдуть лише за СВОЇ пари.
-			local: member.uid === this.#me
-		}));
-
-		// Розкладка — у межах колоди: чужі руки могли покласти в налаштування будь-яке число.
+		const players = memoryPlayersOf(this.players, this.#me);
 		const layout = roomLayoutOf(snapshot.info.config);
 		this.game.start({
 			seed: snapshot.info.seed,
 			pairs: layout.pairs,
 			cols: layout.cols,
-			// Глядач дивиться партію, у якій його немає; порожній список неможливий,
-			// бо кімната без гравців не переходить у `playing`.
 			players: players.length > 0 ? players : undefined
 		});
 		this.applied = 0;
 		this.#appliedSigs = [];
 		this.#appliedAt = [];
-		// Нова роздача — нової пари на екрані ще не було.
 		this.#shownAt = null;
 		this.#shown = 0;
 		this.#retry?.();
 		this.#retry = null;
-		/*
-		 * Завершення СКИДАЄТЬСЯ разом із роздачею, і без цього рядка «Зіграти ще»
-		 * віддавало б нову дошку, яку вже неможливо грати: журнал новий, а позначка
-		 * «партію завершено» лишилася б від попередньої.
-		 */
 		this.endedBy = null;
-		// Нова роздача — нова партія: хто пішов із минулої, у цій знову в черзі.
 		this.left = [];
-		/*
-		 * Відлік першої черги — від позначки початку партії, поставленої сервером.
-		 * Без неї суперник, який зайшов у кімнату й одразу зник, тримав би першу
-		 * чергу назавжди: межа очікування не мала б від чого рахуватися.
-		 */
 		this.turnSince = snapshot.info.startedAt ?? null;
-		this.#dealt = JSON.stringify({
-			seed: snapshot.info.seed,
-			config: snapshot.info.config,
-			players: this.players.map((player) => player.uid)
-		});
+		this.turnSeq = 0;
+		this.turnHeldMs = 0;
+		this.#dealt = dealKey(snapshot, this.players);
 	}
 
 	/**
@@ -641,8 +590,19 @@ export class PairsMatch extends RoomEnvelopeState {
 		 * Стоїть вище загальної перевірки з тієї самої причини, що й `yield`. А
 		 * порядок між ними значення не має: два різні типи ходу.
 		 */
+		if (move.type === 'hold') {
+			const nextHold = applyHoldMove(move, this.players, this.left, this.turnSeq, this.turnHeldMs);
+			if (nextHold !== null) this.turnHeldMs = nextHold;
+			return false;
+		}
+		if (move.type === 'drop') {
+			const target = dropTarget(move, this.#turnState, this.left);
+			if (target === null) return false;
+			this.left = [...this.left, target];
+			return true;
+		}
 		if (move.type === 'end') {
-			if (!isStallActionLegal(move, this.#turnState)) return false;
+			if (!isEndMoveLegal(move, this.#turnState)) return false;
 			this.endedBy = move.by;
 			return true;
 		}

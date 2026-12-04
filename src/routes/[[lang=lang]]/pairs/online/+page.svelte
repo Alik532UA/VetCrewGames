@@ -15,12 +15,13 @@
 	import { chooseRoomAvatar } from '#lib/controllers/roomAvatar.ts';
 	import { RoomInvite } from '#lib/controllers/roomInvite.svelte.ts';
 	import InviteWindow from '#lib/components/pairs/InviteWindow.svelte';
-	import { attachPairsPolicies, pairsGame } from '#lib/controllers/pairsRoom.svelte.ts';
+	import { PairsRoomState } from '#lib/controllers/pairsRoom.svelte.ts';
 	import { roomPlace } from '#lib/controllers/roomPlace.ts';
 	import CreateWindow from '#lib/components/online/CreateWindow.svelte';
 	import RoomDoor from '#lib/components/online/RoomDoor.svelte';
 	import OnlineLobby from '#lib/components/pairs/OnlineLobby.svelte';
 	import OnlineRoom from '#lib/components/pairs/OnlineRoom.svelte';
+	import PairsAway from '#lib/components/pairs/PairsAway.svelte';
 	import NetLost from '#lib/components/pairs/NetLost.svelte';
 	import { crossGameLinks, onlineRoutes } from '#lib/utils/crossGame.ts';
 
@@ -48,7 +49,7 @@
 	 * Адаптер гри й адреса — у контролерах (`pairsRoom.svelte.ts`, `roomPlace.ts`):
 	 * там їх перевіряють тести, а маршрут тест не бере (аудит 2026-09-24).
 	 */
-	const PAIRS = pairsGame(beam, Math.random);
+	const pairs = new PairsRoomState(beam, Math.random);
 	const place = roomPlace(
 		() => page.url,
 		goto,
@@ -58,10 +59,10 @@
 
 	const player = new PlayerIdentity(Math.random);
 	// Стрічка переліку — щоб господар оголосив свою кімнату в гілці СВОЄЇ гри; читає перелік хаб.
-	const lobby = new LobbyFeed(PAIRS.gameId);
+	const lobby = new LobbyFeed(pairs.game.gameId);
 	// Факти для тоста з причиною збою; опитування версії — звідси: `$app/state` живе на сторінці.
 	const session = new RoomSession(
-		PAIRS,
+		pairs.game,
 		place,
 		player,
 		lobby,
@@ -80,18 +81,27 @@
 	 */
 	const joinUrl = $derived(browser && session.code !== '' ? page.url.href : '');
 
-	attachPairsPolicies(session, beam);
+	pairs.attach(session, beam);
+
+	const awayWait = $derived(pairs.wait);
 
 	/** Кнопки «забрати хід» і «завершити» існують лише коли межа вже вийшла. */
 	const canTakeTurn = $derived(Boolean(match?.canYieldAt(session.clock)));
 
 	/**
 	 * Скільки лишилося ПОТОЧНОМУ ХОДОВІ, мс, — смугою, у обох гравців. `null` — ходу
-	 * немає. Годинник серверний, як і позначки, від яких рахується межа.
+	 * немає. Поки відкрито вікно паузи, активна пауза тримає смугу нерухомою.
 	 */
+	const activeHoldMs = $derived.by(() => {
+		if (!match || !awayWait.waiting) return 0;
+		const held = pairs.heldNow(session.clock, match.turnSeq);
+		return held === null ? 0 : Math.max(0, held - match.turnHeldMs);
+	});
 	const turnLeftMs = $derived.by(() => {
 		const ends = match?.turnEndsAt;
-		return ends === null || ends === undefined ? null : Math.max(0, ends - session.clock);
+		return ends === null || ends === undefined
+			? null
+			: Math.max(0, ends + activeHoldMs - session.clock);
 	});
 
 	/**
@@ -99,11 +109,15 @@
 	 * слово не за сторінкою: законність цих ходів перевіряють усі учасники за
 	 * серверними позначками з журналу.
 	 */
-	async function stallAction(action: 'yield' | 'end') {
+	async function stallAction(action: 'yield' | 'end' | 'drop' | 'awayEnd') {
 		if (!match) return;
 		try {
 			if (action === 'yield') await match.yieldTurn(session.now());
-			else await match.endMatch(session.now());
+			else if (action === 'end') await match.endMatch(session.now());
+			else if (awayWait.awayActor) {
+				if (action === 'drop') await match.dropPlayer(awayWait.awayActor.uid, session.now());
+				else await match.endAwayMatch(awayWait.awayActor.uid, session.now());
+			}
 		} catch (error) {
 			// Тією самою дорогою, що й решта дій кімнати: тост із причиною й журнал із кодом.
 			session.failed(`${action} failed`, error);
@@ -195,18 +209,31 @@
 			onAutoStart={session.switchAutoStart}
 		/>
 	{:else}
+		{@const cross = crossGameLinks(lang, 'pairs', session.code, match?.nextCode ?? null, match?.listed ?? true)}
+		{#if !match.over && awayWait.waiting && awayWait.awayActor}
+			<PairsAway
+				member={awayWait.awayActor}
+				secondsLeft={awayWait.secondsLeft}
+				canAct={awayWait.canAct}
+				canContinueWithout={awayWait.canContinueWithout}
+				canEnd={awayWait.canEnd}
+				onContinueWithout={() => stallAction('drop')}
+				onEnd={() => stallAction('awayEnd')}
+				onLeave={() => session.leave(cross.menu)}
+			/>
+		{/if}
 		<OnlineRoom
 			{match}
 			me={session.me}
 			online={session.online}
 			amHost={session.amHost}
-			cross={crossGameLinks(lang, 'pairs', session.code, match?.nextCode ?? null, match?.listed ?? true)}
+			{cross}
 			onRematch={session.canRematch ? session.rematch : undefined}
 			onClose={session.amHost ? (to) => session.close(to) : undefined}
 			onLeave={(to) => session.leave(to)}
 			onPlayNext={session.myRole === 'spectator' ? () => session.setRole('player') : undefined}
-			onYield={canTakeTurn ? () => stallAction('yield') : undefined}
-			onEnd={canTakeTurn ? () => stallAction('end') : undefined}
+			onYield={canTakeTurn && !awayWait.waiting ? () => stallAction('yield') : undefined}
+			onEnd={canTakeTurn && !awayWait.waiting ? () => stallAction('end') : undefined}
 			{turnLeftMs}
 			hovers={beam.seen}
 			onpoint={(card) => void (match?.myTurn && beam.point(card))}
