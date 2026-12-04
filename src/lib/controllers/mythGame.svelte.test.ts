@@ -10,7 +10,9 @@ import { myths } from '#lib/config/myth-game.ts';
  * саме цю поведінку треба бачити — не через `localStorage`, а прямо.
  */
 const storageMock = {
-	getJSON: vi.fn<(key: string) => unknown>(() => null),
+	getJSON: vi.fn<(key: string, isValid: (value: unknown) => value is unknown) => unknown>(
+		() => null
+	),
 	setJSON: vi.fn<(key: string, value: unknown) => boolean>(() => true),
 	/*
 	 * `get`/`set`/`remove` цей контролер не кличе — їх кличе `playerData`, який

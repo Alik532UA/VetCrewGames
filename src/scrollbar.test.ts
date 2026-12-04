@@ -33,7 +33,7 @@ describe('смуга прокрутки', () => {
 		expect(controller.includes(media), `${CONTROLLER}: немає медіазапиту ${media}`).toBe(true);
 
 		// Ключ сховища й значення за замовчуванням — теж пара, що мусить збігатися.
-		expect(html).toContain("'vetcrewgames_scrollbarMode'");
+		expect(html).toContain("PREFIX + 'scrollbarMode'");
 		expect(html).toMatch(/\|\|\s*'custom'/);
 		expect(settings).toMatch(/scrollbarMode = \$state<ScrollbarMode>\('custom'\)/);
 	});

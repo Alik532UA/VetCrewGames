@@ -1,7 +1,7 @@
 {
 	"name": "app",
 	"private": true,
-	"version": "0.6.706",
+	"version": "0.6.707",
 	"type": "module",
 	"engines": {
 		"node": ">=24"

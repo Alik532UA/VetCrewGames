@@ -29,7 +29,11 @@ export default defineConfig({
 		// адресою: без цього незамоканий `connect()` реєстрував акаунт у живому
 		// Firebase (`src/no-network.setup.ts`). Друга підставка — Web Animations, яких у jsdom
 		// немає, а переходи Svelte 5 крутяться саме через них (`src/web-animations.setup.ts`).
-		setupFiles: ['src/no-network.setup.ts', 'src/web-animations.setup.ts'],
+		setupFiles: [
+			'src/no-network.setup.ts',
+			'src/web-animations.setup.ts',
+			'src/storage-prefix.setup.ts'
+		],
 		/**
 		 * МЕЖА ЧАСУ МІРЯЄ КОД, А НЕ ЗБІРНИК — і типові 5 секунд міряли збірник.
 		 *

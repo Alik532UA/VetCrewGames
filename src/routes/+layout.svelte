@@ -14,6 +14,7 @@
 	import ErrorFallback from '#lib/components/ErrorFallback.svelte';
 	import { onMount } from 'svelte';
 	import { asset } from '$app/paths';
+	import { STORAGE_PREFIX } from '#lib/services/storagePrefix.ts';
 	import { ogLocale } from '#lib/i18n/languages.ts';
 	import { page, updated } from '$app/state';
 	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
@@ -352,6 +353,7 @@
 
 <svelte:head>
 	<link rel="icon" href={asset('favicon.svg')} />
+	<meta name="storage-prefix" content={STORAGE_PREFIX} />
 	<title>{pageTitle}</title>
 	<meta name="description" content={seoDescription} />
 

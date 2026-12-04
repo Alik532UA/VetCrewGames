@@ -47,6 +47,7 @@ function stubMatchMedia(prefersDark: boolean) {
 
 async function load(seed: Record<string, string> = {}, prefersDark = true) {
 	vi.resetModules();
+	vi.stubEnv('VITE_ENV', 'prod');
 	const raw = makeStorage(seed);
 	vi.stubGlobal('localStorage', raw);
 	stubMatchMedia(prefersDark);

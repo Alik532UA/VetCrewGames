@@ -25,6 +25,9 @@ export interface Mark {
 
 const VOTES: readonly Vote[] = ['ok', 'fail', 'unclear', 'skip'];
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+	typeof value === 'object' && value !== null && !Array.isArray(value);
+
 /**
  * Прочитане зі сховища — НЕДОВІРЕНИЙ ВВІД (BETA-CHECKLIST-v9 § 8.6).
  *
@@ -36,12 +39,12 @@ const VOTES: readonly Vote[] = ['ok', 'fail', 'unclear', 'skip'];
  * абсурдним.
  */
 function readMarks(): Record<string, Mark> {
-	const raw = storage.getJSON<unknown>(KEY);
-	if (typeof raw !== 'object' || raw === null) return {};
+	const raw = storage.getJSON(KEY, isRecord);
+	if (!raw) return {};
 
 	const known = new Set(allBetaChecks().map((check) => check.id));
 	const out: Record<string, Mark> = {};
-	for (const [id, value] of Object.entries(raw as Record<string, unknown>)) {
+	for (const [id, value] of Object.entries(raw)) {
 		if (!known.has(id)) continue;
 		if (typeof value === 'object' && value !== null) {
 			const m = value as Record<string, unknown>;

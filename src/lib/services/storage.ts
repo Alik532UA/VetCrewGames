@@ -1,4 +1,5 @@
 import { browser } from '$app/env';
+import { STORAGE_PREFIX } from './storagePrefix';
 
 /**
  * Префікс усього, що проєкт кладе в браузер.
@@ -8,7 +9,7 @@ import { browser } from '$app/env';
  * кеші від кешів сусідніх проєктів на спільному origin
  * (STORAGE-NAMESPACE-v8 § Крок 5). Одне джерело замість двох, які розійдуться.
  */
-export const PREFIX = 'vetcrewgames_';
+export const PREFIX = STORAGE_PREFIX;
 
 /**
  * Фасад браузерного сховища (STORAGE-NAMESPACE-v8, Крок 1).
@@ -45,7 +46,7 @@ export interface StorageFacade {
 	remove(key: string): void;
 	/** Видаляє лише ключі з префіксом проєкту. */
 	clear(): void;
-	getJSON<T>(key: string): T | null;
+	getJSON<T>(key: string, isValid: (value: unknown) => value is T): T | null;
 	setJSON(key: string, value: unknown): boolean;
 }
 
@@ -124,15 +125,19 @@ function createFacade(name: 'localStorage' | 'sessionStorage'): StorageFacade {
 			}
 		},
 
-		getJSON<T>(key: string): T | null {
+		getJSON<T>(key: string, isValid: (value: unknown) => value is T): T | null {
 			const raw = facade.get(key);
 			if (raw === null) return null;
+
+			let value: unknown;
 			try {
-				return JSON.parse(raw) as T;
+				value = JSON.parse(raw);
 			} catch (error) {
 				warn(`не вдалося розібрати «${key}» із ${name}`, error);
 				return null;
 			}
+
+			return isValid(value) ? value : null;
 		},
 
 		setJSON(key, value) {

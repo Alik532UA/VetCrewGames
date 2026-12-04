@@ -31,6 +31,9 @@ export type ActiveQuestion = GameQuestion & {
 /** Ключ сховища: питання, які вже показувалися в попередніх сесіях. */
 const SHOWN_KEY = 'shown_myths';
 
+const isStringArray = (value: unknown): value is string[] =>
+	Array.isArray(value) && value.every((item) => typeof item === 'string');
+
 export class MythGameController {
 	readonly totalRounds: number;
 
@@ -108,7 +111,8 @@ export class MythGameController {
 	 * читає й далі: там пам'ять про показане і є та річ, яка не дає повторів.
 	 */
 	start(): void {
-		this.#usedEver = this.#seed === undefined ? (storage.getJSON<string[]>(SHOWN_KEY) ?? []) : [];
+		this.#usedEver =
+			this.#seed === undefined ? (storage.getJSON(SHOWN_KEY, isStringArray) ?? []) : [];
 		this.#next();
 	}
 

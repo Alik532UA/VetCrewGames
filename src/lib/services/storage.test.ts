@@ -34,20 +34,24 @@ const quotaExceeded = () => {
 	throw new DOMException('quota', 'QuotaExceededError');
 };
 
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+	typeof value === 'object' && value !== null && !Array.isArray(value);
+
 describe('storage', () => {
 	beforeEach(() => {
 		vi.resetModules();
+		vi.stubEnv('VITE_ENV', 'prod');
 	});
 
 	it('усі ключі отримують префікс проєкту', async () => {
 		const mock = makeStorage();
 		vi.stubGlobal('localStorage', mock);
-		const { storage } = await import('./storage');
+		const { PREFIX, storage } = await import('./storage');
 
 		expect(storage.set('theme', 'dark')).toBe(true);
 
 		expect(mock.getItem('theme'), 'ключ без префікса не має існувати').toBeNull();
-		expect(mock.key(0)).toBe('vetcrewgames_theme');
+		expect(mock.key(0)).toBe(`${PREFIX}theme`);
 		expect(storage.get('theme')).toBe('dark');
 	});
 
@@ -63,6 +67,18 @@ describe('storage', () => {
 
 		expect(mock.getItem('cv-svelte_theme'), 'дані сусіднього застосунку знищено').toBe('light');
 		expect(storage.get('theme')).toBeNull();
+	});
+
+	it('розділяє development сховище від production', async () => {
+		vi.stubEnv('VITE_ENV', 'dev');
+		const mock = makeStorage();
+		vi.stubGlobal('localStorage', mock);
+		const { PREFIX, storage } = await import('./storage');
+
+		storage.set('theme', 'dark');
+
+		expect(PREFIX).toBe('vetcrewgames-dev_');
+		expect(mock.key(0)).toBe('vetcrewgames-dev_theme');
 	});
 
 	it('переповнена квота не валить застосунок, а повертає false', async () => {
@@ -102,24 +118,34 @@ describe('storage', () => {
 
 		storage.set('cfg', '{зламано');
 
-		expect(storage.getJSON('cfg')).toBeNull();
+		expect(storage.getJSON('cfg', isRecord)).toBeNull();
+	});
+
+	it('відхиляє JSON, який не відповідає caller type guard', async () => {
+		vi.stubGlobal('localStorage', makeStorage());
+		const { storage } = await import('./storage');
+
+		storage.set('cfg', '[]');
+
+		expect(storage.getJSON('cfg', isRecord)).toBeNull();
 	});
 
 	it('sessionStore ізольований тим самим префіксом', async () => {
 		const mock = makeStorage();
 		vi.stubGlobal('sessionStorage', mock);
-		const { sessionStore } = await import('./storage');
+		const { PREFIX, sessionStore } = await import('./storage');
 
 		sessionStore.setJSON('logs', [{ level: 'info' }]);
 
-		expect(mock.key(0)).toBe('vetcrewgames_logs');
-		expect(sessionStore.getJSON('logs')).toEqual([{ level: 'info' }]);
+		expect(mock.key(0)).toBe(`${PREFIX}logs`);
+		expect(sessionStore.getJSON('logs', Array.isArray)).toEqual([{ level: 'info' }]);
 	});
 });
 
 describe('storage без браузера (SSR і prerender)', () => {
 	beforeEach(() => {
 		vi.resetModules();
+		vi.stubEnv('VITE_ENV', 'prod');
 		vi.doMock('$app/env', () => ({ browser: false, dev: true }));
 	});
 

@@ -1,4 +1,5 @@
 import { planOfflineRoutes } from './offlineRoutes';
+import { STORAGE_PREFIX } from '#lib/services/storagePrefix.ts';
 
 /**
  * ОФЛАЙН І ОНОВЛЕННЯ — логіка service worker, винесена з `src/service-worker.ts`, щоб її
@@ -29,7 +30,7 @@ import { planOfflineRoutes } from './offlineRoutes';
  */
 
 /** Префікс кешів воркера — у межах `PREFIX` сховища (`vetcrewgames_`), звіряє тест. */
-export const CACHE_PREFIX = 'vetcrewgames_sw_';
+export const CACHE_PREFIX = `${STORAGE_PREFIX}sw_`;
 
 export const cacheName = (version: string) => `${CACHE_PREFIX}${version}`;
 

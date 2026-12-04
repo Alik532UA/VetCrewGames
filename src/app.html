@@ -82,13 +82,20 @@
 			збірці, не в dev.
 		-->
 		<script>
-			// SYNC: ключ 'vetcrewgames_theme' — це PREFIX із src/lib/services/storage.ts,
-			// а міграція 'light' → 'light-green' і вибір за prefers-color-scheme
+			// SYNC: префікс із метаданих layout; міграція 'light' → 'light-green'
+			// і вибір за prefers-color-scheme
 			// продубльовані в конструкторі Settings (src/lib/services/settings.svelte.ts).
 			// Скрипт першого кадру не може імпортувати нічого, тож логіка неминуче
 			// існує у двох місцях; правляться вони РАЗОМ (UI-UX-v8 § 1.1).
+			const prefixMeta = document.querySelector('meta[name="storage-prefix"]');
+			const hostname = window.location?.hostname;
+			const isLocal =
+				hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
+			const PREFIX =
+				prefixMeta?.getAttribute('content') ??
+				(isLocal ? 'vetcrewgames-dev_' : 'vetcrewgames_');
 			try {
-				let theme = localStorage.getItem('vetcrewgames_theme');
+				let theme = localStorage.getItem(PREFIX + 'theme');
 				if (theme === 'light') theme = 'light-green';
 				if (!theme) {
 					theme = window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -110,7 +117,7 @@
 			// місцях; розійдуться вони мовчки — як стрибок вигляду смуги після
 			// гідрації (SCROLLBAR-v8 § 8.2). Звіряє їх `src/scrollbar.test.ts`.
 			try {
-				const mode = localStorage.getItem('vetcrewgames_scrollbarMode') || 'custom';
+				const mode = localStorage.getItem(PREFIX + 'scrollbarMode') || 'custom';
 				const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 				if (fine && mode === 'custom') {
 					document.documentElement.classList.add('has-custom-scrollbar');
@@ -143,7 +150,7 @@
 				window.addEventListener('appinstalled', function () {
 					window.__vetcrewgamesInstallPrompt = null;
 					try {
-						localStorage.setItem('vetcrewgames_installed', 'true');
+						localStorage.setItem(PREFIX + 'installed', 'true');
 					} catch (e) {}
 				});
 			} catch (e) {}

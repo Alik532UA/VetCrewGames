@@ -64,8 +64,10 @@ const RESOLVERS: Record<string, () => string> = {
 
 	/** Префікс сховища. Origin спільний із шістьма застосунками — ціна помилки чужі дані. */
 	'storage-prefix'() {
-		const prefix = read('src/lib/services/storage.ts').match(/const PREFIX = '([^']+)'/)?.[1];
-		expect(prefix, 'у storage.ts не знайдено PREFIX — джерело перейменували').toBeTruthy();
+		const prefix = read('src/lib/services/storagePrefix.ts').match(
+			/export const PROJECT_PREFIX = '([^']+)'/
+		)?.[1];
+		expect(prefix, 'у storagePrefix.ts не знайдено PROJECT_PREFIX — джерело перейменували').toBeTruthy();
 		return prefix as string;
 	},
 

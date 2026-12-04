@@ -61,7 +61,7 @@ class PlayerData {
 	onChange: (() => void) | null = null;
 
 	constructor() {
-		const records = storage.getJSON<Record<string, GameRecord>>('records');
+		const records = storage.getJSON('records', isRecord);
 		if (records) this.records = sane(records);
 	}
 
@@ -198,12 +198,17 @@ class PlayerData {
 }
 
 /** Запис у сховищі міг побитися: числом вважається лише невід'ємне число. */
-function sane(raw: Record<string, GameRecord>): Record<string, GameRecord> {
+function sane(raw: Record<string, unknown>): Record<string, GameRecord> {
 	const clean: Record<string, GameRecord> = {};
 	for (const [id, record] of Object.entries(raw)) {
-		clean[id] = { best: count(record?.best), plays: count(record?.plays) };
+		const fields = isRecord(record) ? record : {};
+		clean[id] = { best: count(fields.best), plays: count(fields.plays) };
 	}
 	return clean;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+	return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 function count(value: unknown): number {

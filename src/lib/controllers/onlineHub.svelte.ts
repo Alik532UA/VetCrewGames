@@ -134,7 +134,7 @@ export class OnlineHubState {
 			online: () => probe.online(),
 			diagnose: (error) => diagnose(error, probe)
 		});
-		const games = rememberedGames(storage.getJSON<unknown>(SEARCH_GAMES_KEY));
+		const games = rememberedGames(storage.getJSON(SEARCH_GAMES_KEY, Array.isArray));
 		if (games) this.search.games = games;
 	}
 
