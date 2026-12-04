@@ -13,7 +13,8 @@ import { entryRefusal, newcomerRole } from '#lib/utils/roomEntry.ts';
 import { diagnose, logFailure, type ProblemProbe } from './diagnose';
 import { playersOf } from '#lib/utils/roster.ts';
 import { attachRoomPolicies } from './roomPolicies.svelte';
-import { hostBack, hostClose, hostLeave, hostRematch, hostStart } from './roomHost';
+import { hostClose, hostRematch, hostStart } from './roomHost';
+import { hostBack, hostLeave } from './roomNavigation';
 import { ReloadAdvice } from './reloadAdvice.svelte';
 
 export type { RoomGame, RoomMatch, RoomPlace } from './roomGame';
