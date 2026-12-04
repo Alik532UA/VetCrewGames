@@ -279,6 +279,26 @@ describe('встановлення', () => {
 		);
 	});
 
+	it('кешує стартову сторінку для мов із трилітерним кодом і повертає на неї офлайн', async () => {
+		const localizedHome = `${BASE}/pon/`;
+		const { worker, caches, net, respond } = setup(
+			{ ...routes, [localizedHome]: html('<p>Pohnpei</p>') },
+			{ prerendered: [`${BASE}/`, `${BASE}/en/`, localizedHome] }
+		);
+		await worker.install();
+		expect(await current(caches).match(localizedHome)).toBeDefined();
+
+		net.offline = true;
+		const response = await respond(
+			'fresh',
+			request(`${BASE}/pon/game-family/`, { mode: 'navigate' })
+		);
+		expect([response.status, response.headers.get('location')]).toEqual([
+			302,
+			`${ORIGIN}${localizedHome}`
+		]);
+	});
+
 	it('прекешує інші пререндерені маршрути і не зриває встановлення через окремий збій', async () => {
 		const gameAsset = `${BASE}/_app/immutable/chunks/game.C.js`;
 		const { worker, caches } = setup({

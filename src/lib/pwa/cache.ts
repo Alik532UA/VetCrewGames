@@ -83,14 +83,15 @@ export function createWorker(release: Release, env: WorkerEnv) {
 	const name = cacheName(release.version);
 	const build = new Set(release.build);
 	const files = new Set(release.files);
+	const languageHome = new RegExp(`^${root}/[a-z]{2,3}(?:-[a-z]{2})?/$`);
 	/** Стартові сторінки: корінь і домівка кожної мови (`/en/`, `/de/`…). */
 	const starts = [
 		`${root}/`,
-		...release.prerendered.filter((path) => new RegExp(`^${root}/[a-z]{2}/$`).test(path))
+		...release.prerendered.filter((path) => languageHome.test(path))
 	];
 	const langRoots = new Set(
 		release.prerendered
-			.filter((path) => new RegExp(`^${root}/[a-z]{2,3}(?:-[a-z]{2})?/$`).test(path))
+			.filter((path) => languageHome.test(path))
 			.map((path) => path.slice(root.length + 1, -1))
 	);
 	const isOfflineGameRoute = (path: string) => {
