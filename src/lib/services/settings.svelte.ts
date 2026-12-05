@@ -4,7 +4,7 @@ import { storage } from '#lib/services/storage.ts';
 import type { TranslationKey } from '#lib/i18n/translations/uk.ts';
 import { LANGUAGES, type Language, textDirection } from '#lib/i18n/routing.ts';
 
-import { THEMES, type Theme } from '#lib/config/themes.ts';
+import { DARK_SCHEME_THEMES, THEMES, systemTheme, type Theme } from '#lib/config/themes.ts';
 
 // Тип і перелік тем живуть у конфігу: там же, де пункти меню, — див. themes.ts.
 export type { Theme };
@@ -23,8 +23,6 @@ export type ScrollbarMode = 'standard' | 'custom';
 const LOCALES: readonly Locale[] = LANGUAGES;
 const FONTS: readonly Font[] = ['shantell-sans', 'e-ukraine'];
 const SCROLLBAR_MODES: readonly ScrollbarMode[] = ['standard', 'custom'];
-
-const DARK_SCHEME_THEMES: readonly Theme[] = ['dark', 'orange-purple'];
 
 const isTheme = (value: string | null): value is Theme => THEMES.includes(value as Theme);
 const isLocale = (value: string | null): value is Locale => LOCALES.includes(value as Locale);
@@ -58,9 +56,8 @@ class Settings {
 	locale = $state<Locale>('uk');
 	font = $state<Font>('shantell-sans');
 	/*
-	 * SYNC: значення за замовчуванням і ключ сховища продубльовані в інлайн-скрипті
-	 * `src/app.html`. Розходження видно як зміну вигляду смуги під час гідрації —
-	 * тобто рівно те мигання, заради якого той скрипт і існує (SCROLLBAR-v8 § 2.2).
+	 * SYNC: значення за замовчуванням є також в інлайн-скрипті; повний ключ
+	 * передається через metadata `scrollbar-first-frame` (SCROLLBAR-v8 § 2.2).
 	 */
 	scrollbarMode = $state<ScrollbarMode>('custom');
 	/**
@@ -107,10 +104,8 @@ class Settings {
 	constructor() {
 		if (!browser) return;
 
-		// SYNC: та сама міграція 'light' → 'light-green' і той самий вибір за
-		// `prefers-color-scheme` продубльовані в інлайн-скрипті `src/app.html`.
-		// Інакше ніяк: скрипт першого кадру не може імпортувати цей модуль. Обидва
-		// місця правляться разом (UI-UX-v8 § 1.1).
+		// SYNC: міграція 'light' → 'light-green' і відповідність системної теми
+		// також передані скрипту першого кадру через metadata `theme-first-frame`.
 		const savedTheme = storage.get('theme');
 		if (savedTheme === 'light' || isTheme(savedTheme)) {
 			this.theme = savedTheme === 'light' ? 'light-green' : savedTheme;
@@ -168,7 +163,7 @@ class Settings {
 	}
 
 	#systemTheme(): Theme {
-		return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light-green';
+		return systemTheme(window.matchMedia('(prefers-color-scheme: dark)').matches);
 	}
 
 	/**

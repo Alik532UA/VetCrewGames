@@ -171,6 +171,12 @@ CI викладає **правила, потім сайт** (`rules_deploy` → 
 
 Реєстр префіксів браузерного сховища (`localStorage` / `sessionStorage`) на спільному origin (`alik532ua.github.io`). Жоден префікс не є початком іншого (STORAGE-NAMESPACE-v10).
 
+Застосунок читає й записує Web Storage через фасад `src/lib/services/storage.ts`.
+Єдиний inline виняток — `app.html`: ключі теми та смуги прокрутки приходять
+повністю через `theme-first-frame` і `scrollbar-first-frame` metadata; скрипт
+не складає ключі з префікса. Ознака встановлення (`installed`) записується
+через фасад після події `appinstalled`.
+
 | Проєкт               | Префікс (prod)      | Префікс (dev)           | Призначення                      |
 | -------------------- | ------------------- | ----------------------- | -------------------------------- |
 | adoptananimal        | `adoptananimal_`    | `adoptananimal-dev_`    | Притулок для тварин              |

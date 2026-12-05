@@ -82,47 +82,40 @@
 			збірці, не в dev.
 		-->
 		<script>
-			// SYNC: префікс із метаданих layout; міграція 'light' → 'light-green'
-			// і вибір за prefers-color-scheme
-			// продубльовані в конструкторі Settings (src/lib/services/settings.svelte.ts).
-			// Скрипт першого кадру не може імпортувати нічого, тож логіка неминуче
-			// існує у двох місцях; правляться вони РАЗОМ (UI-UX-v8 § 1.1).
-			const prefixMeta = document.querySelector('meta[name="storage-prefix"]');
-			const hostname = window.location?.hostname;
-			const isLocal =
-				hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]';
-			const PREFIX =
-				prefixMeta?.getAttribute('content') ??
-				(isLocal ? 'vetcrewgames-dev_' : 'vetcrewgames_');
 			try {
-				let theme = localStorage.getItem(PREFIX + 'theme');
-				if (theme === 'light') theme = 'light-green';
-				if (!theme) {
-					theme = window.matchMedia('(prefers-color-scheme: dark)').matches
-						? 'dark'
-						: 'light-green';
+				const metadata = document.querySelector('meta[name="theme-first-frame"]');
+				const config = metadata ? JSON.parse(metadata.getAttribute('content')) : null;
+				if (config) {
+					const savedTheme = localStorage.getItem(config.key);
+					let theme = Object.prototype.hasOwnProperty.call(config.aliases, savedTheme)
+						? config.aliases[savedTheme]
+						: savedTheme;
+					if (!Object.prototype.hasOwnProperty.call(config.scheme, theme)) {
+						theme =
+							config.system[
+								window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'other'
+							];
+					}
+					if (Object.prototype.hasOwnProperty.call(config.scheme, theme)) {
+						document.documentElement.setAttribute('data-theme', theme);
+						const meta = document.querySelector('meta[name="color-scheme"]');
+						if (meta) meta.setAttribute('content', config.scheme[theme]);
+					}
 				}
-				document.documentElement.setAttribute('data-theme', theme);
-				let meta = document.querySelector('meta[name="color-scheme"]');
-				const isDark = theme === 'dark' || theme === 'orange-purple';
-				// `only light`, а не `light dark`: мета-тег мусить збігатися зі
-				// звуженням у `styles/global.css`, інакше сторінка оголошує себе
-				// світлою-без-темної й Android Chrome перемальовує її своєю Auto
-				// Dark Theme (UI-UX-v9 `UIUX-ONLY-LIGHT`).
-				if (meta) meta.setAttribute('content', isDark ? 'dark' : 'only light');
-			} catch (e) {}
-			// SYNC: умови мусять збігатися з `controllers/scrollbar.svelte.ts` і
-			// значенням за замовчуванням у `services/settings.svelte.ts`. Скрипт
-			// першого кадру не може імпортувати їх, тож логіка неминуче існує у двох
-			// місцях; розійдуться вони мовчки — як стрибок вигляду смуги після
-			// гідрації (SCROLLBAR-v8 § 8.2). Звіряє їх `src/scrollbar.test.ts`.
+			} catch (e) {
+				// log-exempt: storage access runs before application logging is initialized.
+			}
 			try {
-				const mode = localStorage.getItem(PREFIX + 'scrollbarMode') || 'custom';
+				const metadata = document.querySelector('meta[name="scrollbar-first-frame"]');
+				const key = metadata?.getAttribute('content');
+				const mode = (key && localStorage.getItem(key)) || 'custom';
 				const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 				if (fine && mode === 'custom') {
 					document.documentElement.classList.add('has-custom-scrollbar');
 				}
-			} catch (e) {}
+			} catch (e) {
+				// log-exempt: storage access runs before application logging is initialized.
+			}
 			// SYNC: та сама умова, що `buttonAction` → 'hidden' (services/fullscreen.svelte.ts).
 			// Кнопки немає лише у ВСТАНОВЛЕНОМУ застосунку, який повного екрана не вміє
 			// (iPhone з початкового екрана): запропонувати там більше нічого. На iPhone у
@@ -149,9 +142,6 @@
 				});
 				window.addEventListener('appinstalled', function () {
 					window.__vetcrewgamesInstallPrompt = null;
-					try {
-						localStorage.setItem(PREFIX + 'installed', 'true');
-					} catch (e) {}
 				});
 			} catch (e) {}
 		</script>

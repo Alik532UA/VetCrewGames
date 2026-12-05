@@ -15,6 +15,8 @@
 	import { onMount } from 'svelte';
 	import { asset } from '$app/paths';
 	import { STORAGE_PREFIX } from '#lib/services/storagePrefix.ts';
+	import { storage } from '#lib/services/storage.ts';
+	import { themeFirstFrame } from '#lib/config/themes.ts';
 	import { ogLocale } from '#lib/i18n/languages.ts';
 	import { page, updated } from '$app/state';
 	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
@@ -288,6 +290,8 @@
 		// веде цей компонент: init() повертає cleanup, який іде в загальний
 		// return нижче (SVELTE-CORE-v8 § 2.6).
 		const stopThemeSync = settings.init();
+		const onAppInstalled = () => storage.set('installed', 'true');
+		window.addEventListener('appinstalled', onAppInstalled);
 
 		/*
 		 * Пріоритет вибору мови: СЕГМЕНТ АДРЕСИ → `?lang=` → збережений вибір →
@@ -347,13 +351,15 @@
 			stopClicks();
 			window.removeEventListener('unhandledrejection', onRejection);
 			window.removeEventListener('error', onError);
+			window.removeEventListener('appinstalled', onAppInstalled);
 		};
 	});
 </script>
 
 <svelte:head>
 	<link rel="icon" href={asset('favicon.svg')} />
-	<meta name="storage-prefix" content={STORAGE_PREFIX} />
+	<meta name="theme-first-frame" content={themeFirstFrame(STORAGE_PREFIX)} />
+	<meta name="scrollbar-first-frame" content={`${STORAGE_PREFIX}scrollbarMode`} />
 	<title>{pageTitle}</title>
 	<meta name="description" content={seoDescription} />
 

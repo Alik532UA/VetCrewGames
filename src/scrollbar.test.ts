@@ -32,8 +32,10 @@ describe('смуга прокрутки', () => {
 		expect(html.includes(media), `${APP_HTML}: немає медіазапиту ${media}`).toBe(true);
 		expect(controller.includes(media), `${CONTROLLER}: немає медіазапиту ${media}`).toBe(true);
 
-		// Ключ сховища й значення за замовчуванням — теж пара, що мусить збігатися.
-		expect(html).toContain("PREFIX + 'scrollbarMode'");
+		// Повний ключ передає layout; inline script не будує його з префікса.
+		expect(html).toContain('meta[name="scrollbar-first-frame"]');
+		expect(html).toContain('localStorage.getItem(key)');
+		expect(html).not.toContain("PREFIX + 'scrollbarMode'");
 		expect(html).toMatch(/\|\|\s*'custom'/);
 		expect(settings).toMatch(/scrollbarMode = \$state<ScrollbarMode>\('custom'\)/);
 	});

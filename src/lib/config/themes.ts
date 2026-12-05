@@ -41,3 +41,34 @@ export type Theme = (typeof THEME_OPTIONS)[number]['id'];
 
 /** Усі теми сайту — рівно ті, що є в переліку. */
 export const THEMES: readonly Theme[] = THEME_OPTIONS.map((option) => option.id);
+
+/** Мапа теми на CSS-схему використовується і контролером, і першим кадром. */
+export const SCHEME = {
+	dark: 'dark',
+	'light-green': 'only light',
+	winter: 'only light',
+	'orange-purple': 'dark'
+} as const satisfies Record<Theme, 'dark' | 'only light'>;
+
+export const DARK_SCHEME_THEMES: readonly Theme[] = THEMES.filter(
+	(theme) => SCHEME[theme] === 'dark'
+);
+
+const SYSTEM_THEMES = { dark: 'dark', other: 'light-green' } as const satisfies Record<
+	'dark' | 'other',
+	Theme
+>;
+const THEME_ALIASES = { light: 'light-green' } as const satisfies Record<string, Theme>;
+
+export function systemTheme(isDark: boolean): Theme {
+	return isDark ? SYSTEM_THEMES.dark : SYSTEM_THEMES.other;
+}
+
+export function themeFirstFrame(storagePrefix: string): string {
+	return JSON.stringify({
+		key: `${storagePrefix}theme`,
+		scheme: SCHEME,
+		system: SYSTEM_THEMES,
+		aliases: THEME_ALIASES
+	});
+}

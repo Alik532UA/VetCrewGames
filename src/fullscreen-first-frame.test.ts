@@ -156,4 +156,11 @@ describe('подія «можна встановити» — на першому
 		expect(firstFrame).toContain('window.__vetcrewgamesInstallPrompt = event');
 		expect(module).toContain('__vetcrewgamesInstallPrompt');
 	});
+
+	it('ознака встановлення записується через storage-фасад', () => {
+		const layout = readFileSync('src/routes/+layout.svelte', 'utf8');
+		expect(firstFrame).not.toContain('localStorage.setItem');
+		expect(layout).toContain("storage.set('installed', 'true')");
+		expect(layout).toContain("window.addEventListener('appinstalled', onAppInstalled)");
+	});
 });
