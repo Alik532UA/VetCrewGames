@@ -8,6 +8,8 @@ import { MOVE_SEQ_MAX } from '#lib/net/roomShape.ts';
 import { MAX_ROOM_SEED } from '#lib/utils/quizDeck.ts';
 import { MEMORY_PAIRS, ROOM_COLS_MAX, ROOM_PAIRS_MIN } from '#lib/config/memory-game.ts';
 import { GAME_ID } from '#lib/config/menu-games.ts';
+import { ONLINE_GAMES } from '#lib/config/quizOnline.ts';
+import { isOnlineGame } from '#lib/utils/crossGame.ts';
 
 /**
  * Інваріанти роботи з хмарною базою за CLOUD-DATABASE-v8 § 14.
@@ -583,6 +585,27 @@ describe('хмарна база', () => {
 		const list = /\$gameId\.matches\(\/\^\(([a-z|-]+)\)\$\/\)/.exec(rules)?.[1];
 		expect(list, 'переліку ігор у правилах не знайдено').toBeDefined();
 		expect(list?.split('|').sort()).toEqual(Object.values(GAME_ID).sort());
+	});
+
+	it('міні-ігри вікторини та seek у правилах збігаються з кодом', () => {
+		const rules = readFileSync('database.rules.json', 'utf8');
+		const matches = [...rules.matchAll(/game_\(([a-z|-]+)\)/g)].map((m) => m[1]);
+		expect(matches.length, 'переліків game_(...) у правилах не знайдено').toBe(2);
+		const expectedQuiz = ONLINE_GAMES.map((g) => g.id).sort();
+		for (const group of matches) {
+			expect(group.split('|').sort()).toEqual(expectedQuiz);
+		}
+		const seekGamesBlock = /"seek":[\s\S]*?"games":\s*\{([\s\S]*?)\n\s*\}/.exec(rules)?.[1];
+		expect(seekGamesBlock, 'гілку seek/games у правилах не знайдено').toBeDefined();
+		const seekKeys = [
+			...(seekGamesBlock ?? '').matchAll(
+				/"([a-z]+)":\s*\{\s*"\.validate":\s*"newData\.isNumber\(\)"/g
+			)
+		].map((m) => m[1]);
+		expect(seekKeys.length).toBeGreaterThan(0);
+		for (const key of seekKeys) {
+			expect(isOnlineGame(key), `невідома гра в seek/games: ${key}`).toBe(true);
+		}
 	});
 
 	it('версія правил гри піднята разом зі формою ходу (§ 8.4)', () => {
