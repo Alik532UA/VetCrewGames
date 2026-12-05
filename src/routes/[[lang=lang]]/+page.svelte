@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { asset } from '$app/paths';
-	import { CodeXml, Gamepad2 } from '@lucide/svelte';
-	import UserRoundGroupIcon from '#lib/components/ui/UserRoundGroupIcon.svelte';
+	import { CodeXml, Gamepad2, UserRoundGroup } from '@lucide/svelte';
 	import DynamicIcon from '#lib/components/ui/DynamicIcon.svelte';
 	import { t, formatFont } from '#lib/i18n/index.ts';
 	import { page } from '$app/state';
@@ -103,7 +102,7 @@
 			class="menu-btn menu-btn--game menu-tile anim-stagger-2"
 			data-testid="menu-online-link"
 		>
-			<UserRoundGroupIcon class="menu-tile__icon" />
+			<UserRoundGroup class="menu-tile__icon" />
 			<span>{@html formatFont(t('menu.playOnline'))}</span>
 		</a>
 
