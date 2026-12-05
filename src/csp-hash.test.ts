@@ -82,7 +82,7 @@ describe('CSP: хеш інлайн-скрипта збігається з тим
 			missing,
 			`браузер вимагає ${missing.join(', ')}, а в script-src лежить ${cspHashes.join(', ')}. ` +
 				'Якщо різниця лише в переносах рядків — хеш обчислено над CRLF; ' +
-				'у svelte.config.js перед хешуванням треба .replace(/\\r\\n/g, "\\n").'
+				'у vite.config.ts перед хешуванням треба .replace(/\\r\\n/g, "\\n").'
 		).toEqual([]);
 	});
 

@@ -27,7 +27,7 @@
  *
  * Свої, окремі від `check:rules` (`firebase.json`: 9010/9109): інакше dev-емулятор, що
  * працює, валив би гейт відмовою «порт зайнятий», а гейт — dev. Збіг цих чисел із
- * `firebase.dev.json` і з CSP у `svelte.config.js` тримає `src/dev-emulator.test.ts`.
+ * `firebase.dev.json` і з CSP у `vite.config.ts` тримає `src/dev-emulator.test.ts`.
  */
 export const EMULATOR: boolean = import.meta.env.DEV && import.meta.env.MODE !== 'live';
 

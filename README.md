@@ -49,7 +49,7 @@
 
 ## Технології
 
-- SvelteKit 2 + Svelte 5 (Runes), TypeScript
+- SvelteKit 3 + Svelte 5 (Runes), TypeScript
 - Vanilla CSS, теми через `data-theme`
 - Lucide Icons; шість літер, яких немає в основному шрифті, — власними сабсетами в `static/fonts/`
 - Firebase Realtime Database — лише для спільної гри й акаунтів; правила доступу лежать у репозиторії й перевіряються гейтом
@@ -68,7 +68,7 @@ npm run dev
 npm run check        # svelte-check: 0 помилок і 0 попереджень
 npm run lint         # eslint
 npm test             # Vitest
-npm run check:i18n   # паритет ключів у чотирьох мовах
+npm run check:i18n   # паритет ключів у всіх 42 мовах
 npm run build        # збірка
 npm run check:build  # інваріанти ЗІБРАНОГО build/ — запускати після build
 npm run check:rules  # правила доступу до бази над емулятором (потрібна Java)
