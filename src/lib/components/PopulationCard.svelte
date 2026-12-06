@@ -108,7 +108,7 @@
 		gap: var(--space-xs);
 		padding: var(--space-sm);
 		background-color: var(--color-bg-card);
-		border-radius: calc(var(--radius-md) - var(--slot-border, 2px));
+		border-radius: calc(var(--radius-md) - 2px);
 		cursor: grab;
 		user-select: none;
 		position: relative;
