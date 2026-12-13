@@ -44,7 +44,7 @@
      * Руками не правити: `npm run rules:stamp`.
      */
     "__rulesVersion": {
-      "$v": { ".read": "auth != null && $v === '852e654a437a'" }
+      "$v": { ".read": "auth != null && $v === 'e187134ea142'" }
     },
 
     "rooms": {
@@ -81,7 +81,7 @@
           // дорога давала «зомбі»-коди без `info`, яких не бачить навіть прибиральник, —
           // тобто вичерпати всі публічні коди можна було за хвилину. Знести кімнату
           // господар і далі може цілком (правило вище), а не по частинах.
-          ".write": "auth != null && (data.exists() ? data.child('hostUid').val() === auth.uid && newData.exists() : (newData.child('hostUid').val() === auth.uid && $code.matches(/^[0-9]{2,5}$/) && !data.parent().child('members').exists() && !data.parent().child('moves').exists()))",
+          ".write": "auth != null && (data.exists() ? data.child('hostUid').val() === auth.uid && newData.exists() : (newData.child('hostUid').val() === auth.uid && $code.matches(/^[0-9]{2,8}$/) && !data.parent().child('members').exists() && !data.parent().child('moves').exists()))",
           // Склад партії можна прибрати лише разом із журналом — див. `roster` нижче.
           // Створена кімната — з `createdAt` (аудит 2026-09-25): кімнату без позначки
           // часу доти не датував і не зносив ніхто, тож коди, забиті такими, лишалися
@@ -314,7 +314,7 @@
             // Писати себе — лише в НАЯВНУ кімнату: доти рядок складу лягав і під код, де
             // кімнати ще немає, і потім «гравець» уже сидів у кожній новій кімнаті з цим
             // кодом (аудит 2026-09-24). Піти можна завжди.
-            ".write": "auth != null && (($uid === auth.uid && (!newData.exists() || (root.child('rooms').child($code).child('info').exists() && $code.matches(/^[0-9]{2,5}$/)))) || (!newData.exists() && root.child('rooms').child($code).child('info/hostUid').val() === auth.uid))",
+            ".write": "auth != null && (($uid === auth.uid && (!newData.exists() || (root.child('rooms').child($code).child('info').exists() && $code.matches(/^[0-9]{2,8}$/)))) || (!newData.exists() && root.child('rooms').child($code).child('info/hostUid').val() === auth.uid))",
             ".validate": "newData.hasChildren(['name', 'role', 'order'])",
             "role": {
               ".validate": "newData.val() === 'player' || newData.val() === 'spectator'"
@@ -971,7 +971,7 @@
           // Ключ — код кімнати тієї самої форми, що в `rooms` (аудит 2026-09-26): доти
           // свій індекс можна було набити будь-якими ключами, а збирач своїх кімнат
           // читає кожен із них окремим запитом.
-          ".validate": "newData.hasChildren(['at']) && $code.matches(/^[0-9]{2,5}$/)",
+          ".validate": "newData.hasChildren(['at']) && $code.matches(/^[0-9]{2,8}$/)",
           "at": { ".validate": "newData.isNumber() && newData.val() <= now && newData.val() > now - 5000" },
           "$other": { ".validate": false }
         }
@@ -1242,7 +1242,7 @@
           // Лише УЧАСНИК: доти присутність лягала під будь-який код, і вічний
           // «присутній» без `onDisconnect` тримав кімнату, у якій його немає (аудит
           // 2026-09-24). Прибрати себе можна завжди.
-          ".write": "auth != null && $uid === auth.uid && (!newData.exists() || (root.child('rooms').child($code).child('members').child(auth.uid).exists() && $code.matches(/^[0-9]{2,5}$/)))",
+          ".write": "auth != null && $uid === auth.uid && (!newData.exists() || (root.child('rooms').child($code).child('members').child(auth.uid).exists() && $code.matches(/^[0-9]{2,8}$/)))",
           // Форма перевіряється так само, як усюди. Доти тут не було нічого:
           // свій вузол присутності можна було набити чим завгодно й будь-якого
           // розміру — власник лишався власником, а межі не було.

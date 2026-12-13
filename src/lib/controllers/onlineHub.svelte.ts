@@ -62,9 +62,9 @@ const VERSIONS: Record<OnlineGame, number> = {
 	quiz: QUIZ_RULES_VERSION
 };
 
-/** Код кімнати — лише цифри, до пʼяти (та сама межа, що в полі, `room-code.test.ts`). */
+/** Код кімнати — лише цифри, до восьми (та сама межа, що в полі, `room-code.test.ts`). */
 export const CODE_MIN = 2;
-export const CODE_MAX = 5;
+export const CODE_MAX = 8;
 
 /** Три дороги хабу — і три його вікна. */
 export type HubWindowKind = 'search' | 'create' | 'join';

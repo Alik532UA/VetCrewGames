@@ -6,7 +6,7 @@ import JoinWindow from './JoinWindow.svelte';
  * ВЛАСНА ЦИФРОВА КЛАВІАТУРА ВІКНА «ПІДКЛЮЧИТИСЯ» (прохання автора 2026-09-27: «щоб на
  * компʼютері можна було мишкою ввести, а на телефоні не викликати клавіатуру системи»).
  *
- * Зворотні експерименти: у `press` не зводити код до межі — червоніє «більше пʼяти цифр
+ * Зворотні експерименти: у `press` не зводити код до межі — червоніє «більше восьми цифр
  * клавіатура не набирає»; прибрати `inputmode="none"` — «системної клавіатури немає» (і
  * `room-code.test.ts`); прибрати `type="button"` з цифр — «клавіша не подає форму».
  */
@@ -40,11 +40,11 @@ describe('клавіатура коду кімнати', () => {
 		expect(input.value).toBe('');
 	});
 
-	it('більше пʼяти цифр клавіатура не набирає: довшого коду не буває', async () => {
-		const { input } = open('1234');
-		await fireEvent.click(screen.getByTestId('online-key-5-btn'));
-		await fireEvent.click(screen.getByTestId('online-key-6-btn'));
-		expect(input.value).toBe('12345');
+	it('більше восьми цифр клавіатура не набирає: довшого коду не буває', async () => {
+		const { input } = open('1234567');
+		await fireEvent.click(screen.getByTestId('online-key-8-btn'));
+		await fireEvent.click(screen.getByTestId('online-key-9-btn'));
+		expect(input.value).toBe('12345678');
 	});
 
 	it('системної клавіатури немає, а «стерти» має назву для читалки', () => {

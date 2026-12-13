@@ -1922,6 +1922,20 @@ const CASES = [
 		run: () => write('rooms/ABCDE/info', info(stranger.uid), stranger.token)
 	},
 	{
+		name: 'кімната з кодом довшим за 8 цифр',
+		allowed: false,
+		run: () => write('rooms/123456789/info', info(stranger.uid), stranger.token)
+	},
+	{
+		name: 'кімната з 8-цифровим приватним кодом',
+		allowed: true,
+		run: async () => {
+			const created = await write('rooms/90417001/info', info(host.uid), host.token);
+			if (created !== 200) return created;
+			return write('rooms/90417001', null, host.token);
+		}
+	},
+	{
 		name: 'ключ налаштувань, якого ігри не знають',
 		allowed: false,
 		run: () => write(`rooms/${CODE}/info/config/evil`, 1, host.token)
