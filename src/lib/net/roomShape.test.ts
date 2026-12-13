@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { infoFromDb, rosterFromRecord, rosterToRecord, snapshotFromDb } from './roomShape';
+import {
+	createSnapshotReader,
+	infoFromDb,
+	rosterFromRecord,
+	rosterToRecord,
+	snapshotFromDb
+} from './roomShape';
 import type { RoomInfo } from './roomTypes';
 
 /**
@@ -103,5 +109,17 @@ describe('знімок кімнати', () => {
 			} as never
 		});
 		expect(junk?.info.config).toEqual({});
+	});
+
+	it('createSnapshotReader кешує розібраний масив ходів, коли вузол moves не змінився', () => {
+		const read = createSnapshotReader();
+		const moves = {
+			'000001': { seq: 1, by: 'uid-a', type: 'flip' as const }
+		};
+		const first = read({ info, moves });
+		const second = read({ info: { ...info, status: 'over' }, moves });
+
+		expect(first?.moves).toBe(second?.moves);
+		expect(read(null)).toBeNull();
 	});
 });

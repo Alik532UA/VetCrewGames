@@ -89,6 +89,33 @@ export function snapshotFromDb(
 }
 
 /**
+ * Читач знімка з кешуванням розібраного журналу ходів: коли оновився лише `info`
+ * чи `members`, а вузол `moves` не змінився, масив ходів не перебирається й не
+ * сортується повторно.
+ */
+export function createSnapshotReader(): (value: unknown) => RoomSnapshot | null {
+	let prevMovesRaw: Record<string, Move> | undefined;
+	let prevMovesParsed: Move[] = [];
+	return (val) => {
+		const raw = (typeof val === 'object' && val !== null
+			? val
+			: null) as Parameters<typeof snapshotFromDb>[0];
+		const next = snapshotFromDb(raw);
+		if (!next) {
+			prevMovesRaw = undefined;
+			prevMovesParsed = [];
+			return null;
+		}
+		if (raw?.moves && raw.moves === prevMovesRaw) next.moves = prevMovesParsed;
+		else {
+			prevMovesRaw = raw?.moves;
+			prevMovesParsed = next.moves;
+		}
+		return next;
+	};
+}
+
+/**
  * КЛЮЧ ХОДУ — номер рівно шістьма цифрами (правило `moves/$seq`).
  *
  * RTDB упорядковує рядки лексикографічно, і при однаковій довжині це те саме, що

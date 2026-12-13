@@ -3,7 +3,7 @@ import { connect, serverNow, serverTime } from './firebase';
 import { logService } from '#lib/services/logService.svelte.ts';
 import { forgetOwnRoom, pruneOwnRooms, rememberOwnRoom } from './ownRooms';
 import type { Member, MemberPatch, Move, RoomEntry, RoomInfo, RoomTransport } from './roomTypes';
-import { infoFromDb, membersFromDb, moveKey, rosterToRecord, snapshotFromDb } from './roomShape';
+import { createSnapshotReader, infoFromDb, membersFromDb, moveKey, rosterToRecord } from './roomShape';
 
 /**
  * Кімната в Realtime Database — та сама, що `LocalRoom`, тільки справжня.
@@ -48,28 +48,11 @@ const DIGITS = '0123456789';
  */
 const PUBLIC_CODE_LENGTH = 2;
 
-/** Доки ростити розряд публічного коду. Чотири цифри — десять тисяч кімнат. */
-const PUBLIC_CODE_MAX = 4;
+/** Доки ростити розряд публічного коду. Пʼять цифр — сто тисяч кімнат. */
+const PUBLIC_CODE_MAX = 5;
 
 /**
- * Приватна кімната — пʼять цифр, і ослаблення тут НАЗВАНЕ.
- *
- * Код приватної кімнати і є її пароль: у переліку її немає, зайти можна лише
- * знаючи код. Пʼять цифр — сто тисяч варіантів проти тридцяти трьох мільйонів у
- * попередніх пʼяти символах алфавіту, тобто в 335 разів слабше, і перебрати
- * стотисячний простір скриптом реально.
- *
- * Автор обрав це свідомо, з міркуванням «кімната живе хвилини, а не дні»: щоб
- * перебір щось дав, він мусить влучити у ВІКНО життя конкретної кімнати. Це
- * вікно тепер ширше, ніж записано в рішенні, і це названо (аудит 2026-09-26):
- * порожня кімната НЕ зникає разом із вкладкою господаря (домовленість
- * `holdRoom` прибрано 2026-09-24, бо перезавантаження вбивало кімнату), тож
- * покинута живе до шести годин тиші плюс доби прибиральника, а найдовше — дві
- * доби віку (`scripts/sweep-plan.mjs`). І в розпочату вікторину новачок
- * заходить гравцем, а не глядачем; глядачем — лише в «Знайди пару».
- *
- * Якщо колись знадобиться міцніше — рости має саме це число, і нічого більше:
- * решта коду довжини не знає.
+ * Приватна кімната — пʼять цифр (100 тисяч варіантів).
  */
 const PRIVATE_CODE_LENGTH = 5;
 
@@ -421,18 +404,11 @@ export async function roomTransport(code: string): Promise<RoomTransport> {
 		now: serverNow,
 
 		watch(onSnapshot, onGone) {
-			/*
-			 * ВІДПИСКА — ТЕ, ЩО ПОВЕРНУВ `onValue` (аудит 2026-09-26). Тут стояло
-			 * `off(room, 'value', handler)` з поверненим значенням у ролі `handler`, а
-			 * `off` знімає лише ТОЙ САМИЙ колбек, що був переданий: не знімалося
-			 * нічого, і кожна відвідана кімната тягла свій журнал до кінця вкладки.
-			 */
+			const readSnapshot = createSnapshotReader();
 			return onValue(
 				room,
 				(snapshot) => {
-					// Кімнати більше немає — сказати про це, а не лишити гостей перед
-					// дошкою, яка вже ні до чого. Форма з бази — у `roomShape.ts`.
-					const next = snapshotFromDb(snapshot.val());
+					const next = readSnapshot(snapshot.val());
 					if (next) onSnapshot(next);
 					else onGone?.('closed');
 				},
