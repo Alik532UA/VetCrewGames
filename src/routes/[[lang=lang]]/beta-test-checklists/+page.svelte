@@ -8,11 +8,11 @@
 	import { langPath, languageFromParam } from '#lib/i18n/routing.ts';
 	import { settings } from '#lib/services/settings.svelte.ts';
 	import { logService } from '#lib/services/logService.svelte.ts';
-	import { RULES_VERSION } from '#lib/net/rulesVersion.ts';
 	import { betaProgress } from '#lib/services/betaProgress.svelte.ts';
 	import { buildBetaReport } from '#lib/services/betaReport.ts';
 	import { BETA_TABS, sortedChecks, type Coverage } from '#lib/config/betaChecks.ts';
 	import BetaCheckRow from '#lib/components/beta/BetaCheckRow.svelte';
+	import BetaRulesPanel from '#lib/components/beta/BetaRulesPanel.svelte';
 
 	/**
 	 * Чеклист бета-тестування — сторінка для тих, хто згодився потикати сайт.
@@ -122,28 +122,6 @@
 	 */
 	let fallback = $state('');
 
-	/**
-	 * ЧИ ВИКЛАДЕНІ В БАЗІ ТІ САМІ ПРАВИЛА, ЩО В ЦІЙ ЗБІРЦІ.
-	 *
-	 * Рядок тут, а не в шапці й не в тості, бо це діагностика, а не стан гри: його
-	 * шукають рівно тоді, коли щось у мережевій частині поводиться незрозуміло.
-	 *
-	 * НА ВИМОГУ, а не при відкритті: читання вимагає авторизації, а вхід анонімний
-	 * — тобто автоматична перевірка заводила б обліковий запис Firebase кожному,
-	 * хто просто відкрив цю сторінку. Кнопка лишає рішення людині.
-	 */
-	let rulesState = $state<'idle' | 'checking' | 'fresh' | 'stale' | 'unknown'>('idle');
-	let rulesStamp = $state('');
-
-	async function checkRules() {
-		if (rulesState === 'checking') return;
-		rulesState = 'checking';
-		const { checkLiveRules } = await import('#lib/net/rulesLive.ts');
-		const result = await checkLiveRules();
-		rulesStamp = result.stamp;
-		rulesState = result.state;
-	}
-
 	async function copyReport() {
 		const report = buildBetaReport(betaProgress.marks, {
 			version: betaProgress.version,
@@ -185,7 +163,11 @@
 	<p class="intro text-panel" data-testid="beta-intro-text">{@html formatFont(t('beta.intro'))}</p>
 
 	<p class="progress text-panel" data-testid="beta-progress-value">
-		{@html formatFont(t('beta.progress'))}: {betaProgress.freshCount} / {betaProgress.totalCount}
+		{@html formatFont(t('beta.progress'))}: {betaProgress.freshCount} / {betaProgress.totalCount}{#if betaProgress.staleCount > 0}
+			<span class="progress__stale" data-testid="beta-stale-count">
+				({@html formatFont(uk ? 'з іншої збірки' : 'from other builds')}: {betaProgress.staleCount})
+			</span>
+		{/if}
 	</p>
 
 	<!--
@@ -268,72 +250,43 @@
 		{/each}
 	</p>
 
-	{#each LEVELS as level (level.coverage)}
-		{@const items = ordered.filter((check) => check.coverage === level.coverage)}
-		<!--
-			Зсув нумерації: номери йдуть наскрізно 1..n по ВКЛАДЦІ, а не з одиниці
-			в кожному рівні (§ 2.2). Рівнів на екрані три, і три пункти «№ 1» на
-			одній сторінці роблять номер марним саме тоді, коли він потрібен:
-			людина каже «зламалося на третьому», а не «зламалося на `reserve_12`».
-		-->
-		{@const offset = ordered.findIndex((check) => check.coverage === level.coverage)}
-		{#if items.length}
-			<section class="level" data-testid="beta-level-{level.coverage}-section">
-				<h2 class="level-title text-panel">{@html formatFont(t(level.title))}</h2>
-				<p class="level-hint text-panel text-panel--tight">{@html formatFont(t(level.hint))}</p>
-				<!--
-					Списків на сторінці ТРИ — по одному на рівень покриття, тож локатор
-					мусить називати рівень. Доти всі три звалися однаково, і перевірка
-					доступності мусила писати `.first()`, щоб не впасти зі `strict mode
-					violation`.
-				-->
-				<ul class="checks" data-testid="beta-{level.coverage}-checks-list">
-					{#each items as check, position (check.id)}
-						<BetaCheckRow {check} index={offset + position + 1} {uk} />
-					{/each}
-				</ul>
-			</section>
-		{/if}
-	{/each}
-
-	<!--
-		ПРАВИЛА ДОСТУПУ — окремий рядок, бо це єдине, чого не видно ні з коду, ні зі
-		збірки: вони виконуються на боці Firebase, а викладає їх людина.
-
-		Заміряно 2026-08-23: у продакшні діяла інша редакція, ніж у git, і через це
-		не працював список публічних кімнат — а сторінка казала лише «перелік
-		недоступний», не називаючи причини. Тепер причину видно одним словом.
-	-->
-	<section class="rules-state text-panel">
-		<h2 class="rules-state__title">{@html formatFont(t('beta.rulesTitle'))}</h2>
-		<p class="rules-state__line" data-testid="beta-rules-state-text">
-			{#if rulesState === 'idle'}
-				<code class="rules-state__stamp">{RULES_VERSION}</code>
-			{:else if rulesState === 'checking'}
-				{@html formatFont(t('beta.rulesChecking'))}
-			{:else}
-				{@html formatFont(
-					t(
-						rulesState === 'fresh'
-							? 'beta.rulesFresh'
-							: rulesState === 'stale'
-								? 'beta.rulesStale'
-								: 'beta.rulesUnknown'
-					)
-				)}
-				<code class="rules-state__stamp">{rulesStamp}</code>
-			{/if}
+	{#if ordered.length === 0}
+		<p class="empty text-panel" data-testid="beta-empty-text">
+			{@html formatFont(uk ? 'тут поки нічого' : 'nothing here yet')}
 		</p>
-		<button
-			type="button"
-			class="action btn-secondary"
-			onclick={checkRules}
-			aria-disabled={rulesState === 'checking'}
-			data-testid="beta-rules-check-btn"
-		>
-			{@html formatFont(t('beta.rulesCheck'))}
-		</button>
-	</section>
+	{:else}
+		{#each LEVELS as level (level.coverage)}
+			{@const items = ordered.filter((check) => check.coverage === level.coverage)}
+			<!--
+				Зсув нумерації: номери йдуть наскрізно 1..n по ВКЛАДЦІ, а не з одиниці
+				в кожному рівні (§ 2.2). Рівнів на екрані три, і три пункти «№ 1» на
+				одній сторінці роблять номер марним саме тоді, коли він потрібен:
+				людина каже «зламалося на третьому», а не «зламалося на `reserve_12`».
+			-->
+			{@const offset = ordered.findIndex((check) => check.coverage === level.coverage)}
+			{#if items.length}
+				<section class="level" data-testid="beta-level-{level.coverage}-section">
+					<h2 class="level-title text-panel">
+						{@html formatFont(t(level.title))} · {items.length}
+					</h2>
+					<p class="level-hint text-panel text-panel--tight">{@html formatFont(t(level.hint))}</p>
+					<!--
+						Списків на сторінці ТРИ — по одному на рівень покриття, тож локатор
+						мусить називати рівень. Доти всі три звалися однаково, і перевірка
+						доступності мусила писати `.first()`, щоб не впасти зі `strict mode
+						violation`.
+					-->
+					<ul class="checks" data-testid="beta-{level.coverage}-checks-list">
+						{#each items as check, position (check.id)}
+							<BetaCheckRow {check} index={offset + position + 1} {uk} />
+						{/each}
+					</ul>
+				</section>
+			{/if}
+		{/each}
+	{/if}
+
+	<BetaRulesPanel />
 
 	<div class="actions">
 		<button
@@ -394,8 +347,7 @@
 			rows="10"
 			value={fallback}
 			data-testid="beta-report-input"
-			aria-label={t('beta.copy')}
-		></textarea>
+			aria-label={t('beta.copy')}></textarea>
 	{/if}
 </div>
 
@@ -410,12 +362,18 @@
 	}
 
 	.intro,
-	.progress {
+	.progress,
+	.empty {
 		margin: 0;
 	}
 
 	.progress {
 		font-weight: 700;
+	}
+
+	.progress__stale {
+		font-weight: 400;
+		margin-inline-start: 6px;
 	}
 
 	.meta,
@@ -530,41 +488,6 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-	}
-
-	/*
-	 * Смуга стану правил. Тло дає `.text-panel` — свого тут навмисно немає, як і в
-	 * решти діагностичних блоків цієї сторінки.
-	 */
-	.rules-state {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: var(--space-sm);
-		width: 100%;
-		max-width: 46rem;
-		margin: 0 auto;
-	}
-
-	.rules-state__title {
-		margin: 0;
-		font-size: var(--font-size-sm);
-		font-weight: var(--font-weight-bold);
-		text-transform: uppercase;
-	}
-
-	.rules-state__line {
-		margin: 0;
-		font-size: var(--font-size-sm);
-	}
-
-	/* Штамп — код, і читається він по знаках: рівна ширина обов'язкова. */
-	.rules-state__stamp {
-		font-family: ui-monospace, monospace;
-		font-variant-numeric: tabular-nums;
-		padding: 0 4px;
-		border-radius: var(--radius-sm);
-		background: color-mix(in srgb, var(--color-text), transparent 90%);
 	}
 
 	.actions {

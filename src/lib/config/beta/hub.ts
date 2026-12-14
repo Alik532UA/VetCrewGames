@@ -23,6 +23,18 @@ export const hubTab: BetaTab = {
 				uk: 'На двох пристроях відкрийте «Автоматичний пошук», лишіть увімкненими обидві гри й натисніть «Шукати» на обох майже одночасно. За кілька секунд обидва мусять опинитися в ОДНІЙ кімнаті, і партія мусить початися сама.',
 				en: 'On two devices open «Automatic search», keep both games on and press «Search» on both at almost the same time. Within a few seconds both must end up in the SAME room, and the game must start by itself.'
 			},
+			steps: {
+				uk: [
+					'На двох пристроях відкрийте «Грати онлайн» і натисніть «Автоматичний пошук».',
+					'Перевірте, що в секції «У що граємо» обидві гри («Знайди пару» та «Вікторина») лишаються ввімкненими.',
+					'Майже одночасно натисніть «Шукати» на обох пристроях і зачекайте кілька секунд, поки обидва не потраплять в одну кімнату.'
+				],
+				en: [
+					'Open «Play online» on two devices and press «Automatic search».',
+					'Ensure both games stay turned on under «What we play».',
+					'Press «Search» on both devices almost at the same time and wait for them to enter the same room automatically.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'online-search-btn'
 		},
@@ -79,6 +91,20 @@ export const hubTab: BetaTab = {
 				uk: 'Натисніть «Створити кімнату» й виберіть «Вікторина». У тому самому вікні мусить зʼявитися питання «Хто може зайти»; виберіть «Лише друзі». На другому пристрої цієї кімнати в переліку НЕ мусить бути, а за кодом зайти мусить вийти.',
 				en: 'Press «Create a room» and choose «Quiz». The same window must then ask «Who can join»; choose «Friends only». On the second device this room must NOT be in the list, but joining with the code must work.'
 			},
+			steps: {
+				uk: [
+					'На сторінці «Грати онлайн» натисніть «Створити кімнату» й виберіть «Вікторина».',
+					'У питанні «Хто може зайти» в тому ж вікні натисніть «Лише друзі».',
+					'На другому пристрої оновіть сторінку «Грати онлайн» і перевірте, що кімнати немає в загальному списку.',
+					'На другому пристрої натисніть «Підключитися», введіть код створеної кімнати й переконайтеся, що вхід спрацював.'
+				],
+				en: [
+					'On «Play online» press «Create a room» and choose «Quiz».',
+					'When prompted «Who can join», select «Friends only».',
+					'On a second device open «Play online» and confirm the room is not in the public room list.',
+					'Press «Join» on the second device, enter the room code, and verify you enter the lobby.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'online-create-quiz-btn',
 			negative: true
@@ -89,6 +115,18 @@ export const hubTab: BetaTab = {
 			text: {
 				uk: 'Натисніть «Підключитися», введіть код кімнати «Знайди пару» й натисніть «Підключитися» у вікні. Мусить відкритися саме «Знайди пару» — без вибору гри й без напису «Ця кімната для іншої гри».',
 				en: 'Press «Join», enter the code of a «Find a pair» room and press «Join» in the window. «Find a pair» itself must open — with no game choice and no «That room is for a different game.»'
+			},
+			steps: {
+				uk: [
+					'На сторінці «Грати онлайн» натисніть «Підключитися».',
+					'Наберіть код наявної кімнати «Знайди пару» екранними кнопками або клавіатурою.',
+					'Натисніть «Підключитися» внизу вікна й перевірте, що відкрилося саме лобі «Знайди пару».'
+				],
+				en: [
+					'On «Play online» press «Join».',
+					'Enter the code of an active «Find a pair» room.',
+					'Press «Join» inside the dialog and verify it opens directly in the «Find a pair» lobby.'
+				]
 			},
 			coverage: 'covered',
 			test: 'src/lib/controllers/onlineHub.svelte.test.ts',
@@ -111,6 +149,20 @@ export const hubTab: BetaTab = {
 			text: {
 				uk: 'Відкрийте «Автоматичний пошук», вимкніть «Знайди пару», натисніть «Назад» і перезавантажте сторінку. Відкрийте пошук знову: «Знайди пару» мусить лишитися вимкненою.',
 				en: 'Open «Automatic search», switch «Find a pair» off, press «Back» and reload the page. Open the search again: «Find a pair» must still be off.'
+			},
+			steps: {
+				uk: [
+					'На сторінці «Грати онлайн» натисніть «Автоматичний пошук».',
+					'У блоці «У що граємо» вимкніть плитку «Знайди пару».',
+					'Натисніть «Назад» у вікні, потім перезавантажте сторінку.',
+					'Знову натисніть «Автоматичний пошук» і переконайтеся, що «Знайди пару» лишилася вимкненою.'
+				],
+				en: [
+					'On «Play online» press «Automatic search».',
+					'Under «What we play», switch off the «Find a pair» toggle.',
+					'Press «Back» in the modal and reload the page.',
+					'Open «Automatic search» again and check that «Find a pair» stays off.'
+				]
 			},
 			coverage: 'covered',
 			test: 'tests/hub-windows.spec.ts',
@@ -200,6 +252,20 @@ export const hubTab: BetaTab = {
 			text: {
 				uk: 'Натисніть прапор біля «Як вас звати?» на телефоні й на компʼютері. Мусить відкритися окреме вікно майже на весь екран (а не невеликий список під кнопкою), а прапори в ньому — бути досить великими, щоб упізнати свій і влучити в нього пальцем. Наберіть літеру: назви мусять стати колонками й читатися без розривів посеред слова. Вибраний прапор мусить одразу стати на кнопці.',
 				en: 'Press the flag next to «What’s your name?» on a phone and on a computer. A separate window must open over almost the whole screen (not a small list under the button), and its flags must be big enough to recognise yours and hit it with a finger. Type a letter: the names must turn into columns and read with no breaks in the middle of a word. The picked flag must stand on the button at once.'
+			},
+			steps: {
+				uk: [
+					'На сторінці «Грати онлайн» у блоці «Як вас звати?» натисніть кнопку з прапором.',
+					'Оцініть розмір і читабельність прапорів у відкритому вікні на телефоні й на компʼютері.',
+					'Введіть літеру в поле «Пошук країни» й перевірте колонки та переноси слів.',
+					'Натисніть на потрібну країну й переконайтеся, що її прапор одразу зʼявився на кнопці.'
+				],
+				en: [
+					'On «Play online» inside «What’s your name?», press the flag button.',
+					'Check the modal size and flag tap targets on both phone and desktop.',
+					'Type a letter in «Search country» and check the column layout and word wrapping.',
+					'Select a country and confirm its flag immediately appears on the button.'
+				]
 			},
 			coverage: 'manual',
 			testid: 'pairs-country-select'

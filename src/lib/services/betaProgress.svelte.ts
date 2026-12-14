@@ -153,6 +153,11 @@ class BetaProgress {
 		Object.values(this.marks).filter((mark) => mark.version === this.version).length
 	);
 
+	/** Скільком пунктам дали відповідь на ІНШІЙ збірці. */
+	staleCount = $derived(
+		Object.values(this.marks).filter((mark) => mark.version !== this.version).length
+	);
+
 	/**
 	 * Поступ ОКРЕМОЇ вкладки (§ 8.1, `BETA-TAB-PROGRESS`).
 	 *

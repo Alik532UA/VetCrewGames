@@ -1,4 +1,5 @@
 import type { RouteRest } from '#lib/i18n/routing.ts';
+import hiddenRoutes from '#lib/i18n/hidden-routes.json';
 import { commonTab } from './beta/common';
 import { memoryTab } from './beta/memory';
 import { hubTab } from './beta/hub';
@@ -32,6 +33,12 @@ import { populationTab } from './beta/population';
 export interface Localized {
 	uk: string;
 	en: string;
+}
+
+/** Кроки виконання тест-кейса двома мовами, однакової довжини. */
+export interface LocalizedSteps {
+	uk: string[];
+	en: string[];
 }
 
 /**
@@ -80,6 +87,8 @@ export interface BetaCheck {
 	 * позначки на тому самому екрані.
 	 */
 	text: Localized;
+	/** Нумеровані кроки тест-кейса для перевірок із підменю, модалками чи другим пристроєм. */
+	steps?: LocalizedSteps;
 	coverage: Coverage;
 	/** Файл автотесту. Обовʼязковий для `covered`, заборонений для `manual`. */
 	test?: string;
@@ -144,7 +153,9 @@ export const BETA_TABS: readonly BetaTab[] = [
  * всередині цього ж інструмента нічого не додають: людина відкрила сторінку,
  * отже сторінка відкривається.
  */
-export const BETA_UNCOVERED_ROUTES: readonly RouteRest[] = ['beta-test-checklists'];
+export const BETA_UNCOVERED_ROUTES: readonly RouteRest[] = [
+	hiddenRoutes.betaChecklist as RouteRest
+];
 
 /** Усі пункти підряд — для інваріантів і для звіту. */
 export const allBetaChecks = (): BetaCheck[] => BETA_TABS.flatMap((tab) => [...tab.checks]);

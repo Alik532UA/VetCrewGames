@@ -5,6 +5,7 @@ import {
 	PREFIXED_LANGUAGES,
 	type Language
 } from './supportedLanguages.ts';
+import hiddenRoutes from './hidden-routes.json';
 
 export { DEFAULT_LANGUAGE, LANGUAGES, PREFIXED_LANGUAGES, type Language };
 
@@ -141,7 +142,11 @@ export type RouteRest = keyof typeof LANGUAGE_ROUTES;
  * означало б зламати посилання, які вже могли комусь піти; індексувати — дати пошуковику
  * дві адреси того самого меню.
  */
-export const HIDDEN_ROUTES: readonly RouteRest[] = ['beta-test-checklists', 'quiz', 'pairs'];
+export const HIDDEN_ROUTES: readonly RouteRest[] = [
+	hiddenRoutes.betaChecklist as RouteRest,
+	'quiz',
+	'pairs'
+];
 
 /** Чи ця сторінка поза індексом. `null` (невідомий маршрут) — ні. */
 export const isHiddenRoute = (rest: RouteRest | null): boolean =>

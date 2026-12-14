@@ -43,6 +43,18 @@ export const quizOnlineTab: BetaTab = {
 				uk: 'Створіть кімнату на одному пристрої й зайдіть із другого. Почніть партію: обидва мусять побачити ОДНЕ І ТЕ САМЕ перше питання, і далі ті самі в тому самому порядку.',
 				en: 'Create a room on one device and join from another. Start the game: both must see the SAME first question, and the same ones after it in the same order.'
 			},
+			steps: {
+				uk: [
+					'На першому пристрої відкрийте «Грати онлайн» → «Створити кімнату» → «Вікторина».',
+					'На другому пристрої зайдіть у цю кімнату за кодом або з переліку «Кімнати».',
+					'Натисніть «Почати гру» й звірте перше та наступні питання на обох екранах.'
+				],
+				en: [
+					'On device 1 open «Play online» → «Create a room» → «Quiz».',
+					'Join the same room from device 2 via room code or the room list.',
+					'Press «Start the game» and verify both devices show identical questions in the same order.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'quiz-board-panel'
 		},
@@ -52,6 +64,16 @@ export const quizOnlineTab: BetaTab = {
 			text: {
 				uk: 'У лобі кімнати вимкніть одну гру в «Ігри в кімнаті». У партії мусять попадатися лише ввімкнені ігри.',
 				en: 'In the room lobby turn one game off in «Games in this room». Only the games left on may come up during the match.'
+			},
+			steps: {
+				uk: [
+					'У лобі кімнати «Вікторина» знайдіть блок «Ігри в кімнаті» й вимкніть одну гру.',
+					'Натисніть «Почати гру» й пройдіть усі раунди до фіналу, перевіряючи, що вимкнена гра не трапляється.'
+				],
+				en: [
+					'In the «Quiz» lobby find «Games in this room» and uncheck one game.',
+					'Press «Start the game» and play all rounds to confirm the disabled game never appears.'
+				]
 			},
 			coverage: 'manual',
 			testid: 'quiz-board-panel'
@@ -100,6 +122,18 @@ export const quizOnlineTab: BetaTab = {
 			text: {
 				uk: 'Відкрийте адресу кімнати вікторини, підставивши після «room=» код кімнати «Знайди пару». Мусить відкритися «Знайди пару» з цією кімнатою, а не порожній екран чи відмова; «назад» не мусить вертати на адресу вікторини.',
 				en: 'Open a quiz room address with the code of a «Find a pair» room after «room=». «Find a pair» must open with that room — not an empty screen or a refusal; Back must not return to the quiz address.'
+			},
+			steps: {
+				uk: [
+					'Створіть кімнату «Знайди пару» й скопіюйте її код кімнати.',
+					'Відкрийте адресу /quiz/online?room=КОД з кодом кімнати «Знайди пару».',
+					'Переконайтеся, що відкрилася саме кімната «Знайди пару», і натисніть «Назад» у браузері.'
+				],
+				en: [
+					'Create a «Find a pair» room and copy its room code.',
+					'Open /quiz/online?room=CODE using that «Find a pair» room code.',
+					'Verify «Find a pair» opens cleanly and browser Back does not return to the quiz room URL.'
+				]
 			},
 			coverage: 'manual'
 		},
@@ -192,6 +226,20 @@ export const quizOnlineTab: BetaTab = {
 				uk: 'Під час раунду закрийте вкладку другого гравця. У першого мусить з’явитися вікно ПО ЦЕНТРУ, яке перекриває гру, а смуга часу мусить СТАТИ. За 15 секунд відкриється кнопка «Грати далі» — вікно саме НЕ зникає. Натисніть її: партія піде далі, і до часу додасться три секунди.',
 				en: 'During a round, close the second player’s tab. The first player must get a window IN THE CENTRE that covers the game, and the time bar must STOP. After 15 seconds the “Play on” button unlocks — the window does NOT close on its own. Press it: the game goes on and three seconds are added.'
 			},
+			steps: {
+				uk: [
+					'Почніть раунд вікторини удвох і дочекайтеся таймера ходу.',
+					'Закрийте вкладку браузера на другому пристрої.',
+					'На першому пристрої дочекайтеся появи вікна посередині та зупинки смуги таймера.',
+					'Через 15 секунд натисніть розблоковану кнопку «Грати далі».'
+				],
+				en: [
+					'Start a two-player quiz round while the timer is running.',
+					'Close the browser tab on the second device.',
+					'Wait for the centered overlay window and paused timer on device 1.',
+					'After 15 seconds press «Play on» once it unlocks.'
+				]
+			},
 			coverage: 'manual',
 			/*
 			 * Підкладка, а не сама панель: перевіряється саме те, що гра ПЕРЕКРИТА.
@@ -245,6 +293,18 @@ export const quizOnlineTab: BetaTab = {
 				uk: 'У лобі виберіть у «Час на раунд» варіант «Не обмежений» і почніть партію. Смуги часу й кнопки «Пауза» мусить НЕ бути — на їхньому місці рядок «Час не обмежений, але швидша відповідь дає більше очок». Раунд мусить чекати, доки відповідять ОБИДВА, скільки б це не тривало, і лише тоді показати табло. Швидша правильна відповідь мусить дати більше очок, ніж повільна, а відповідь через кілька хвилин — 50, а не нуль.',
 				en: 'In the lobby pick “No limit” under “Round time” and start the game. There must be NO time bar and no “Pause” button — a “No time limit, but a faster answer earns more points” line stands in their place. The round must wait until BOTH have answered, however long it takes, and only then show the scoreboard. A faster correct answer must bring more points than a slow one, and an answer after several minutes must still bring 50, not zero.'
 			},
+			steps: {
+				uk: [
+					'У лобі вікторини під «Час на раунд» натисніть «Не обмежений».',
+					'Почніть партію удвох і перевірте відсутність смуги часу та кнопки «Пауза».',
+					'Дайте правильну відповідь на першому пристрої одразу, а на другому — через кілька хвилин і порівняйте очки в табло.'
+				],
+				en: [
+					'In the quiz lobby under «Round time» select «No limit».',
+					'Start a two-player match and check there is no timer bar and no «Pause» button.',
+					'Answer correctly right away on device 1 and after a couple of minutes on device 2, then compare points.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'quiz-round-unlimited-text'
 		},
@@ -259,6 +319,20 @@ export const quizOnlineTab: BetaTab = {
 			text: {
 				uk: 'У «Не обмежений» відповідайте на одному пристрої, а на другому — ні, нічого не натискайте. За 36–100 секунд, залежно від гри (удвічі довше за межу «Повільно» цієї гри), у того, хто відповів, мусить зʼявитися вікно «Задовго думає над відповіддю:» з імʼям другого, питанням «Продовжити гру без цієї відповіді?» і двома кнопками: «Продовжити 0/1» і «Чекати ще хвилину». Натиск «Продовжити» — і раунд мусить піти на табло. У того, хто думає, вікна мусить НЕ бути, і відповісти він мусить могти аж до натиску.',
 				en: 'In “No limit”, answer on one device and do nothing on the other. After 36–100 seconds, depending on the game (twice its “Slow” limit), the one who answered must see a “Taking too long to answer:” window with the other player’s name, the question “Continue the game without this answer?” and two buttons: “Continue 0/1” and “Wait one more minute”. Pressing “Continue” must take the round to the scoreboard. The one still thinking must NOT see that window and must be able to answer right up to the press.'
+			},
+			steps: {
+				uk: [
+					'У лобі під «Час на раунд» виберіть «Не обмежений» і почніть гру удвох.',
+					'Дайте відповідь на першому пристрої, а на другому не натискайте нічого.',
+					'Зачекайте 36–100 секунд до появи вікна «Задовго думає над відповіддю:» на першому пристрої.',
+					'Натисніть «Продовжити 0/1» і перевірте перехід раунду на табло.'
+				],
+				en: [
+					'Select «No limit» under «Round time» and start a two-player game.',
+					'Submit an answer on device 1 and leave device 2 idle.',
+					'Wait 36–100 seconds for «Taking too long to answer:» to appear on device 1.',
+					'Press «Continue 0/1» and verify the round advances to the scoreboard.'
+				]
 			},
 			coverage: 'manual',
 			testid: 'quiz-away-panel'
@@ -287,6 +361,18 @@ export const quizOnlineTab: BetaTab = {
 				uk: 'Посеред раунду вимкніть мережу в гостя. Коли в господаря скінчиться відлік, натисніть «Виключити» навпроти гостя, а тоді поверніть гостеві мережу. Гість мусить побачити «Господар прибрав вас із кімнати» й опинитися на сторінці «Грати онлайн», а не на дошці, де кожна відповідь падає з «Сервер не дозволив цю дію».',
 				en: 'In the middle of a round turn off the guest’s network. When the host’s countdown runs out, press “Remove” next to the guest, then give the guest the network back. The guest must see “The host removed you from the room” and land on the «Play online» page, not on a board where every answer fails with “The server refused this action.”'
 			},
+			steps: {
+				uk: [
+					'Під час раунду удвох вимкніть інтернет на пристрої гостя.',
+					'На пристрої господаря дочекайтеся завершення 15-секундного відліку й натисніть «Виключити» навпроти гостя.',
+					'Увімкніть інтернет на пристрої гостя й перевірте, що зʼявилося повідомлення «Господар прибрав вас із кімнати» та відкрився хаб «Грати онлайн».'
+				],
+				en: [
+					'Mid-round turn off the guest device’s network.',
+					'On the host device wait out the 15-second countdown and press «Remove» next to the guest.',
+					'Turn the guest’s network back on and verify the «The host removed you from the room» notice and navigation to «Play online».'
+				]
+			},
 			coverage: 'manual',
 			testid: 'quiz-away-*-btn'
 		},
@@ -311,6 +397,18 @@ export const quizOnlineTab: BetaTab = {
 			text: {
 				uk: 'У лобі третім пристроєм виберіть роль «Глядач», а тоді почніть партію. Глядач мусить бачити питання й рядок «Ви дивитеся — відповіді глядача не зараховуються»; кнопки «Пауза» в нього НЕ мусить бути, а його відповідь НЕ мусить дати йому очок ні в табло, ні після фіналу.',
 				en: 'In the lobby pick the “Spectator” role on a third device, then start the game. The spectator must see the questions and the line “You are watching — a spectator’s answers do not count”; there must be NO “Pause” button for them, and their answer must NOT give them points on the scoreboard or after the final.'
+			},
+			steps: {
+				uk: [
+					'Підключіть третій пристрій у лобі кімнати вікторини та в перемикачі «Ваша роль» виберіть «Глядач».',
+					'Натисніть «Почати гру» на пристрої господаря.',
+					'Перевірте рядок «Ви дивитеся — відповіді глядача не зараховуються», відсутність кнопки «Пауза» та спробуйте відповісти.'
+				],
+				en: [
+					'Join the quiz lobby from a third device and set «Your role» to «Spectator».',
+					'Press «Start the game» on the host device.',
+					'Check the spectator notice, absence of «Pause», and confirm answering scores zero points.'
+				]
 			},
 			negative: true,
 			coverage: 'manual',
@@ -370,6 +468,20 @@ export const quizOnlineTab: BetaTab = {
 				uk: 'Двома пристроями почніть вікторину, третім зайдіть у неї посеред партії гравцем, а тоді на двох перших закрийте вкладки. За ~20 с на третьому мусить зʼявитися смуга «Господаря немає, а підхопити ведення нікому…» з кнопками «Створити кімнату» й «Вийти з кімнати»; «Створити кімнату» мусить відкрити нове лобі, де ви господар.',
 				en: 'Start a quiz on two devices, join it mid-game as a player on a third, then close the tabs on the first two. Within ~20 s the third must show a strip «The host is gone, and nobody here can take over the lead…» with «Create a room» and «Leave the room» buttons; «Create a room» must open a new lobby where you are the host.'
 			},
+			steps: {
+				uk: [
+					'Почніть вікторину на двох пристроях.',
+					'З третього пристрою зайдіть у цю кімнату посеред партії з роллю «Гравець».',
+					'Закрийте вкладки на першому й другому пристроях і зачекайте ~20 секунд.',
+					'Коли зʼявиться смуга «Господаря немає…», натисніть «Створити кімнату» й перевірте нове лобі.'
+				],
+				en: [
+					'Start a quiz on two devices.',
+					'Join mid-game as a «Player» from a third device.',
+					'Close the tabs on devices 1 and 2 and wait ~20 seconds.',
+					'When the «The host is gone…» strip appears, press «Create a room» and verify the new host lobby.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'room-no-lead-new-btn'
 		},
@@ -379,6 +491,18 @@ export const quizOnlineTab: BetaTab = {
 			text: {
 				uk: 'Двома пристроями почніть вікторину, третім і четвертим зайдіть посеред партії гравцями й дограйте. Після фіналу закрийте вкладки на двох перших: приблизно за хвилину третій мусить почути «тепер партію ведете ви» й зуміти почати реванш із четвертим. Смуги «підхопити ведення нікому» при цьому бути не мусить.',
 				en: 'Start a quiz on two devices, join it mid-game as players on a third and a fourth, and play to the end. After the final close the tabs on the first two: in about a minute the third must hear «you are leading the game now» and be able to start a rematch with the fourth. The «nobody here can take over the lead» strip must not appear.'
+			},
+			steps: {
+				uk: [
+					'Почніть вікторину на першому й другому пристроях, потім зайдіть третім і четвертим посеред партії як гравці та дограйте до фіналу.',
+					'На екрані «Гру завершено!» закрийте вкладки першого й другого пристроїв.',
+					'Зачекайте близько хвилини до сповіщення «Господар вийшов — тепер партію ведете ви» на третьому пристрої та запустіть реванш.'
+				],
+				en: [
+					'Start a quiz on devices 1 and 2, join mid-game from devices 3 and 4 as players, and finish the match.',
+					'On the «Game over!» screen close the tabs on devices 1 and 2.',
+					'Wait about a minute for «The host left — you are leading the game now» on device 3 and start a rematch.'
+				]
 			},
 			coverage: 'manual',
 			negative: true
@@ -467,6 +591,18 @@ export const quizOnlineTab: BetaTab = {
 			text: {
 				uk: 'Дочекайтеся вікна «Задовго думає над відповіддю:» (пункт вище) і натисніть «Чекати ще хвилину». Вікно мусить згорнутися у вузьку смугу внизу — аватарка того, хто думає, «Продовжити 0/1» і «Знову за 1:00», — а ваша відповідь і розбір мусять бути видні й читатися. За хвилину вікно мусить відкритися знову. Натиск «Продовжити» у смузі мусить діяти так само, як у вікні. Утрьох: після вашого голосу вікно більше не відкривається, а смуга каже «Ваш голос враховано 1/2».',
 				en: 'Wait for the “Taking too long to answer:” window (item above) and press “Wait one more minute”. The window must fold into a narrow bar at the bottom — the thinker’s avatar, “Continue 0/1” and “Again in 1:00” — and your answer with its breakdown must stay visible and readable. After a minute the window must open again. “Continue” in the bar must work the same as in the window. With three players: after your vote the window no longer opens, and the bar says “Your vote is counted 1/2”.'
+			},
+			steps: {
+				uk: [
+					'У грі з режимом «Не обмежений» зачекайте вікна «Задовго думає над відповіддю:» на першому пристрої.',
+					'Натисніть «Чекати ще хвилину» й перевірте нижню смугу з лічильником «Знову за 1:00».',
+					'Переконайтеся, що через хвилину вікно повертається, або натисніть «Продовжити» в самій смузі.'
+				],
+				en: [
+					'In a «No limit» match wait for the «Taking too long to answer:» modal on device 1.',
+					'Press «Wait one more minute» and check the collapsed bottom bar with «Again in 1:00».',
+					'Wait one minute to verify the modal reopens, or press «Continue» from the bar.'
+				]
 			},
 			coverage: 'manual',
 			testid: 'quiz-idle-snooze-btn'

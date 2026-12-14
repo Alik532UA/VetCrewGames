@@ -449,13 +449,53 @@ describe('чеклист бета-тестування', () => {
 		];
 		const guilty: string[] = [];
 		for (const check of checks) {
+			const texts = [
+				check.text.uk,
+				check.text.en,
+				...(check.steps?.uk ?? []),
+				...(check.steps?.en ?? [])
+			];
 			for (const word of FORBIDDEN) {
-				if (check.text.uk.includes(word) || check.text.en.includes(word)) {
+				if (texts.some((s) => s.includes(word))) {
 					guilty.push(`${check.id}: «${word}»`);
 				}
 			}
 		}
 		expect(guilty, `внутрішні назви в тексті для гравця:\n${guilty.join('\n')}`).toEqual([]);
+	});
+
+	/**
+	 * Кроки виконання (§ 2.1) мають бути узгодженими між мовами, непорожніми,
+	 * без вписаних вручну номерів (нумерацію малює `<ol>`).
+	 */
+	it('кроки виконання узгоджені між мовами й без ручних номерів (§ 2.1)', () => {
+		const problems: string[] = [];
+		for (const check of checks) {
+			if (!check.steps) continue;
+			const { uk, en } = check.steps;
+			if (uk.length === 0 || en.length === 0) {
+				problems.push(`${check.id}: порожній список кроків`);
+				continue;
+			}
+			if (uk.length !== en.length) {
+				problems.push(`${check.id}: uk (${uk.length}) != en (${en.length})`);
+			}
+			for (const [i, s] of uk.entries()) {
+				if (!s.trim()) problems.push(`${check.id}: порожній uk-крок #${i + 1}`);
+				if (/^\d+[.)]/.test(s.trim()))
+					problems.push(`${check.id}: номер усередині uk-кроку #${i + 1}`);
+				if (!/\p{Script=Cyrillic}/u.test(s))
+					problems.push(`${check.id}: uk-крок #${i + 1} без кирилиці`);
+			}
+			for (const [i, s] of en.entries()) {
+				if (!s.trim()) problems.push(`${check.id}: порожній en-крок #${i + 1}`);
+				if (/^\d+[.)]/.test(s.trim()))
+					problems.push(`${check.id}: номер усередині en-кроку #${i + 1}`);
+				if (/\p{Script=Cyrillic}/u.test(s))
+					problems.push(`${check.id}: кирилиця в en-кроці #${i + 1}`);
+			}
+		}
+		expect(problems, `помилки в steps:\n${problems.join('\n')}`).toEqual([]);
 	});
 
 	/**
@@ -469,7 +509,10 @@ describe('чеклист бета-тестування', () => {
 	 */
 	it('в українському тексті лише один вид апострофа', () => {
 		const straight = checks.filter(
-			(check) => check.text.uk.includes("'") || check.category.uk.includes("'")
+			(check) =>
+				check.text.uk.includes("'") ||
+				check.category.uk.includes("'") ||
+				check.steps?.uk.some((step) => step.includes("'"))
 		);
 		expect(straight, `прямий апостроф замість «ʼ»: ${withId(straight)}`).toEqual([]);
 	});
@@ -487,9 +530,9 @@ describe('чеклист бета-тестування', () => {
 	it('сторінка малює текст пункта через formatFont', () => {
 		const row = readFileSync('src/lib/components/beta/BetaCheckRow.svelte', 'utf8');
 		const body = row.slice(row.indexOf('</script>')).replace(/<style[\s\S]*<\/style>/, '');
-		const naked = [...body.matchAll(/\{[^{}]*\b(text|category)\b[^{}]*\}/g)]
+		const naked = [...body.matchAll(/\{[^{}]*\b(text|category|step)\b[^{}]*\}/g)]
 			.map((match) => match[0])
-			.filter((expression) => !expression.includes('formatFont'));
+			.filter((expression) => !expression.startsWith('{#') && !expression.includes('formatFont'));
 		expect(naked, `текст пункта без formatFont: ${naked.join(' ')}`).toEqual([]);
 	});
 

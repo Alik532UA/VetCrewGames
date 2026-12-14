@@ -20,6 +20,18 @@ export const onlineTab: BetaTab = {
 				uk: 'Створіть кімнату «Знайди пару» на одному пристрої й зайдіть у неї з другого за кодом кімнати (цифри). Обидва мусять побачити ОДНАКОВУ розкладку карток.',
 				en: 'Create a «Find a pair» room on one device and join it from another with the room code (digits). Both must see the SAME card layout.'
 			},
+			steps: {
+				uk: [
+					'На першому пристрої відкрийте «Грати онлайн» → «Створити кімнату» → «Знайди пару» та перепишіть код кімнати.',
+					'На другому пристрої відкрийте «Грати онлайн» → «Підключитися», введіть цифри коду й натисніть «Підключитися».',
+					'На першому пристрої натисніть «Почати гру» та звірте порядок карток на обох екранах.'
+				],
+				en: [
+					'On device 1 open «Play online» → «Create a room» → «Find a pair» and copy the room code.',
+					'On device 2 open «Play online» → «Join», enter the digits and press «Join».',
+					'Press «Start the game» on device 1 and verify both screens show the exact same card layout.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'online-create-pairs-btn'
 		},
@@ -29,6 +41,18 @@ export const onlineTab: BetaTab = {
 			text: {
 				uk: 'Скопіюйте адресу з кодом кімнати й відкрийте її на другому пристрої. Мусить зʼявитися «Вас запросили в кімнату»; натисніть «Зайти» — і кімната мусить відкритися без введення коду руками.',
 				en: 'Copy the address that carries the room code and open it on the second device. «You are invited to room» with the code must appear; press «Join» — and the room must open without typing the code by hand.'
+			},
+			steps: {
+				uk: [
+					'Створіть кімнату на першому пристрої й у лобі натисніть «Скопіювати посилання».',
+					'Відкрийте скопійовану адресу на другому пристрої.',
+					'Переконайтеся, що відкрилося вікно «Вас запросили в кімнату», і натисніть «Зайти».'
+				],
+				en: [
+					'Create a room on device 1 and press «Copy link» in the lobby.',
+					'Open the copied URL on device 2.',
+					'Verify the «You are invited to room» modal appears and press «Join».'
+				]
 			},
 			coverage: 'manual',
 			testid: 'room-invite-join-btn'
@@ -163,6 +187,20 @@ export const onlineTab: BetaTab = {
 				uk: 'Утрьох: посеред партії третій іде зі сторінки гри на головну й у смузі «Вас чекають у грі» тисне «Вийти з кімнати». У двох інших дошка не мусить перероздатися, зібрані пари мусять лишитися на місці, вибулий — у табло зі своїм імʼям, а його черга мусить пропускатися одразу.',
 				en: 'With three players: in the middle of a game the third one goes from the game page to the home page and presses “Leave the room” in the “You are expected in the game” bar. The other two must not get a re-dealt board, the collected pairs must stay, the one who left must stay on the scoreboard under their name, and their turn must be skipped at once.'
 			},
+			steps: {
+				uk: [
+					'Почніть партію «Знайди пару» на трьох пристроях і відкрийте кілька пар.',
+					'На третьому пристрої натисніть значок будиночка в шапці, щоб перейти на головну сторінку.',
+					'У смузі на головній натисніть «Вийти з кімнати».',
+					'На перших двох пристроях перевірте, що відкриті пари лишилися на дошці, третій гравець є в табло, а хід не переходить до нього.'
+				],
+				en: [
+					'Start a three-player «Find a pair» match and collect a couple of pairs.',
+					'On device 3 click the home link in the header to leave for the home page.',
+					'In the awaiting-room strip on home press «Leave the room».',
+					'On devices 1 and 2 verify the board stays intact, player 3 remains on the scoreboard, and turns skip them immediately.'
+				]
+			},
 			coverage: 'covered',
 			test: 'src/lib/controllers/pairsMatch.svelte.test.ts',
 			negative: true
@@ -229,6 +267,20 @@ export const onlineTab: BetaTab = {
 				uk: 'На сторінці переліку кімнат натисніть плитку між прапором та іменем і виберіть інший колір і значок. Плитка в шапці мусить змінитися одразу, а в лобі нової кімнати біля вашого імені мусить стояти саме вона. Тут можна вибрати будь-яку пару: кімнати ще немає, тож і зайнятих немає.',
 				en: 'On the room list page press the tile between the flag and the name and pick another colour and icon. The tile in the header must change at once, and in the lobby of a new room exactly that tile must stand next to your name. Any pair can be picked here: there is no room yet, so nothing is taken.'
 			},
+			steps: {
+				uk: [
+					'На сторінці «Грати онлайн» натисніть плитку аватарки між прапором та іменем.',
+					'Виберіть інший колір і значок у вікні «Змінити аватарку» та натисніть «Готово».',
+					'Перевірте, що аватарка в шапці оновилася одразу.',
+					'Натисніть «Створити кімнату» й переконайтеся, що в лобі біля вашого імені стоїть та сама плитка.'
+				],
+				en: [
+					'On «Play online» press the avatar tile between the flag and the name field.',
+					'Choose a different colour and icon in «Change avatar» and press «Done».',
+					'Confirm the header avatar tile updates immediately.',
+					'Create a room and check the lobby displays the same avatar next to your name.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'pairs-avatar-toggle-btn'
 		},
@@ -275,6 +327,20 @@ export const onlineTab: BetaTab = {
 			text: {
 				uk: 'Удвох на двох пристроях виберіть на сторінці «Грати онлайн» ОДНАКОВУ аватарку — той самий значок і колір — і зайдіть в одну кімнату. Хто зайшов другим, мусить отримати іншу плитку й коротке пояснення; у того, хто зайшов першим, аватарка лишається своя. На обох екранах біля кожного імені мусить стояти та сама плитка, що й на іншому.',
 				en: 'Two people on two devices pick the SAME avatar on the «Play online» page — the same icon and colour — and enter one room. Whoever entered second must get another tile and a short explanation; the one who entered first keeps their own. On both screens every name must have the same tile as on the other screen.'
+			},
+			steps: {
+				uk: [
+					'На обох пристроях на сторінці «Грати онлайн» натисніть плитку аватарки й виберіть однакові колір і значок → «Готово».',
+					'На першому пристрої створіть кімнату й увійдіть у лобі.',
+					'На другому пристрої підключіться до тієї самої кімнати за кодом або посиланням.',
+					'Перевірте пояснення про заміну в другого гравця й звірте плитки біля імен на обох екранах.'
+				],
+				en: [
+					'On both devices open «Play online», press the avatar tile, pick the same colour and icon, and press «Done».',
+					'Create a room on device 1 to enter its lobby.',
+					'Join the same room from device 2.',
+					'Verify device 2 receives an automatic replacement notice and both lobbies show identical tiles per player.'
+				]
 			},
 			coverage: 'manual',
 			testid: 'pairs-member-*-item'
@@ -347,6 +413,20 @@ export const onlineTab: BetaTab = {
 				uk: 'Відскануйте QR-код лобі телефоном, на якому ви ще не заходили в цю кімнату. Мусить відкритися вікно «Вас запросили в кімнату» з кодом: імʼя, прапор і аватарка (зайняті в кімнаті — не вибрати) і кнопка «Зайти». Лише після неї ви в лобі — з тим підписом, який вибрали. Оновіть сторінку вже в кімнаті: вікна більше немає, ви повертаєтеся самі.',
 				en: 'Scan the lobby QR code with a phone that has never joined this room. A «You are invited to room» window with the code must open: name, flag and avatar (the ones taken in the room cannot be picked) and a «Join» button. Only after it you are in the lobby — with the signature you picked. Reload the page once inside: the window is gone, you come back by yourself.'
 			},
+			steps: {
+				uk: [
+					'Створіть кімнату на першому пристрої; у лобі покажіть QR-код (або натисніть «Показати QR-код»).',
+					'Відскануйте QR-код камерою телефона, який іще не заходив у цю кімнату.',
+					'У вікні «Вас запросили в кімнату» виберіть імʼя, прапор і вільну аватарку, потім натисніть «Зайти».',
+					'Опинившись у лобі, оновіть сторінку й переконайтеся, що вікно запрошення більше не показується.'
+				],
+				en: [
+					'Create a room on device 1 and show the lobby QR code.',
+					'Scan the QR code with a phone that has not joined the room.',
+					'In «You are invited to room», pick your name, flag, and an available avatar, then press «Join».',
+					'Once in the lobby, reload the page and verify the invite dialog does not reappear.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'room-invite-join-btn'
 		},
@@ -360,6 +440,18 @@ export const onlineTab: BetaTab = {
 			text: {
 				uk: 'Створіть кімнату «Знайди пару», зайдіть у неї з другого пристрою, а на першому закрийте вкладку й зачекайте ~20 с: другий мусить підхопити ведення. Тоді почніть партію з другого — вона мусить початися без жодного повідомлення про помилку, а дошка — бути свіжою, без відкритих карток.',
 				en: 'Create a «Find a pair» room, join it from a second device, then close the tab on the first one and wait ~20 s: the second must take over the lead. Then start the game from the second — it must start without any error message, and the board must be fresh, with no open cards.'
+			},
+			steps: {
+				uk: [
+					'Створіть кімнату «Знайди пару» на першому пристрої й зайдіть у неї з другого.',
+					'Закрийте вкладку на першому пристрої й зачекайте близько 20 секунд, поки другий отримає сповіщення про передачу ведення.',
+					'Натисніть «Почати гру» на другому пристрої й перевірте, що дошка свіжа й без помилок.'
+				],
+				en: [
+					'Create a «Find a pair» room on device 1 and join from device 2.',
+					'Close the tab on device 1 and wait ~20 seconds until device 2 becomes host.',
+					'Press «Start the game» on device 2 and confirm a clean board opens with no error toast.'
+				]
 			},
 			coverage: 'manual',
 			testid: 'pairs-start-btn'
@@ -400,6 +492,20 @@ export const onlineTab: BetaTab = {
 			text: {
 				uk: 'Дограйте партію на двох пристроях. Підсумок мусить зʼявитися вікном поверх карток: «Перемога: …» або «Нічия», під ним гравці з рахунком (переможець першим і в обводці) і «Ходів», а ще нижче — кнопки однакової ширини. Картки мусять вгадуватися під вікном. «Подивитися на картки» мусить сховати вікно, а кнопка «Підсумок» унизу — повернути. Після «Зіграти ще» підсумок нової партії знову мусить бути вікном.',
 				en: 'Finish a game on two devices. The result must appear as a window over the cards: «Winner: …» or «A draw», the players with their scores below it (the winner first and outlined) and «Moves», and the buttons of equal width under all that. The cards must be guessable under the window. «Look at the cards» must hide the window, and the «Results» button at the bottom must bring it back. After «Play again» the next game’s result must again be a window.'
+			},
+			steps: {
+				uk: [
+					'Дограйте партію «Знайди пару» на двох пристроях до відкриття всіх пар.',
+					'Огляньте вікно підсумку поверх дошки карток.',
+					'Натисніть «Подивитися на картки», потім унизу натисніть «Підсумок».',
+					'На пристрої господаря натисніть «Зіграти ще», дограйте нову партію й переконайтеся, що вікно підсумку зʼявляється знову.'
+				],
+				en: [
+					'Finish a two-device «Find a pair» match until every pair is found.',
+					'Inspect the results overlay above the card board.',
+					'Press «Look at the cards», then press «Results» at the bottom.',
+					'On the host device press «Play again», complete the rematch, and check the results overlay opens again.'
+				]
 			},
 			coverage: 'manual',
 			testid: 'pairs-show-cards-btn'

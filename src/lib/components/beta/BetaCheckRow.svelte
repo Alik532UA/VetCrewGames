@@ -34,6 +34,7 @@
 	let stale = $derived(betaProgress.isStale(check.id));
 	let text = $derived(uk ? check.text.uk : check.text.en);
 	let category = $derived(uk ? check.category.uk : check.category.en);
+	let steps = $derived(check.steps ? (uk ? check.steps.uk : check.steps.en) : null);
 
 	/**
 	 * Повторне натискання того самого стану знімає позначку — але рахує це
@@ -78,7 +79,6 @@
 
 <li
 	class="row"
-	class:row--marked={mine !== 'none'}
 	class:row--ok={mine === 'ok'}
 	class:row--fail={mine === 'fail'}
 	class:row--unclear={mine === 'unclear'}
@@ -89,6 +89,16 @@
 		{index}. {@html formatFont(category)}
 	</p>
 	<p class="text" data-testid="beta-check-{tid}-text">{@html formatFont(text)}</p>
+	{#if steps && steps.length > 0}
+		<ol class="steps" data-testid="beta-check-{tid}-steps-list">
+			{#each steps as step, stepIndex (stepIndex)}
+				<li class="step">{@html formatFont(step)}</li>
+			{/each}
+		</ol>
+	{/if}
+	{#if check.test}
+		<p class="test-file" data-testid="beta-check-{tid}-test-text">{check.test}</p>
+	{/if}
 
 	<!--
 		Голоси — СМУГОЮ, як кожен вибір у застосунку (`.seg-track` у `global.css`), а
@@ -121,6 +131,10 @@
 
 <style>
 	.row {
+		--vote-ok: light-dark(#15803d, #22c55e);
+		--vote-fail: light-dark(#dc2626, #ef4444);
+		--vote-unclear: light-dark(#b45309, #fbbf24);
+		--vote-skip: light-dark(#0284c7, #38bdf8);
 		display: flex;
 		flex-direction: column;
 		gap: 6px;
@@ -131,25 +145,20 @@
 	}
 
 	.row.row--ok {
-		border-color: var(--color-success, #22c55e);
+		border-color: var(--vote-ok);
 		border-width: 2px;
 	}
 	.row.row--fail {
-		border-color: var(--color-error, #ef4444);
+		border-color: var(--vote-fail);
 		border-width: 2px;
 	}
 	.row.row--unclear {
-		border-color: var(--color-warning, #eab308);
+		border-color: var(--vote-unclear);
 		border-width: 2px;
 	}
 	.row.row--skip {
-		border-color: #3b82f6;
+		border-color: var(--vote-skip);
 		border-width: 2px;
-	}
-
-	/* Позначений пункт видно з відстані: людина шукає, де вона зупинилася. */
-	.row--marked {
-		border-color: var(--color-accent);
 	}
 
 	.category {
@@ -163,16 +172,27 @@
 		line-height: 1.4;
 	}
 
-	/*
-	 * Сегмент — з `global.css` (`.seg-item`): висота 44px, тло, наведення, курсор.
-	 * 44px тут — не мінімум WCAG «щоб пройшло», а власний стандарт проєкту для
-	 * дотику: половину цих перевірок роблять із телефона в руках.
-	 */
-	.seg-item {
-		--vote-ok: var(--color-success, #22c55e);
-		--vote-fail: var(--color-error, #ef4444);
-		--vote-unclear: var(--color-warning, #eab308);
-		--vote-skip: #3b82f6;
+	.steps {
+		margin: 2px 0 0;
+		padding-inline-start: 1.4rem;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		font-size: 0.9rem;
+		line-height: 1.4;
+		color: var(--color-text-muted);
+	}
+
+	.step {
+		margin: 0;
+	}
+
+	.test-file {
+		margin: 0;
+		font-family: ui-monospace, monospace;
+		font-size: 0.78rem;
+		color: var(--color-text-muted);
+		word-break: break-all;
 	}
 
 	.vote--ok {
@@ -195,25 +215,25 @@
 	.vote--ok.vote--active {
 		box-shadow: inset 0 0 0 4px var(--vote-ok);
 		background-color: color-mix(in srgb, var(--vote-ok) 18%, transparent);
-		color: var(--vote-ok);
+		color: var(--color-text-on-panel);
 	}
 
 	.vote--fail.vote--active {
 		box-shadow: inset 0 0 0 4px var(--vote-fail);
 		background-color: color-mix(in srgb, var(--vote-fail) 18%, transparent);
-		color: var(--vote-fail);
+		color: var(--color-text-on-panel);
 	}
 
 	.vote--unclear.vote--active {
 		box-shadow: inset 0 0 0 4px var(--vote-unclear);
 		background-color: color-mix(in srgb, var(--vote-unclear) 18%, transparent);
-		color: var(--vote-unclear);
+		color: var(--color-text-on-panel);
 	}
 
 	.vote--skip.vote--active {
 		box-shadow: inset 0 0 0 4px var(--vote-skip);
 		background-color: color-mix(in srgb, var(--vote-skip) 18%, transparent);
-		color: var(--vote-skip);
+		color: var(--color-text-on-panel);
 	}
 
 	.stale {

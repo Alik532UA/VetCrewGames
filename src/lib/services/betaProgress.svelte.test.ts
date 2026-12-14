@@ -76,6 +76,7 @@ describe('позначки бета-тестування', () => {
 		expect(betaProgress.voteOf('reserve_1'), 'позначка зникла').toBe('ok');
 		expect(betaProgress.isStale('reserve_1')).toBe(true);
 		expect(betaProgress.freshCount, 'застаріла позначка не рахується як зроблена').toBe(0);
+		expect(betaProgress.staleCount, 'застаріла позначка не порахована в лічильнику').toBe(1);
 	});
 
 	it('повторне натискання того самого стану знімає позначку', async () => {
@@ -121,6 +122,7 @@ describe('позначки бета-тестування', () => {
 		expect(betaProgress.voteOf('reserve_1'), 'підтвердження стерло позначку').toBe('ok');
 		expect(betaProgress.isStale('reserve_1'), 'позначка лишилася на старій версії').toBe(false);
 		expect(betaProgress.freshCount, 'підтверджене не порахувалося як зроблене').toBe(1);
+		expect(betaProgress.staleCount, 'перепоставлена позначка лишилася серед застарілих').toBe(0);
 	});
 
 	it('«стерти позначки» прибирає ключ, а не лишає порожній обʼєкт', async () => {

@@ -22,6 +22,20 @@ export const commonTab: BetaTab = {
 				uk: 'Натисніть кнопку теми в шапці. Мусить відкритися список із чотирьох тем, у якому позначено поточну; вибір теми зі списку одразу міняє кольори, а повторний натиск по кнопці список закриває.',
 				en: 'Press the theme button in the header. A list of four themes must open with the current one marked; picking a theme changes the colours at once, and pressing the button again closes the list.'
 			},
+			steps: {
+				uk: [
+					'Натисніть кнопку зміни теми в шапці сайту.',
+					'Переконайтеся, що відкрився список із чотирьох тем і поточну тему в ньому позначено.',
+					'Виберіть іншу тему зі списку («Темний ліс», «Сонячний сад», «Зимова казка» або «Магічний захід») і перевірте, що кольори змінилися.',
+					'Натисніть кнопку теми в шапці ще раз і переконайтеся, що список закрився.'
+				],
+				en: [
+					'Press the theme button in the site header.',
+					'Check that a list of four themes opens with the current one marked.',
+					'Pick another theme from the list and verify the colours change.',
+					'Press the theme button in the header again and verify the list closes.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'header-theme-btn'
 		},
@@ -75,6 +89,20 @@ export const commonTab: BetaTab = {
 				uk: 'Натисніть прапор у шапці й виберіть англійську. В адресі мусить зʼявитися /en/, а кнопка «назад» у браузері — повернути українську версію тієї самої сторінки.',
 				en: 'Press the flag in the header and pick English. The address must gain /en/, and the browser Back button must return the Ukrainian version of the same page.'
 			},
+			steps: {
+				uk: [
+					'Натисніть кнопку з прапором мови в шапці сайту.',
+					'У відкритому списку мов виберіть англійську.',
+					'Перевірте, що в адресному рядку зʼявилося /en/.',
+					'Натисніть «Назад» у браузері й переконайтеся, що повернулася українська версія тієї самої сторінки.'
+				],
+				en: [
+					'Press the language flag button in the site header.',
+					'Pick English in the opened language menu.',
+					'Check that the address bar now contains /en/.',
+					'Press browser Back and verify you return to the Ukrainian version of the same page.'
+				]
+			},
 			coverage: 'covered',
 			test: 'src/lib/i18n/routing.test.ts',
 			testid: 'header-locale-btn'
@@ -105,6 +133,18 @@ export const commonTab: BetaTab = {
 			text: {
 				uk: 'Перемкніть мову на німецьку або нідерландську й пройдіть меню та одну гру: підписів англійською чи українською серед них бути не мусить.',
 				en: 'Switch to German or Dutch and walk through the menus and one game: no English or Ukrainian labels may be left among them.'
+			},
+			steps: {
+				uk: [
+					'Натисніть кнопку з прапором мови в шапці й виберіть німецьку або нідерландську.',
+					'Перевірте пункти головного меню («Грати», «Грати онлайн» тощо) й відкрийте «Грати» → будь-яку гру.',
+					'Пройдіть кілька раундів і переконайтеся, що не лишилося українських чи англійських підписів.'
+				],
+				en: [
+					'Press the language flag button in the header and pick German or Dutch.',
+					'Check the home menu items and open Play → any game.',
+					'Play through a few rounds and verify no Ukrainian or English labels remain.'
+				]
 			},
 			coverage: 'covered',
 			test: 'src/i18n-completeness.test.ts',
@@ -178,6 +218,18 @@ export const commonTab: BetaTab = {
 			text: {
 				uk: 'Відкрийте «Грати» → «Вікторина» і натисніть «Випадкова гра» десять разів. Щоразу мусить відкриватися одна з шести ігор — «Правда чи міф?», «Кого більше?», «Де живем?» (континенти чи природні зони), «Хто з іншої родини?», «Що їмо?» — і жодного разу меню, вибір режиму, заповідник, вікно входу чи онлайн-кімната.',
 				en: 'Open «Play» → «Quiz» and press «Random game» ten times. Each time one of the six games must open — «Fact or Myth?», «Who is more?», «Where do they live?» (continents or biomes), «Who is from another family?», «What do they eat?» — and never a menu, a mode choice, the reserve, the sign-in window or an online room.'
+			},
+			steps: {
+				uk: [
+					'На головній сторінці натисніть «Грати», потім відкрийте розділ «Вікторина».',
+					'Натисніть плитку «Випадкова гра» й запамʼятайте, яка гра відкрилася.',
+					'Натисніть стрілку «назад» у шапці й повторіть натискання «Випадкова гра» загалом десять разів.'
+				],
+				en: [
+					'On the home page press «Play», then open the «Quiz» section.',
+					'Press the «Random game» tile and note which game opens.',
+					'Press the back arrow in the header and repeat «Random game» ten times in total.'
+				]
 			},
 			coverage: 'covered',
 			test: 'src/lib/services/randomGame.test.ts',
@@ -256,6 +308,20 @@ export const commonTab: BetaTab = {
 				uk: 'На компʼютері чи Android у браузері натисніть кнопку розгортання на весь екран у шапці. Мусить відкритися вікно з двома пунктами: «На весь екран у цьому браузері» й «Встановити застосунок». Перший мусить розгорнути сторінку на весь екран, а значок зі стрілок НАЗОВНІ — стати стрілками ВСЕРЕДИНУ; повторне натискання мусить одразу, без вікна, повернути як було.',
 				en: 'On a computer or Android in the browser press the full-screen button in the header. A window with two items must open: «Full screen in this browser» and «Install the app». The first must make the page fill the screen, and the arrows pointing OUT must become arrows pointing IN; pressing again must bring back the previous view at once, without the window.'
 			},
+			steps: {
+				uk: [
+					'Натисніть кнопку розгортання на весь екран у правому краї шапки.',
+					'У відкритому вікні натисніть перший пункт — «На весь екран у цьому браузері».',
+					'Перевірте, що сторінка розгорнулася на весь екран, а значок змінився на стрілки всередину.',
+					'Натисніть ту саму кнопку в шапці ще раз і переконайтеся, що повний екран згорнувся без вікна вибору.'
+				],
+				en: [
+					'Press the full-screen button on the right side of the header.',
+					'In the opened window, choose «Full screen in this browser».',
+					'Verify the page enters full screen and the icon arrows switch to pointing inward.',
+					'Press the same header button again and verify it exits full screen directly without opening the window.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'header-fullscreen-btn'
 		},
@@ -284,6 +350,20 @@ export const commonTab: BetaTab = {
 				uk: 'Відкрийте сайт на iPhone у Safari й натисніть кнопку «на весь екран» у шапці. Мусить відкритися вікно з поясненням, що пристрій не дозволяє розгорнути гру на весь екран, і кроками «Поділитися» → «На початковий екран». Пройдіть їх і відкрийте гру значком з початкового екрана: панелей Safari НЕ мусить бути, як і кнопки «на весь екран» у шапці.',
 				en: 'Open the site on an iPhone in Safari and press the full-screen button in the header. A window must open explaining that the device does not let the game go full screen, with the steps «Share» → «Add to Home Screen». Follow them and open the game from the Home Screen icon: there must be NO Safari bars, and no full-screen button in the header.'
 			},
+			steps: {
+				uk: [
+					'На iPhone у Safari відкрийте сайт і натисніть кнопку «На весь екран» у шапці.',
+					'Перевірте, що відкрилося вікно з поясненням і кроками «Поділитися» → «На початковий екран».',
+					'Натисніть «Поділитися» в Safari та виберіть «На початковий екран».',
+					'Відкрийте застосунок зі значка на початковому екрані й переконайтеся, що панелей Safari та кнопки повного екрана в шапці немає.'
+				],
+				en: [
+					'On an iPhone in Safari open the site and press the full-screen button in the header.',
+					'Verify a modal opens explaining the restriction and showing steps «Share» → «Add to Home Screen».',
+					'Tap «Share» in Safari and choose «Add to Home Screen».',
+					'Launch the app from the Home Screen icon and check there are no Safari bars and no full-screen button in the header.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'header-fullscreen-btn',
 			negative: true
@@ -299,6 +379,20 @@ export const commonTab: BetaTab = {
 			text: {
 				uk: 'На компʼютері в Chrome чи Edge, де сайт ще не встановлено, натисніть кнопку «на весь екран» → «Встановити застосунок». Мусить відкритися вікно САМОГО браузера «Встановити…» — без наших кроків. Після встановлення гра мусить відкритися окремим вікном, і кнопка «на весь екран» у ньому мусить розгортати одразу, без вікна вибору.',
 				en: 'On a computer in Chrome or Edge, where the site is not installed yet, press the full-screen button → «Install the app». The browser’s OWN «Install…» window must open — without our steps. After installing, the game must open in its own window, and the full-screen button there must go full screen at once, without the choice window.'
+			},
+			steps: {
+				uk: [
+					'Натисніть кнопку «На весь екран» у шапці в браузері Chrome або Edge, де сайт іще не встановлений.',
+					'У вікні натисніть «Встановити застосунок» і переконайтеся, що відкрився системний діалог браузера «Встановити…».',
+					'Підтвердьте встановлення — гра мусить відкритися в окремому вікні.',
+					'У встановленому вікні натисніть кнопку «На весь екран» і перевірте, що вікно вибору вже не зʼявляється.'
+				],
+				en: [
+					'Press the full-screen button in the header in Chrome or Edge where the site is not installed.',
+					'Click «Install the app» in the modal and verify the browser native «Install…» dialog appears.',
+					'Confirm installation and verify the app opens in a standalone window.',
+					'Click the full-screen button inside the installed app and verify it enters full screen without showing the choice modal.'
+				]
 			},
 			coverage: 'manual',
 			testid: 'fullscreen-offer-install-btn'
@@ -380,6 +474,20 @@ export const commonTab: BetaTab = {
 				uk: 'У встановленому застосунку запамʼятайте номер версії на сторінці бета-чекліста й поверніться на головну. Коли вийде нова версія, відкрийте застосунок знову, НЕ перевстановлюючи: головна мусить за кілька секунд перезавантажитися сама, а номер версії на сторінці бета-чекліста — стати новим. Посеред гри партія НЕ мусить обриватися: нова версія приїжджає з першим переходом на іншу сторінку.',
 				en: 'In the installed app note the version number on the beta checklist page and go back to the home page. When a new version is out, open the app again WITHOUT reinstalling: the home page must reload by itself within a few seconds, and the version number on the beta checklist page must be the new one. In the middle of a game the game must NOT be cut short: the new version arrives with the first move to another page.'
 			},
+			steps: {
+				uk: [
+					'У встановленому застосунку відкрийте сторінку бета-чекліста й запишіть поточний номер версії.',
+					'Поверніться на головну сторінку й закрийте застосунок.',
+					'Після виходу нової версії на сервері знову відкрийте застосунок — головна мусить оновитися сама.',
+					'Знову перейдіть на сторінку бета-чекліста й перевірте, що номер версії змінився на новий.'
+				],
+				en: [
+					'In the installed app open the beta checklist page and note the current version number.',
+					'Return to the home page and close the app.',
+					'After a new version is deployed, reopen the app and wait for the automatic reload.',
+					'Return to the beta checklist page and verify the version number updated.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'beta-version-text'
 		},
@@ -389,6 +497,18 @@ export const commonTab: BetaTab = {
 			text: {
 				uk: 'Відкрийте застосунок з інтернетом і зайдіть у «Грати». Тоді вимкніть інтернет і відкрийте застосунок знову: головна й «Грати» мусять відкритися, а сторінка, де ви ще не були, мусить привести на головну, а не на порожній екран браузера.',
 				en: 'Open the app while online and go to «Play». Then turn the internet off and open the app again: the home page and «Play» must open, and a page you have not visited yet must lead to the home page rather than an empty browser screen.'
+			},
+			steps: {
+				uk: [
+					'З увімкненим інтернетом відкрийте встановлений застосунок і перейдіть у розділ «Грати».',
+					'Увімкніть режим польоту або вимкніть інтернет і відкрийте застосунок повторно.',
+					'Перевірте, що головна й «Грати» відкриваються, а перехід у ще не відвідану гру веде на головну, не на порожній екран.'
+				],
+				en: [
+					'While online, open the installed app and navigate to «Play».',
+					'Turn off the internet connection and reopen the app.',
+					'Verify the home page and «Play» load, while an unvisited page falls back to home rather than a blank screen.'
+				]
 			},
 			coverage: 'covered',
 			test: 'tests/pwa.spec.ts',
@@ -437,6 +557,20 @@ export const commonTab: BetaTab = {
 				uk: 'У заповіднику дочекайтеся вікна «Потрібен лікар» (хвора тварина без ветеринара) і пройдіть Tab-ом п’ять-шість кроків. Фокус мусить лишатися ВСЕРЕДИНІ вікна й не виходити на гру під ним, а після вибору — повернутися на гру.',
 				en: 'In the reserve wait for the «A vet is needed» window (a sick animal with no vet) and walk five or six Tab steps. Focus must stay INSIDE the window and never reach the game behind it, and go back to the game after the choice.'
 			},
+			steps: {
+				uk: [
+					'Відкрийте заповідник і прийміть хвору тварину без ветеринара («Прийняти тварину» → «Забрати з біди»).',
+					'Дочекайтеся появи вікна «Потрібен лікар».',
+					'Натисніть Tab пʼять-шість разів і переконайтеся, що фокус ходить лише всередині вікна.',
+					'Оберіть одну з кнопок вікна й перевірте, що фокус повернувся на інтерфейс гри.'
+				],
+				en: [
+					'Open the reserve and take in an injured animal without hiring a vet.',
+					'Wait for the «A vet is needed» window to appear.',
+					'Press Tab five to six times and verify focus loops strictly inside the modal.',
+					'Activate any choice inside the modal and check focus returns to the game.'
+				]
+			},
 			coverage: 'manual'
 		},
 		{
@@ -473,6 +607,20 @@ export const commonTab: BetaTab = {
 			text: {
 				uk: 'У кожній із чотирьох тем відкрийте список тем і список мов у шапці. Обраний пункт мусить бути видно як обраний (у списку мов — суцільна пляма акценту, у списку тем — суцільна рамка кольору самої теми), пункт під курсором — як інший, а підпис на обох мусить читатися. Кольори не мусять виглядати брудними чи «болотними».',
 				en: 'In each of the four themes open the theme list and the language list in the header. The selected item must look selected (in the language list a solid accent fill, in the theme list a solid ring in the theme’s own colour), the hovered one must look different, and the label on both must stay readable. The colours must not look muddy.'
+			},
+			steps: {
+				uk: [
+					'Натисніть кнопку теми в шапці й відкрийте список тем.',
+					'Наведіть курсор на іншу тему, перевірте читабельність підписів, виберіть її й знову відкрийте список — переконайтеся, що обрана тема має суцільну рамку свого кольору.',
+					'Натисніть кнопку з прапором мови в шапці й перевірте, що обрана мова виділена суцільним акцентом, а пункт під курсором відрізняється.',
+					'Повторіть крок для кожної з чотирьох тем («Темний ліс», «Сонячний сад», «Зимова казка», «Магічний захід»).'
+				],
+				en: [
+					'Press the theme button in the header to open the theme list.',
+					'Hover another theme, verify contrast, select it, and reopen the list to confirm its solid colour ring.',
+					'Press the language flag button in the header and confirm the selected language has a solid accent fill and hover state differs.',
+					'Repeat for all four themes.'
+				]
 			},
 			/*
 			 * ВІДКРИТЕ МЕНЮ — ЗА ЛЮДИНОЮ, і це названо межею методу, а не забуто.
@@ -514,6 +662,20 @@ export const commonTab: BetaTab = {
 			text: {
 				uk: 'Увімкніть у браузері «Не відстежувати» (Chrome: Налаштування → Конфіденційність; Firefox: «Надсилати сайтам сигнал Do Not Track»), відкрийте сайт і подивіться вкладку Network за словом «google». Запитів до аналітики бути НЕ мусить. Вимкніть цей режим, перезавантажте — запити мусять з’явитися.',
 				en: 'Turn on “Do Not Track” in the browser (Chrome: Settings → Privacy; Firefox: “Send websites a Do Not Track signal”), open the site and check the Network tab for the word “google”. There must be NO analytics requests. Turn the setting off, reload — the requests must appear.'
+			},
+			steps: {
+				uk: [
+					'У налаштуваннях браузера увімкніть параметр «Не відстежувати» (Do Not Track).',
+					'Відкрийте інструменти розробника → вкладку Network і фільтр «google», потім відкрийте сайт.',
+					'Перевірте, що жодного запиту аналітики не надіслано.',
+					'Вимкніть параметр «Не відстежувати», перезавантажте сторінку й переконайтеся, що запити зʼявилися.'
+				],
+				en: [
+					'Enable «Do Not Track» in your browser privacy settings.',
+					'Open DevTools → Network tab filtered by «google», then open the site.',
+					'Confirm no analytics requests are sent.',
+					'Turn «Do Not Track» off, reload the page, and confirm the analytics requests appear.'
+				]
 			},
 			coverage: 'manual',
 			negative: true

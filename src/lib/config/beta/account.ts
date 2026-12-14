@@ -211,6 +211,18 @@ export const accountTab: BetaTab = {
 				uk: 'Вийдіть з акаунта. Рахунок у шапці мусить стати нулем, а заповідник — початися заново: інакше рахунок можна було б переписати в новий акаунт.',
 				en: 'Sign out. The score in the header must drop to zero and the reserve must start over: otherwise a score could be copied into a new account.'
 			},
+			steps: {
+				uk: [
+					'Натисніть свою аватарку в шапці, щоб відкрити сторінку акаунта.',
+					'Прокрутіть до панелі «Пароль і видалення» та натисніть «Вийти з акаунта».',
+					'Перевірте загальний рахунок у шапці й відкрийте заповідник, щоб переконатися в обнуленні.'
+				],
+				en: [
+					'Click your avatar in the header to open the account page.',
+					'Scroll to the «Password and deletion» panel and press «Sign out».',
+					'Verify the score in the header drops to zero and the reserve resets.'
+				]
+			},
 			negative: true,
 			coverage: 'manual',
 			testid: 'account-leave-btn'
@@ -222,6 +234,18 @@ export const accountTab: BetaTab = {
 				uk: 'Змініть пароль, вийдіть і зайдіть новим. Старий пароль після цього НЕ мусить пускати.',
 				en: 'Change the password, sign out and sign in with the new one. The old password must NOT work afterwards.'
 			},
+			steps: {
+				uk: [
+					'На сторінці акаунта в панелі «Пароль і видалення» заповніть «Поточний пароль» та «Новий пароль».',
+					'Натисніть «Змінити пароль» і дочекайтеся напису «Пароль змінено.».',
+					'Натисніть «Вийти з акаунта», спробуйте увійти старим паролем, а потім увійдіть новим.'
+				],
+				en: [
+					'On the account page in «Password and deletion», fill «Current password» and «New password».',
+					'Press «Change password» and wait for «Password changed.».',
+					'Press «Sign out», verify the old password fails, then sign in with the new one.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'account-password-change-btn'
 		},
@@ -231,6 +255,20 @@ export const accountTab: BetaTab = {
 			text: {
 				uk: 'Видаліть акаунт із другого пристрою, де ви були в підписках. У першого гравця ваш рядок мусить зникнути з підписок і з таблиці лідерів.',
 				en: 'Delete the account from the second device, where you were in the follows. On the first player your row must disappear from the follows and from the leaderboard.'
+			},
+			steps: {
+				uk: [
+					'На першому пристрої переконайтеся, що другий акаунт є в блоці «Мої підписки» та в «Таблиця лідерів».',
+					'На другому пристрої на сторінці акаунта в «Пароль і видалення» натисніть «Видалити акаунт».',
+					'Введіть «Пароль для підтвердження» (якщо вхід був із паролем) і натисніть «Так, видалити».',
+					'Оновіть сторінку на першому пристрої й перевірте, що рядок зник із підписок та таблиці лідерів.'
+				],
+				en: [
+					'On device 1 confirm the second account appears in «People I follow» and «Leaderboard».',
+					'On device 2 open the account page and press «Delete account» inside «Password and deletion».',
+					'Enter «Password to confirm» if prompted and press «Yes, delete».',
+					'Reload device 1 and verify the account vanished from follows and the leaderboard.'
+				]
 			},
 			coverage: 'manual',
 			testid: 'account-delete-confirm-btn'
@@ -309,6 +347,18 @@ export const accountTab: BetaTab = {
 				uk: 'Натисніть «Відновити пароль» і надішліть лист на пошту, якої в грі точно немає. Повідомлення мусить бути ТЕ САМЕ, що для наявної пошти: інакше сторонній перебирав би адреси й дізнавався, хто зареєстрований.',
 				en: 'Press the reset link and send a letter to an email that certainly is not in the game. The message must be THE SAME as for an existing email: otherwise a stranger could try addresses and learn who is registered.'
 			},
+			steps: {
+				uk: [
+					'На сторінці акаунта натисніть «Відновити пароль» під полем пароля.',
+					'Введіть неіснуючу пошту й натисніть «Надіслати лист», запамʼятайте відповідь.',
+					'Поверніться, введіть зареєстровану пошту, натисніть «Надіслати лист» і порівняйте текст повідомлень.'
+				],
+				en: [
+					'On the account page press «Reset password» under the password field.',
+					'Enter a non-existent email, press «Send the email», and note the confirmation message.',
+					'Repeat with an existing email and verify both responses use the exact same wording.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'auth-forgot-btn'
 		},
@@ -350,6 +400,18 @@ export const accountTab: BetaTab = {
 				uk: 'Виберіть значок і колір аватарки, збережіть профіль і зайдіть у кімнату з другого пристрою. Ваша аватарка мусить бути видна в переліку гравців поруч із іменем, тим самим значком і кольором.',
 				en: 'Pick an avatar icon and colour, save the profile and join a room from another device. Your avatar must be visible in the player list next to your name, with the same icon and colour.'
 			},
+			steps: {
+				uk: [
+					'На сторінці акаунта в блоці «Аватарка» виберіть інший колір і значок (вони зберігаються одразу).',
+					'Увійдіть або створіть кімнату на першому пристрої та зайдіть у неї з другого.',
+					'Перевірте аватарку біля вашого імені на обох екранах.'
+				],
+				en: [
+					'On the account page under «Avatar» pick another colour and icon.',
+					'Join or create a room on device 1 and join from device 2.',
+					'Verify your updated avatar appears next to your name on both screens.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'account-avatar-icon-*-radio'
 		},
@@ -365,6 +427,18 @@ export const accountTab: BetaTab = {
 			text: {
 				uk: 'Відкрийте сайт у приватному вікні: у шапці мусить одразу стояти аватарка — значок на кольоровому тлі, а після перезавантаження та сама. Увійдіть в акаунт, у профілі якого аватарки немає, і збережіть профіль, нічого не вибираючи. На другому пристрої в профілі аватарки НЕ мусить бути: випадкова туди не пишеться, поки ви не виберете сами.',
 				en: 'Open the site in a private window: the header must show an avatar at once — an icon on a coloured tile — and the same one after a reload. Sign in to an account whose profile has no avatar and save the profile without picking anything. On the second device the profile must NOT have an avatar: the random one is not written there until you pick one yourself.'
+			},
+			steps: {
+				uk: [
+					'Відкрийте сайт у приватному вікні браузера й запамʼятайте випадкову аватарку в шапці після перезавантаження.',
+					'Увійдіть у вже наявний акаунт без заданої аватарки та в блоці «Профіль» натисніть «Зберегти», не змінюючи «Аватарка».',
+					'Зайдіть у той самий акаунт із другого пристрою й перевірте, що в профілі там аватарка не зʼявилася.'
+				],
+				en: [
+					'Open the site in a private window and verify the random avatar in the header persists across a reload.',
+					'Sign in to an account with no saved avatar and press «Save» in «Profile» without selecting an avatar.',
+					'Sign in to that account on a second device and confirm no random avatar was saved to its profile.'
+				]
 			},
 			negative: true,
 			coverage: 'manual',
@@ -391,6 +465,18 @@ export const accountTab: BetaTab = {
 				uk: 'Виберіть аватарку в профілі на одному пристрої. На другому, де в шапці стоїть інша (випадкова), увійдіть у той самий акаунт і відкрийте «Грати онлайн». У шапці й біля імені мусить стати аватарка з профілю.',
 				en: 'Pick an avatar in the profile on one device. On the second, where the header shows another (random) one, sign in to the same account and open «Play online». The header and the tile next to the name must switch to the profile avatar.'
 			},
+			steps: {
+				uk: [
+					'На першому пристрої на сторінці акаунта в блоці «Аватарка» оберіть колір і значок.',
+					'На другому пристрої з іншою випадковою аватаркою ввійдіть у той самий акаунт.',
+					'Перейдіть у «Грати онлайн» і перевірте, що і в шапці, і біля «Як вас звати?» стала вибрана в профілі аватарка.'
+				],
+				en: [
+					'On device 1 pick a colour and icon in «Avatar» on the account page.',
+					'On device 2 (which has a different random avatar) sign in to the same account.',
+					'Open «Play online» and confirm both the header tile and the tile next to «What’s your name?» switch to the profile avatar.'
+				]
+			},
 			coverage: 'manual',
 			testid: 'header-account-link'
 		},
@@ -400,6 +486,20 @@ export const accountTab: BetaTab = {
 			text: {
 				uk: 'Змініть імʼя в профілі, збережіть і відкрийте сторінку «Грати онлайн»: у полі «Як вас звати?» мусить стояти те саме імʼя. Потім змініть його там, зайдіть у кімнату й вернітесь у профіль — імʼя мусить бути новим і тут.',
 				en: 'Change the name in the profile, save it and open the «Play online» page: the “What’s your name?” field must show the same name. Then change it there, join a room and go back to the profile — the name must be the new one here too.'
+			},
+			steps: {
+				uk: [
+					'На сторінці акаунта в блоці «Профіль» змініть «Імʼя в грі» й натисніть «Зберегти».',
+					'Відкрийте «Грати онлайн» і перевірте значення в полі «Як вас звати?».',
+					'Введіть інше імʼя у «Як вас звати?» та зайдіть у будь-яку кімнату.',
+					'Поверніться на сторінку акаунта й перевірте, що «Імʼя в грі» теж оновилося.'
+				],
+				en: [
+					'On the account page under «Profile», change «Name in game» and press «Save».',
+					'Open «Play online» and verify «What’s your name?» matches it.',
+					'Edit «What’s your name?» there and join a room.',
+					'Return to the account page and confirm «Name in game» updated as well.'
+				]
 			},
 			coverage: 'manual',
 			testid: 'pairs-name-input'
