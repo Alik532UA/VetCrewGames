@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'Kain in acn oyac el moul we?',
 	'habitat.hintMultiple': 'Kuh in yohk liki sie top pwaye',
 	'habitat.check': 'Ngetang',
-	'habitat.correct': 'Arulac pwaye na!',
+	'habitat.correct': 'Arulac pwaye na',
 	'habitat.partial': 'Tiac nuhkwewa pwaye',
 	'habitat.incorrect': 'Tiac muta acn sacn',
 	'habitat.correctAnswerWas': 'Top pwaye pa se inge:',

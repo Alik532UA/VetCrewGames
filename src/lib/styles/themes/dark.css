@@ -108,8 +108,8 @@
 	 */
 	--shadow-card: 0 4px 16px light-dark(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.5));
 	--shadow-card-hover: 0 8px 32px light-dark(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.6));
-	--shadow-glow-primary: 0 0 20px light-dark(rgba(89, 143, 58, 0.2), rgba(147, 200, 74, 0.2));
-	--shadow-glow-success: 0 0 20px light-dark(rgba(89, 143, 58, 0.3), rgba(147, 200, 74, 0.2));
-	--shadow-glow-error: 0 0 20px light-dark(rgba(221, 68, 68, 0.3), rgba(255, 107, 107, 0.2));
-	--shadow-glow-accent: 0 0 20px light-dark(rgba(255, 179, 39, 0.3), rgba(255, 179, 39, 0.2));
+	--shadow-glow-primary: none;
+	--shadow-glow-success: none;
+	--shadow-glow-error: none;
+	--shadow-glow-accent: none;
 }

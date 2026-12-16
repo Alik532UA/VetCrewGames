@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'Σε ποιο βίωμα ζει;',
 	'habitat.hintMultiple': 'Μπορεί να υπάρχουν περισσότερες από μία σωστές απαντήσεις',
 	'habitat.check': 'Έλεγχος',
-	'habitat.correct': 'Ακριβώς!',
+	'habitat.correct': 'Ακριβώς',
 	'habitat.partial': 'Όχι όλα',
 	'habitat.incorrect': 'Όχι εκεί',
 	'habitat.correctAnswerWas': 'Η απάντηση ήταν:',

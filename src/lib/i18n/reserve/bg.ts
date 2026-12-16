@@ -24,7 +24,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Рейнджъри',
 	'reserve.reject.no-raid': 'Няма нападение.',
 	'reserve.reject.no-ranger': 'Няма кой да организира засада — липсват рейнджъри.',
-	'reserve.raid.title': 'Бракониери!',
+	'reserve.raid.title': 'Бракониери',
 	'reserve.raid.text': 'Дойдоха за плячка. Нужно е решение до края на деня.',
 	'reserve.raid.drone': 'Изпращане на дрон',
 	'reserve.raid.droneHint': 'Струва пари, но почти винаги е безкръвно.',

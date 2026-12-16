@@ -3,7 +3,7 @@ export const myths = {
 	'myth.myth': 'Efsane',
 	'myth.truth': 'Gerçek',
 	'myth.next': 'İleri',
-	'myth.correct': 'Doğru!',
+	'myth.correct': 'Doğru',
 	'myth.incorrect': 'Tam olarak öyle değil...',
 	'myth.cow-red.statement': 'Boğalar kırmızı renge karşı saldırganlaşır',
 	'myth.cow-red.explanation':

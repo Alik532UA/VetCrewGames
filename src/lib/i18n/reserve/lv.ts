@@ -23,7 +23,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Reindžeri',
 	'reserve.reject.no-raid': 'Uzbrukuma nav.',
 	'reserve.reject.no-ranger': 'Nav neviena, kas sarīkotu slēpni — nav reindžeru.',
-	'reserve.raid.title': 'Brakonjeri!',
+	'reserve.raid.title': 'Brakonjeri',
 	'reserve.raid.text': 'Viņi ieradās pēc medījuma. Lēmums jāpieņem līdz dienas beigām.',
 	'reserve.raid.drone': 'Sūtīt dronu',
 	'reserve.raid.droneHint': 'Maksā naudu, bet gandrīz vienmēr bez asinsizliešanas.',

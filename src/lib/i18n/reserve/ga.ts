@@ -23,7 +23,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Maor-raonaithe',
 	'reserve.reject.no-raid': 'Níl aon ruathair ann.',
 	'reserve.reject.no-ranger': 'Níl éinne ann chun luíochán a leagan — gan mhaor-raonaithe.',
-	'reserve.raid.title': 'Gadaithe géime!',
+	'reserve.raid.title': 'Gadaithe géime',
 	'reserve.raid.text':
 		'Tháinig siad ar thóir creiche. Tá cinneadh de dhíth roimh dheireadh an lae.',
 	'reserve.raid.drone': 'Seol drón',

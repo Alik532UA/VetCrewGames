@@ -23,7 +23,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Viltvoktere',
 	'reserve.reject.no-raid': 'Det pågår ingen krypskyting.',
 	'reserve.reject.no-ranger': 'Ingen kan legge seg i bakhold — mangler viltvoktere.',
-	'reserve.raid.title': 'Krypskyttere!',
+	'reserve.raid.title': 'Krypskyttere',
 	'reserve.raid.text': 'De kom for å ta bytte. En avgjørelse må tas før dagen er omme.',
 	'reserve.raid.drone': 'Send en drone',
 	'reserve.raid.droneHint': 'Koster penger, nesten alltid ublodig.',

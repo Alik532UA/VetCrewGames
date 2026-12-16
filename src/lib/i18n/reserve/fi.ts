@@ -23,7 +23,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Puistonvartijat',
 	'reserve.reject.no-raid': 'Hyökkäystä ei ole käynnissä.',
 	'reserve.reject.no-ranger': 'Ei ketään väijytykseen — puistonvartijoita puuttuu.',
-	'reserve.raid.title': 'Salametsästäjiä!',
+	'reserve.raid.title': 'Salametsästäjiä',
 	'reserve.raid.text': 'He tulivat saaliin perässä. Päätös on tehtävä päivän loppuun mennessä.',
 	'reserve.raid.drone': 'Lähetä lennokki',
 	'reserve.raid.droneHint': 'Maksaa rahaa, lähes aina veretön ratkaisu.',

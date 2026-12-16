@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Vem tillhör en annan familj?',
 	'family.prompt': 'Ett av dessa djur tillhör en annan biologisk grupp. Hitta det.',
-	'family.correct': 'Rätt!',
+	'family.correct': 'Rätt',
 	'family.incorrect': 'Inte den',
 	'family.correctAnswerWas': 'Rätt svar var:',
 	'family.marine-mammals.explanation':

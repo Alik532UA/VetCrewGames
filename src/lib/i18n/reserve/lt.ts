@@ -24,7 +24,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Reindžeriai',
 	'reserve.reject.no-raid': 'Užpuolimo nėra.',
 	'reserve.reject.no-ranger': 'Nėra kam surengti pasalą – trūksta reindžerių.',
-	'reserve.raid.title': 'Brakonieriai!',
+	'reserve.raid.title': 'Brakonieriai',
 	'reserve.raid.text': 'Jie atėjo grobio. Sprendimą reikia priimti iki dienos pabaigos.',
 	'reserve.raid.drone': 'Siųsti droną',
 	'reserve.raid.droneHint': 'Kainuoja pinigus, bet beveik visada apsieinama be kraujo praliejimo.',

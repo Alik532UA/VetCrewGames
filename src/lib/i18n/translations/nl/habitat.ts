@@ -11,7 +11,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'In welk leefgebied leeft het?',
 	'habitat.hintMultiple': 'Er kan meer dan één antwoord goed zijn',
 	'habitat.check': 'Controleren',
-	'habitat.correct': 'Precies!',
+	'habitat.correct': 'Precies',
 	'habitat.partial': 'Niet allemaal',
 	'habitat.incorrect': 'Daar niet',
 	'habitat.correctAnswerWas': 'Het antwoord was:',

@@ -8,7 +8,7 @@ export const population = {
 	'population.check': 'Controleren',
 	'population.nextRound': 'Verder',
 	'population.dropHere': 'Hier neerzetten',
-	'population.yourAnimals': 'Sleep de kaarten naar de vakken hierboven!',
+	'population.yourAnimals': 'Sleep de kaarten naar de vakken hierboven',
 	'population.population': 'Populatie',
 	'population.fact': 'Weetje',
 

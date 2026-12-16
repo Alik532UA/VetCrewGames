@@ -8,7 +8,7 @@ export const population = {
 	'population.check': '확인',
 	'population.nextRound': '다음',
 	'population.dropHere': '여기에 놓기',
-	'population.yourAnimals': '카드를 위의 슬롯으로 드래그하세요!',
+	'population.yourAnimals': '카드를 위의 슬롯으로 드래그하세요',
 	'population.population': '개체 수',
 	'population.fact': '흥미로운 사실',
 	'unit.billion': '10억',

@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'ვინ არის სხვა ოჯახიდან?',
 	'family.prompt': 'ამ ცხოველებიდან ერთ-ერთი განსხვავებულ ბიოლოგიურ ჯგუფს მიეკუთვნება. იპოვეთ ის.',
-	'family.correct': 'სწორია!',
+	'family.correct': 'სწორია',
 	'family.incorrect': 'არა ეს',
 	'family.correctAnswerWas': 'სწორი პასუხი იყო:',
 	'family.marine-mammals.explanation':

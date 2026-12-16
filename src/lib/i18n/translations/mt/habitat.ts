@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': "F'liema bajjom jgħix?",
 	'habitat.hintMultiple': "Jista' jkun hemm aktar minn tweġiba waħda tajba",
 	'habitat.check': 'Iċċekkja',
-	'habitat.correct': 'Eżattament!',
+	'habitat.correct': 'Eżattament',
 	'habitat.partial': 'Mhux kollha',
 	'habitat.incorrect': 'Mhux hemm',
 	'habitat.correctAnswerWas': 'It-tweġiba kienet:',

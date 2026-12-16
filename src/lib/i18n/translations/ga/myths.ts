@@ -3,7 +3,7 @@ export const myths = {
 	'myth.myth': 'Miotas',
 	'myth.truth': 'Fíric',
 	'myth.next': 'Ar Aghaidh',
-	'myth.correct': 'Ceart!',
+	'myth.correct': 'Ceart',
 	'myth.incorrect': 'Ní go díreach...',
 	'myth.cow-red.statement': 'Téann tairbh ar buile faoin dath dearg',
 	'myth.cow-red.explanation':

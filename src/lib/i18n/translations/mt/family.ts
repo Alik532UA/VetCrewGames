@@ -2,7 +2,7 @@ export const family = {
 	'family.title': 'Min ġej minn familja oħra?',
 	'family.prompt':
 		'Wieħed minn dawn l-annimali jappartjeni għal grupp bijoloġiku differenti. Sib min hu.',
-	'family.correct': 'Korrett!',
+	'family.correct': 'Korrett',
 	'family.incorrect': 'Mhux dak',
 	'family.correctAnswerWas': 'It-tweġiba kienet:',
 	'family.marine-mammals.explanation':

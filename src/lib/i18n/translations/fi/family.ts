@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Kuka kuuluu toiseen perheeseen?',
 	'family.prompt': 'Yksi näistä eläimistä kuuluu eri biologiseen ryhmään. Etsi se.',
-	'family.correct': 'Oikein!',
+	'family.correct': 'Oikein',
 	'family.incorrect': 'Ei tuo',
 	'family.correctAnswerWas': 'Oikea vastaus oli:',
 	'family.marine-mammals.explanation':

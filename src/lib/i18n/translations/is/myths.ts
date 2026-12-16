@@ -3,7 +3,7 @@ export const myths = {
 	'myth.myth': 'Mýta',
 	'myth.truth': 'Staðreynd',
 	'myth.next': 'Næsta',
-	'myth.correct': 'Rétt!',
+	'myth.correct': 'Rétt',
 	'myth.incorrect': 'Ekki alveg...',
 	'myth.cow-red.statement': 'Naut bregðast ókvæða við rauðum lit',
 	'myth.cow-red.explanation':

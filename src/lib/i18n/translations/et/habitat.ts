@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'Millises bioomis ta elab?',
 	'habitat.hintMultiple': 'Õigeid vastuseid võib olla rohkem kui üks',
 	'habitat.check': 'Kontrolli',
-	'habitat.correct': 'Täpselt nii!',
+	'habitat.correct': 'Täpselt nii',
 	'habitat.partial': 'Mitte kõik neist',
 	'habitat.incorrect': 'Mitte seal',
 	'habitat.correctAnswerWas': 'Õige vastus oli:',

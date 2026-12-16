@@ -8,7 +8,7 @@ export const population = {
 	'population.check': 'sprawdź',
 	'population.nextRound': 'Następny',
 	'population.dropHere': 'Przeciągnij tutaj',
-	'population.yourAnimals': 'Przeciągnij karty do odpowiednich miejsc powyżej!',
+	'population.yourAnimals': 'Przeciągnij karty do odpowiednich miejsc powyżej',
 	'population.population': 'Ludność',
 	'population.fact': 'Ciekawy fakt',
 	'unit.billion': 'miliard',

@@ -3,7 +3,7 @@ export const myths = {
 	'myth.myth': 'Μύθος',
 	'myth.truth': 'Γεγονός',
 	'myth.next': 'Επόμενο',
-	'myth.correct': 'Σωστά!',
+	'myth.correct': 'Σωστά',
 	'myth.incorrect': 'Όχι ακριβώς...',
 	'myth.cow-red.statement': 'Οι ταύροι αντιδρούν επιθετικά στο κόκκινο χρώμα',
 	'myth.cow-red.explanation':

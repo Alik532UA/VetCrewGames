@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'Në cilin biom jeton ajo?',
 	'habitat.hintMultiple': 'Mund të ketë më shumë se një përgjigje të saktë',
 	'habitat.check': 'Kontrollo',
-	'habitat.correct': 'Pikërisht!',
+	'habitat.correct': 'Pikërisht',
 	'habitat.partial': 'Jo të gjitha',
 	'habitat.incorrect': 'Jo aty',
 	'habitat.correctAnswerWas': 'Përgjigjja ishte:',

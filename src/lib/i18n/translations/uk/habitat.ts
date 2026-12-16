@@ -11,7 +11,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'У якій природній зоні вона живе?',
 	'habitat.hintMultiple': 'Правильних відповідей може бути кілька',
 	'habitat.check': 'Перевірити',
-	'habitat.correct': 'Точно!',
+	'habitat.correct': 'Точно',
 	'habitat.partial': 'Не все',
 	'habitat.incorrect': 'Не там',
 	'habitat.correctAnswerWas': 'Правильна відповідь:',

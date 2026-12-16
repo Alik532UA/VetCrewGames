@@ -8,7 +8,7 @@ export const population = {
 	'population.check': 'Kontrolli',
 	'population.nextRound': 'Järgmine',
 	'population.dropHere': 'Aseta siia',
-	'population.yourAnimals': 'Lohista kaardid ülalolevatesse pesadesse!',
+	'population.yourAnimals': 'Lohista kaardid ülalolevatesse pesadesse',
 	'population.population': 'Populatsioon',
 	'population.fact': 'Huvitav fakt',
 	'unit.billion': 'miljardit',

@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Kim başqa bir qorandandır?',
 	'family.prompt': 'Bu ayvanlardan biri başqa bir biologik zümrege ait. Onı tapıñız.',
-	'family.correct': 'Doğru!',
+	'family.correct': 'Doğru',
 	'family.incorrect': 'O degil',
 	'family.correctAnswerWas': 'Cevap şöyle edi:',
 	'family.marine-mammals.explanation':

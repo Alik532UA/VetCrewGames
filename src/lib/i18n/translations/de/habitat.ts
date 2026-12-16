@@ -11,7 +11,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'In welchem Lebensraum lebt es?',
 	'habitat.hintMultiple': 'Es kann mehr als eine richtige Antwort geben',
 	'habitat.check': 'Prüfen',
-	'habitat.correct': 'Genau!',
+	'habitat.correct': 'Genau',
 	'habitat.partial': 'Nicht alle',
 	'habitat.incorrect': 'Nicht dort',
 	'habitat.correctAnswerWas': 'Die Antwort war:',

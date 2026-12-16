@@ -8,7 +8,7 @@ export const population = {
 	'population.check': 'בדיקה',
 	'population.nextRound': 'הבא',
 	'population.dropHere': 'גררו לכאן',
-	'population.yourAnimals': 'גררו את הקלפים למשבצות שלמעלה!',
+	'population.yourAnimals': 'גררו את הקלפים למשבצות שלמעלה',
 	'population.population': 'אוכלוסייה',
 	'population.fact': 'עובדה מעניינת',
 	'unit.billion': 'מיליארד',

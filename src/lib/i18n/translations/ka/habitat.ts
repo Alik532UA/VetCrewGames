@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'რომელ ბიომში ბინადრობს ის?',
 	'habitat.hintMultiple': 'შეიძლება იყოს ერთზე მეტი სწორი პასუხი',
 	'habitat.check': 'შემოწმება',
-	'habitat.correct': 'ზუსტად!',
+	'habitat.correct': 'ზუსტად',
 	'habitat.partial': 'ყველა არაა',
 	'habitat.incorrect': 'იქ არა',
 	'habitat.correctAnswerWas': 'სწორი პასუხი იყო:',

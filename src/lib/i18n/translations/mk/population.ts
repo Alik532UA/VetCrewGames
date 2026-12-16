@@ -8,7 +8,7 @@ export const population = {
 	'population.check': 'Провери',
 	'population.nextRound': 'Следно',
 	'population.dropHere': 'Пушти тука',
-	'population.yourAnimals': 'Повлечи ги картичките во полињата погоре!',
+	'population.yourAnimals': 'Повлечи ги картичките во полињата погоре',
 	'population.population': 'Популација',
 	'population.fact': 'Интересен факт',
 	'unit.billion': 'милијарда',

@@ -23,7 +23,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Chón mmasen neirän',
 	'reserve.reject.no-raid': 'Ese wor achéúfénú.',
 	'reserve.reject.no-ranger': 'Ese wor emön epwe pwonú fán op — ese wor chón mmas.',
-	'reserve.raid.title': 'Chón solä man!',
+	'reserve.raid.title': 'Chón solä man',
 	'reserve.raid.text':
 		'Ra feito pwe repwe nieno man. Mi lamalam epwe wor filikich me mwen sopwonóón eei rán.',
 	'reserve.raid.drone': 'Tinnato eew drone',

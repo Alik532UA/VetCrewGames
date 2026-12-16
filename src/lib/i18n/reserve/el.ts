@@ -23,7 +23,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Δασοφύλακες',
 	'reserve.reject.no-raid': 'Δεν υπάρχει επιδρομή.',
 	'reserve.reject.no-ranger': 'Κανείς δεν μπορεί να στήσει ενέδρα — δεν υπάρχουν δασοφύλακες.',
-	'reserve.raid.title': 'Λαθροθήρες!',
+	'reserve.raid.title': 'Λαθροθήρες',
 	'reserve.raid.text': 'Ήρθαν αναζητώντας θήραμα. Απαιτείται απόφαση μέχρι το τέλος της ημέρας.',
 	'reserve.raid.drone': 'Αποστολή drone',
 	'reserve.raid.droneHint': 'Κοστίζει χρήματα, σχεδόν πάντα ανώδυνο.',

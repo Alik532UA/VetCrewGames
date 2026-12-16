@@ -309,7 +309,7 @@
 		font-size: var(--font-size-xs);
 		font-weight: var(--font-weight-bold);
 		color: var(--color-text-on-panel);
-		text-transform: uppercase;
+		text-transform: none;
 	}
 
 	.rooms__title {
@@ -317,7 +317,7 @@
 		font-size: var(--font-size-sm);
 		font-weight: var(--font-weight-bold);
 		color: var(--color-text-on-panel);
-		text-transform: uppercase;
+		text-transform: none;
 	}
 
 	/*

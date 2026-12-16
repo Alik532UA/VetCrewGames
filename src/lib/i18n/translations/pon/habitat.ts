@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'Soangsoangen wasa dah me e kin mour ie?',
 	'habitat.hintMultiple': 'Kak mie sapeng mehlel tohto',
 	'habitat.check': 'Tehk',
-	'habitat.correct': 'Mehlel pwaye!',
+	'habitat.correct': 'Mehlel pwaye',
 	'habitat.partial': 'Kaidehn koaros mehlel',
 	'habitat.incorrect': 'Sohte kousoan wasao',
 	'habitat.correctAnswerWas': 'Sapeng mehlel iei met:',

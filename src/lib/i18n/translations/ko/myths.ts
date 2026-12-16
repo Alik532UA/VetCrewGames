@@ -3,7 +3,7 @@ export const myths = {
 	'myth.myth': '거짓',
 	'myth.truth': '진실',
 	'myth.next': '다음',
-	'myth.correct': '정답입니다!',
+	'myth.correct': '정답입니다',
 	'myth.incorrect': '틀렸습니다...',
 	'myth.cow-red.statement': '황소는 붉은색을 보면 공격적으로 반응한다',
 	'myth.cow-red.explanation':

@@ -369,7 +369,7 @@
 
 	.score-value {
 		font-size: calc(var(--fill-u) * 0.6875);
-		font-weight: 900;
+		font-weight: 600;
 		color: var(--color-text-on-panel);
 		z-index: 1;
 	}

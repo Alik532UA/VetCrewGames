@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Kurš ir no citas dzimtas?',
-	'family.prompt': 'Viens no šiem dzīvniekiem pieder citai bioloģiskajai grupai. Atrodi to!',
-	'family.correct': 'Pareizi!',
+	'family.prompt': 'Viens no šiem dzīvniekiem pieder citai bioloģiskajai grupai. Atrodi to',
+	'family.correct': 'Pareizi',
 	'family.incorrect': 'Ne šis',
 	'family.correctAnswerWas': 'Pareizā atbilde bija:',
 	'family.marine-mammals.explanation':

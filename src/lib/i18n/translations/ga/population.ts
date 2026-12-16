@@ -8,7 +8,7 @@ export const population = {
 	'population.check': 'Seiceáil',
 	'population.nextRound': 'Ar aghaidh',
 	'population.dropHere': 'Scaoil anseo',
-	'population.yourAnimals': 'Tarraing na cártaí go dtí na sliotáin thuas!',
+	'population.yourAnimals': 'Tarraing na cártaí go dtí na sliotáin thuas',
 	'population.population': 'Daonra',
 	'population.fact': 'Fíric spéisiúil',
 	'unit.billion': 'billiún',

@@ -254,7 +254,7 @@
 		font-size: var(--font-size-md);
 		cursor: pointer;
 		transition: all var(--transition-fast);
-		text-transform: uppercase;
+		text-transform: none;
 		letter-spacing: 1px;
 	}
 

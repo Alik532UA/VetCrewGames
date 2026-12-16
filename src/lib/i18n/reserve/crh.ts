@@ -24,7 +24,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Reyencerler',
 	'reserve.reject.no-raid': 'Basqın yoq.',
 	'reserve.reject.no-ranger': 'Pusu quracaq kimse yoq — reyencerler yoq.',
-	'reserve.raid.title': 'Brakonyerler!',
+	'reserve.raid.title': 'Brakonyerler',
 	'reserve.raid.text': 'Olar av peşinden keldi. Kün soñunace qarar qabul etmek kerek.',
 	'reserve.raid.drone': 'Dron yolla',
 	'reserve.raid.droneHint': 'Para masrafı bar, amma ekseriyetle qansız keçe.',

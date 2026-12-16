@@ -2,7 +2,7 @@ export const family = {
 	'family.title': 'Pwy sydd o deulu arall?',
 	'family.prompt':
 		"Mae un o'r anifeiliaid hyn yn perthyn i grŵp biolegol gwahanol. Dewch o hyd iddo.",
-	'family.correct': 'Cywir!',
+	'family.correct': 'Cywir',
 	'family.incorrect': 'Nid yr un yna',
 	'family.correctAnswerWas': 'Yr ateb oedd:',
 	'family.marine-mammals.explanation':

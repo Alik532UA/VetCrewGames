@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'Cén bithóm ina gcónaíonn sé?',
 	'habitat.hintMultiple': 'Is féidir níos mó ná freagra ceart amháin a bheith ann',
 	'habitat.check': 'Seiceáil',
-	'habitat.correct': 'Go díreach!',
+	'habitat.correct': 'Go díreach',
 	'habitat.partial': 'Ní iad go léir',
 	'habitat.incorrect': 'Ní ansin',
 	'habitat.correctAnswerWas': 'Ba é an freagra:',

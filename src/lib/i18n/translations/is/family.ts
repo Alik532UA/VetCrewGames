@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Hver tilheyrir annarri ætt?',
 	'family.prompt': 'Eitt af þessum dýrum tilheyrir öðrum líffræðilegum hópi. Finndu það.',
-	'family.correct': 'Rétt!',
+	'family.correct': 'Rétt',
 	'family.incorrect': 'Ekki þetta',
 	'family.correctAnswerWas': 'Svarið var:',
 	'family.marine-mammals.explanation':

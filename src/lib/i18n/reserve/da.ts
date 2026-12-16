@@ -22,7 +22,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Parkbetjente',
 	'reserve.reject.no-raid': 'Der er intet krybskytteangreb.',
 	'reserve.reject.no-ranger': 'Ingen til at lægge et baghold — der mangler parkbetjente.',
-	'reserve.raid.title': 'Krybskytter!',
+	'reserve.raid.title': 'Krybskytter',
 	'reserve.raid.text': 'De er kommet efter bytte. En beslutning er påkrævet inden dagens udgang.',
 	'reserve.raid.drone': 'Send en drone',
 	'reserve.raid.droneHint': 'Koster penge, men forløber næsten altid ublodigt.',

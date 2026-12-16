@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Cé acu a bhaineann le fine eile?',
 	'family.prompt': 'Baineann ceann de na hainmhithe seo le grúpa bitheolaíoch difriúil. Aimsigh é.',
-	'family.correct': 'Ceart!',
+	'family.correct': 'Ceart',
 	'family.incorrect': 'Ní hé sin é',
 	'family.correctAnswerWas': 'Ba é an freagra ná:',
 	'family.marine-mammals.explanation':

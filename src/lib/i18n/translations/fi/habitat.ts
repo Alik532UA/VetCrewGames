@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'Missä biomissa se elää?',
 	'habitat.hintMultiple': 'Oikeita vastauksia voi olla useampi kuin yksi',
 	'habitat.check': 'Tarkista',
-	'habitat.correct': 'Aivan oikein!',
+	'habitat.correct': 'Aivan oikein',
 	'habitat.partial': 'Ei aivan kaikki',
 	'habitat.incorrect': 'Ei siellä',
 	'habitat.correctAnswerWas': 'Oikea vastaus oli:',

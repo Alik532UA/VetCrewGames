@@ -8,7 +8,7 @@ export const population = {
 	'population.check': 'Teşker',
 	'population.nextRound': 'Nevbetteki',
 	'population.dropHere': 'Mında bıraqıñız',
-	'population.yourAnimals': 'Kartalarnı yuqarıdaki yerlerge süyrekleñiz!',
+	'population.yourAnimals': 'Kartalarnı yuqarıdaki yerlerge süyrekleñiz',
 	'population.population': 'Populâtsiya',
 	'population.fact': 'Meraqlı malümat',
 	'unit.billion': 'milyard',

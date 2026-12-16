@@ -646,7 +646,7 @@
 		color: var(--color-text-muted);
 		font-size: var(--font-size-xs);
 		font-weight: var(--font-weight-bold);
-		text-transform: uppercase;
+		text-transform: none;
 		letter-spacing: 0.04em;
 	}
 

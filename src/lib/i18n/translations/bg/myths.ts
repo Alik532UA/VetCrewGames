@@ -3,7 +3,7 @@ export const myths = {
 	'myth.myth': 'Мит',
 	'myth.truth': 'Факт',
 	'myth.next': 'Напред',
-	'myth.correct': 'Правилно!',
+	'myth.correct': 'Правилно',
 	'myth.incorrect': 'Не съвсем...',
 	'myth.cow-red.statement': 'Биковете реагират агресивно на червения цвят',
 	'myth.cow-red.explanation':

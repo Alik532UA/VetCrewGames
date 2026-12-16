@@ -22,7 +22,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'פקחים',
 	'reserve.reject.no-raid': 'אין פשיטה.',
 	'reserve.reject.no-ranger': 'אין מי שיציב מארב — אין פקחים.',
-	'reserve.raid.title': 'ציידים לא חוקיים!',
+	'reserve.raid.title': 'ציידים לא חוקיים',
 	'reserve.raid.text': 'הם הגיעו לצוד. יש לקבל החלטה עד סוף היום.',
 	'reserve.raid.drone': 'שליחת רחפן',
 	'reserve.raid.droneHint': 'עולה כסף, כמעט תמיד ללא נפגעים.',

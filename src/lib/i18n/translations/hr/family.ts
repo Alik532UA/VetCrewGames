@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Tko pripada drugoj porodici?',
 	'family.prompt': 'Jedna od ovih životinja pripada drugoj biološkoj skupini. Pronađi je.',
-	'family.correct': 'Točno!',
+	'family.correct': 'Točno',
 	'family.incorrect': 'Nije ta životinja',
 	'family.correctAnswerWas': 'Točan odgovor bio je:',
 	'family.marine-mammals.explanation':

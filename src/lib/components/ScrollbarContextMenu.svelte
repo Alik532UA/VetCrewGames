@@ -120,7 +120,7 @@
 		margin-bottom: 6px;
 		font-size: var(--font-size-xs);
 		font-weight: var(--font-weight-bold);
-		text-transform: uppercase;
+		text-transform: none;
 		letter-spacing: 1px;
 		color: var(--color-text-muted);
 	}

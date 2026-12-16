@@ -25,7 +25,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Éco-gardes',
 	'reserve.reject.no-raid': 'Aucune incursion de braconniers en cours.',
 	'reserve.reject.no-ranger': 'Impossible de tendre une embuscade — aucun éco-garde disponible.',
-	'reserve.raid.title': 'Braconniers !',
+	'reserve.raid.title': 'Braconniers ',
 	'reserve.raid.text': "Ils traquent le gibier. Une décision s'impose avant la fin de la journée.",
 	'reserve.raid.drone': 'Déployer un drone',
 	'reserve.raid.droneHint':

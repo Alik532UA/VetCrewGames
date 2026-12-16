@@ -24,8 +24,8 @@
 
 	--shadow-card: 0 4px 16px rgba(0, 0, 0, 0.4);
 	--shadow-card-hover: 0 8px 32px rgba(0, 0, 0, 0.5);
-	--shadow-glow-primary: 0 0 20px rgba(255, 140, 0, 0.2);
-	--shadow-glow-success: 0 0 20px rgba(147, 200, 74, 0.2);
-	--shadow-glow-error: 0 0 20px rgba(255, 107, 107, 0.2);
-	--shadow-glow-accent: 0 0 20px rgba(255, 140, 0, 0.2);
+	--shadow-glow-primary: none;
+	--shadow-glow-success: none;
+	--shadow-glow-error: none;
+	--shadow-glow-accent: none;
 }

@@ -23,7 +23,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Roje pylli',
 	'reserve.reject.no-raid': 'Nuk ka asnjë sulm.',
 	'reserve.reject.no-ranger': 'Nuk ka kush të ngrejë pritën — mungojnë rojet e pyllit.',
-	'reserve.raid.title': 'Gjahtarë të paligjshëm!',
+	'reserve.raid.title': 'Gjahtarë të paligjshëm',
 	'reserve.raid.text': 'Erdhën për pre. Duhet marrë një vendim deri në fund të ditës.',
 	'reserve.raid.drone': 'Dërgo një dron',
 	'reserve.raid.droneHint': 'Kushton para, por pothuajse gjithmonë pa gjakderdhje.',

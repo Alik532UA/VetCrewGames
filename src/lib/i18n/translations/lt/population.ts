@@ -8,7 +8,7 @@ export const population = {
 	'population.check': 'Tikrinti',
 	'population.nextRound': 'Kitas',
 	'population.dropHere': 'Meskite čia',
-	'population.yourAnimals': 'Vilkite korteles į viršuje esančius langelius!',
+	'population.yourAnimals': 'Vilkite korteles į viršuje esančius langelius',
 	'population.population': 'Populiacija',
 	'population.fact': 'Įdomus faktas',
 	'unit.billion': 'milijardas',

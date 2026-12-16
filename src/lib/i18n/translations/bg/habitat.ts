@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'В кой биом живее?',
 	'habitat.hintMultiple': 'Може да има повече от един верен отговор',
 	'habitat.check': 'Провери',
-	'habitat.correct': 'Точно така!',
+	'habitat.correct': 'Точно така',
 	'habitat.partial': 'Не всички',
 	'habitat.incorrect': 'Не и там',
 	'habitat.correctAnswerWas': 'Верният отговор беше:',

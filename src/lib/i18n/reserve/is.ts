@@ -24,7 +24,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Landverðir',
 	'reserve.reject.no-raid': 'Engin árás er í gangi.',
 	'reserve.reject.no-ranger': 'Enginn til að sitja fyrir þeim — enga landverði er að finna.',
-	'reserve.raid.title': 'Veiðiþjófar!',
+	'reserve.raid.title': 'Veiðiþjófar',
 	'reserve.raid.text': 'Þeir komu í leit að bráð. Ákvörðunar er krafist fyrir lok dags.',
 	'reserve.raid.drone': 'Senda dróna',
 	'reserve.raid.droneHint': 'Kostar peninga, nær alltaf án blóðsúthellinga.',

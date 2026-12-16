@@ -8,7 +8,7 @@ export const population = {
 	'population.check': 'Ngetang',
 	'population.nextRound': 'Fahsusr',
 	'population.dropHere': 'Filikiyac nseni',
-	'population.yourAnimals': 'Sruhk kart nuhke acn nsensacn!',
+	'population.yourAnimals': 'Sruhk kart nuhke acn nsensacn',
 	'population.population': 'Uwen kosro ma kuhtana',
 	'population.fact': 'Mwe lut luhn ma pwaye',
 	'unit.billion': 'pirion',

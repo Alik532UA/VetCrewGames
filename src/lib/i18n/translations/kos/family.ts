@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Suc tuhkuh liki sucu se na ngia?',
 	'family.prompt': 'Kosro se fithik kosro inge wi sie pac sucu tohrohtohk. Suk ngeta.',
-	'family.correct': 'Pwaye na!',
+	'family.correct': 'Pwaye na',
 	'family.incorrect': 'Tiac el pa sacn',
 	'family.correctAnswerWas': 'Top pwaye pa se inge:',
 	'family.marine-mammals.explanation':

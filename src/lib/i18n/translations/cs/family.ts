@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Kdo patří do jiné rodiny?',
 	'family.prompt': 'Jedno z těchto zvířat patří do jiné biologické skupiny. Najdi ho.',
-	'family.correct': 'Správně!',
+	'family.correct': 'Správně',
 	'family.incorrect': 'Tohle to není',
 	'family.correctAnswerWas': 'Správná odpověď byla:',
 	'family.marine-mammals.explanation':

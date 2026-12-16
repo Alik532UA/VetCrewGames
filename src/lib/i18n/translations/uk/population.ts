@@ -9,7 +9,7 @@ export const population = {
 	'population.check': 'Перевірити',
 	'population.nextRound': 'Далі',
 	'population.dropHere': 'Перетягни сюди',
-	'population.yourAnimals': 'Перетягніть картки у відповідні слоти вище!',
+	'population.yourAnimals': 'Перетягніть картки у відповідні слоти вище',
 	'population.population': 'Популяція',
 	'population.fact': 'Цікавий факт',
 

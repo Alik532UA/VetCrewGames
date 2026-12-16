@@ -22,7 +22,7 @@ export const reserve: Record<string, string> = {
 	'reserve.staff.ranger': 'guardabosques',
 	'reserve.reject.no-raid': 'No hay redada.',
 	'reserve.reject.no-ranger': 'Nadie para tender la emboscada, ni guardabosques.',
-	'reserve.raid.title': '¡Cazadores furtivos!',
+	'reserve.raid.title': '¡Cazadores furtivos',
 	'reserve.raid.text': 'Vinieron por presa. Se necesita una decisión al final del día.',
 	'reserve.raid.drone': 'enviar un dron',
 	'reserve.raid.droneHint': 'Cuesta dinero, casi siempre sin sangre.',

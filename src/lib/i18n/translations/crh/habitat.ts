@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'O qaysı biomda yaşay?',
 	'habitat.hintMultiple': 'Bir qaç doğru cevap ola bile',
 	'habitat.check': 'Teşkerüv',
-	'habitat.correct': 'Tamam öyle!',
+	'habitat.correct': 'Tamam öyle',
 	'habitat.partial': 'Episi degil',
 	'habitat.incorrect': 'Anda degil',
 	'habitat.correctAnswerWas': 'Doğru cevap bu edi:',

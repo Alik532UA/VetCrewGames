@@ -3,7 +3,7 @@ export const myths = {
 	'myth.myth': 'Mythe',
 	'myth.truth': 'Réalité',
 	'myth.next': 'Suivant',
-	'myth.correct': 'Exact !',
+	'myth.correct': 'Exact ',
 	'myth.incorrect': 'Pas tout à fait...',
 	'myth.cow-red.statement': 'Les taureaux réagissent agressivement à la couleur rouge',
 	'myth.cow-red.explanation':

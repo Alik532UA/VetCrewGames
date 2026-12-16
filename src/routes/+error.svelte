@@ -75,7 +75,7 @@
 
 	.error-status {
 		font-size: calc(var(--fill-u) * 5);
-		font-weight: 900;
+		font-weight: 600;
 		color: var(--color-error);
 		margin: 0;
 		line-height: 1;

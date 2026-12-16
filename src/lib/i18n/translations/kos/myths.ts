@@ -3,7 +3,7 @@ export const myths = {
 	'myth.myth': 'Kikiac',
 	'myth.truth': 'Pwaye',
 	'myth.next': 'Fahsr',
-	'myth.correct': 'Pwaye!',
+	'myth.correct': 'Pwaye',
 	'myth.incorrect': 'Tuhkuh sesahla...',
 	'myth.cow-red.statement': 'Kou mukul elos fohsak ke sronin srusra',
 	'myth.cow-red.explanation':

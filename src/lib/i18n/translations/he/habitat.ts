@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'באיזו ביומה הוא חי?',
 	'habitat.hintMultiple': 'ייתכנו כמה תשובות נכונות',
 	'habitat.check': 'בדיקה',
-	'habitat.correct': 'בדיוק!',
+	'habitat.correct': 'בדיוק',
 	'habitat.partial': 'לא כולם',
 	'habitat.incorrect': 'לא שם',
 	'habitat.correctAnswerWas': 'התשובה הנכונה הייתה:',

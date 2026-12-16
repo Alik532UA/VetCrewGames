@@ -125,7 +125,7 @@
 	.section {
 		margin: var(--space-md) 0 var(--space-sm);
 		font-size: var(--font-size-sm);
-		text-transform: uppercase;
+		text-transform: none;
 		letter-spacing: 0.05em;
 		opacity: 0.7;
 	}

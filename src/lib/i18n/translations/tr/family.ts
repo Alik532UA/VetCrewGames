@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Hangisi başka bir aileden?',
 	'family.prompt': 'Bu hayvanlardan biri farklı bir biyolojik gruba ait. Onu bul.',
-	'family.correct': 'Doğru!',
+	'family.correct': 'Doğru',
 	'family.incorrect': 'O değil',
 	'family.correctAnswerWas': 'Doğru cevap şuydu:',
 	'family.marine-mammals.explanation':

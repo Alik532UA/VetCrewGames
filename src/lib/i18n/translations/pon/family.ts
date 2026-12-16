@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Ihsdahu me kohsang nan ehu peneinei tohrohr?',
 	'family.prompt': 'Ehu mahn me patopato nan pwihn wet kohsang nan ehu peneinei tohrohr. Rapahki.',
-	'family.correct': 'Mehlel!',
+	'family.correct': 'Mehlel',
 	'family.incorrect': 'Kaidehn ih',
 	'family.correctAnswerWas': 'Sapeng mehlel iei met:',
 	'family.marine-mammals.explanation':

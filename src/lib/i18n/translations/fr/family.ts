@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': "Qui n'appartient pas à la même famille ?",
 	'family.prompt': "L'un de ces animaux appartient à un groupe biologique différent. Trouve-le.",
-	'family.correct': 'Correct !',
+	'family.correct': 'Correct ',
 	'family.incorrect': 'Pas celui-là',
 	'family.correctAnswerWas': 'La réponse était :',
 	'family.marine-mammals.explanation':

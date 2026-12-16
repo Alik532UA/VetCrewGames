@@ -24,7 +24,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Parkvakter',
 	'reserve.reject.no-raid': 'Det pågår ingen tjuvjaktsräd.',
 	'reserve.reject.no-ranger': 'Ingen kan lägga sig i bakhåll – det saknas parkvakter.',
-	'reserve.raid.title': 'Tjuvjägare!',
+	'reserve.raid.title': 'Tjuvjägare',
 	'reserve.raid.text': 'De har kommit efter bytesdjur. Ett beslut krävs innan dagens slut.',
 	'reserve.raid.drone': 'Skicka drönare',
 	'reserve.raid.droneHint': 'Kostsam lösning, men nästan alltid oblodig.',

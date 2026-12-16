@@ -286,7 +286,7 @@
 			0 8px 20px var(--color-accent-shadow);
 		border: none;
 		cursor: pointer;
-		text-transform: uppercase;
+		text-transform: none;
 		letter-spacing: 2px;
 		transition: all var(--transition-fast);
 		animation: blur-in 3s ease 400ms both;

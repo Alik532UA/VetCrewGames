@@ -170,7 +170,7 @@
 
 	/* Код диктують уголос і вводять великими: так його й показуємо — посередині поля. */
 	.join__code {
-		text-transform: uppercase;
+		text-transform: none;
 		letter-spacing: 0.25em;
 		text-align: center;
 		font-size: var(--font-size-xl);

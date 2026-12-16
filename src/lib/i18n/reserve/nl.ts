@@ -25,7 +25,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Rangers',
 	'reserve.reject.no-raid': 'Er is geen overval.',
 	'reserve.reject.no-ranger': 'Niemand kan de hinderlaag leggen — geen rangers.',
-	'reserve.raid.title': 'Wildstropers!',
+	'reserve.raid.title': 'Wildstropers',
 	'reserve.raid.text': 'Ze komen voor buit. Voor het einde van de dag is een besluit nodig.',
 	'reserve.raid.drone': 'Stuur een drone',
 	'reserve.raid.droneHint': 'Kost geld, bijna altijd zonder bloed.',

@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Кој е од друго семејство?',
 	'family.prompt': 'Едно од овие животни припаѓа на различна биолошка група. Пронајди го.',
-	'family.correct': 'Точно!',
+	'family.correct': 'Точно',
 	'family.incorrect': 'Не е тоа',
 	'family.correctAnswerWas': 'Одговорот беше:',
 	'family.marine-mammals.explanation':

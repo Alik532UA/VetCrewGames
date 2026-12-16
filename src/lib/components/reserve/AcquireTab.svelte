@@ -171,7 +171,7 @@
 	.take__title {
 		margin: 0;
 		font-size: var(--font-size-sm);
-		text-transform: uppercase;
+		text-transform: none;
 		letter-spacing: 0.05em;
 		opacity: 0.7;
 	}

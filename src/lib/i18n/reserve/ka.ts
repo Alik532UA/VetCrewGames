@@ -23,7 +23,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'რეინჯერები',
 	'reserve.reject.no-raid': 'თავდასხმა არ არის.',
 	'reserve.reject.no-ranger': 'ჩასასაფრებელი არავინაა — რეინჯერები არ გყავთ.',
-	'reserve.raid.title': 'ბრაკონიერები!',
+	'reserve.raid.title': 'ბრაკონიერები',
 	'reserve.raid.text': 'ისინი ნადავლისთვის მოვიდნენ. გადაწყვეტილება დღის ბოლომდეა მისაღები.',
 	'reserve.raid.drone': 'დრონის გაგზავნა',
 	'reserve.raid.droneHint': 'ჯდება თანხა, თუმცა თითქმის ყოველთვის უსისხლოდ სრულდება.',

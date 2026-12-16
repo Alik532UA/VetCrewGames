@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Kes kuulub teise sugukonda?',
 	'family.prompt': 'Üks neist loomadest kuulub teise bioloogilisse rühma. Leia see.',
-	'family.correct': 'Õige!',
+	'family.correct': 'Õige',
 	'family.incorrect': 'Mitte see',
 	'family.correctAnswerWas': 'Õige vastus oli:',
 	'family.marine-mammals.explanation':

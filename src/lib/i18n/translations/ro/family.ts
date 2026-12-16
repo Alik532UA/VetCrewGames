@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Cine face parte din altă familie?',
 	'family.prompt': 'Unul dintre aceste animale aparține unui alt grup biologic. Găsește-l.',
-	'family.correct': 'Corect!',
+	'family.correct': 'Corect',
 	'family.incorrect': 'Nu acela',
 	'family.correctAnswerWas': 'Răspunsul corect a fost:',
 	'family.marine-mammals.explanation':

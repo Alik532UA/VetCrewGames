@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'W jakiej strefie naturalnej ona żyje?',
 	'habitat.hintMultiple': 'Prawidłowych odpowiedzi może być kilka',
 	'habitat.check': 'sprawdź',
-	'habitat.correct': 'Dokładnie!',
+	'habitat.correct': 'Dokładnie',
 	'habitat.partial': 'Nie wszystkie',
 	'habitat.incorrect': 'Nie tam',
 	'habitat.correctAnswerWas': 'Prawidłowa odpowiedź:',

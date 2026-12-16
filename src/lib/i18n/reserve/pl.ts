@@ -22,7 +22,7 @@ export const reserve: Record<string, string> = {
 	'reserve.staff.ranger': 'Strażnicy',
 	'reserve.reject.no-raid': 'Nie ma tabliczki.',
 	'reserve.reject.no-ranger': 'Nie ma nikogo, kto mógłby urządzić zasadzkę – nie ma strażników.',
-	'reserve.raid.title': 'Kłusownicy!',
+	'reserve.raid.title': 'Kłusownicy',
 	'reserve.raid.text': 'Przybyli do rezerwatu po łupy. Decyzja jest wymagana do końca dnia.',
 	'reserve.raid.drone': 'Wyślij drona',
 	'reserve.raid.droneHint': 'Kosztuje pieniądze, prawie zawsze bez krwi.',

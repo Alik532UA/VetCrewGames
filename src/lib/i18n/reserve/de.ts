@@ -26,7 +26,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Ranger',
 	'reserve.reject.no-raid': 'Es gibt keinen Überfall.',
 	'reserve.reject.no-ranger': 'Niemand kann den Hinterhalt legen — keine Ranger.',
-	'reserve.raid.title': 'Wilderer!',
+	'reserve.raid.title': 'Wilderer',
 	'reserve.raid.text': 'Sie sind auf Beute aus. Bis zum Tagesende ist eine Entscheidung nötig.',
 	'reserve.raid.drone': 'Drohne schicken',
 	'reserve.raid.droneHint': 'Kostet Geld, fast immer ohne Blut.',

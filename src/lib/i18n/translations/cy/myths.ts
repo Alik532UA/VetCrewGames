@@ -3,7 +3,7 @@ export const myths = {
 	'myth.myth': 'Ffuglen',
 	'myth.truth': 'Ffaith',
 	'myth.next': 'Nesaf',
-	'myth.correct': 'Yn gywir!',
+	'myth.correct': 'Yn gywir',
 	'myth.incorrect': 'Ddim yn hollol...',
 	'myth.cow-red.statement': "Mae teirw yn ymateb yn ymosodol i'r lliw coch",
 	'myth.cow-red.explanation':

@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'V katerem biomu živi?',
 	'habitat.hintMultiple': 'Pravilnih odgovorov je lahko več',
 	'habitat.check': 'Preveri',
-	'habitat.correct': 'Točno tako!',
+	'habitat.correct': 'Točno tako',
 	'habitat.partial': 'Ne vse',
 	'habitat.incorrect': 'Ne tam',
 	'habitat.correctAnswerWas': 'Pravilen odgovor je bil:',

@@ -284,7 +284,7 @@
 		padding: 3px 8px 2px;
 		font-size: 0.68rem;
 		font-weight: var(--font-weight-bold, 700);
-		text-transform: uppercase;
+		text-transform: none;
 		letter-spacing: 0.05em;
 		color: var(--color-text-muted);
 	}

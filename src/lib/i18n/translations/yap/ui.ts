@@ -57,7 +57,7 @@ export const ui = {
 	'online.codeFull': 'Code ko rum e ba sug',
 	'online.keypad': 'Keyboard ko namba',
 	'online.keyErase': 'Chuweg',
-	'pairs.won': 'Kam gel!',
+	'pairs.won': 'Kam gel',
 	'pairs.draw': "Ta'reb e score!",
 	'pairs.rematch': "Mo'oruf sefál",
 	'pairs.closeRoom': 'Nig e rum',
@@ -85,7 +85,7 @@ export const ui = {
 	'pairs.startWhenReady': "Tori “Apopwutá ewe mo'oruf” nupwen ka mólótá.",
 	'pairs.needPlayers': "Mi lamot epwe wor ruoman chón mo'oruf.",
 	'pairs.waitingHost': "Soonnap ko pumo'on ko rum...",
-	'pairs.yourTurn': 'Yay rom e chiney!',
+	'pairs.yourTurn': 'Yay rom e chiney',
 	'pairs.waitingFor': 'Soonnap ngak {name}...',
 	'pairs.noRoom': 'Dariy rum ni kan pirieg',
 	'pairs.oldVersion':

@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Кой е от друго семейство?',
 	'family.prompt': 'Едно от тези животни принадлежи към различна биологична група. Открийте го.',
-	'family.correct': 'Правилно!',
+	'family.correct': 'Правилно',
 	'family.incorrect': 'Не е това',
 	'family.correctAnswerWas': 'Верният отговор беше:',
 	'family.marine-mammals.explanation':

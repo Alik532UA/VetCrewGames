@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'În ce biom trăiește?',
 	'habitat.hintMultiple': 'Pot exista mai multe răspunsuri corecte',
 	'habitat.check': 'Verifică',
-	'habitat.correct': 'Exact!',
+	'habitat.correct': 'Exact',
 	'habitat.partial': 'Nu chiar toate',
 	'habitat.incorrect': 'Nu acolo',
 	'habitat.correctAnswerWas': 'Răspunsul a fost:',

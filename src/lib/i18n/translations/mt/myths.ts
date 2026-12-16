@@ -3,7 +3,7 @@ export const myths = {
 	'myth.myth': 'Mitu',
 	'myth.truth': 'Fatt',
 	'myth.next': 'Li jmiss',
-	'myth.correct': 'Korrett!',
+	'myth.correct': 'Korrett',
 	'myth.incorrect': 'Mhux eżatt...',
 	'myth.cow-red.statement': "Il-barrin jirreaġixxu b'mod aggressiv għall-kulur aħmar",
 	'myth.cow-red.explanation':

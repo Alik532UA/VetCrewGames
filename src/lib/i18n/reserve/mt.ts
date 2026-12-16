@@ -22,7 +22,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Rangers',
 	'reserve.reject.no-raid': "M'hemm l-ebda attakk.",
 	'reserve.reject.no-ranger': "M'hemm ħadd biex iwaqqaf l-imbuskata — m'hemmx rangers.",
-	'reserve.raid.title': 'Kaċċaturi klandestini!',
+	'reserve.raid.title': 'Kaċċaturi klandestini',
 	'reserve.raid.text': 'Ġew għall-priża. Hemm bżonn deċiżjoni sa tmiem il-jum.',
 	'reserve.raid.drone': 'Ibgħat drona',
 	'reserve.raid.droneHint': "Tiswa l-flus, iżda kważi dejjem mingħajr tixrid ta' demm.",

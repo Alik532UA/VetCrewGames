@@ -193,7 +193,7 @@
 	}
 	.modal-title {
 		font-size: 1rem;
-		font-weight: 700;
+		font-weight: 600;
 		margin: 0;
 		color: #ffffff;
 	}
@@ -232,7 +232,7 @@
 		font-size: 0.625rem;
 		padding: 1px 5px;
 		border-radius: 4px;
-		font-weight: 700;
+		font-weight: 600;
 		background: rgba(255, 255, 255, 0.15);
 	}
 	.tab-badge[data-level='error'] {

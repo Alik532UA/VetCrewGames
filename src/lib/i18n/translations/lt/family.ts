@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Kas yra iš kitos šeimos?',
 	'family.prompt': 'Vienas iš šių gyvūnų priklauso kitai biologinei grupei. Raskite jį.',
-	'family.correct': 'Teisingai!',
+	'family.correct': 'Teisingai',
 	'family.incorrect': 'Ne šis',
 	'family.correctAnswerWas': 'Atsakymas buvo:',
 	'family.marine-mammals.explanation':

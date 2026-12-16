@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Who is from another family?',
 	'family.prompt': 'One of these animals belongs to a different biological group. Find it.',
-	'family.correct': 'Correct!',
+	'family.correct': 'Correct',
 	'family.incorrect': 'Not that one',
 	'family.correctAnswerWas': 'The answer was:',
 

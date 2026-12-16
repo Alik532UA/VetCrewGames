@@ -8,7 +8,7 @@ export const population = {
 	'population.check': 'Pārbaudīt',
 	'population.nextRound': 'Nākamais',
 	'population.dropHere': 'Noliec šeit',
-	'population.yourAnimals': 'Velc kārtis uz lauciņiem augstāk!',
+	'population.yourAnimals': 'Velc kārtis uz lauciņiem augstāk',
 	'population.population': 'Populācija',
 	'population.fact': 'Interesants fakts',
 	'unit.billion': 'miljards',

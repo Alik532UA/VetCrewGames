@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Ποιο ανήκει σε άλλη οικογένεια;',
 	'family.prompt': 'Ένα από αυτά τα ζώα ανήκει σε διαφορετική βιολογική ομάδα. Βρες το.',
-	'family.correct': 'Σωστά!',
+	'family.correct': 'Σωστά',
 	'family.incorrect': 'Όχι αυτό',
 	'family.correctAnswerWas': 'Η σωστή απάντηση ήταν:',
 	'family.marine-mammals.explanation':

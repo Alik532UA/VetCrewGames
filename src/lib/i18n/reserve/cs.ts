@@ -23,7 +23,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Strážci',
 	'reserve.reject.no-raid': 'K žádnému nájezdu nedochází.',
 	'reserve.reject.no-ranger': 'Na léčku chybí strážci.',
-	'reserve.raid.title': 'Pytláci!',
+	'reserve.raid.title': 'Pytláci',
 	'reserve.raid.text': 'Přišli si pro kořist. Rozhodnout je třeba do konce dne.',
 	'reserve.raid.drone': 'Vyslat dron',
 	'reserve.raid.droneHint': 'Stojí peníze, ale téměř vždy se obejde bez krveprolití.',

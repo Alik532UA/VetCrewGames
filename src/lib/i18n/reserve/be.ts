@@ -22,7 +22,7 @@ export const reserve: Record<string, string> = {
 	'reserve.staff.ranger': 'Рэйнджары',
 	'reserve.reject.no-raid': 'Налёту няма.',
 	'reserve.reject.no-ranger': 'Няма каму ладзіць засаду — няма егераў.',
-	'reserve.raid.title': 'Браканьеры!',
+	'reserve.raid.title': 'Браканьеры',
 	'reserve.raid.text':
 		'Яны прыехалі ў запаведнік па бабло. Рашэнне павінна быць прынята да канца дня.',
 	'reserve.raid.drone': 'Адправіць дрон',

@@ -3,7 +3,7 @@ export const myths = {
 	'myth.myth': 'მითი',
 	'myth.truth': 'ფაქტი',
 	'myth.next': 'შემდეგი',
-	'myth.correct': 'სწორია!',
+	'myth.correct': 'სწორია',
 	'myth.incorrect': 'არც მთლად ასეა...',
 	'myth.cow-red.statement': 'ხარები წითელ ფერზე აგრესიულად რეაგირებენ',
 	'myth.cow-red.explanation':

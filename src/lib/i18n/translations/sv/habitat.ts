@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'I vilken biom lever det?',
 	'habitat.hintMultiple': 'Det kan finnas fler än ett rätt svar',
 	'habitat.check': 'Kontrollera',
-	'habitat.correct': 'Helt rätt!',
+	'habitat.correct': 'Helt rätt',
 	'habitat.partial': 'Inte alla',
 	'habitat.incorrect': 'Inte där',
 	'habitat.correctAnswerWas': 'Svaret var:',

@@ -122,12 +122,12 @@
 	.score-label {
 		font-size: var(--font-size-md);
 		color: var(--color-text-muted);
-		text-transform: uppercase;
+		text-transform: none;
 	}
 
 	.score-value {
 		font-size: 3rem;
-		font-weight: 900;
+		font-weight: 600;
 		color: var(--color-accent);
 		line-height: 1;
 	}

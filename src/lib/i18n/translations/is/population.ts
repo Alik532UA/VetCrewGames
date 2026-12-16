@@ -8,7 +8,7 @@ export const population = {
 	'population.check': 'Athuga',
 	'population.nextRound': 'Næsta',
 	'population.dropHere': 'Slepptu hér',
-	'population.yourAnimals': 'Dragðu spjöldin í hólfin hér að ofan!',
+	'population.yourAnimals': 'Dragðu spjöldin í hólfin hér að ofan',
 	'population.population': 'Stofnstærð',
 	'population.fact': 'Fróðleiksmoli',
 	'unit.billion': 'milljarður',

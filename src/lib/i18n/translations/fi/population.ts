@@ -8,7 +8,7 @@ export const population = {
 	'population.check': 'Tarkista',
 	'population.nextRound': 'Seuraava',
 	'population.dropHere': 'Pudota tähän',
-	'population.yourAnimals': 'Vedä kortit yllä oleviin ruutuihin!',
+	'population.yourAnimals': 'Vedä kortit yllä oleviin ruutuihin',
 	'population.population': 'Kanta',
 	'population.fact': 'Mielenkiintoinen fakta',
 	'unit.billion': 'miljardia',

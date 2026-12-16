@@ -25,7 +25,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Rangers',
 	'reserve.reject.no-raid': 'There is no raid.',
 	'reserve.reject.no-ranger': 'Nobody to set the ambush — no rangers.',
-	'reserve.raid.title': 'Poachers!',
+	'reserve.raid.title': 'Poachers',
 	'reserve.raid.text': 'They came for prey. A decision is needed by the end of the day.',
 	'reserve.raid.drone': 'Send a drone',
 	'reserve.raid.droneHint': 'Costs money, almost always bloodless.',

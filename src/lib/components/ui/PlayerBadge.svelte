@@ -68,7 +68,7 @@
 		font-weight: var(--font-weight-bold);
 		line-height: 1.6;
 		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		text-transform: none;
 		white-space: nowrap;
 		/*
 		 * Усередині рядкового потоку `inline-flex` сідає на базову лінію, тобто

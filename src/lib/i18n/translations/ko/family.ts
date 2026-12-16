@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': '다른 과에 속한 동물은 누구일까요?',
 	'family.prompt': '이 동물들 중 하나는 다른 생물학적 분류군에 속합니다. 찾아보세요.',
-	'family.correct': '정답입니다!',
+	'family.correct': '정답입니다',
 	'family.incorrect': '정답이 아닙니다',
 	'family.correctAnswerWas': '정답:',
 	'family.marine-mammals.explanation':

@@ -368,7 +368,7 @@
 	}
 
 	.progress {
-		font-weight: 700;
+		font-weight: 600;
 	}
 
 	.progress__stale {
@@ -520,7 +520,7 @@
 	 * зимовій темі, тобто нижче межі для тексту.
 	 */
 	.action--armed {
-		font-weight: 700;
+		font-weight: 600;
 	}
 
 	.action :global(.action-icon) {

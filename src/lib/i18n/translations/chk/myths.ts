@@ -3,7 +3,7 @@ export const myths = {
 	'myth.myth': 'Epet',
 	'myth.truth': 'Pwúng',
 	'myth.next': 'Mwen',
-	'myth.correct': 'Pwúng!',
+	'myth.correct': 'Pwúng',
 	'myth.incorrect': 'Esapw pwúng...',
 	'myth.cow-red.statement': 'Kow mwaan ra foffor ne song ren unusen parpar',
 	'myth.cow-red.explanation':

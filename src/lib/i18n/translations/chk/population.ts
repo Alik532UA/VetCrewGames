@@ -8,7 +8,7 @@ export const population = {
 	'population.check': 'Chekini',
 	'population.nextRound': 'Sopwosopwonó',
 	'population.dropHere': 'Nenien isoni ikei',
-	'population.yourAnimals': 'Attawa ekkewe kaat ngeni ekkewe neniyen asan!',
+	'population.yourAnimals': 'Attawa ekkewe kaat ngeni ekkewe neniyen asan',
 	'population.population': 'Ititin aramas me man',
 	'population.fact': 'Poraus mi amusala',
 	'unit.billion': 'piirion',

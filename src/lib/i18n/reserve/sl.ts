@@ -22,7 +22,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Nadzorniki',
 	'reserve.reject.no-raid': 'Ni nobenega vdora.',
 	'reserve.reject.no-ranger': 'Nihče ne more pripraviti zasede — ni nadzornikov.',
-	'reserve.raid.title': 'Krivolovci!',
+	'reserve.raid.title': 'Krivolovci',
 	'reserve.raid.text': 'Prišli so po plen. Odločitev je treba sprejeti do konca dneva.',
 	'reserve.raid.drone': 'Pošlji dron',
 	'reserve.raid.droneHint': 'Stane denar, a je skoraj vedno brez prelite krvi.',

@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': "Ym mha fiom y mae'n byw?",
 	'habitat.hintMultiple': 'Gall fod mwy nag un ateb cywir',
 	'habitat.check': 'Gwirio',
-	'habitat.correct': 'Yn hollol!',
+	'habitat.correct': 'Yn hollol',
 	'habitat.partial': 'Nid pob un ohonynt',
 	'habitat.incorrect': 'Ddim yno',
 	'habitat.correctAnswerWas': 'Yr ateb oedd:',

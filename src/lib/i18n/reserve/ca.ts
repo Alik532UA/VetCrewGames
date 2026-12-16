@@ -23,7 +23,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Guardes forestals',
 	'reserve.reject.no-raid': 'No hi ha cap incursió.',
 	'reserve.reject.no-ranger': 'No hi ha ningú per parar una emboscada: no hi ha guardes forestals.',
-	'reserve.raid.title': 'Furtius!',
+	'reserve.raid.title': 'Furtius',
 	'reserve.raid.text': 'Han vingut a caçar. Cal prendre una decisió abans que acabi el dia.',
 	'reserve.raid.drone': 'Enviar un dron',
 	'reserve.raid.droneHint': 'Té un cost econòmic, però gairebé mai no hi ha ferits.',

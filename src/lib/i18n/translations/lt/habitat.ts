@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'Kuriame biome jis gyvena?',
 	'habitat.hintMultiple': 'Gali būti keli teisingi atsakymai',
 	'habitat.check': 'Tikrinti',
-	'habitat.correct': 'Būtent!',
+	'habitat.correct': 'Būtent',
 	'habitat.partial': 'Ne visi',
 	'habitat.incorrect': 'Ne ten',
 	'habitat.correctAnswerWas': 'Teisingas atsakymas buvo:',

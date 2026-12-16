@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Wie hoort bij een andere familie?',
 	'family.prompt': 'Een van deze dieren hoort bij een andere biologische groep. Zoek het op.',
-	'family.correct': 'Goed!',
+	'family.correct': 'Goed',
 	'family.incorrect': 'Dat is hem niet',
 	'family.correctAnswerWas': 'Het antwoord was:',
 

@@ -3,7 +3,7 @@ export const myths = {
 	'myth.myth': 'Mit',
 	'myth.truth': 'Fakt',
 	'myth.next': 'Tjetra',
-	'myth.correct': 'E saktë!',
+	'myth.correct': 'E saktë',
 	'myth.incorrect': 'Jo plotësisht...',
 	'myth.cow-red.statement': 'Demat reagojnë me agresivitet ndaj ngjyrës së kuqe',
 	'myth.cow-red.explanation':

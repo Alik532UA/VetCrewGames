@@ -23,7 +23,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Parc-geidwaid',
 	'reserve.reject.no-raid': 'Nid oes cyrch.',
 	'reserve.reject.no-ranger': 'Neb i osod y rhagod — dim parc-geidwaid.',
-	'reserve.raid.title': 'Dwyn-helwyr!',
+	'reserve.raid.title': 'Dwyn-helwyr',
 	'reserve.raid.text': 'Daethant am ysglyfaeth. Mae angen penderfyniad erbyn diwedd y dydd.',
 	'reserve.raid.drone': 'Anfon drôn',
 	'reserve.raid.droneHint': 'Costus, ond bron bob amser yn ddi-waed.',

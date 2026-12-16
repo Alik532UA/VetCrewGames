@@ -22,7 +22,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Yaban Hayatı Korucuları',
 	'reserve.reject.no-raid': 'Herhangi bir baskın yok.',
 	'reserve.reject.no-ranger': 'Pusu kuracak kimse yok — korucu bulunmuyor.',
-	'reserve.raid.title': 'Kaçak Avcılar!',
+	'reserve.raid.title': 'Kaçak Avcılar',
 	'reserve.raid.text': 'Av peşindeler. Gün sonuna kadar bir karar verilmeli.',
 	'reserve.raid.drone': 'Dron gönder',
 	'reserve.raid.droneHint': 'Maliyetlidir, ancak neredeyse her zaman kansız biter.',

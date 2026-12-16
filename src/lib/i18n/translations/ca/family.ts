@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Qui pertany a una altra família?',
 	'family.prompt': "Un d'aquests animals pertany a un grup biològic diferent. Troba'l.",
-	'family.correct': 'Correcte!',
+	'family.correct': 'Correcte',
 	'family.incorrect': 'Aquest no',
 	'family.correctAnswerWas': 'La resposta era:',
 	'family.marine-mammals.explanation':

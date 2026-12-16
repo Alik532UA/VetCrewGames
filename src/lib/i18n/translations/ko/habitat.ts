@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': '이 동물은 어떤 생물군계에 살까요?',
 	'habitat.hintMultiple': '정답이 둘 이상일 수 있습니다',
 	'habitat.check': '확인',
-	'habitat.correct': '정답입니다!',
+	'habitat.correct': '정답입니다',
 	'habitat.partial': '일부만 맞았습니다',
 	'habitat.incorrect': '틀렸습니다',
 	'habitat.correctAnswerWas': '정답:',

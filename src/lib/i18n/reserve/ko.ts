@@ -24,7 +24,7 @@ export const reserve = {
 	'reserve.staff.ranger': '레인저',
 	'reserve.reject.no-raid': '습격이 발생하지 않았습니다.',
 	'reserve.reject.no-ranger': '매복 작전을 수행할 레인저가 없습니다.',
-	'reserve.raid.title': '밀렵꾼 출현!',
+	'reserve.raid.title': '밀렵꾼 출현',
 	'reserve.raid.text': '밀렵꾼들이 사냥감을 노리고 침입했습니다. 오늘 안으로 결정을 내려야 합니다.',
 	'reserve.raid.drone': '드론 급파',
 	'reserve.raid.droneHint': '비용이 발생하지만, 대부분 유혈 사태 없이 해결됩니다.',

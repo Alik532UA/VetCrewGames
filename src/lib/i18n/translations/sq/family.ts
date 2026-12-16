@@ -2,7 +2,7 @@ export const family = {
 	'family.title': 'Kush i përket një familjeje tjetër?',
 	'family.prompt':
 		'Njëra prej këtyre kafshëve i përket një grupi biologjik të ndryshëm. Gjeje atë.',
-	'family.correct': 'E saktë!',
+	'family.correct': 'E saktë',
 	'family.incorrect': 'Jo ajo',
 	'family.correctAnswerWas': 'Përgjigjja e saktë ishte:',
 	'family.marine-mammals.explanation':

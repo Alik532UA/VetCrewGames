@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'Í hvaða lífbelti lifir það?',
 	'habitat.hintMultiple': 'Réttu svörin geta verið fleiri en eitt',
 	'habitat.check': 'Athuga',
-	'habitat.correct': 'Hárrétt!',
+	'habitat.correct': 'Hárrétt',
 	'habitat.partial': 'Ekki þau öll',
 	'habitat.incorrect': 'Ekki þar',
 	'habitat.correctAnswerWas': 'Svarið var:',

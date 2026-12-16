@@ -8,7 +8,7 @@ export const population = {
 	'population.check': 'Έλεγχος',
 	'population.nextRound': 'Επόμενο',
 	'population.dropHere': 'Αφήστε εδώ',
-	'population.yourAnimals': 'Σύρετε τις κάρτες στις παραπάνω θέσεις!',
+	'population.yourAnimals': 'Σύρετε τις κάρτες στις παραπάνω θέσεις',
 	'population.population': 'Πληθυσμός',
 	'population.fact': 'Ενδιαφέρον στοιχείο',
 	'unit.billion': 'δισεκατομμύριο',

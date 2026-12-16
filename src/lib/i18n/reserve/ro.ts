@@ -24,7 +24,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Pădurari',
 	'reserve.reject.no-raid': 'Nu are loc niciun atac.',
 	'reserve.reject.no-ranger': 'Nimeni nu poate organiza ambuscada — lipsesc pădurarii.',
-	'reserve.raid.title': 'Braconieri!',
+	'reserve.raid.title': 'Braconieri',
 	'reserve.raid.text': 'Au venit după pradă. Trebuie luată o decizie până la sfârșitul zilei.',
 	'reserve.raid.drone': 'Trimite o dronă',
 	'reserve.raid.droneHint': 'Costă bani, dar aproape întotdeauna se încheie fără vărsare de sânge.',

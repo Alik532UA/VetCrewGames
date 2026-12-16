@@ -23,7 +23,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Pargivahid',
 	'reserve.reject.no-raid': 'Rünnakut ei toimu.',
 	'reserve.reject.no-ranger': 'Varitsust pole kellelgi korraldada — pargivahid puuduvad.',
-	'reserve.raid.title': 'Salakütid!',
+	'reserve.raid.title': 'Salakütid',
 	'reserve.raid.text': 'Nad tulid saagi järele. Otsus tuleb langetada päeva lõpuks.',
 	'reserve.raid.drone': 'Saada droon',
 	'reserve.raid.droneHint': 'Maksab raha, kuid on peaaegu alati veretu.',

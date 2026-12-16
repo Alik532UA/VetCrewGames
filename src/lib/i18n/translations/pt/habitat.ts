@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'Em qual bioma ele vive?',
 	'habitat.hintMultiple': 'Pode haver mais de uma resposta correta',
 	'habitat.check': 'Verificar',
-	'habitat.correct': 'Exato!',
+	'habitat.correct': 'Exato',
 	'habitat.partial': 'Nem todos',
 	'habitat.incorrect': 'Aí não',
 	'habitat.correctAnswerWas': 'A resposta era:',

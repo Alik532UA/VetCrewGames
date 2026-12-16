@@ -8,7 +8,7 @@ export const population = {
 	'population.check': 'შემოწმება',
 	'population.nextRound': 'შემდეგი',
 	'population.dropHere': 'ჩააგდეთ აქ',
-	'population.yourAnimals': 'გადაიტანეთ ბარათები ზედა უჯრებში!',
+	'population.yourAnimals': 'გადაიტანეთ ბარათები ზედა უჯრებში',
 	'population.population': 'პოპულაცია',
 	'population.fact': 'საინტერესო ფაქტი',
 	'unit.billion': 'მილიარდი',

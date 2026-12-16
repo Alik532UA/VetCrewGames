@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'Hangi biyomda yaşar?',
 	'habitat.hintMultiple': 'Birden fazla doğru cevap olabilir',
 	'habitat.check': 'Kontrol Et',
-	'habitat.correct': 'Kesinlikle doğru!',
+	'habitat.correct': 'Kesinlikle doğru',
 	'habitat.partial': 'Hepsi bu kadar değil',
 	'habitat.incorrect': 'Orada değil',
 	'habitat.correctAnswerWas': 'Doğru cevap şuydu:',

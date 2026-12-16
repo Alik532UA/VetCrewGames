@@ -1,7 +1,7 @@
 export const family = {
 	'family.title': 'Iö a meinisin seni pwan eú famili?',
 	'family.prompt': 'Eú me lein ekkei man a kapachelong non pwan eú mwichin man. Kútatái.',
-	'family.correct': 'Pwúng!',
+	'family.correct': 'Pwúng',
 	'family.incorrect': 'Esapw ewe',
 	'family.correctAnswerWas': 'Ewe pélúwen ekei:',
 	'family.marine-mammals.explanation':

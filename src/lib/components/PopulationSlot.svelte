@@ -158,7 +158,7 @@
 		font-weight: var(--font-weight-bold);
 		color: var(--color-text);
 		text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
-		text-transform: uppercase;
+		text-transform: none;
 		text-align: center;
 		padding: 0 4px;
 	}

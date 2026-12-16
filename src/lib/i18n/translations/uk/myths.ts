@@ -3,7 +3,7 @@ export const myths = {
 	'myth.myth': 'Міф',
 	'myth.truth': 'Правда',
 	'myth.next': 'Далі',
-	'myth.correct': 'Правильно!',
+	'myth.correct': 'Правильно',
 	'myth.incorrect': 'Не зовсім...',
 
 	// Myth Statements & Explanations

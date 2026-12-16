@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'Kurā biomā tas dzīvo?',
 	'habitat.hintMultiple': 'Var būt vairākas pareizas atbildes',
 	'habitat.check': 'Pārbaudīt',
-	'habitat.correct': 'Tieši tā!',
+	'habitat.correct': 'Tieši tā',
 	'habitat.partial': 'Ne visas',
 	'habitat.incorrect': 'Tur nedzīvo',
 	'habitat.correctAnswerWas': 'Pareizā atbilde bija:',

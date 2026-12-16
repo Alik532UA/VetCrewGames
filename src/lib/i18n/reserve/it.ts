@@ -23,7 +23,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Ranger',
 	'reserve.reject.no-raid': 'Nessuna incursione in corso.',
 	'reserve.reject.no-ranger': "Nessuno per tendere l'imboscata — mancano i ranger.",
-	'reserve.raid.title': 'Bracconieri!',
+	'reserve.raid.title': 'Bracconieri',
 	'reserve.raid.text':
 		'Sono venuti a caccia di prede. È richiesta una decisione entro la fine del giorno.',
 	'reserve.raid.drone': 'Invia un drone',

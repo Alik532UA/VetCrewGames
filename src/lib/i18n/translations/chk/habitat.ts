@@ -10,7 +10,7 @@ export const habitat = {
 	'habitat.prompt.biomes': 'Menii sokkun leenien man a manaw ie?',
 	'habitat.hintMultiple': 'Epwe tongeni wor napeseni eew kapas eis mi pung',
 	'habitat.check': 'Ppii',
-	'habitat.correct': 'Fakkun pung!',
+	'habitat.correct': 'Fakkun pung',
 	'habitat.partial': 'Ese unus meinisin',
 	'habitat.incorrect': 'Ese nomw ikena',
 	'habitat.correctAnswerWas': 'Iei ewe pungun kapas eis:',

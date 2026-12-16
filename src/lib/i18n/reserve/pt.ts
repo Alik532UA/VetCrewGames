@@ -23,7 +23,7 @@ export const reserve = {
 	'reserve.staff.ranger': 'Guardas-florestais',
 	'reserve.reject.no-raid': 'Não há nenhuma incursão.',
 	'reserve.reject.no-ranger': 'Ninguém para montar a emboscada — faltam guardas-florestais.',
-	'reserve.raid.title': 'Caçadores furtivos!',
+	'reserve.raid.title': 'Caçadores furtivos',
 	'reserve.raid.text': 'Vieram em busca de presas. É necessária uma decisão até ao final do dia.',
 	'reserve.raid.drone': 'Enviar um drone',
 	'reserve.raid.droneHint': 'Custa dinheiro, mas quase nunca há derramamento de sangue.',

@@ -89,13 +89,13 @@
 	}
 	.result-card__name-bold {
 		font-size: 18px;
-		font-weight: 800;
-		text-transform: uppercase;
+		font-weight: 600;
+		text-transform: none;
 		letter-spacing: 1px;
 	}
 	.result-card__stat {
 		font-size: 12px;
-		font-weight: 700;
+		font-weight: 600;
 		color: var(--color-stat);
 	}
 	.result-card__divider {
