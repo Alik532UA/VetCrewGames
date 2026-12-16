@@ -210,7 +210,6 @@
 		border: 1px solid var(--color-border);
 		background: color-mix(in srgb, var(--color-bg-surface) 92%, transparent);
 		backdrop-filter: var(--blur-glass, blur(16px));
-		-webkit-backdrop-filter: var(--blur-glass, blur(16px));
 		box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 		box-sizing: border-box;
 	}
