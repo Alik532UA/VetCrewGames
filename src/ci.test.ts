@@ -746,9 +746,9 @@ describe('рантайм кожної дії звірений, а не прип�
 		'actions/setup-node@v7': 'node24',
 		'actions/cache@v6': 'node24',
 		'actions/upload-artifact@v7': 'node24',
-		'actions/setup-java@v5': 'node24',
+		'actions/setup-java@v6': 'node24',
 		'actions/deploy-pages@v5': 'node24',
-		'actions/github-script@v8': 'node24',
+		'actions/github-script@v9': 'node24',
 		/*
 		 * `composite` — і це не «немає рантайму», а «рантайм чужий».
 		 *
